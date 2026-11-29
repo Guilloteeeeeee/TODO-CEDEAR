@@ -1,0 +1,14 @@
+
+=== las 158 (158) | país distinto de EE.UU.: 33
+  3.1: resta media del bloque 11.2 puntos | por pieza (puntos medios por empresa): ciclico 5.4, banco 0.9, beta 2.6, c08 1.0, c20 0.7, joven 0.5
+  3.2: resta media del bloque 14.6 puntos | por pieza (puntos medios por empresa): ciclico 8.2, banco 1.4, beta 1.3, c08 2.0, c20 0.7, joven 1.1
+  empresas con cada marca: {'ciclico': '86 (54%)', 'banco': '15 (9%)', 'beta': '41 (26%)', 'c08': '31 (20%)', 'c20': '22 (14%)', 'joven': '17 (11%)'}
+  v3 → 3.1: bajan de categoría 90 (57%), suben 2, bajan 2 o más categorías 1 | caída media 15.1
+  v3 → 3.2: bajan de categoría 86 (54%), suben 1, bajan 2 o más categorías 9 | caída media 13.2
+
+=== fuera de SSD (69) | país distinto de EE.UU.: 57
+  3.1: resta media del bloque 16.0 puntos | por pieza (puntos medios por empresa): ciclico 4.8, banco 2.3, beta 1.7, c08 2.1, c20 2.6, joven 2.5
+  3.2: resta media del bloque 23.3 puntos | por pieza (puntos medios por empresa): ciclico 7.2, banco 3.5, beta 0.9, c08 4.2, c20 2.6, joven 4.9
+  empresas con cada marca: {'ciclico': '33 (48%)', 'banco': '16 (23%)', 'beta': '12 (17%)', 'c08': '29 (42%)', 'c20': '36 (52%)', 'joven': '34 (49%)'}
+  v3 → 3.1: bajan de categoría 43 (62%), suben 3, bajan 2 o más categorías 2 | caída media 13.9
+  v3 → 3.2: bajan de categoría 50 (72%), suben 1, bajan 2 o más categorías 11 | caída media 19.5

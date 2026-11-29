@@ -1,0 +1,38 @@
+chequeo: capa con bloque cero = versión 3 en 158 de 158
+
+== Resto como la 3.1 (compresión 0,6, frenos 60/40): con bloque cero 41.8 % · mejor bloque dentro de la muestra 56.3 % · mediana de los 2.700 bloques 51.9 % · bloque de la opción 56.3 % (percentil 99)
+  bloque elegido con una mitad: 59.5 % en esa mitad → 50.2 % en la otra · sin bloque, en la otra: 41.8 % · ganancia del bloque fuera de la muestra +8.4 pp (95 % de las mitades entre +0.0 y +16.5; gana en 97 %, empata 1 %)
+  (referencia, no es fuera de la muestra: el bloque de la opción en las mitades de prueba da 56.4 %)
+    ciclico  elegido: 0:7% 5:38% 10:14% 15:26% 20:15%
+    banco    elegido: 0:12% 5:9% 10:34% 15:31% 20:14%
+    beta     elegido: 0:10% 5:41% 10:25% 15:23%
+    c08      elegido: 0:15% 5:28% 10:58%
+    c20      elegido: 0:57% 5:24% 10:20%
+    joven    elegido: 0:32% 5:35% 10:34%
+
+== Resto como la 3.2 (techo gris 80, frenos 40/20): con bloque cero 34.8 % · mejor bloque dentro de la muestra 55.1 % · mediana de los 2.700 bloques 47.5 % · bloque de la opción 54.4 % (percentil 100)
+  bloque elegido con una mitad: 57.6 % en esa mitad → 48.6 % en la otra · sin bloque, en la otra: 34.8 % · ganancia del bloque fuera de la muestra +13.8 pp (95 % de las mitades entre +5.1 y +21.5; gana en 100 %, empata 0 %)
+  (referencia, no es fuera de la muestra: el bloque de la opción en las mitades de prueba da 54.4 %)
+    ciclico  elegido: 0:0% 5:9% 10:38% 15:30% 20:22%
+    banco    elegido: 0:3% 5:4% 10:10% 15:35% 20:48%
+    beta     elegido: 0:6% 5:20% 10:40% 15:34%
+    c08      elegido: 0:12% 5:22% 10:66%
+    c20      elegido: 0:72% 5:19% 10:9%
+    joven    elegido: 0:19% 5:31% 10:50%
+
+== Resto como la 3 (sin compresión ni techo, frenos 20/20): con bloque cero 28.5 % · mejor bloque dentro de la muestra 50.6 % · mediana de los 2.700 bloques 43.0 %
+  bloque elegido con una mitad: 52.9 % en esa mitad → 44.3 % en la otra · sin bloque, en la otra: 28.5 % · ganancia del bloque fuera de la muestra +15.7 pp (95 % de las mitades entre +6.3 y +24.1; gana en 100 %, empata 0 %)
+    ciclico  elegido: 0:0% 5:10% 10:42% 15:33% 20:15%
+    banco    elegido: 0:3% 5:4% 10:10% 15:35% 20:48%
+    beta     elegido: 0:4% 5:22% 10:43% 15:32%
+    c08      elegido: 0:11% 5:24% 10:65%
+    c20      elegido: 0:70% 5:21% 10:9%
+    joven    elegido: 0:11% 5:35% 10:54%
+  ORDEN fuera de la muestra: bloque elegido por Spearman en una mitad → Spearman en la otra 0.667 contra 0.599 de la versión 3 · diferencia +0.068 (95 % de las mitades -0.003 a +0.131; mejora en 97 %)
+  MISMA RECALIBRACIÓN (percentiles de la mitad de entrenamiento) con y sin ese bloque: 53.5 % contra 50.9 % · diferencia +2.6 pp (-7.6 a +11.4)
+
+== MISMAS 400 MITADES: capa completa elegida con una mitad 49.7 % · recta sobre la versión 3 elegida con la misma mitad 51.1 % · diferencia -1.5 pp (95 % de las mitades -12.7 a +10.1; la capa gana en 38 %, empata 7 %)
+
+real	0m37.219s
+user	0m35.039s
+sys	0m2.711s

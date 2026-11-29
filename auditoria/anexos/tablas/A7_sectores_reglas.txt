@@ -1,0 +1,47 @@
+universo de la app: 323 empresas; muestra: 158
+sector                         muestra  %muestra  universo  %univ  cubierto | sesgo V1  V3  V3.1  V3.2 | acierto V1 V3 V3.1 V3.2 | cíclico
+Salud                             19     12.0        27    8.4       70% |  +8.4  +7.5  -2.1  +3.8 |    37    47    58    53 | 
+Materiales Básicos                18     11.4        36   11.1       50% |  +6.0  +1.3 -12.7 -15.2 |    28    22    33    44 | sí
+Consumo Básico                    17     10.8        22    6.8       77% |  +3.6  +3.6  -5.5  -1.2 |    53    35    53    53 | 
+Consumo Discrecional              16     10.1        41   12.7       39% |  +4.4  +9.3  -7.9 -10.6 |    50    31    62    50 | sí
+Industrial                        16     10.1        32    9.9       50% | +13.8 +13.8  -4.9  -3.1 |    19    31    38    50 | sí
+Bancos y seguros                  15      9.5        34   10.5       44% |  +8.8 +15.7  -3.9  -5.1 |    13    20    53    53 | 
+Energía                           13      8.2        21    6.5       62% | +19.9 +17.8  +3.2  +1.5 |     8    15    46    54 | sí
+Semiconductores                   12      7.6        18    5.6       67% | +16.6 +18.3  -2.9  +1.9 |    25     8    67    67 | sí
+Hardware y servicios TI           11      7.0        22    6.8       50% | +10.4 +18.6  -3.1  +0.7 |    45    36    64    45 | sí
+Utilities                          4      2.5         8    2.5       50% | +19.0  +8.5  -0.5  +1.8 |     0    25    75    75 | 
+Pagos y datos                      4      2.5        12    3.7       33% |  -5.0  +3.5 -10.2  +0.0 |    75    75   100   100 | 
+Telecomunicaciones                 4      2.5         7    2.2       57% |  +1.0 -14.2 -12.2 -13.0 |    50     0    50    50 | 
+Software y nube                    3      1.9        24    7.4       12% |  -1.0  +9.0  -6.7  +2.3 |   100    33   100   100 | 
+Comunicación                       3      1.9        16    5.0       19% |  +4.3 +21.0  -2.3  +5.0 |   100     0   100    33 | 
+REITs                              3      1.9         3    0.9      100% |  +4.7 +17.0  +5.0  +8.3 |    67    33   100    67 | 
+cíclicas por grupo: 86 de 158 (54 %)
+
+SSD medio de cíclicas vs no cíclicas: 64.9 72.8 · V3 medio: 77.1 80.7
+V3 − SSD en cíclicas: 12.2 en no cíclicas: 7.9
+
+Versión 3.1: aciertos 89 (56.3 %). Sacando una regla por vez:
+   sin ciclico                         : aciertos  83 ( 52.5 %) · gana 10 pierde 16 · cambian de categoría  29 · alcanza a 86
+   sin banco                           : aciertos  87 ( 55.1 %) · gana  0 pierde  2 · cambian de categoría   4 · alcanza a 15
+   sin beta                            : aciertos  83 ( 52.5 %) · gana  1 pierde  7 · cambian de categoría   9 · alcanza a 41
+   sin c08                             : aciertos  86 ( 54.4 %) · gana  0 pierde  3 · cambian de categoría   3 · alcanza a 31
+   sin c20                             : aciertos  86 ( 54.4 %) · gana  0 pierde  3 · cambian de categoría   4 · alcanza a 22
+   sin joven                           : aciertos  88 ( 55.7 %) · gana  0 pierde  1 · cambian de categoría   2 · alcanza a 17
+   sin compresión k                    : aciertos  78 ( 49.4 %) · gana 11 pierde 22 · cambian de categoría  35 · alcanza a -
+   sin freno pérdida como en V3 (20)   : aciertos  87 ( 55.1 %) · gana  0 pierde  2 · cambian de categoría   2 · alcanza a -
+   sin cobertura<1,5 como en V3 (20)   : aciertos  88 ( 55.7 %) · gana  0 pierde  1 · cambian de categoría   1 · alcanza a -
+   solo el bloque de ciclo (topes como V3): 48.1 %
+   sin el bloque de ciclo (solo cap_perdida, cap_cob, k): 41.8 %
+
+Versión 3.2: aciertos 86 (54.4 %). Sacando una regla por vez:
+   sin ciclico                         : aciertos  69 ( 43.7 %) · gana 11 pierde 28 · cambian de categoría  46 · alcanza a 86
+   sin banco                           : aciertos  83 ( 52.5 %) · gana  2 pierde  5 · cambian de categoría   9 · alcanza a 15
+   sin beta                            : aciertos  77 ( 48.7 %) · gana  1 pierde 10 · cambian de categoría  11 · alcanza a 41
+   sin c08                             : aciertos  85 ( 53.8 %) · gana  4 pierde  5 · cambian de categoría  13 · alcanza a 31
+   sin c20                             : aciertos  85 ( 53.8 %) · gana  1 pierde  2 · cambian de categoría   4 · alcanza a 22
+   sin joven                           : aciertos  84 ( 53.2 %) · gana  2 pierde  4 · cambian de categoría   7 · alcanza a 17
+   sin techo gris 80                   : aciertos  80 ( 50.6 %) · gana  5 pierde 11 · cambian de categoría  17 · alcanza a -
+   sin freno pérdida como en V3 (20)   : aciertos  85 ( 53.8 %) · gana  0 pierde  1 · cambian de categoría   1 · alcanza a -
+   sin cobertura<1,5 como en V3 (20)   : aciertos  86 ( 54.4 %) · gana  0 pierde  0 · cambian de categoría   0 · alcanza a -
+   solo el bloque de ciclo (topes como V3): 50.0 %
+   sin el bloque de ciclo (solo cap_perdida, cap_cob, techo_gris): 34.8 %

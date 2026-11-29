@@ -1,0 +1,18 @@
+celdas comparadas 125, diferencias 0
+v1 a1: 55.1=46.2+8.9 (sobre las de esa distancia: 84% arriba) a2: 8.9=8.2+0.6 (sobre las de esa distancia: 93% arriba)
+v2 a1: 53.5=46.5+7.0 (sobre las de esa distancia: 87% arriba) a2: 12.7=8.9+3.8 (sobre las de esa distancia: 70% arriba)
+v3 a1: 60.1=51.3+8.9 (sobre las de esa distancia: 85% arriba) a2: 10.1=7.6+2.5 (sobre las de esa distancia: 75% arriba)
+v31 a1: 38.0=20.3+17.7 (sobre las de esa distancia: 53% arriba) a2: 4.4=0.6+3.8 (sobre las de esa distancia: 14% arriba)
+v32 a1: 39.9=20.9+19.0 (sobre las de esa distancia: 52% arriba) a2: 4.4=0.0+4.4 (sobre las de esa distancia: 0% arriba)
+suma categorías {'v1': 158, 'v2': 157, 'v3': 158, 'v31': 158, 'v32': 158} SSD 158
+comunes a las 5 versiones: 157 falta en v2: ['AEG']
+  sobre 157 comunes v1: misma 35.7 a1 90.4 dif 14.8 con signo +9.1
+  sobre 157 comunes v2: misma 32.5 a1 86.0 dif 17.1 con signo +8.6
+  sobre 157 comunes v3: misma 28.7 a1 88.5 dif 17.2 con signo +10.4
+  sobre 157 comunes v31: misma 56.7 a1 94.9 dif 12.3 con signo -4.6
+  sobre 157 comunes v32: misma 54.8 a1 94.9 dif 12.6 con signo -2.7
+  v1: mediana dif con signo +9.0, mediana sin signo 13.0, raíz del error cuadrático medio 18.1
+  v2: mediana dif con signo +10.0, mediana sin signo 15.0, raíz del error cuadrático medio 21.0
+  v3: mediana dif con signo +12.0, mediana sin signo 15.0, raíz del error cuadrático medio 21.4
+  v31: mediana dif con signo -4.0, mediana sin signo 10.0, raíz del error cuadrático medio 16.5
+  v32: mediana dif con signo +0.0, mediana sin signo 10.0, raíz del error cuadrático medio 17.7

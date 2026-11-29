@@ -1,0 +1,67 @@
+Consumo Bási BG    q=0.65 pts=5 general=0 inv/AC=57%
+Consumo Bási CL    q=0.63 pts=5 general=0 inv/AC=34%
+Consumo Bási COST  q=0.62 pts=5 general=0 inv/AC=41%
+Consumo Bási DEO   q=0.62 pts=5 general=0 inv/AC=61%
+Consumo Bási HSY   q=0.72 pts=5 general=2 inv/AC=42%
+Consumo Bási KMB   q=0.65 pts=5 general=0 inv/AC=27%
+Consumo Bási KO    q=1.19 pts=5 general=5 inv/AC=13%
+Consumo Bási KOF   q=0.96 pts=5 general=2 inv/AC=16%
+Consumo Bási MDLZ  q=0.42 pts=2 general=0 inv/AC=32%
+Consumo Bási MO    q=0.45 pts=2 general=0 inv/AC=23%
+Consumo Bási PEP   q=0.76 pts=5 general=2 inv/AC=20%
+Consumo Bási PG    q=0.53 pts=2 general=0 inv/AC=26%
+Consumo Bási PM    q=0.61 pts=5 general=0 inv/AC=40%
+Consumo Bási SYY   q=0.95 pts=5 general=2 inv/AC=35%
+Consumo Bási TGT   q=0.36 pts=0 general=0 inv/AC=63%
+Consumo Bási UL    q=0.58 pts=2 general=0 inv/AC=21%
+Consumo Bási WMT   q=0.23 pts=0 general=0 inv/AC=69%
+Hardware y s AAPL  q=0.94 pts=0 general=2 inv/AC=8%
+Hardware y s ACN   q=1.43 pts=2 general=5 inv/AC=None%
+Hardware y s ADP   q=1.03 pts=2 general=2 inv/AC=None%
+Hardware y s CSCO  q=0.8 pts=0 general=2 inv/AC=17%
+Hardware y s DELL  q=0.71 pts=0 general=2 inv/AC=26%
+Hardware y s ERIC  q=0.9 pts=0 general=2 inv/AC=22%
+Hardware y s GLW   q=1.17 pts=2 general=5 inv/AC=32%
+Hardware y s GRMN  q=1.99 pts=5 general=5 inv/AC=35%
+Hardware y s HPQ   q=0.48 pts=0 general=0 inv/AC=39%
+Hardware y s IBM   q=0.8 pts=0 general=2 inv/AC=6%
+Hardware y s MSI   q=0.85 pts=0 general=2 inv/AC=23%
+Pagos y dato FISV  q=None pts=None general=None inv/AC=None%
+Pagos y dato MA    q=1.01 pts=2 general=2 inv/AC=None%
+Pagos y dato MRSH  q=1.09 pts=2 general=2 inv/AC=None%
+Pagos y dato SPGI  q=0.74 pts=0 general=2 inv/AC=None%
+Pagos y dato V     q=0.97 pts=0 general=2 inv/AC=None%
+Salud        ABBV  q=0.75 pts=0 general=2 inv/AC=14%
+Salud        ABT   q=1.0 pts=2 general=2 inv/AC=31%
+Salud        AMGN  q=1.2 pts=2 general=5 inv/AC=19%
+Salud        AZN   q=0.79 pts=0 general=2 inv/AC=22%
+Salud        BMY   q=1.44 pts=2 general=5 inv/AC=9%
+Salud        CAH   q=0.49 pts=0 general=0 inv/AC=45%
+Salud        CVS   q=0.66 pts=0 general=0 inv/AC=23%
+Salud        DHR   q=1.29 pts=2 general=5 inv/AC=21%
+Salud        GILD  q=1.22 pts=2 general=5 inv/AC=11%
+Salud        GSK   q=0.56 pts=0 general=0 inv/AC=35%
+Salud        JNJ   q=0.74 pts=0 general=2 inv/AC=27%
+Salud        LLY   q=1.0 pts=2 general=2 inv/AC=28%
+Salud        MDT   q=1.54 pts=5 general=5 inv/AC=25%
+Salud        MRK   q=1.14 pts=2 general=5 inv/AC=16%
+Salud        NVO   q=0.64 pts=0 general=0 inv/AC=24%
+Salud        NVS   q=0.7 pts=0 general=0 inv/AC=21%
+Salud        PFE   q=1.1 pts=2 general=5 inv/AC=22%
+Salud        TMO   q=1.41 pts=2 general=5 inv/AC=22%
+Salud        UNH   q=0.74 pts=0 general=2 inv/AC=None%
+Semiconducto ADI   q=0.91 pts=0 general=2 inv/AC=27%
+Semiconducto AMAT  q=1.79 pts=5 general=5 inv/AC=26%
+Semiconducto ASML  q=1.01 pts=2 general=2 inv/AC=32%
+Semiconducto AVGO  q=2.29 pts=5 general=5 inv/AC=9%
+Semiconducto KLAC  q=1.86 pts=5 general=5 inv/AC=33%
+Semiconducto LRCX  q=1.86 pts=5 general=5 inv/AC=25%
+Semiconducto MRVL  q=2.62 pts=5 general=5 inv/AC=17%
+Semiconducto MU    q=2.94 pts=5 general=5 inv/AC=11%
+Semiconducto NVDA  q=3.85 pts=5 general=5 inv/AC=16%
+Semiconducto QCOM  q=1.14 pts=2 general=5 inv/AC=39%
+Semiconducto TSM   q=2.37 pts=5 general=5 inv/AC=8%
+Semiconducto TXN   q=4.05 pts=5 general=5 inv/AC=28%
+Software y n CRM   q=0.84 pts=0 general=2 inv/AC=None%
+Software y n MSFT  q=1.21 pts=2 general=5 inv/AC=1%
+Software y n ORCL  q=1.17 pts=2 general=5 inv/AC=None%

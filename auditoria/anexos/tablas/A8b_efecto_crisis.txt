@@ -1,0 +1,12 @@
+3.1 falsas: cambian 7 puntajes y 1 categorías | misma categoría que SSD 56.3% → 55.7% · dif media 12.45 → 12.51
+    DEO v3=37 32→37 (SSD 80); JCI v3=97 67→70 (SSD 50); MO v3=74 65→68 (SSD 60); RIO v3=47 32→27 (SSD 40); SONY v3=97 73→76 (SSD 60); TTE v3=61 41→46 (SSD 50); VOD v3=20 40→45 (SSD 30) *cat*
+3.1 falsas+dudosas: cambian 8 puntajes y 1 categorías | misma categoría que SSD 56.3% → 55.7% · dif media 12.45 → 12.42
+    DEO v3=37 32→37 (SSD 80); EQNR v3=62 42→47 (SSD 48); JCI v3=97 67→70 (SSD 50); MO v3=74 65→68 (SSD 60); NUE v3=95 66→69 (SSD 90); SONY v3=97 73→76 (SSD 60); TTE v3=61 41→46 (SSD 50); VOD v3=20 40→45 (SSD 30) *cat*
+3.2 falsas: cambian 7 puntajes y 3 categorías | misma categoría que SSD 54.4% → 54.4% · dif media 12.84 → 13.00
+    DEO v3=37 27→37 (SSD 80); JCI v3=97 67→77 (SSD 50); MO v3=74 64→74 (SSD 60); RIO v3=47 27→17 (SSD 40) *cat*; SONY v3=97 72→82 (SSD 60) *cat*; TTE v3=61 31→41 (SSD 50) *cat*; VOD v3=20 35→40 (SSD 30)
+3.2 falsas+dudosas: cambian 9 puntajes y 3 categorías | misma categoría que SSD 54.4% → 55.7% · dif media 12.84 → 12.84
+    DEO v3=37 27→37 (SSD 80); EQNR v3=62 32→42 (SSD 48) *cat*; JCI v3=97 67→77 (SSD 50); MO v3=74 64→74 (SSD 60); NUE v3=95 65→75 (SSD 90); RIO v3=47 27→22 (SSD 40); SONY v3=97 72→82 (SSD 60) *cat*; TTE v3=61 31→41 (SSD 50) *cat*; VOD v3=20 35→40 (SSD 30)
+
+recortes en crisis, hoy: cíclicas por industria 0809: 16/57 (28%) · cíclicas por industria 2020: 17/72 (24%) · bancos y seguros 0809: 9/14 (64%) · bancos y seguros 2020: 3/15 (20%) · no cíclicas 0809: 6/53 (11%) · no cíclicas 2020: 2/62 (3%)
+
+recortes en crisis, corregidas (falsas): cíclicas por industria 0809: 14/57 (25%) · cíclicas por industria 2020: 17/72 (24%) · bancos y seguros 0809: 9/14 (64%) · bancos y seguros 2020: 3/15 (20%) · no cíclicas 0809: 3/53 (6%) · no cíclicas 2020: 2/62 (3%)

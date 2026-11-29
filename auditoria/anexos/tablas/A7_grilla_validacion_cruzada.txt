@@ -1,0 +1,15 @@
+combinaciones 51840 · máximo dentro de la muestra 58.2 % · OP1 56.3 (percentil 97.7) · OP2 54.4 (percentil 84.4)
+  combinaciones con 50 % o más: 28607 (55.2 %)
+  combinaciones con 54.4 % o más: 8075 (15.6 %)
+  combinaciones con 56.3 % o más: 1215 (2.3 %)
+  combinaciones con 58 % o más: 12 (0.0 %)
+  mediana de la grilla 50.6 %, percentil 90 54.4 %
+  mejor: {'ciclico': 10, 'banco': 0, 'beta': 10, 'c08': 5, 'c20': 5, 'joven': 5, 'k': 0.5, 'cap_perdida': 40, 'cap_cob': 40, 'techo_gris': None}
+  vecinos de OP1 (un parámetro un paso): 53.8 a 57.6 % · ciclico=5:54.4, ciclico=15:55.1, banco=5:55.7, banco=15:55.1, beta=5:55.1, c08=0:54.4, c08=10:55.1, c20=0:54.4, joven=0:55.7, joven=10:55.1, k=0.8:53.8, k=0.5:57.6, cap_perdida=40:56.3, cap_cob=20:55.7, techo_gris=80:56.3
+  vecinos de OP2 (un parámetro un paso): 48.7 a 55.1 % · ciclico=10:49.4, ciclico=20:50.0, banco=10:53.2, beta=0:48.7, beta=10:51.3, c08=5:53.8, c20=0:53.8, joven=5:53.8, k=0.8:55.1, cap_perdida=20:53.8, cap_perdida=60:54.4, cap_cob=40:55.1, techo_gris=None:50.6
+VALIDACIÓN CRUZADA (400 mitades): la mejor elegida con una mitad da 61.2 % en esa mitad y 49.7 % [39.2; 58.2] en la otra · optimismo 11.5 pp · OP1 en las mitades de prueba 56.4 · OP2 54.2
+freno por pérdida con el resto = OP2: aciertos en las 158 → 20: 85, 40: 86, 60: 86 · empresas donde 20 y 40 difieren en acierto: 1, 40 y 60: 0
+   en 2000 mitades: {'40>20': '50 %', '40=20': '50 %', '40<20': '0 %', '40 mejor de las tres (estricto)': '0 %'}
+freno por pérdida con el resto = OP1: aciertos en las 158 → 20: 87, 40: 89, 60: 89 · empresas donde 20 y 40 difieren en acierto: 2, 40 y 60: 0
+   en 2000 mitades: {'40>20': '76 %', '40=20': '24 %', '40<20': '0 %', '40 mejor de las tres (estricto)': '0 %'}
+empresas con freno por pérdida: [('DOW', 20, 70, 34.0), ('F', 20, 40, 52.0), ('HMC', 20, 40, 22.0), ('IFF', 15, 50, 15.0), ('IP', 0, 40, -1.0), ('VOD', 20, 30, 45.0)]

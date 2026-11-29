@@ -1,0 +1,3 @@
+3.2 − 3.1, misma categoría: -2.0 puntos (95 % entre -8.9 y +5.1)
+3.2 − 3.1, Spearman: +0.021 (95 % entre -0.011 y +0.054)
+empresas en las que difieren de categoría la 3.1 y la 3.2: 33 de 158

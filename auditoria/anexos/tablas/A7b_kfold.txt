@@ -1,0 +1,10 @@
+dentro de la muestra (158): capa mejor 58.2 % · recta sobre V3 mejor 56.3 % · recta sobre V1 mejor 51.3 %
+validación cruzada de 2 partes (200 repeticiones; entrena con ~79): capa 49.7 % [44.9; 53.8] · recta V3 51.3 % [42.4; 56.3] · recta V1 44.7 % [39.9; 48.7]
+validación cruzada de 5 partes (60 repeticiones; entrena con ~127): capa 49.2 % [45.9; 52.9] · recta V3 54.6 % [48.7; 56.3] · recta V1 43.3 % [38.5; 47.5]
+validación cruzada de 10 partes (30 repeticiones; entrena con ~143): capa 49.6 % [46.7; 52.5] · recta V3 56.2 % [55.6; 56.3] · recta V1 43.5 % [38.1; 48.7]
+
+recta 28 + 0,40 × V3 (A7-07): misma 56.3 % · categorías que usa [0, 10, 66, 82, 0] (SSD [1, 9, 48, 70, 30]) · kappa 0.317 · lineal 0.398 · error medio 13.4
+V3.1: categorías [8, 11, 23, 98, 18] · kappa 0.333 · lineal 0.451
+V3.2: categorías [9, 15, 28, 77, 29] · kappa 0.339 · lineal 0.483
+todas en Segura: kappa 0.000 · lineal 0.000
+recta sobre V3 que maximiza el kappa lineal: -18 + 1.00 × V3 → kappa lineal 0.420 · misma 49.4 % · categorías [12, 9, 30, 73, 34]

@@ -1,0 +1,46 @@
+grid 51840 t=0s
+max 58.2 mediana 50.6 >=50: 55.2%  OP1 56.3 pct 97.7  OP2 54.4 pct 84.4
+OP1 vecinos 53.8 a 57.6 [('ciclico', 5, np.float64(54.4)), ('ciclico', 15, np.float64(55.1)), ('banco', 5, np.float64(55.7)), ('banco', 15, np.float64(55.1)), ('beta', 5, np.float64(55.1)), ('c08', 0, np.float64(54.4)), ('c08', 10, np.float64(55.1)), ('c20', 0, np.float64(54.4)), ('joven', 0, np.float64(55.7)), ('joven', 10, np.float64(55.1)), ('k', 0.8, np.float64(53.8)), ('k', 0.5, np.float64(57.6)), ('cap_perdida', 40, np.float64(56.3)), ('cap_cob', 20, np.float64(55.7)), ('techo_gris', 80, np.float64(56.3))]
+OP2 vecinos 48.7 a 55.1 [('ciclico', 10, np.float64(49.4)), ('ciclico', 20, np.float64(50.0)), ('banco', 10, np.float64(53.2)), ('beta', 0, np.float64(48.7)), ('beta', 10, np.float64(51.3)), ('c08', 5, np.float64(53.8)), ('c20', 0, np.float64(53.8)), ('joven', 5, np.float64(53.8)), ('k', 0.8, np.float64(55.1)), ('cap_perdida', 20, np.float64(53.8)), ('cap_perdida', 60, np.float64(54.4)), ('cap_cob', 40, np.float64(55.1)), ('techo_gris', 0, np.float64(50.6))]
+3.1 sin ciclico pierde 16 gana 10 neto 6 cambian de categoría 29
+3.1 sin banco pierde 2 gana 0 neto 2 cambian de categoría 4
+3.1 sin beta pierde 7 gana 1 neto 6 cambian de categoría 9
+3.1 sin c08 pierde 3 gana 0 neto 3 cambian de categoría 3
+3.1 sin c20 pierde 3 gana 0 neto 3 cambian de categoría 4
+3.1 sin joven pierde 1 gana 0 neto 1 cambian de categoría 2
+3.1 sin cap_perdida pierde 2 gana 0 neto 2 cambian de categoría 2
+3.1 sin cap_cob pierde 1 gana 0 neto 1 cambian de categoría 1
+3.1 sin k pierde 22 gana 11 neto 11 cambian de categoría 35
+3.1 sin bloque 41.8
+3.1 solo bloque (sin compresión ni techo, frenos de la opción) 49.4
+3.1 solo bloque y frenos 20 48.1
+3.2 sin ciclico pierde 28 gana 11 neto 17 cambian de categoría 46
+3.2 sin banco pierde 5 gana 2 neto 3 cambian de categoría 9
+3.2 sin beta pierde 10 gana 1 neto 9 cambian de categoría 11
+3.2 sin c08 pierde 5 gana 4 neto 1 cambian de categoría 13
+3.2 sin c20 pierde 2 gana 1 neto 1 cambian de categoría 4
+3.2 sin joven pierde 4 gana 2 neto 2 cambian de categoría 7
+3.2 sin cap_perdida pierde 1 gana 0 neto 1 cambian de categoría 1
+3.2 sin techo_gris pierde 11 gana 5 neto 6 cambian de categoría 17
+3.2 sin bloque 34.8
+3.2 solo bloque (sin compresión ni techo, frenos de la opción) 50.6
+3.2 solo bloque y frenos 20 50.0
+alcanzadas ciclico 86
+alcanzadas banco 15
+alcanzadas beta 41
+alcanzadas c08 31
+alcanzadas c20 22
+alcanzadas joven 17
+con alguna principal gris 70
+con freno perdida ['DOW', 'F', 'HMC', 'IFF', 'IP', 'VOD'] cobertura_letal ['DD', 'F', 'HMC', 'IP', 'MOS']
+3.1 freno 20 aciertos 87 {'DOW': np.float64(19.0), 'F': np.float64(20.0), 'HMC': np.float64(2.0), 'IFF': np.float64(5.0), 'IP': np.float64(0.0), 'VOD': np.float64(20.0)}
+3.1 freno 40 aciertos 89 {'DOW': np.float64(19.0), 'F': np.float64(27.0), 'HMC': np.float64(2.0), 'IFF': np.float64(5.0), 'IP': np.float64(0.0), 'VOD': np.float64(40.0)}
+3.1 freno 60 aciertos 89 {'DOW': np.float64(19.0), 'F': np.float64(27.0), 'HMC': np.float64(2.0), 'IFF': np.float64(5.0), 'IP': np.float64(0.0), 'VOD': np.float64(40.0)}
+3.1 mitades: 40>20 74% empate 26% 40<20 0%
+3.2 freno 20 aciertos 85 {'DOW': np.float64(9.0), 'F': np.float64(20.0), 'HMC': np.float64(0.0), 'IFF': np.float64(0.0), 'IP': np.float64(0.0), 'VOD': np.float64(20.0)}
+3.2 freno 40 aciertos 86 {'DOW': np.float64(9.0), 'F': np.float64(20.0), 'HMC': np.float64(0.0), 'IFF': np.float64(0.0), 'IP': np.float64(0.0), 'VOD': np.float64(35.0)}
+3.2 freno 60 aciertos 86 {'DOW': np.float64(9.0), 'F': np.float64(20.0), 'HMC': np.float64(0.0), 'IFF': np.float64(0.0), 'IP': np.float64(0.0), 'VOD': np.float64(35.0)}
+3.2 mitades: 40>20 50% empate 50% 40<20 0%
+CV mitades: train 61.2 test 50.4 [41.7;59.5] (promedio de todas las empatadas 50.3)  OP1 test 56.2 OP2 test 54.2
+CV 5 partes grilla: 51.1
+CV 10 partes grilla: 51.5

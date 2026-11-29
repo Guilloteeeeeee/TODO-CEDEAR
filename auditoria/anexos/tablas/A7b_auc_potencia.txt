@@ -1,0 +1,31 @@
+== (a) primeras 21 (10/11): ['KO', 'PG', 'JNJ', 'PEP', 'MCD', 'ADP', 'TXN', 'ABBV', 'MO', 'VZ', 'T', 'PFE', 'MMM', 'CVX', 'XOM', 'F', 'NEE', 'O', 'PLD', 'WELL', 'JPM']
+   versión | 21 del 10/11: misma %, error | 42 del 11/11: misma %, error | 95 nuevas: misma %, error
+   V1    |  66.7   5.7 (n 21) |  28.6  15.2 (n 42) |  31.6  16.6 (n 95)
+   V2    |  38.1  12.3 (n 21) |  40.5  15.0 (n 42) |  27.7  19.1 (n 94)
+   V3    |  38.1  11.7 (n 21) |  31.0  16.0 (n 42) |  25.3  19.0 (n 95)
+   V3.1  |  71.4  10.9 (n 21) |  61.9  10.0 (n 42) |  50.5  13.9 (n 95)
+   V3.2  |  61.9  10.2 (n 21) |  69.0  10.8 (n 42) |  46.3  14.3 (n 95)
+
+== (b) DISCRIMINACIÓN: AUC = probabilidad de que una empresa que SSD ve más riesgosa tenga menos puntaje que una que SSD ve más segura (0,5 = azar, 1 = perfecto)
+   SSD ≤ 40 (10 de 158) · V1   : AUC 0.95 [0.91; 0.98]
+   SSD ≤ 40 (10 de 157) · V2   : AUC 0.94 [0.89; 0.98]
+   SSD ≤ 40 (10 de 158) · V3   : AUC 0.95 [0.91; 0.99]
+   SSD ≤ 40 (10 de 158) · V3.1 : AUC 0.96 [0.92; 0.99]
+   SSD ≤ 40 (10 de 158) · V3.2 : AUC 0.96 [0.92; 0.98]
+   SSD ≤ 60 (58 de 158) · V1   : AUC 0.79 [0.71; 0.86]
+   SSD ≤ 60 (58 de 157) · V2   : AUC 0.82 [0.75; 0.88]
+   SSD ≤ 60 (58 de 158) · V3   : AUC 0.81 [0.74; 0.88]
+   SSD ≤ 60 (58 de 158) · V3.1 : AUC 0.83 [0.76; 0.88]
+   SSD ≤ 60 (58 de 158) · V3.2 : AUC 0.84 [0.78; 0.90]
+   AUC (SSD ≤ 60) V3.1 − V3.2: -0.017 [-0.038; +0.002]
+   AUC (SSD ≤ 60) V3.1 − V3: +0.014 [-0.028; +0.058]
+   AUC (SSD ≤ 60) V3.2 − V3: +0.032 [-0.017; +0.082]
+   AUC (SSD ≤ 60) V3.1 − V1: +0.038 [-0.025; +0.104]
+   AUC (SSD ≤ 60) V3.2 − V1: +0.055 [-0.001; +0.112]
+
+== (c) POTENCIA (80 %, alfa 5 %, dos colas)
+   McNemar, 3.1 vs 3.2 (31 de 158 discordantes, diferencia 1,9 pp): hacen falta ≈ 4270 empresas
+   McNemar, diferencia de 5 pp con la misma proporción de discordantes: hacen falta ≈ 614 empresas
+   McNemar, diferencia de 10 pp con la misma proporción de discordantes: hacen falta ≈ 152 empresas
+   recortes reales: para separar 8 % contra 2 % de recortes por año entre dos grupos hacen falta ≈ 206 empresas-año por grupo (con 79 empresas por grupo: ≈ 2.6 años)
+   recortes reales: para separar 6 % contra 3 % de recortes por año entre dos grupos hacen falta ≈ 749 empresas-año por grupo (con 79 empresas por grupo: ≈ 9.5 años)

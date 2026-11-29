@@ -1,0 +1,13 @@
+versión vectorizada verificada: 158/158 en 3.1 y 3.2
+
+=== 3.1: 2916 combinaciones | en las 158: la mejor da 57.6%; la oficial 56.3% (puesto 63 de 2916)
+  elegida en una mitad: 60.2% en esa mitad → 50.9% en la otra (optimismo 9.3 puntos)
+  oficial en la otra mitad: 56.8% | versión 3 en la otra mitad: 28.7% | ganancia fuera de muestra de la elegida contra la v3: 22.2 puntos (5 % peor caso: 13.9)
+  la elegida en una mitad le gana a la oficial en la otra mitad en 0% de las repeticiones; empata 2%
+  mejor resta pareja a todas (sin bloque ni compresión): 55.7% restando 21 puntos
+
+=== 3.2: 2592 combinaciones | en las 158: la mejor da 55.1%; la oficial 54.4% (puesto 2 de 2592)
+  elegida en una mitad: 56.9% en esa mitad → 49.4% en la otra (optimismo 7.5 puntos)
+  oficial en la otra mitad: 54.6% | versión 3 en la otra mitad: 28.7% | ganancia fuera de muestra de la elegida contra la v3: 20.8 puntos (5 % peor caso: 12.7)
+  la elegida en una mitad le gana a la oficial en la otra mitad en 2% de las repeticiones; empata 7%
+  mejor resta pareja a todas (sin bloque ni compresión): 55.7% restando 21 puntos

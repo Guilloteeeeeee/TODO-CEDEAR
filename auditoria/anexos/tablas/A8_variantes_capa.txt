@@ -1,0 +1,56 @@
+copia verificada: 158/158 iguales a capa()
+
+### A) techo de errático antes del bloque
+3.1: cambian 14 puntajes, 7 categorías (2 se acercan a SSD) | misma cat 55.7% · dif media 12.6 (antes misma cat 56.3% · dif media 12.4)
+    AMAT 72→60 (SSD 86); EFX 70→60 (SSD 80); GE 66→55 (SSD 70); IBKR 61→60 (SSD 80); KGC 63→55 (SSD 50); MU 69→55 (SSD 60); NVDA 72→60 (SSD 89)
+3.2: cambian 14 puntajes, 9 categorías (3 se acercan a SSD) | misma cat 53.8% · dif media 13.1 (antes misma cat 54.4% · dif media 12.8)
+    AMAT 80→60 (SSD 86); EFX 77→60 (SSD 80); FCX 47→35 (SSD 50); GE 65→50 (SSD 70); HAL 80→60 (SSD 60); IBKR 62→60 (SSD 80); MU 70→50 (SSD 60); NVDA 80→60 (SSD 89); SLB 77→60 (SSD 60)
+
+### B) recorte devuelto (resta más resuelto después)
+3.1: cambian 5 puntajes, 1 categorías (0 se acercan a SSD) | misma cat 55.7% · dif media 12.4 (antes misma cat 56.3% · dif media 12.4)
+    GE 66→60 (SSD 70)
+3.2: cambian 4 puntajes, 2 categorías (0 se acercan a SSD) | misma cat 53.2% · dif media 12.8 (antes misma cat 54.4% · dif media 12.8)
+    FCX 47→37 (SSD 50); GE 65→55 (SSD 70)
+
+### A+B
+3.1: cambian 14 puntajes, 7 categorías (2 se acercan a SSD) | misma cat 55.7% · dif media 12.6 (antes misma cat 56.3% · dif media 12.4)
+    AMAT 72→60 (SSD 86); EFX 70→60 (SSD 80); GE 66→55 (SSD 70); IBKR 61→60 (SSD 80); KGC 63→55 (SSD 50); MU 69→55 (SSD 60); NVDA 72→60 (SSD 89)
+3.2: cambian 14 puntajes, 9 categorías (3 se acercan a SSD) | misma cat 53.8% · dif media 13.1 (antes misma cat 54.4% · dif media 12.8)
+    AMAT 80→60 (SSD 86); EFX 77→60 (SSD 80); FCX 47→35 (SSD 50); GE 65→50 (SSD 70); HAL 80→60 (SSD 60); IBKR 62→60 (SSD 80); MU 70→50 (SSD 60); NVDA 80→60 (SSD 89); SLB 77→60 (SSD 60)
+
+### C) joven = primer pago hace menos de 10 años (no reanudación)
+3.1: cambian 9 puntajes, 1 categorías (0 se acercan a SSD) | misma cat 55.7% · dif media 12.4 (antes misma cat 56.3% · dif media 12.4)
+    FCX 57→61 (SSD 50)
+3.2: cambian 9 puntajes, 3 categorías (1 se acercan a SSD) | misma cat 53.8% · dif media 12.8 (antes misma cat 54.4% · dif media 12.8)
+    KGC 60→70 (SSD 50); LVS 34→44 (SSD 50); VST 55→65 (SSD 60)
+
+### D) beta de las fichas del 24/11
+3.1: cambian 2 puntajes, 2 categorías (1 se acercan a SSD) | misma cat 56.3% · dif media 12.4 (antes misma cat 56.3% · dif media 12.4)
+    BAC 65→59 (SSD 55); META 75→81 (SSD 70)
+3.2: cambian 2 puntajes, 0 categorías (0 se acercan a SSD) | misma cat 54.4% · dif media 12.9 (antes misma cat 54.4% · dif media 12.8)
+
+### E) sin la resta por beta
+3.1: cambian 40 puntajes, 9 categorías (1 se acercan a SSD) | misma cat 52.5% · dif media 12.6 (antes misma cat 56.3% · dif media 12.4)
+    FCX 57→64 (SSD 50); GM 32→42 (SSD 60); GOOGL 75→81 (SSD 80); META 75→81 (SSD 70); MRVL 60→66 (SSD 42); ORCL 52→61 (SSD 50); PBI 32→42 (SSD 20); PLD 76→82 (SSD 61); VST 55→63 (SSD 60)
+3.2: cambian 37 puntajes, 11 categorías (1 se acercan a SSD) | misma cat 48.7% · dif media 13.1 (antes misma cat 54.4% · dif media 12.8)
+    CRM 80→85 (SSD 80); DELL 60→65 (SSD 70); GLW 77→82 (SSD 77); GS 80→85 (SSD 70); KGC 60→65 (SSD 50); KLAC 80→85 (SSD 71); LRCX 80→85 (SSD 66); MRVL 60→65 (SSD 42); ORCL 57→62 (SSD 50); QCOM 77→82 (SSD 80); TSM 80→85 (SSD 70)
+
+### F) crisis 2020 no se cuenta si ya resta como recorte en la v3
+3.1: cambian 17 puntajes, 3 categorías (1 se acercan a SSD) | misma cat 55.1% · dif media 12.2 (antes misma cat 56.3% · dif media 12.4)
+    BHP 40→45 (SSD 40); BP 57→61 (SSD 50); KOF 37→42 (SSD 70)
+3.2: cambian 15 puntajes, 4 categorías (2 se acercan a SSD) | misma cat 53.8% · dif media 12.5 (antes misma cat 54.4% · dif media 12.8)
+    KOF 37→42 (SSD 70); OXY 60→65 (SSD 60); SHEL 57→62 (SSD 60); WFC 39→44 (SSD 60)
+
+### G) banco = solo bancos (Banks*)
+3.1: cambian 8 puntajes, 2 categorías (1 se acercan a SSD) | misma cat 55.7% · dif media 12.4 (antes misma cat 56.3% · dif media 12.4)
+    AEG 34→44 (SSD 69); SCHW 78→84 (SSD 80)
+3.2: cambian 8 puntajes, 3 categorías (0 se acercan a SSD) | misma cat 53.2% · dif media 13.0 (antes misma cat 54.4% · dif media 12.8)
+    AIG 57→72 (SSD 45); GS 80→95 (SSD 70); MS 75→90 (SSD 55)
+
+### H) techo gris también si falta el dato de una variable principal (solo 3.2)
+3.2: cambian 1 puntajes, 1 categorías (0 se acercan a SSD) | misma cat 53.8% · dif media 12.9 (antes misma cat 54.4% · dif media 12.8)
+    TRV 90→80 (SSD 90)
+
+### I) sin bloque de ciclo (solo compresión / techo gris y frenos cambiados)
+3.1: cambian 114 puntajes, 63 categorías (18 se acercan a SSD) | misma cat 41.8% · dif media 13.3 (antes misma cat 56.3% · dif media 12.4)
+3.2: cambian 108 puntajes, 68 categorías (13 se acercan a SSD) | misma cat 34.8% · dif media 16.7 (antes misma cat 54.4% · dif media 12.8)

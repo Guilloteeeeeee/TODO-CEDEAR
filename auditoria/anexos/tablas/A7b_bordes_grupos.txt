@@ -1,0 +1,43 @@
+== (a) CONVENCIÓN DEL BORDE (misma categoría %, n)
+   versión | planilla (borde abajo en las dos) | SSD con borde arriba, versión abajo | borde arriba en las dos
+   V1    |  35.4 (kappa lineal 0.26) |  48.7 |  48.7 (kappa lineal 0.32)   · puntajes de la versión justo en 20/40/60/80: 8
+   V2    |  32.5 (kappa lineal 0.28) |  47.1 |  45.2 (kappa lineal 0.30)   · puntajes de la versión justo en 20/40/60/80: 16
+   V3    |  28.5 (kappa lineal 0.24) |  45.6 |  46.8 (kappa lineal 0.31)   · puntajes de la versión justo en 20/40/60/80: 26
+   V3.1  |  56.3 (kappa lineal 0.45) |  46.8 |  47.5 (kappa lineal 0.33)   · puntajes de la versión justo en 20/40/60/80: 10
+   V3.2  |  54.4 (kappa lineal 0.48) |  48.1 |  53.2 (kappa lineal 0.44)   · puntajes de la versión justo en 20/40/60/80: 38
+   SSD por categoría, borde abajo: [1, 9, 48, 70, 30] · borde arriba: [0, 3, 35, 63, 57]
+
+== (b) LISTA COMPLETA DE SSD ( 160 con número ): valores justo debajo / en / justo encima de cada borde
+   borde 20: 18:0 19:0 | 20:1 | 21:0 22:0  · empresas con 21: []
+   borde 40: 38:0 39:0 | 40:7 | 41:2 42:1  · empresas con 41: ['BKR', 'PAAS']
+   borde 60: 58:0 59:0 | 60:21 | 61:6 62:0  · empresas con 61: ['AVY', 'COP', 'ERIC', 'MSI', 'NVS', 'PLD']
+   borde 80: 78:0 79:1 | 80:27 | 81:1 82:1  · empresas con 81: ['PCAR']
+   valores que no son decena ni 99: 42; de esos, en 21/41/61/81: 9; en 19/39/59/79: 1
+   si los no-decena se repartieran parejo entre los 8 dígitos 1-9 menos 0 y 5... referencia: en 1 terminan 11, en 9 (sin 99) 3
+
+== (c) SSD CARGADO A MANO EL 10-11/11 (calibrar_dividendo.SSD en el commit 44eb9e2): 68 empresas, 64 con número
+   con número en las dos: 63 · iguales 63 · distintos 5: [('VALE', None, 'UR'), ('LYG', None, 'UR'), ('NOK', None, 'UR'), ('ABEV', None, 'UR'), ('PHG', 73, 'NP')]
+
+== (d) EMPRESAS DE LA PRIMERA CALIBRACIÓN (10-11/11) CONTRA LAS QUE APARECIERON CON LA LISTA DEL 21/11
+   de las 158: en el diccionario del 10-11/11 con número 63 (de ellas, las 21 del 10/11: 21) · nuevas del 21/11: 95 · en el diccionario sin número (UR el 11/11) y con número el 21/11: []
+   composición viejas (10-11/11): SSD medio 70.0 · por categoría de SSD [0, 4, 15, 32, 12] · sectores {'Salud': 12, 'Consumo Básico': 11, 'Energía': 7, 'Semiconductores': 6, 'Materiales Básicos': 6, 'Consumo Discrecional': 5}
+   composición nuevas (21/11): SSD medio 67.5 · por categoría de SSD [1, 5, 33, 38, 18] · sectores {'Bancos y seguros': 14, 'Industrial': 13, 'Materiales Básicos': 12, 'Consumo Discrecional': 11, 'Hardware y servicios TI': 8, 'Salud': 7}
+   versión | viejas: n, misma %, error medio, sesgo, kappa lineal | nuevas: ídem | diferencia en misma % (IC 95 %)
+   V1    |  63  41.3  12.0  +8.3 0.31 |  95  31.6  16.6  +9.3 0.24 |  +9.7 [-6.1; +25.0]
+   V2    |  63  39.7  14.1  +7.7 0.31 |  94  27.7  19.1  +9.3 0.26 | +12.0 [-3.3; +27.4]
+   V3    |  63  33.3  14.5  +8.9 0.25 |  95  25.3  19.0 +11.2 0.24 |  +8.1 [-6.2; +22.4]
+   V3.1  |  63  65.1  10.3  -4.5 0.53 |  95  50.5  13.9  -5.0 0.41 | +14.6 [-1.3; +29.8]
+   V3.2  |  63  66.7  10.6  -2.7 0.58 |  95  46.3  14.3  -3.1 0.43 | +20.4 [+5.0; +35.7]
+   (la versión 1 se calibró el 10/11 con las 21 primeras y se revisó el 11/11 con hasta 64; la 2 sale del Word del 16/11; la 3 sumó decisiones del 17 al 23/11, las del 21-23/11 ya con la lista completa; la 3.1 y la 3.2 se eligieron el 23/11 con las 158)
+   versión 1 en las 21 del 10/11 (primera calibración): n 21, misma 66.7 %, error medio 5.7, sesgo +2.5
+
+== (e) ACUERDO ENTRE VERSIONES (misma categoría entre ellas, kappa lineal, empresas con distinta categoría)
+   V3.1 vs V3.2: misma categoría entre ellas 79.1 % · kappa lineal 0.79 · con distinta categoría 33 · las dos fallan contra SSD en 55
+   V3 vs V3.1: misma categoría entre ellas 41.8 % · kappa lineal 0.48 · con distinta categoría 92 · las dos fallan contra SSD en 52
+   V3 vs V3.2: misma categoría entre ellas 44.9 % · kappa lineal 0.50 · con distinta categoría 87 · las dos fallan contra SSD en 59
+   V1 vs V3.1: misma categoría entre ellas 41.1 % · kappa lineal 0.38 · con distinta categoría 93 · las dos fallan contra SSD en 49
+   V1 vs V3.2: misma categoría entre ellas 39.9 % · kappa lineal 0.37 · con distinta categoría 95 · las dos fallan contra SSD en 53
+   V1 vs V3: misma categoría entre ellas 63.3 % · kappa lineal 0.55 · con distinta categoría 58 · las dos fallan contra SSD en 88
+   V2 vs V3: misma categoría entre ellas 82.8 % · kappa lineal 0.81 · con distinta categoría 27 · las dos fallan contra SSD en 101
+   3.1 y 3.2 en distinta categoría: 33 empresas; acierta solo la 3.1 en 17, solo la 3.2 en 14, ninguna en 2
+   ejemplos (ticker, 3.1, 3.2, SSD): [('CAH', 80, 92, 74), ('EQNR', 42, 32, 48), ('GOOGL', 75, 85, 80), ('LVS', 44, 34, 50), ('META', 75, 85, 70), ('PLD', 76, 86, 61), ('TTE', 41, 31, 50), ('WFC', 49, 39, 60), ('CAT', 73, 82, 93), ('LIN', 79, 87, 99), ('PCAR', 63, 55, 81), ('AAPL', 78, 85, 99)]

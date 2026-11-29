@@ -1,0 +1,38 @@
+
+== Versión 3 (sin bloque de ciclo): sin transformar 28.5 % · error medio 17.2
+  restar una constante c        : mejor parámetro 20 → dentro de la muestra 51.3 % (error 15.5) · validación cruzada 47.4 % [38.0; 55.7]
+  comprimir arriba de 60 (k)    : mejor parámetro 0.5 → dentro de la muestra 42.4 % (error 13.2) · validación cruzada 40.0 % [31.6; 46.8]
+  techo t a todas               : mejor parámetro 79 → dentro de la muestra 42.4 % (error 14.1) · validación cruzada 41.9 % [34.2; 49.4]
+  recta a + b·x                 : mejor parámetro (28, 0.40) → dentro de la muestra 56.3 % (error 13.5) · validación cruzada 50.9 % [38.0; 60.8]
+  techo 80 a todas (fijo, sin elegir nada): 42.4 %
+  restar 10 a todas (fijo): 41.8 %
+  comprimir × 0,6 arriba de 60 (fijo, la de la 3.1 pero sin bloque ni topes): 39.2 %
+  recalibración monótona por rangos (4 cortes libres, primer valor de cada categoría [0.0, 40.0, 82.0, None]): dentro 56.3 % · validación cruzada 48.9 % [39.2; 57.0]
+  mapeo por percentiles (mismo orden, distribución de SSD): dentro 51.9 % (error 11.6) · validación cruzada 50.8 %
+
+== Versión 1: sin transformar 35.4 % · error medio 14.8
+  restar una constante c        : mejor parámetro 7 → dentro de la muestra 49.4 % (error 12.8) · validación cruzada 45.4 % [38.0; 51.9]
+  comprimir arriba de 60 (k)    : mejor parámetro 0.7 → dentro de la muestra 45.6 % (error 12.7) · validación cruzada 42.8 % [35.4; 49.4]
+  techo t a todas               : mejor parámetro 70 → dentro de la muestra 44.9 % (error 13.4) · validación cruzada 44.5 % [32.9; 51.9]
+  recta a + b·x                 : mejor parámetro (26, 0.50) → dentro de la muestra 49.4 % (error 12.4) · validación cruzada 43.8 % [36.7; 50.6]
+  recalibración monótona por rangos (4 cortes libres, primer valor de cada categoría [18.0, 60.0, 79.0, 88.0]): dentro 53.8 % · validación cruzada 44.6 % [35.4; 53.2]
+  mapeo por percentiles (mismo orden, distribución de SSD): dentro 48.7 % (error 12.4) · validación cruzada 47.1 %
+
+== Versión 3.1: sin transformar 56.3 % · error medio 12.4
+  restar una constante c        : mejor parámetro 0 → dentro de la muestra 56.3 % (error 12.4) · validación cruzada 54.4 % [45.6; 60.8]
+  comprimir arriba de 60 (k)    : mejor parámetro 0.95 → dentro de la muestra 57.6 % (error 12.6) · validación cruzada 56.5 % [49.3; 64.6]
+  techo t a todas               : mejor parámetro 87 → dentro de la muestra 56.3 % (error 12.4) · validación cruzada 56.1 % [48.1; 63.3]
+  recta a + b·x                 : mejor parámetro (6, 0.90) → dentro de la muestra 57.6 % (error 12.3) · validación cruzada 52.2 % [43.0; 60.8]
+  recalibración monótona por rangos (4 cortes libres, primer valor de cada categoría [0.0, 41.0, 61.0, 85.0]): dentro 60.1 % · validación cruzada 52.9 % [44.3; 62.0]
+  mapeo por percentiles (mismo orden, distribución de SSD): dentro 54.4 % (error 10.7) · validación cruzada 53.4 %
+
+== Versión 3.2: sin transformar 54.4 % · error medio 12.8
+  restar una constante c        : mejor parámetro 0 → dentro de la muestra 54.4 % (error 12.8) · validación cruzada 53.5 % [45.5; 60.8]
+  comprimir arriba de 60 (k)    : mejor parámetro 0.55 → dentro de la muestra 56.3 % (error 13.6) · validación cruzada 54.0 % [46.8; 62.0]
+  techo t a todas               : mejor parámetro 99 → dentro de la muestra 54.4 % (error 12.8) · validación cruzada 53.0 % [44.3; 60.8]
+  recta a + b·x                 : mejor parámetro (26, 0.55) → dentro de la muestra 62.7 % (error 11.7) · validación cruzada 59.4 % [46.8; 68.4]
+  recalibración monótona por rangos (4 cortes libres, primer valor de cada categoría [0.0, 31.0, 62.0, 99.0]): dentro 62.7 % · validación cruzada 56.5 % [45.5; 65.8]
+  mapeo por percentiles (mismo orden, distribución de SSD): dentro 58.2 % (error 10.0) · validación cruzada 56.9 %
+
+azar con la distribución de SSD (permutar los puntajes de SSD entre empresas): 32.7 % [25.9; 39.2]
+todas en 'Segura' (la categoría más común de SSD): 44.3 %

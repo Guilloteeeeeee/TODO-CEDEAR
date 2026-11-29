@@ -1,0 +1,66 @@
+MATRICES DE CONFUSIÓN (filas = SSD, columnas = versión; 0 muy insegura ... 4 muy segura)
+
+Versión 1 (n=158)        V:0   1   2   3   4 | total SSD
+  SSD 0 Muy insegura (0-20)      0   0   0   1   0 |    1
+  SSD 1 Insegura (21-40)         2   2   4   1   0 |    9
+  SSD 2 Al límite (41-60)        0   2   5  29  12 |   48
+  SSD 3 Segura (61-80)           0   1   5  24  40 |   70
+  SSD 4 Muy segura (81-100)      0   0   0   5  25 |   30
+  total versión                  2   5  14  60  77
+
+Versión 2 (n=157)        V:0   1   2   3   4 | total SSD
+  SSD 0 Muy insegura (0-20)      0   0   1   0   0 |    1
+  SSD 1 Insegura (21-40)         5   1   2   1   0 |    9
+  SSD 2 Al límite (41-60)        3   2   5  26  12 |   48
+  SSD 3 Segura (61-80)           2   2   2  18  45 |   69
+  SSD 4 Muy segura (81-100)      0   0   1   2  27 |   30
+  total versión                 10   5  11  47  84
+
+Versión 3 (n=158)        V:0   1   2   3   4 | total SSD
+  SSD 0 Muy insegura (0-20)      0   0   1   0   0 |    1
+  SSD 1 Insegura (21-40)         5   1   2   1   0 |    9
+  SSD 2 Al límite (41-60)        2   1   3  32  10 |   48
+  SSD 3 Segura (61-80)           2   2   3  16  47 |   70
+  SSD 4 Muy segura (81-100)      0   0   0   5  25 |   30
+  total versión                  9   4   9  54  82
+
+Versión 3.1 (n=158)        V:0   1   2   3   4 | total SSD
+  SSD 0 Muy insegura (0-20)      0   1   0   0   0 |    1
+  SSD 1 Insegura (21-40)         4   4   1   0   0 |    9
+  SSD 2 Al límite (41-60)        2   2  19  24   1 |   48
+  SSD 3 Segura (61-80)           2   4   3  55   6 |   70
+  SSD 4 Muy segura (81-100)      0   0   0  19  11 |   30
+  total versión                  8  11  23  98  18
+
+Versión 3.2 (n=158)        V:0   1   2   3   4 | total SSD
+  SSD 0 Muy insegura (0-20)      0   1   0   0   0 |    1
+  SSD 1 Insegura (21-40)         5   3   1   0   0 |    9
+  SSD 2 Al límite (41-60)        2   7  21  18   0 |   48
+  SSD 3 Segura (61-80)           2   4   5  46  13 |   70
+  SSD 4 Muy segura (81-100)      0   0   1  13  16 |   30
+  total versión                  9  15  28  77  29
+
+MEDIDAS GLOBALES con IC 95 % por bootstrap (10.000 remuestras de empresas)
+versión  n   misma%           kappa          kappa lineal    kappa cuadrático  Spearman        Pearson         error medio (pts)  sesgo (pts)
+v1     158  35.44 [27.85;43.04]   0.09 [-0.00; 0.19]   0.26 [ 0.17; 0.36]   0.45 [ 0.33; 0.55]   0.57 [ 0.46; 0.68]   0.53 [ 0.43; 0.63]  14.78 [13.13;16.45]   8.91 [ 6.41;11.41]
+v2     157  32.48 [24.84;40.13]   0.09 [ 0.01; 0.17]   0.28 [ 0.19; 0.36]   0.47 [ 0.35; 0.57]   0.63 [ 0.52; 0.72]   0.58 [ 0.48; 0.67]  17.11 [15.22;19.09]   8.65 [ 5.65;11.55]
+v3     158  28.48 [21.52;35.44]   0.02 [-0.06; 0.11]   0.24 [ 0.15; 0.33]   0.46 [ 0.34; 0.57]   0.60 [ 0.49; 0.70]   0.57 [ 0.47; 0.66]  17.21 [15.21;19.24]  10.26 [ 7.32;13.14]
+v31    158  56.33 [48.73;63.92]   0.33 [ 0.22; 0.44]   0.45 [ 0.34; 0.55]   0.58 [ 0.46; 0.69]   0.67 [ 0.57; 0.76]   0.62 [ 0.53; 0.70]  12.45 [10.82;14.13]  -4.79 [-7.28;-2.36]
+v32    158  54.43 [46.20;62.03]   0.34 [ 0.23; 0.45]   0.48 [ 0.39; 0.57]   0.63 [ 0.52; 0.72]   0.70 [ 0.60; 0.77]   0.66 [ 0.57; 0.74]  12.84 [11.03;14.84]  -2.94 [-5.73;-0.25]
+
+ERROR MEDIO SIN SIGNO Y SESGO POR CATEGORÍA DE SSD (puntos; + = la versión más alta)
+  SSD Muy insegura (0-20)    v1: n=  1 |d|  46.0 sesgo  +46.0 acierto   0.0% · v2: n=  1 |d|  32.0 sesgo  +32.0 acierto   0.0% · v3: n=  1 |d|  32.0 sesgo  +32.0 acierto   0.0% · v31: n=  1 |d|  12.0 sesgo  +12.0 acierto   0.0% · v32: n=  1 |d|  12.0 sesgo  +12.0 acierto   0.0% ·
+  SSD Insegura (21-40)       v1: n=  9 |d|  19.2 sesgo   +7.2 acierto  22.2% · v2: n=  9 |d|  22.3 sesgo   -7.9 acierto  11.1% · v3: n=  9 |d|  22.3 sesgo   -7.9 acierto  11.1% · v31: n=  9 |d|  22.2 sesgo  -13.8 acierto  44.4% · v32: n=  9 |d|  23.2 sesgo  -18.1 acierto  33.3% ·
+  SSD Al límite (41-60)      v1: n= 48 |d|  21.5 sesgo  +19.5 acierto  10.4% · v2: n= 48 |d|  22.0 sesgo  +15.4 acierto  10.4% · v3: n= 48 |d|  22.8 sesgo  +18.8 acierto   6.2% · v31: n= 48 |d|  12.2 sesgo   +4.0 acierto  39.6% · v32: n= 48 |d|  13.6 sesgo   +2.1 acierto  43.8% ·
+  SSD Segura (61-80)         v1: n= 70 |d|  12.6 sesgo   +7.2 acierto  34.3% · v2: n= 69 |d|  17.3 sesgo   +9.2 acierto  26.1% · v3: n= 70 |d|  17.9 sesgo  +10.3 acierto  22.9% · v31: n= 70 |d|  10.3 sesgo   -5.5 acierto  78.6% · v32: n= 70 |d|  12.4 sesgo   -2.4 acierto  65.7% ·
+  SSD Muy segura (81-100)    v1: n= 30 |d|   6.8 sesgo   -4.8 acierto  83.3% · v2: n= 30 |d|   6.6 sesgo   +0.8 acierto  90.0% · v3: n= 30 |d|   4.6 sesgo   +1.3 acierto  83.3% · v31: n= 30 |d|  14.9 sesgo  -14.9 acierto  36.7% · v32: n= 30 |d|   9.6 sesgo   -8.1 acierto  53.3% ·
+
+COMPARACIÓN PAREADA (mismas empresas): diferencia en misma categoría (pp), IC 95 % bootstrap pareado, McNemar exacto
+  v31 − v32 (n=158): misma  +1.9 pp [ -5.1; +8.9] · solo acierta v31: 17, solo v32: 14, McNemar p=0.7201 · error medio -0.39 pts [-1.34;+0.55] · kappa lineal -0.032 [-0.107;+0.035]
+  v31 − v3 (n=158): misma +27.8 pp [+17.7;+38.0] · solo acierta v31: 61, solo v3: 17, McNemar p=0.0000 · error medio -4.76 pts [-6.85;-2.66] · kappa lineal +0.207 [+0.118;+0.297]
+  v32 − v3 (n=158): misma +25.9 pp [+16.5;+35.4] · solo acierta v32: 54, solo v3: 13, McNemar p=0.0000 · error medio -4.37 pts [-6.39;-2.27] · kappa lineal +0.239 [+0.155;+0.326]
+  v31 − v1 (n=158): misma +20.9 pp [+10.8;+31.0] · solo acierta v31: 53, solo v1: 20, McNemar p=0.0001 · error medio -2.34 pts [-4.41;-0.22] · kappa lineal +0.187 [+0.083;+0.290]
+  v32 − v1 (n=158): misma +19.0 pp [ +8.9;+29.1] · solo acierta v32: 49, solo v1: 19, McNemar p=0.0004 · error medio -1.94 pts [-4.03;+0.23] · kappa lineal +0.219 [+0.119;+0.317]
+  v1 − v3 (n=158): misma  +7.0 pp [ -0.6;+14.6] · solo acierta v1: 25, solo v3: 14, McNemar p=0.1081 · error medio -2.42 pts [-4.12;-0.71] · kappa lineal +0.020 [-0.050;+0.091]
+  v1 − v2 (n=157): misma  +3.2 pp [ -5.1;+11.5] · solo acierta v1: 24, solo v2: 19, McNemar p=0.5424 · error medio -2.35 pts [-4.01;-0.68] · kappa lineal -0.012 [-0.084;+0.059]
+  v2 − v3 (n=157): misma  +3.8 pp [ -1.3; +8.9] · solo acierta v2: 11, solo v3: 5, McNemar p=0.2101 · error medio -0.11 pts [-0.90;+0.68] · kappa lineal +0.033 [-0.010;+0.080]

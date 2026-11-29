@@ -1,0 +1,29 @@
+crisis_2020 valores Counter({'sin_recorte': 127, 'recorto': 22, 'no_pagaba': 9})
+  Energía                   7 de 13
+  Consumo Discrecional      4 de 15
+  Bancos y seguros          3 de 15
+  Materiales Básicos        3 de 17
+  Industrial                2 de 16
+  Consumo Básico            1 de 17
+  Comunicación              1 de 1
+  REITs                     1 de 3
+  Hardware y servicios TI   0 de 10
+  Salud                     0 de 19
+  Semiconductores           0 de 11
+  Pagos y datos             0 de 4
+  Software y nube           0 de 2
+  Utilities                 0 de 3
+  Telecomunicaciones        0 de 3
+generales en USD con 2019: 115 recortaron 15 | sin 2019: ['BG', 'DEO', 'SIEGY'] | otra moneda: [('ASML', 'EUR'), ('CCJ', 'CAD'), ('ERIC', 'SEK'), ('GSK', 'GBP'), ('HMC', 'JPY'), ('KOF', 'MXN'), ('NGG', 'GBP'), ('NVO', 'DKK'), ('SONY', 'JPY'), ('TM', 'JPY'), ('TSM', 'TWD'), ('UL', 'EUR'), ('VOD', 'EUR')]
+recortaron: ['BHP', 'BP', 'DAL', 'DIS', 'EQNR', 'F', 'FCX', 'GM', 'HAL', 'LVS', 'OXY', 'RIO', 'SHEL', 'SLB', 'TTE']
+payout FCF zonas {'segura': [48, 1], 'sin': [50, 10], 'critica': [8, 3], 'gris': [9, 1]} faltan por Counter({'fcf': 37, 'divfcf': 7, 'div': 6})
+recortadoras sin dato: [('BHP', 'div', ['Flujo de efectivo operativo', 'Inversión en activos fijos (CAPEX)', 'Intereses pagados', 'Recompra de acciones', 'Flujo de efectivo libre']), ('BP', 'divfcf', ['Flujo de efectivo operativo', 'Intereses pagados', 'Recompra de acciones']), ('DAL', 'fcf', ['Flujo de efectivo operativo', 'Dividendos pagados', 'Intereses pagados', 'Recompra de acciones']), ('DIS', 'fcf', ['Inversión en activos fijos (CAPEX)', 'Dividendos pagados', 'Intereses pagados', 'Recompra de acciones']), ('F', 'fcf', ['Flujo de efectivo operativo', 'Dividendos pagados', 'Recompra de acciones']), ('FCX', 'fcf', ['Flujo de efectivo operativo', 'Dividendos pagados', 'Intereses pagados', 'Recompra de acciones']), ('HAL', 'fcf', ['Flujo de efectivo operativo', 'Dividendos pagados', 'Intereses pagados', 'Recompra de acciones']), ('RIO', 'divfcf', ['Flujo de efectivo operativo', 'Intereses pagados', 'Recompra de acciones']), ('SHEL', 'divfcf', ['Flujo de efectivo operativo', 'Intereses pagados', 'Recompra de acciones']), ('TTE', 'divfcf', ['Flujo de efectivo operativo', 'Intereses pagados', 'Recompra de acciones'])]
+recortadoras con dato: [('EQNR', 94), ('GM', 32), ('LVS', 149), ('OXY', 260), ('SLB', 75)]
+AUC fp 0.79 n=65 cortes 5
+Fisher fuera/segura 0.014579858709948608
+ciclicas 14 de 74 resto 1 de 41 p=0.0178
+ciclicas sin Energía 7 de 62 p=0.141
+no cíclica que recortó ['DIS'] ['Comunicación']
+Fisher A7b [[15,60],[1,42]] p=0.0055
+fuera de zona segura FCF: [('AEM', 'Materiales Básicos', 999, 'sin_recorte'), ('AZN', 'Salud', 181, 'sin_recorte'), ('EQNR', 'Energía', 94, 'recorto'), ('GRMN', 'Hardware y servicios TI', 72, 'sin_recorte'), ('IFF', 'Materiales Básicos', 68, 'sin_recorte'), ('KO', 'Consumo Básico', 81, 'sin_recorte'), ('LVS', 'Consumo Discrecional', 149, 'recorto'), ('MCD', 'Consumo Discrecional', 63, 'sin_recorte'), ('MMM', 'Industrial', 62, 'sin_recorte'), ('MO', 'Consumo Básico', 80, 'sin_recorte'), ('MOS', 'Materiales Básicos', 999, 'sin_recorte'), ('OXY', 'Energía', 260, 'recorto'), ('PG', 'Consumo Básico', 63, 'sin_recorte'), ('PM', 'Consumo Básico', 78, 'sin_recorte'), ('SCCO', 'Materiales Básicos', 103, 'sin_recorte'), ('SLB', 'Energía', 75, 'recorto'), ('XOM', 'Energía', 274, 'sin_recorte')]
+FCF sin Energía: fuera 1 de 13 segura 1 de 48
