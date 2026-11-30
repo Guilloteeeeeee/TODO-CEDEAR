@@ -1063,19 +1063,6 @@ def etfs_con_yahoo(etfs, ruta=None):
     return out
 
 
-def betas_ar(ruta=None):
-    """v1.5.92: {TICKER_LOCAL: beta} de las acciones argentinas con ADR (PAMP -> PAM, YPFD -> YPF…), de data/betas_ar.json (lo arma bajar_betas_ar.bat en la PC de Guille)."""
-    import json
-    import os
-    ruta = ruta or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "betas_ar.json")
-    try:
-        with open(ruta, encoding="utf-8") as fh:
-            d = (json.load(fh) or {}).get("datos") or {}
-        return {k: _flt(v.get("beta")) for k, v in d.items() if _flt(v.get("beta")) is not None}
-    except Exception:  # noqa: BLE001
-        return {}
-
-
 # --- porcentajes para mostrar (v1.5.92): el mismo número en el gráfico, en la lista y en el texto ---------------------------------------------
 
 def pct_txt(v):
@@ -1295,13 +1282,13 @@ def analizar(posiciones, edad, perfil, empresas, etfs):
             sub = subtipo_rf(p["ticker"], p.get("tipo"))
             rf_det.setdefault(sub, []).append((str(p["ticker"]), p["monto"] / total * 100))
     num_b = den_b = 0.0
-    _b_ar = betas_ar() if any(clave_tk(p["ticker"]) in ACCIONES_AR for p in rv) else {}
     for p in rv:
         b = None
         if p["fuente"] == "empresa":
-            b = _flt((p.get("info") or {}).get("beta"))
-            if b is None:          # v1.5.92: acción argentina con ADR (PAMP -> PAM…): el beta del ADR
-                b = _b_ar.get(clave_tk(re.sub(r"\.BA$", "", str(p["ticker"]), flags=re.I)))
+            # v1.5.92 (Guille, 30/11/2026): las acciones argentinas NO entran al beta (VIST incluida): se mueven por lo que pasa en Argentina, no por el S&P 500,
+            # y sus betas (casi cero o negativos) harían ver la cartera más tranquila de lo que es.
+            if region((p.get("info") or {}).get("pais")) != "argentina":
+                b = _flt((p.get("info") or {}).get("beta"))
         elif p["fuente"] == "etf":
             b = _flt((etfs.get(clave_tk(p["ticker"])) or {}).get("beta"))
         if b is not None and b > 0:
@@ -1678,7 +1665,7 @@ def devolucion(res, edad, perfil, nombre=""):
         v = b["valor"]
         lec = "se movió bastante más que el mercado" if v > 1.2 else "se movió algo más que el mercado" if v > 1.05 else "se movió casi igual que el mercado" if v >= 0.95 else "tendió a moverse menos que el mercado"
         v_txt = f"{v:.2f}".replace(".", ",")         # v1.5.92: coma decimal
-        sec.append(("Sensibilidad al mercado (beta)", [f"El beta aproximado de tu Renta Variable es {v_txt} (calculado sobre el {b['cubierto_pct']:.0f}% de ella para el que hay dato). "
+        sec.append(("Sensibilidad al mercado (beta)", [f"El beta aproximado de tu Renta Variable es {v_txt}. "      # v1.5.92 (Guille): sin el % sobre el que se calculó
                                                        f"Históricamente, ese nivel significa que tu Renta Variable {lec}: si el mercado se mueve 10%, tu Renta Variable tendió a moverse alrededor de {v * 10:.0f}%. Es una aproximación basada en el pasado, no una predicción."]))
     # ---------------- Conclusiones finales (orden de importancia: ponderaciones, sectores, empresas, geografía, liquidez)
     ajustes += aj_geo + aj_liq

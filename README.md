@@ -582,11 +582,11 @@ cedear-screener/
 - **Un solo redondeo** (`tortas`, `repartir`, `pct_txt` en ui/cartera.py): la torta, la lista y el texto citan el mismo número; cada torta suma 100 y lo menor de 1% va con un decimal y coma (Oro 0,2% en los dos lados). Beta con coma (1,00).
 - **Nunca «y 1 más»**: si falta uno solo se lo nombra; la conclusión usa la misma lista que la página 2.
 - **ETFs temáticos y de minería ubicados por país** según sus principales tenencias (`_geo_tenencias`: país de la empresa en la app o bolsa del símbolo, .TO, .AX…): SMH y CIBR ya no quedan «Sin ubicar». (El «Sin ubicar» de Ariel eran SMH y CIBR, no GLD ni IBIT: oro y cripto no entran en la geografía.)
-- **Beta**: los ETFs toman su beta de `data/etfs_yahoo.json` (`etfs_con_yahoo`; antes no lo leía y por eso el beta cubría solo 73%). Acciones argentinas con ADR: `bajar_betas_ar.bat` → `data/betas_ar.json` (lo corre Guille).
+- **Beta**: los ETFs toman su beta de `data/etfs_yahoo.json` (`etfs_con_yahoo`; antes no lo leía y por eso el beta cubría solo 73%). Las acciones argentinas no entran al beta (Guille: sus betas, casi cero o negativos, reflejan riesgo argentino) y el texto ya no dice sobre qué % se calculó.
 - **Textos**: bonos argentinos (frase nueva, más clara), liquidez (redacción de Guille), «idealmente» en vez de «mínimamente», nota teórica «otros países desarrollados y Argentina (20%)», descargo sin la coma.
 - **Paso 1**: el nombre en negrita, la edad no. **Paso 3**: lo que no tiene clase, moneda o país va en un recuadro rojo y no deja avanzar; los montos que no cierran con la moneda van en rojo y hay que tildar «Revisé…» para seguir.
 - **PDF**: las porciones de 7% o más llevan su % adentro de la dona. ECOG reconocida (Utilities, Argentina).
-- Aprobado por Guille (30/11): frases de Argentina, paso 1 y frase de bonos con su redacción («…sufren menos que los más largos…»). `data/betas_ar.json` del 30/11 (13 ADR; los de beta negativo no entran, regla de siempre: beta > 0).
+- Aprobado por Guille (30/11): frases de Argentina, paso 1 y frase de bonos con su redacción («…sufren menos que los más largos…»).
 - Pruebas: `tests/test_v1592_cartera_ariel.py` (OK 34).
 
 ### v1.5.91 — Numeración de las versiones del score de dividendos y versión 2 programada, para la auditoría (24/11/2026)
