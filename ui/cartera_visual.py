@@ -4,13 +4,11 @@ import html
 import re
 
 from data import carteras_modelo as CM
-from ui.cartera import AVISO_CARTERA, AVISO_INICIO, CLASES, despedida, saludo, LIQ_MAX, LIQ_MIN, comparar, devolucion, nivel
+from ui.cartera import AVISO_CARTERA, AVISO_INICIO, CLASES, NOM_GEO, NOM_SUP, despedida, saludo, LIQ_MAX, LIQ_MIN, comparar, devolucion, nivel, pct_txt, tortas
 
 COL_CLASE = {"rv": "#2563eb", "rf": "#7c3aed", "efectivo": "#14b8a6", "oro": "#f59e0b", "cripto": "#ec4899", "otros": "#94a3b8"}
-COL_GEO = {"usa": "#2563eb", "desarrollados": "#0ea5e9", "emergentes": "#f97316", "fuera_sd": "#8b5cf6", "global": "#14b8a6", "sin": "#cbd5e1"}
-NOM_GEO = {"usa": "Estados Unidos", "desarrollados": "Otros desarrollados", "emergentes": "Emergentes", "fuera_sd": "Fuera de EE.UU. (sin detalle)", "global": "Global (mezcla)", "sin": "Sin ubicar"}
+COL_GEO = {"usa": "#2563eb", "desarrollados": "#0ea5e9", "argentina": "#75aadb", "emergentes": "#f97316", "fuera_sd": "#8b5cf6", "global": "#14b8a6", "sin": "#cbd5e1"}
 COL_SUP = {"defensivo": "#16a34a", "sensible": "#2563eb", "ciclico": "#f59e0b"}
-NOM_SUP = {"defensivo": "Defensivo", "sensible": "Sensible", "ciclico": "Cíclico"}
 COL_GICS = ["#2563eb", "#16a34a", "#f59e0b", "#ec4899", "#14b8a6", "#7c3aed", "#f97316", "#0ea5e9", "#84cc16", "#e11d48", "#64748b"]
 ICONO = {"ok": "✓", "warn": "!", "info": "i"}
 
@@ -74,8 +72,9 @@ background:linear-gradient(90deg,#e8668f 0%,#f4909f 100%);box-shadow:0 1px 2px r
 .cv-cols{display:inline-block;background:#fff1f5;border:1px solid #fbcfe0;color:#9d174d;border-radius:8px;padding:1px 8px;font-weight:700;font-size:.82rem;margin:0 2px}
 .st-key-cr_p1 [data-testid="stFileUploaderDropzone"]{border:2px dashed #f4909f;background:#fff7fa;border-radius:14px}
 .st-key-cr_p1 [data-testid="stFileUploaderDropzone"]:hover{background:#ffeaf1}
-.st-key-cr_p1 [data-testid="stNumberInput"] input{font-size:1.1rem;font-weight:700}
-.st-key-cr_p1 [data-testid="stNumberInput"] input::placeholder{font-weight:400;opacity:.6}
+.st-key-cr_p1 [data-testid="stTextInput"] input{font-size:1.1rem;font-weight:700}
+.st-key-cr_p1 [data-testid="stTextInput"] input::placeholder{font-weight:400;opacity:.6}
+.st-key-cr_p1 [data-testid="stNumberInput"] input{font-size:1.1rem;font-weight:400}
 @media (max-width:640px){.st-key-cr_p1{padding:12px 12px 10px}}
 """
 
@@ -127,20 +126,20 @@ def _tramos(items):
 
 def _bloque(items, vacio="Sin datos para graficar"):
     """Torta con leyenda, sin título ni texto en el centro. items: [(nombre, %, color)]."""
-    items = [(n, v, c) for n, v, c in items if v >= 0.5]
+    items = [(n, v, c) for n, v, c in items if v > 0]      # v1.5.92: llegan ya redondeados por tortas() (suman 100; lo menor de 1% con un decimal)
     tot = sum(v for _, v, _ in items) or 1
     if items:
         tramos = _tramos(items)
-        leyenda = "".join(f'<div><i style="background:{c}"></i>{html.escape(n)}</div><b>{v / tot * 100:.0f}%</b>' for n, v, c in items)
+        leyenda = "".join(f'<div><i style="background:{c}"></i>{html.escape(n)}</div><b>{pct_txt(v / tot * 100)}</b>' for n, v, c in items)
     else:
         tramos, leyenda = ["#e5e9f0 0% 100%"], f"<div>{vacio}</div><b></b>"
     return (f'<div class="cv-dos"><div class="cv-bd"><div class="cv-top"><div class="cv-donut" style="background:conic-gradient({", ".join(tramos)})"></div>'
             f'<div class="cv-lg">{leyenda}</div></div></div></div>')
 
 
-def _bloque_donut(peso, con_liquidez=True):
-    items = [(CLASES[k], peso[k], COL_CLASE[k]) for k in ("rv", "rf", "efectivo", "oro", "cripto", "otros") if peso.get(k, 0) >= 0.05 and (con_liquidez or k != "efectivo")]
-    return _bloque([(n, max(v, 0.5), c) for n, v, c in items], "Sin inversiones cargadas en estos grupos")
+def _bloque_donut(clases):
+    """clases: tortas(res)["clases"]."""
+    return _bloque([(n, v, COL_CLASE[k]) for k, n, v in clases], "Sin inversiones cargadas en estos grupos")
 
 
 def aviso_html():
@@ -198,18 +197,12 @@ def visual_html(res, edad, perfil, nombre="", fecha="", previa=None):
     s1, s2 = saludo(nombre, edad, perfil)
     out.append(_card("Evaluación de tu Portfolio", f'<p class="cv-p"><b>{html.escape(s1)}</b></p><p class="cv-p">{html.escape(s2)}</p><p class="cv-p"><i>{html.escape(AVISO_INICIO)}</i></p>' + _cuerpo(sec.get("Objetivo como inversor", [])),
                      pie=html.escape(str(fecha))))
-    out.append(_card("Estructura de tu Cartera", _bloque_donut(pi, con_liquidez=bool(ef)) + _cuerpo(sec["Estructura de tu cartera"])))
-    g = res.get("geo")
-    cuerpo = ""
-    if g:
-        partes = [(NOM_GEO[k], g[k], COL_GEO[k]) for k in ("usa", "desarrollados", "emergentes", "fuera_sd", "global")]
-        partes.append((NOM_GEO["sin"], max(0.0, 100 - sum(v for _, v, _ in partes)), COL_GEO["sin"]))
-        cuerpo = _bloque(partes)
+    tor = tortas(res)          # v1.5.92: mismos números que el texto
+    out.append(_card("Estructura de tu Cartera", _bloque_donut(tor["clases"]) + _cuerpo(sec["Estructura de tu cartera"])))
+    cuerpo = _bloque([(n, v, COL_GEO[k]) for k, n, v in tor["geo"]]) if tor["geo"] else ""
     out.append(_card("Diversificación Geográfica", cuerpo + _cuerpo(sec["Diversificación geográfica"])))
-    sp = res.get("super")
-    c1 = _bloque([(NOM_SUP[k], sp[k], COL_SUP[k]) for k in ("defensivo", "sensible", "ciclico")]) if sp else ""
-    gi = res.get("sectores_gics") or []
-    c2 = _bloque([(n, v, COL_GICS[i % len(COL_GICS)]) for i, (n, v) in enumerate(gi)]) if (sp and gi) else ""
+    c1 = _bloque([(n, v, COL_SUP[k]) for k, n, v in tor["super"]]) if tor["super"] else ""
+    c2 = _bloque([(n, v, COL_GICS[i % len(COL_GICS)]) for i, (_, n, v) in enumerate(tor["gics"])]) if tor["gics"] else ""
     out.append(_card("Diversificación Sectorial", c1 + _cuerpo(sec["Diversificación sectorial"]) + c2 + _cuerpo(sec.get("Diversificación sectorial (detalle GICS)", []))))
     out.append(_card("Liquidez", _cuerpo(sec["Liquidez"])))
     if "Sensibilidad al mercado (beta)" in sec:

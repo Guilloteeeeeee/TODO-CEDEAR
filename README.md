@@ -577,6 +577,18 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.92 — Evalúa tu Portfolio: ajustes de Guille sobre la evaluación de Ariel (30/11/2026)
+- **Argentina aparte** (decisión de Guille): MSCI la clasifica como mercado aislado («Standalone»), no como emergente. En la torta figura «Argentina»; para comparar con la cartera teórica suma dentro del 20% Internacional no USA. Bonos y ONs argentinos y acciones locales van a Argentina. Si pesa más de 15% (y el 20% se pasa de 30%) se comenta aparte.
+- **Un solo redondeo** (`tortas`, `repartir`, `pct_txt` en ui/cartera.py): la torta, la lista y el texto citan el mismo número; cada torta suma 100 y lo menor de 1% va con un decimal y coma (Oro 0,2% en los dos lados). Beta con coma (1,00).
+- **Nunca «y 1 más»**: si falta uno solo se lo nombra; la conclusión usa la misma lista que la página 2.
+- **ETFs temáticos y de minería ubicados por país** según sus principales tenencias (`_geo_tenencias`: país de la empresa en la app o bolsa del símbolo, .TO, .AX…): SMH y CIBR ya no quedan «Sin ubicar». (El «Sin ubicar» de Ariel eran SMH y CIBR, no GLD ni IBIT: oro y cripto no entran en la geografía.)
+- **Beta**: los ETFs toman su beta de `data/etfs_yahoo.json` (`etfs_con_yahoo`; antes no lo leía y por eso el beta cubría solo 73%). Acciones argentinas con ADR: `bajar_betas_ar.bat` → `data/betas_ar.json` (lo corre Guille).
+- **Textos**: bonos argentinos (frase nueva, más clara), liquidez (redacción de Guille), «idealmente» en vez de «mínimamente», nota teórica «otros países desarrollados y Argentina (20%)», descargo sin la coma.
+- **Paso 1**: el nombre en negrita, la edad no. **Paso 3**: lo que no tiene clase, moneda o país va en un recuadro rojo y no deja avanzar; los montos que no cierran con la moneda van en rojo y hay que tildar «Revisé…» para seguir.
+- **PDF**: las porciones de 7% o más llevan su % adentro de la dona. ECOG reconocida (Utilities, Argentina).
+- Aprobado por Guille (30/11): frases de Argentina, paso 1 y frase de bonos con su redacción («…sufren menos que los más largos…»). `data/betas_ar.json` del 30/11 (13 ADR; los de beta negativo no entran, regla de siempre: beta > 0).
+- Pruebas: `tests/test_v1592_cartera_ariel.py` (OK 34).
+
 ### v1.5.91 — Numeración de las versiones del score de dividendos y versión 2 programada, para la auditoría (24/11/2026)
 - **Guille: numeración para auditar.** Versión 1 = el primer método (`scoring/dividendo.py`, «v0.2»); versión 2 = su Word del 16/11 con lo definido ese día; versión 3 = la versión 2 con sus decisiones posteriores (`scoring/dividendo_v1.py`, antes «v1»); versiones 3.1 y 3.2 = opciones 1 y 2 (solo simulación). Los arreglos de lectura de datos van igual para todas.
 - **Versión 2 programada**: `dividendo_v1.calcular(e, version=2)` apaga las 14 decisiones posteriores al 16/11 (recompras, solvencia de aseguradoras, FFO de Welltower, financieras propias, medio premio, tope 99, pago futuro de utilities y bancos, utilities 7,5 + 7,5, congelamiento = errático, ventas comparables, «el castigo que resta más», bancos sin ganancias retenidas, Sony). `calibrar_dividendo.calcular_todo` guarda `r["v2"]`. Sin argumento sigue siendo la versión 3: ningún puntaje de la app cambia.

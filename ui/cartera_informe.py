@@ -7,7 +7,7 @@ import io
 import os
 import re
 
-from ui.cartera import AVISO_CARTERA, AVISO_INICIO, CLASES, despedida, devolucion, resumen_para_pdf, saludo
+from ui.cartera import AVISO_CARTERA, AVISO_INICIO, CLASES, despedida, devolucion, pct_txt, resumen_para_pdf, saludo, tortas
 
 _RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOGO = os.path.join(_RAIZ, "assets", "marca", "finanzas-para-medicos-128.png")
@@ -42,15 +42,23 @@ def _hex(c):
     return colors.HexColor(c)
 
 
-def _pie(items, tam, centro=""):
-    """Torta tipo dona con los grandes grupos. items: [(valor, color)]."""
+ETIQUETA_MIN = 7.0     # v1.5.92: % mínimo de una porción para escribirle el número adentro de la dona del PDF
+
+
+def _pie(items, tam, centro="", etiquetas=True):
+    """Torta tipo dona con los grandes grupos. items: [(valor, color)]. v1.5.92: las porciones de 7% o más llevan su % adentro (lectura rápida en el PDF)."""
+    import math
     from reportlab.graphics.charts.doughnut import Doughnut
     from reportlab.graphics.shapes import Drawing, String
+    from ui.cartera import pct_txt
     d = Drawing(tam, tam)
     if not items or sum(v for v, _ in items) <= 0:
         items = [(1, "#e5e9f0")]          # nada invertido (por ejemplo, solo liquidez): anillo gris
+    vacia = len(items) == 1 and items[0][1] == "#e5e9f0"
     g = Doughnut()
     g.x, g.y, g.width, g.height = 2, 2, tam - 4, tam - 4
+    g.innerRadiusFraction = 0.5
+    g.startAngle, g.direction = 90, "clockwise"
     tot_ = sum(v for v, _ in items) or 1
     g.data = [max(v, 0.03 * tot_) for v, _ in items]      # una porción chica (1%) se dibuja con un mínimo para que se vea
     for i, (_, c) in enumerate(items):
@@ -59,6 +67,19 @@ def _pie(items, tam, centro=""):
         g.slices[i].strokeWidth = 1
     g.slices.strokeWidth = 1
     d.add(g)
+    if etiquetas and not vacia:
+        tot_d = sum(g.data) or 1
+        r_med = (tam - 4) / 2 * 0.75            # mitad del anillo (radio interno = 0,5 del externo)
+        cx = cy = tam / 2
+        ang = 90.0
+        for (v, _), dv in zip(items, g.data):
+            paso = dv / tot_d * 360
+            medio = math.radians(ang - paso / 2)
+            ang -= paso
+            pct = v / tot_ * 100
+            if pct >= ETIQUETA_MIN:
+                d.add(String(cx + r_med * math.cos(medio), cy + r_med * math.sin(medio) - 2.3, pct_txt(pct), fontName="Helvetica-Bold", fontSize=6.5,
+                             fillColor=_hex("#ffffff"), textAnchor="middle"))
     if centro:
         d.add(String(tam / 2, tam / 2 - 3, centro, fontName="Helvetica-Bold", fontSize=7, fillColor=_hex("#111827"), textAnchor="middle"))
     return d
@@ -177,9 +198,9 @@ def pdf_informe(res, edad, perfil, aviso="", hoy=None, nombre="", previa=None):
 
     # --- tortas (sin título ni texto adentro)
     def torta(items, medida=30 * mm):
-        items = [(n, v, c) for n, v, c in items if v >= 0.5]
+        items = [(n, v, c) for n, v, c in items if v > 0]      # v1.5.92: llegan redondeados por tortas() (los mismos números que el texto)
         tot = sum(v for _, v, _ in items) or 1
-        leyenda = [Paragraph(f'<font color="{c}"><b>•</b></font> {html.escape(n)}: <b>{v / tot * 100:.0f}%</b>', st["pq"]) for n, v, c in items] or [Paragraph("Sin inversiones cargadas en estos grupos.", st["pq"])]
+        leyenda = [Paragraph(f'<font color="{c}"><b>•</b></font> {html.escape(n)}: <b>{pct_txt(v / tot * 100)}</b>', st["pq"]) for n, v, c in items] or [Paragraph("Sin inversiones cargadas en estos grupos.", st["pq"])]
         celda = Table([[_pie([(v, c) for _, v, c in items], medida), leyenda]], colWidths=[medida + 4 * mm, 62 * mm], hAlign="CENTER")
         celda.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]))
         return [celda, Spacer(1, 8)]
@@ -198,19 +219,12 @@ def pdf_informe(res, edad, perfil, aviso="", hoy=None, nombre="", previa=None):
             i += 1
         return out
     parrafos = cuerpo_de
-    clases_ = [(CLASES[k], max(pi[k], 0.5), CV.COL_CLASE[k]) for k in ("rv", "rf", "efectivo", "oro", "cripto", "otros") if pi.get(k, 0) >= 0.05 and (ef or k != "efectivo")]
-    el += seccion("Estructura de tu Cartera", torta(clases_) + parrafos(sec["Estructura de tu cartera"]), junto=3)
-    g = res.get("geo")
-    cuerpo = []
-    if g:
-        partes = [(CV.NOM_GEO[k], g[k], CV.COL_GEO[k]) for k in ("usa", "desarrollados", "emergentes", "fuera_sd", "global")]
-        partes.append((CV.NOM_GEO["sin"], max(0.0, 100 - sum(v for _, v, _ in partes)), CV.COL_GEO["sin"]))
-        cuerpo = torta(partes)
+    tor = tortas(res)          # v1.5.92: mismos números en la torta, en la lista y en el texto
+    el += seccion("Estructura de tu Cartera", torta([(n, v, CV.COL_CLASE[k]) for k, n, v in tor["clases"]]) + parrafos(sec["Estructura de tu cartera"]), junto=3)
+    cuerpo = torta([(n, v, CV.COL_GEO[k]) for k, n, v in tor["geo"]]) if tor["geo"] else []
     el += seccion("Diversificación Geográfica", cuerpo + parrafos(sec["Diversificación geográfica"]), junto=3)
-    sp = res.get("super")
-    c1 = torta([(CV.NOM_SUP[k], sp[k], CV.COL_SUP[k]) for k in ("defensivo", "sensible", "ciclico")]) if sp else []
-    gi = res.get("sectores_gics") or []
-    c2 = torta([(n, v, CV.COL_GICS[i % len(CV.COL_GICS)]) for i, (n, v) in enumerate(gi)]) if (sp and gi) else []
+    c1 = torta([(n, v, CV.COL_SUP[k]) for k, n, v in tor["super"]]) if tor["super"] else []
+    c2 = torta([(n, v, CV.COL_GICS[i % len(CV.COL_GICS)]) for i, (_, n, v) in enumerate(tor["gics"])]) if tor["gics"] else []
     el += seccion("Diversificación Sectorial", c1 + parrafos(sec["Diversificación sectorial"]) + c2 + parrafos(sec.get("Diversificación sectorial (detalle GICS)", [])), junto=3)
     el += seccion("Liquidez", parrafos(sec["Liquidez"]))
     if "Sensibilidad al mercado (beta)" in sec:

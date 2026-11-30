@@ -23,15 +23,25 @@ from scoring import dividendo_v1 as V1  # noqa: E402
 
 # --- 1) archivo de financieras propias ------------------------------------------------------------------------------------------
 fin = json.load(open(os.path.join(RAIZ, "data", "financieras_propias.json"), encoding="utf-8"))["datos"]
+# v1.5.77: las cifras pueden ser anuales («anio») o del último trimestre («hasta»); la tarea trimestral las renueva, así que la prueba
+# controla la forma y no números fijos (Guille 30/11/2026: «actualizá así no da error»)
+def periodo_ok(f):
+    return bool(f.get("anio") or f.get("hasta")) and not (f.get("anio") and f.get("hasta"))
+
+
 for t in ("PCAR", "DE", "GM", "F", "IBM", "TM", "HMC"):
     f = fin.get(t) or {}
     tiene_deuda = f.get("deuda_neta") is not None or (f.get("deuda") is not None and f.get("caja") is not None)
-    chk(tiene_deuda and f.get("anio") and f.get("fuentes") and len(f.get("medida") or "") > 40, f"{t}: deuda del negocio industrial con año y fuente")
+    chk(tiene_deuda and periodo_ok(f) and f.get("fuentes") and len(f.get("medida") or "") > 40, f"{t}: deuda del negocio industrial con período y fuente")
     chk(all(u.startswith("https://") for u in f.get("fuentes", [])), f"{t}: fuentes como enlaces")
 for t in ("CAT", "HOG"):
-    chk(bool((fin.get(t) or {}).get("pendiente")), f"{t}: figura como pendiente y explica por qué no cambia el puntaje")
+    f = fin.get(t) or {}
+    cargada = f.get("deuda") is not None and f.get("caja") is not None and periodo_ok(f) and f.get("fuentes")
+    chk(bool(f.get("pendiente")) or cargada, f"{t}: pendiente con motivo, o deuda y caja cargadas con período y fuente")
 chk(fin["PCAR"]["intereses"] == 0 and fin["PCAR"]["deuda"] == 0, "PACCAR: el negocio de camiones no tiene deuda ni intereses")
-chk(fin["DE"]["intereses"] == 372000000 and fin["DE"]["deuda"] == 9170000000 and fin["DE"]["caja"] == 6557000000, "Deere: cifras de Equipment Operations")
+de = fin["DE"]
+chk(all((de.get(k) or 0) > 0 for k in ("intereses", "ebit", "ebitda", "deuda", "caja")) and de["ebitda"] >= de["ebit"] > de["intereses"],
+    "Deere: cifras de Equipment Operations completas y coherentes")
 chk(V1.financiera_propia("PCAR") is not None and V1.financiera_propia("KO") is None, "financiera_propia lee el archivo")
 
 # --- 2) cálculo con una entrada armada ------------------------------------------------------------------------------------------

@@ -890,7 +890,7 @@ _RF_AR = (
 # Acciones argentinas mas comunes (panel lider y algunas del general) -> sector de la app, para poder evaluar la diversificacion. Pais: Argentina.
 ACCIONES_AR = {"GGAL": "Bancos y seguros", "BMA": "Bancos y seguros", "BBAR": "Bancos y seguros", "SUPV": "Bancos y seguros", "BYMA": "Bancos y seguros",
                "YPFD": "Energía", "TGSU2": "Energía", "TGNO4": "Energía", "PAMP": "Utilities", "CEPU": "Utilities", "EDN": "Utilities", "TRAN": "Utilities",
-               "ALUA": "Materiales Básicos", "TXAR": "Materiales Básicos", "LOMA": "Materiales Básicos", "TECO2": "Telecomunicaciones", "IRSA": "REITs",
+               "ALUA": "Materiales Básicos", "TXAR": "Materiales Básicos", "LOMA": "Materiales Básicos", "TECO2": "Telecomunicaciones", "IRSA": "REITs", "ECOG": "Utilities",
                "CRES": None, "COME": None, "VALO": None, "MIRG": None, "AGRO": None, "CVH": None, "HARG": None, "METR": None, "BHIP": None}
 
 
@@ -953,7 +953,11 @@ def clasificar(pos, empresas, etfs):
 
 
 def region(pais):
+    """v1.5.92 (Guille, 30/11/2026): Argentina va aparte («argentina»): MSCI la clasifica como mercado aislado (Standalone), no como emergente.
+    Para comparar con la cartera teórica suma dentro del 20% «Internacional no USA» (junto con otros desarrollados)."""
     p = norm(pais)
+    if p in ("argentina", "arg", "ar"):
+        return "argentina"
     if p in ("global", "mundial", "mundo", "internacional", "world"):
         return "global"
     if p in ("emergentes", "emergente", "mercados emergentes", "latam", "latinoamerica", "america latina"):
@@ -972,14 +976,17 @@ EMP_MIN, EMP_MAX = 20, 30          # guía de cantidad de empresas individuales 
 NOM_SUPER = {"ciclico": "cíclicas", "sensible": "sensibles", "defensivo": "defensivas"}
 PESO_MIN, PESO_MAX = 2.0, 5.0      # ideal de diversificación (no es una regla obligatoria): cada empresa (acción o CEDEAR) entre 2% y 5% de la Renta Variable (v1.5.70); los ETFs no entran
 UMBRAL = 5.0          # puntos de diferencia a partir de los cuales se avisa (la devolución es una orientación, no un cálculo fino)
+GEO_CLAVES = ("usa", "desarrollados", "argentina", "emergentes", "fuera_sd", "global")
+NOM_GEO = {"usa": "Estados Unidos", "desarrollados": "Otros desarrollados", "argentina": "Argentina", "emergentes": "Emergentes", "fuera_sd": "Fuera de EE.UU. (sin detalle)",
+           "global": "Global (mezcla)", "sin": "Sin ubicar"}
 _CAT_ETF_GEO = {"usa": "usa", "usa segun sectores": "usa", "internacionales no usa": "fuera_sd", "internacionales con usa": "global"}
 
 
 def _geo_rf(p):
-    """Bucket geográfico de una posición de renta fija que no es ETF: bonos y ONs argentinos -> emergentes; Tesoro de EE.UU. -> usa; Bund o Gilt -> desarrollados; el resto, sin ubicar."""
+    """Bucket geográfico de una posición de renta fija que no es ETF: bonos y ONs argentinos -> argentina (v1.5.92); Tesoro de EE.UU. -> usa; Bund o Gilt -> desarrollados; el resto, sin ubicar."""
     sub = subtipo_rf(p["ticker"], p.get("tipo"))
     if sub in ("ar", "on"):
-        return "emergentes"
+        return "argentina"
     if sub == "ext":
         t = norm(f"{p['ticker']} {p.get('tipo') or ''}")
         return "desarrollados" if re.search(r"\b(bund|bunds|gilt|europa|europeo)\b", t) else "usa"
@@ -1001,6 +1008,101 @@ def _geo_de(p, etfs):
             return _REGION_ETF[clave_tk(p["ticker"])]
         return region(e.get("pais")) if e.get("pais") else _CAT_ETF_GEO.get(norm(e.get("categoria")))
     return None
+
+
+TENENCIAS_MIN = 25.0      # % del ETF que tienen que cubrir las tenencias con país conocido para repartirlo por países…
+TENENCIAS_FRAC = 0.5      # …y al menos la mitad de las tenencias que informa Yahoo
+# Sufijo de la bolsa en el símbolo de Yahoo -> región (la bolsa dice el país: .TO Toronto, .AX Australia, .SS Shanghái…). Clasificación MSCI: Corea, Taiwán, Polonia, Brasil, Sudáfrica y China, emergentes.
+_SUFIJO_REGION = {"TO": "desarrollados", "V": "desarrollados", "AX": "desarrollados", "L": "desarrollados", "MC": "desarrollados", "T": "desarrollados", "CO": "desarrollados",
+                  "ST": "desarrollados", "PA": "desarrollados", "DE": "desarrollados", "AS": "desarrollados", "SW": "desarrollados", "MI": "desarrollados", "HE": "desarrollados",
+                  "OL": "desarrollados", "BR": "desarrollados", "IR": "desarrollados", "SS": "emergentes", "SZ": "emergentes", "HK": "emergentes", "SA": "emergentes",
+                  "JO": "emergentes", "KS": "emergentes", "KQ": "emergentes", "TW": "emergentes", "TWO": "emergentes", "WA": "emergentes", "MX": "emergentes", "BO": "emergentes",
+                  "NS": "emergentes", "BA": "argentina"}
+
+
+def _geo_tenencias(e, empresas):
+    """v1.5.92: ETF sin región (Temáticos, Minería…: SMH, CIBR, GDX…) -> {bucket: fracción} según el país de sus principales tenencias (las 10 que da Yahoo,
+    data/etfs_yahoo.json): país de la empresa en la app o, si no está, la bolsa del símbolo (.TO, .AX…). Lo que no se conoce se reparte en proporción.
+    None si no hay tenencias suficientes."""
+    hs = (e or {}).get("holdings") or []
+    rep, cub, lst = {}, 0.0, 0.0
+    for h in hs:
+        sim = str(h.get("simbolo") or "").upper()
+        v = _flt(h.get("pct")) or 0.0
+        lst += max(v, 0.0)
+        info = (empresas or {}).get(clave_tk(sim))
+        g = region(info.get("pais")) if info else (_SUFIJO_REGION.get(sim.rsplit(".", 1)[1]) if "." in sim else None)
+        if g and v > 0:
+            rep[g] = rep.get(g, 0.0) + v
+            cub += v
+    if cub < TENENCIAS_MIN or not lst or cub / lst < TENENCIAS_FRAC:
+        return None
+    return {g: v / cub for g, v in rep.items()}
+
+
+def etfs_con_yahoo(etfs, ruta=None):
+    """v1.5.92: suma a cada ETF (data/etfs.csv) el beta y las principales tenencias de data/etfs_yahoo.json (los baja bajar_etfs_yahoo.bat),
+    para el beta de la cartera y para ubicar por país los ETFs temáticos. No pisa lo que ya trae el ETF."""
+    import json
+    import os
+    ruta = ruta or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "etfs_yahoo.json")
+    try:
+        with open(ruta, encoding="utf-8") as fh:
+            yh = (json.load(fh) or {}).get("datos") or {}
+    except Exception:  # noqa: BLE001
+        return etfs
+    out = {}
+    for k, e in (etfs or {}).items():
+        y = yh.get(k) or yh.get(str(e.get("ticker") or "").upper()) or {}
+        e = dict(e)
+        if e.get("beta") is None and _flt(y.get("beta")) is not None:
+            e["beta"] = _flt(y.get("beta"))
+        if not e.get("holdings") and y.get("holdings"):
+            e["holdings"] = y["holdings"]
+        out[k] = e
+    return out
+
+
+def betas_ar(ruta=None):
+    """v1.5.92: {TICKER_LOCAL: beta} de las acciones argentinas con ADR (PAMP -> PAM, YPFD -> YPF…), de data/betas_ar.json (lo arma bajar_betas_ar.bat en la PC de Guille)."""
+    import json
+    import os
+    ruta = ruta or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "betas_ar.json")
+    try:
+        with open(ruta, encoding="utf-8") as fh:
+            d = (json.load(fh) or {}).get("datos") or {}
+        return {k: _flt(v.get("beta")) for k, v in d.items() if _flt(v.get("beta")) is not None}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+# --- porcentajes para mostrar (v1.5.92): el mismo número en el gráfico, en la lista y en el texto ---------------------------------------------
+
+def pct_txt(v):
+    """«34%»; entre 0 y 1, con un decimal y coma: «0,2%» (así el Oro de 0,2% no figura como 0% en un lado y 0,2% en otro)."""
+    v = float(v or 0)
+    if 0 < v < 0.95:
+        return f"{v:.1f}".replace(".", ",") + "%"
+    return f"{v:.0f}%"
+
+
+def repartir(valores):
+    """{clave: %} -> {clave: % para mostrar} que suman exactamente 100 (método del mayor resto), así la lista no da 101%. Los menores de 1% quedan con un decimal."""
+    vals = {k: max(float(v or 0), 0.0) for k, v in valores.items()}
+    tot = sum(vals.values())
+    if tot <= 0:
+        return {k: 0.0 for k in vals}
+    vals = {k: v / tot * 100 for k, v in vals.items()}
+    chicos = {k: round(v, 1) for k, v in vals.items() if 0 < v < 0.95}
+    grandes = {k: v for k, v in vals.items() if k not in chicos}
+    meta = round(100 - sum(chicos.values()))
+    base = {k: int(v) for k, v in grandes.items()}
+    falta = meta - sum(base.values())
+    for k in sorted(grandes, key=lambda k: -(grandes[k] - int(grandes[k])))[:max(falta, 0)]:
+        base[k] += 1
+    out = {k: float(v) for k, v in base.items()}
+    out.update(chicos)
+    return out
 
 
 # Aviso legal de la devolución de cartera (texto de Guille, 01/11/2026). Va en pantalla y en el PDF, y NO se agrega el aviso largo del sitio.
@@ -1155,7 +1257,7 @@ def analizar(posiciones, edad, perfil, empresas, etfs):
     rv = [p for p in ok if p["clase"] == "rv"]
     rv_total = sum(p["monto"] for p in rv)
     emp = [p for p in rv if p["fuente"] == "empresa"]
-    geo = {k: 0.0 for k in ("usa", "desarrollados", "emergentes", "fuera_sd", "global")}
+    geo = {k: 0.0 for k in GEO_CLAVES}
     rf_pos = [p for p in ok if p["clase"] == "rf"]
     rf_total = sum(p["monto"] for p in rf_pos)
     for p in rv + rf_pos:                     # v1.4.6: la geografía contempla renta variable Y renta fija
@@ -1163,6 +1265,12 @@ def analizar(posiciones, edad, perfil, empresas, etfs):
             g = region(p["pais"])                 # v1.4.9: el país que la persona puso en la columna «País»
         else:
             g = _geo_de(p, etfs) if (p["clase"] == "rv" or p["fuente"] == "etf") else _geo_rf(p)
+        if not g and p["fuente"] == "etf":        # v1.5.92: ETF temático o de minería: se reparte por el país de sus tenencias
+            rep = _geo_tenencias(etfs.get(clave_tk(p["ticker"])), empresas)
+            if rep:
+                for gg, fr in rep.items():
+                    geo[gg] += p["monto"] * fr
+                continue
         if g:
             geo[g] += p["monto"]
     geo_tot = sum(geo.values())
@@ -1187,10 +1295,13 @@ def analizar(posiciones, edad, perfil, empresas, etfs):
             sub = subtipo_rf(p["ticker"], p.get("tipo"))
             rf_det.setdefault(sub, []).append((str(p["ticker"]), p["monto"] / total * 100))
     num_b = den_b = 0.0
+    _b_ar = betas_ar() if any(clave_tk(p["ticker"]) in ACCIONES_AR for p in rv) else {}
     for p in rv:
         b = None
         if p["fuente"] == "empresa":
             b = _flt((p.get("info") or {}).get("beta"))
+            if b is None:          # v1.5.92: acción argentina con ADR (PAMP -> PAM…): el beta del ADR
+                b = _b_ar.get(clave_tk(re.sub(r"\.BA$", "", str(p["ticker"]), flags=re.I)))
         elif p["fuente"] == "etf":
             b = _flt((etfs.get(clave_tk(p["ticker"])) or {}).get("beta"))
         if b is not None and b > 0:
@@ -1211,6 +1322,38 @@ def analizar(posiciones, edad, perfil, empresas, etfs):
         "posiciones": [{"ticker": p["ticker"], "pct": p["monto"] / total * 100, "clase": p["clase"], "fuente": p.get("fuente")} for p in por_pos],
         "sin_clasificar": sin, "pct_sin_clasificar": (sum(p["monto"] for p in sin) / (total + sum(p["monto"] for p in sin)) * 100) if sin else 0.0,
     }
+
+
+NOM_SUP = {"defensivo": "Defensivo", "sensible": "Sensible", "ciclico": "Cíclico"}
+
+
+def tortas(res):
+    """v1.5.92: lo que muestran los gráficos (pantalla y PDF) y lo que cita el texto, con UN solo redondeo: {'clases'|'geo'|'super'|'gics': [(clave, nombre, % para mostrar)]}.
+    Cada torta suma exactamente 100 y lo menor de 1% va con un decimal (0,2%)."""
+    out = {"clases": [], "geo": [], "super": [], "gics": []}
+    if not res or not res.get("total"):
+        return out
+    pi = res.get("peso_inv") or res["peso"]
+    ef = res.get("efectivo_propio")
+    ks = [k for k in ("rv", "rf", "efectivo", "oro", "cripto", "otros") if pi.get(k, 0) >= 0.05 and (ef or k != "efectivo")]
+    r = repartir({k: pi[k] for k in ks})
+    out["clases"] = [(k, CLASES[k], r[k]) for k in ks]
+    g = res.get("geo")
+    if g:
+        vals = {k: g.get(k, 0.0) for k in GEO_CLAVES}
+        vals["sin"] = max(0.0, 100 - sum(vals.values()))
+        vals = {k: v for k, v in vals.items() if v >= 0.05}
+        r = repartir(vals)
+        out["geo"] = [(k, NOM_GEO[k], r[k]) for k in vals]
+    sp = res.get("super")
+    if sp:
+        r = repartir({k: sp[k] for k in ("defensivo", "sensible", "ciclico")})
+        out["super"] = [(k, NOM_SUP[k], r[k]) for k in ("defensivo", "sensible", "ciclico")]
+        gi = res.get("sectores_gics") or []
+        if gi:
+            r = repartir(dict(gi))
+            out["gics"] = [(n, n, r[n]) for n, _ in gi]
+    return out
 
 
 def _pts(x):
@@ -1234,10 +1377,11 @@ _PQ_BAJAR = {"rv": "hoy tenés más riesgo de caída del que suele ser razonable
 
 
 def _nom(lst, n=4):
+    """v1.5.92: nunca «y 1 más» (si falta uno solo, se lo nombra)."""
     lst = list(dict.fromkeys(str(x) for x in lst))
     if not lst:
         return ""
-    if len(lst) > n:
+    if len(lst) > n + 1:
         return ", ".join(lst[:n]) + f" y {len(lst) - n} más"
     return lst[0] if len(lst) == 1 else ", ".join(lst[:-1]) + " y " + lst[-1]
 
@@ -1286,6 +1430,9 @@ def devolucion(res, edad, perfil, nombre=""):
     claves = ("rv", "rf", "efectivo", "oro", "cripto") if ef else ("rv", "rf", "oro", "cripto")
     nombres = dict(_NOMBRE_CLASE, rf="Renta Fija")
     ajustes, bien = [], []
+    tor = tortas(res)                       # v1.5.92: los mismos números que muestran los gráficos
+    dc = dict((k, v) for k, _, v in tor["clases"])
+    P = lambda k: pct_txt(dc.get(k, 0.0))   # noqa: E731
 
     def _de(k):
         n = _y([p["ticker"] for p in ps if p.get("clase") == k])
@@ -1303,9 +1450,9 @@ def devolucion(res, edad, perfil, nombre=""):
     for k in ("rv", "rf"):
         v, r_ = pi.get(k, 0.0), refk.get(k, 0)
         if d.get(k, 0) > UMBRAL:
-            obs.append(f"**{nombres[k]} ocupa un lugar considerable** en tu portfolio (=={v:.0f}%==)")
+            obs.append(f"**{nombres[k]} ocupa un lugar considerable** en tu portfolio (=={P(k)}==)")
         elif d.get(k, 0) < -UMBRAL:
-            obs.append(f"**{nombres[k]} no tiene presencia en tu portfolio**" if v < 0.5 else f"**{nombres[k]} tiene una presencia menor** (=={v:.0f}%==)")
+            obs.append(f"**{nombres[k]} no tiene presencia en tu portfolio**" if v < 0.5 else f"**{nombres[k]} tiene una presencia menor** (=={P(k)}==)")
     if obs:
         t = "Al analizar tus posiciones notamos que " + " y que ".join(obs) + "."
     else:
@@ -1313,21 +1460,22 @@ def devolucion(res, edad, perfil, nombre=""):
         bien.append("la distribución entre renta variable y renta fija está muy en línea con la de referencia")
     f.append(t)
     if pi.get("oro", 0) >= 0.5:
-        f.append(f"**Oro** en un =={pi['oro']:.0f}%=={_de('oro')}. El Oro suele funcionar como reaseguro contra la inflación y como sostén de la cartera en momentos de incertidumbre.")
+        f.append(f"**Oro** en un =={P('oro')}=={_de('oro')}. El Oro suele funcionar como reaseguro contra la inflación y como sostén de la cartera en momentos de incertidumbre.")
     elif pi.get("oro", 0) > 0 and refk.get("oro", 0) > 0:
         # v1.5.70 (redacción de Guille, 16/11/2026): con menos de 0,5% ya tiene algo de oro; no se lo trata como si no tuviera
-        _o = pi["oro"]
-        f.append(f"Tu exposición a **Oro** es pequeña (=={_o:.1f}%=={_de('oro').replace(' (', ', ').rstrip(')') if _de('oro') else ''}). Sería prudente aumentar tu exposición a Oro. "
+        f.append(f"Tu exposición a **Oro** es pequeña (=={P('oro')}=={_de('oro').replace(' (', ', ').rstrip(')') if _de('oro') else ''}). Sería prudente aumentar tu exposición a Oro. "
                  "El Oro suele funcionar como reaseguro contra la inflación y como sostén de la cartera en momentos de incertidumbre.")
     elif refk.get("oro", 0) > 0:
         f.append("Sería importante considerar al **Oro**. El Oro suele funcionar como reaseguro contra la inflación y como sostén de la cartera en momentos de incertidumbre.")
     if pi.get("cripto", 0) >= 0.5:
-        f.append(f"**Criptomonedas** en un =={pi['cripto']:.0f}%=={_de('cripto')}. Los criptoactivos pueden sumar crecimiento pero son muy volátiles.")
+        f.append(f"**Criptomonedas** en un =={P('cripto')}=={_de('cripto')}. Los criptoactivos pueden sumar crecimiento pero son muy volátiles.")
     elif refk.get("cripto", 0) > 0:
         f.append("Podría considerarse una posición pequeña de **Criptomonedas**: pueden sumar crecimiento, aunque son muy volátiles.")
     det = res.get("rf_det") or {}
     if det.get("ar"):
-        f.append("Tené presente que los bonos argentinos tienen más riesgo que los de Estados Unidos o Europa de grado de inversión; en general, cuanto más corto el plazo, menos expuestos están a los cambios que puedan venir.")
+        # v1.5.92 (Guille: la frase anterior no se entendía)
+        f.append("Tené presente que los bonos argentinos tienen más riesgo que los bonos de Estados Unidos o de Europa con grado de inversión (los de mejor calificación crediticia). "
+                 "En general, los bonos de plazo más corto sufren menos que los más largos si en el país cambian las condiciones.")
     if det.get("on"):
         f.append("Tené en cuenta que el programa no evalúa la calidad de cada empresa emisora: sería prudente mirar la calificación crediticia de cada una.")
     if det.get("ext") and not det.get("ar") and not det.get("on"):
@@ -1336,7 +1484,7 @@ def devolucion(res, edad, perfil, nombre=""):
         f.append(f"Tenés {pe['otros']:.0f}% en otras materias primas (metales, granos, energía): no las comparamos con la cartera de referencia.")
     if res["sin_clasificar"]:
         n_ = ", ".join(dict.fromkeys(str(p["ticker"]) for p in res["sin_clasificar"]))
-        f.append(f"No pudimos ubicar: {n_} ({res['pct_sin_clasificar']:.0f}% del total), así que quedaron afuera del análisis. Si son bonos, obligaciones negociables, fondos o efectivo, completá las columnas **Tipo** y **País** del Excel.")
+        f.append(f"No pudimos ubicar: {n_} ({pct_txt(res['pct_sin_clasificar'])} del total), así que quedaron afuera del análisis. Si son bonos, obligaciones negociables, fondos o efectivo, completá las columnas **Tipo** y **País** del Excel.")
     if ref:
         partes = [f"{CLASES[k]} {refk[k]:.0f}%" for k in ("rv", "rf", "oro", "cripto", "efectivo") if refk.get(k, 0) > 0]
         f.append(f"__Nota: La cartera teórica de referencia para una persona de {tu_edad} tiene: " + ", ".join(partes[:-1]) + (" y " if len(partes) > 1 else "") + partes[-1] + ".__")
@@ -1362,35 +1510,46 @@ def devolucion(res, edad, perfil, nombre=""):
     elif not g:
         f.append("No pudimos ubicar por país tus posiciones, así que no podemos analizar este punto. Si cargás la columna **País** del Excel, lo incluimos.")
     else:
-        base_g = g["usa"] + g["desarrollados"] + g["emergentes"] + g["fuera_sd"]
+        # v1.5.92: Argentina va aparte en el gráfico pero, para comparar con la cartera teórica, suma dentro del 20% «Internacional no USA» (decisión de Guille).
+        # Las comparaciones se hacen sobre lo ubicado; los números que se escriben son los del gráfico (mismo redondeo, suman 100).
+        base_g = g["usa"] + g["desarrollados"] + g["argentina"] + g["emergentes"] + g["fuera_sd"]
+        dg = dict((k, v) for k, _, v in tor["geo"])
+        G = lambda k: pct_txt(dg.get(k, 0.0))   # noqa: E731
         if base_g > 0:
-            usa, emer, des = g["usa"] / base_g * 100, g["emergentes"] / base_g * 100, g["desarrollados"] / base_g * 100
+            usa, emer = g["usa"] / base_g * 100, g["emergentes"] / base_g * 100
+            arg, intl = g["argentina"] / base_g * 100, (g["desarrollados"] + g["argentina"]) / base_g * 100
             obs_g = False
             if usa >= 97:
                 obs_g = True
                 f.append("Notamos que **estás expuesto puramente a Estados Unidos**. Si bien es la economía más importante del mundo, es importante estar diversificado en otros mercados.")
             elif usa > GU + 10:
                 obs_g = True
-                f.append(f"Notamos que **tu cartera está muy concentrada en Estados Unidos** (=={usa:.0f}%==). Si bien es la economía más importante del mundo, es importante estar diversificado en otros mercados.")
+                f.append(f"Notamos que **tu cartera está muy concentrada en Estados Unidos** (=={G('usa')}==). Si bien es la economía más importante del mundo, es importante estar diversificado en otros mercados.")
             elif usa < GU - 15:
                 obs_g = True
-                f.append(f"Notamos que **Estados Unidos tiene una presencia menor** en tu cartera (=={usa:.0f}%==). Al ser la economía más importante del mundo, suele ser conveniente que ocupe el lugar principal.")
+                f.append(f"Notamos que **Estados Unidos tiene una presencia menor** en tu cartera (=={G('usa')}==). Al ser la economía más importante del mundo, suele ser conveniente que ocupe el lugar principal.")
+            if arg > 15 and intl > GD + 10:
+                obs_g = True
+                f.append(f"También notamos **una presencia importante de Argentina** (=={G('argentina')}==), que suele ser más volátil por su moneda, su política y su economía más cambiantes.")
             if emer > GE + 10:
                 obs_g = True
-                f.append(f"También notamos **una presencia importante de mercados emergentes** (=={emer:.0f}%==), que suelen ser más volátiles por sus monedas, su política y su economía más cambiantes.")
+                f.append(f"También notamos **una presencia importante de mercados emergentes** (=={G('emergentes')}==), que suelen ser más volátiles por sus monedas, su política y su economía más cambiantes.")
             if usa > GU + 10:
                 aj_geo.append("Sumar otros países desarrollados (Europa, Japón, Canadá) y, en menor medida, emergentes. **Por qué:** hoy todo depende de una sola economía y de una sola moneda; repartir en otros países reduce ese riesgo.")
             elif usa < GU - 15:
                 aj_geo.append("Darle más lugar a Estados Unidos, sin dejar de lado otros países desarrollados y emergentes. **Por qué:** es la economía más importante del mundo y donde están las empresas más grandes y líquidas.")
+            if arg > 15 and intl > GD + 10 and not usa < GU - 15:
+                aj_geo.append("Ir llevando parte de lo invertido en Argentina hacia otros países desarrollados (Europa, Japón, Canadá). **Por qué:** los desarrollados aportan más estabilidad a la cartera.")
             if emer > GE + 10:
                 aj_geo.append("Ir dándole más lugar a países desarrollados frente a los emergentes. **Por qué:** los desarrollados aportan más estabilidad a la cartera.")
             if not obs_g:
-                f.append(f"Notamos que **tu distribución geográfica está muy bien equilibrada** (Estados Unidos {usa:.0f}%, otros desarrollados {des:.0f}%, emergentes {emer:.0f}%).")
+                _arg_txt = f", Argentina {G('argentina')}" if dg.get("argentina", 0) > 0 else ""
+                f.append(f"Notamos que **tu distribución geográfica está muy bien equilibrada** (Estados Unidos {G('usa')}, otros desarrollados {G('desarrollados')}{_arg_txt}, emergentes {G('emergentes')}).")
                 bien.append("tu distribución geográfica está muy bien equilibrada")
-        if res["geo_ubicado_pct"] < 98:
-            f.append(f"El =={100 - res['geo_ubicado_pct']:.0f}%== de tu Renta Variable y Renta Fija no pudo ubicarse por país (en el gráfico figura como «Sin ubicar»), así que los porcentajes de este texto se calculan sobre el resto. "
+        if dg.get("sin", 0) > 0:
+            f.append(f"El =={G('sin')}== de tu Renta Variable y Renta Fija no pudo ubicarse por país (en el gráfico figura como «Sin ubicar»). "
                      "Si completás la columna **País** del Excel, la afinamos.")
-    f.append(f"__Nota: La diversificación geográfica es clave. Nuestro enfoque teórico pone a Estados Unidos como el país con más asignación ({GU}%), sin dejar de lado otros países desarrollados ({GD}%) y mercados emergentes ({GE}%).__")
+    f.append(f"__Nota: La diversificación geográfica es clave. Nuestro enfoque teórico pone a Estados Unidos como el país con más asignación ({GU}%), sin dejar de lado otros países desarrollados y Argentina ({GD}%) y mercados emergentes ({GE}%).__")
     sec.append(("Diversificación geográfica", f))
     # ---------------- Diversificación sectorial: primero los supersectores y después el detalle por sector GICS (+ empresas individuales)
     f, f2 = [], []
@@ -1407,6 +1566,9 @@ def devolucion(res, edad, perfil, nombre=""):
         f.append(nota_sup)
     else:
         dif = {k: s[k] - CM.SUPERSECTOR[k] for k in s}
+        dsu = dict((k, v) for k, _, v in tor["super"])
+        S = lambda k: pct_txt(dsu.get(k, 0.0))   # noqa: E731
+        dgi = dict((k, v) for k, _, v in tor["gics"])
         sobre = [k for k in ("sensible", "ciclico", "defensivo") if dif[k] > 20]
         sub = [k for k in ("defensivo", "sensible", "ciclico") if dif[k] < -20]
         gtop = (res.get("sectores_gics") or [None])[0]
@@ -1414,11 +1576,11 @@ def devolucion(res, edad, perfil, nombre=""):
         if sobre or sub:
             partes_s = []
             for k in sobre:
-                t = f"**empresas del supersector {_CONT[k]} están sobreponderadas** (=={s[k]:.0f}%==)"
+                t = f"**empresas del supersector {_CONT[k]} están sobreponderadas** (=={S(k)}==)"
                 if gtop and gtop[1] > 35 and sup_g == k:
                     t += f" a expensas del sector {'tecnológico' if gtop[0] == 'Tecnología' else gtop[0]}"
                 partes_s.append(t)
-            partes_s += [(f"**las del supersector {_CONT[k]} están infraponderadas** (=={s[k]:.0f}%==)" if s[k] >= 0.5 else f"**no tenés empresas del supersector {_CONT[k]}**") for k in sub]
+            partes_s += [(f"**las del supersector {_CONT[k]} están infraponderadas** (=={S(k)}==)" if s[k] >= 0.5 else f"**no tenés empresas del supersector {_CONT[k]}**") for k in sub]
             f.append("Analizando tu caso vemos que " + " y ".join(partes_s) + ".")
             for k in sub:
                 if k == "defensivo":
@@ -1426,12 +1588,12 @@ def devolucion(res, edad, perfil, nombre=""):
                 else:
                     ajustes.append(f"Sumar empresas del supersector {_CONT[k]} ({_SUPERS_TXT[k].lower()}) para balancear la cartera. **Por qué:** así la cartera no depende tanto de un solo tipo de empresa y se acerca a una estructura que soporta mejor los distintos momentos del ciclo.")
         else:
-            f.append(f"Analizando tu caso vemos que **tus empresas están muy bien repartidas entre los supersectores** (Defensivo {s['defensivo']:.0f}%, Sensible {s['sensible']:.0f}%, Cíclico {s['ciclico']:.0f}%).")
+            f.append(f"Analizando tu caso vemos que **tus empresas están muy bien repartidas entre los supersectores** (Defensivo {S('defensivo')}, Sensible {S('sensible')}, Cíclico {S('ciclico')}).")
             bien.append("tus empresas están muy bien repartidas entre los supersectores")
         f.append(nota_sup)
         if gtop and gtop[1] > 35:
             tk_g = [t for sct, lst in (res.get("sector_tk") or {}).items() if GICS_DE.get(sct) == gtop[0] for t in lst]
-            f2.append(f"Dentro del supersector {_CONT.get(sup_g, '')}, **{gtop[0]}**{f' ({_y(tk_g)})' if tk_g else ''} constituye el =={gtop[1]:.0f}%== de tus posiciones.")
+            f2.append(f"Dentro del supersector {_CONT.get(sup_g, '')}, **{gtop[0]}**{f' ({_y(tk_g)})' if tk_g else ''} constituye el =={pct_txt(dgi.get(gtop[0], gtop[1]))}== de tus posiciones.")
             ajustes.append(f"Considerar otros sectores además de {gtop[0]}. **Por qué:** si a ese sector le va mal, arrastra a buena parte de tus empresas al mismo tiempo.")
     if pe["rv"] >= 1:
         # v1.5.70 (decisión de Guille, 16/11/2026): el peso de cada empresa se mide sobre la Renta Variable, no sobre toda la cartera.
@@ -1462,10 +1624,10 @@ def devolucion(res, edad, perfil, nombre=""):
         if n_emp > 45:
             ajustes.append("Considerar si todas tus posiciones siguen teniendo sentido. **Por qué:** más de 40 a 50 acciones ya no disminuye el riesgo y puede atentar contra la rentabilidad.")
         if arriba:
-            ajustes.append(f"Si querés diversificar más, ir llevando de a poco las empresas que superan el {PESO_MAX:.0f}% de tu Renta Variable ({_y([p['ticker'] for p in arriba], 3)}) hacia el rango de {PESO_MIN:.0f} a {PESO_MAX:.0f}%. **Por qué:** si una sola empresa tiene un mal momento, con ese peso arrastra mucho al total.")
+            ajustes.append(f"Si querés diversificar más, ir llevando de a poco las empresas que superan el {PESO_MAX:.0f}% de tu Renta Variable ({_y([p['ticker'] for p in arriba])}) hacia el rango de {PESO_MIN:.0f} a {PESO_MAX:.0f}%. **Por qué:** si una sola empresa tiene un mal momento, con ese peso arrastra mucho al total.")
         if len(abajo) >= 2:
             ajustes.append(f"Las empresas que pesan menos de {PESO_MIN:.0f}% de tu Renta Variable casi no mueven tu cartera: es una decisión tuya si las subís hacia el rango de {PESO_MIN:.0f} a {PESO_MAX:.0f}% o las dejás como están. **Por qué:** con menos de ese peso, aunque la empresa suba mucho, casi no cambia el resultado total.")
-        f2.append(f"__Respecto a la distribución de empresas individuales, la teoría marca que mínimamente hay que tener entre {EMP_MIN} y {EMP_MAX} posiciones, con un peso de {PESO_MIN:.0f} a {PESO_MAX:.0f}% de la Renta Variable en cada una. "
+        f2.append(f"__Respecto a la distribución de empresas individuales, la teoría marca que idealmente hay que tener entre {EMP_MIN} y {EMP_MAX} posiciones, con un peso de {PESO_MIN:.0f} a {PESO_MAX:.0f}% de la Renta Variable en cada una. "
                   "Más de 40 a 50 acciones no disminuye el riesgo de la cartera y expone al inversor a sobrediversificación, lo cual puede atentar contra la rentabilidad. "
                   "Importante destacar que los ETFs participan en la diversificación, ya que traen muchas empresas dentro contemplando una correcta distribución del riesgo.__")
     sec.append(("Diversificación sectorial", f))
@@ -1481,7 +1643,9 @@ def devolucion(res, edad, perfil, nombre=""):
     else:
         f.append(f"La liquidez (efectivo, cuentas remuneradas, cauciones) es optativa, pero en general habría que contemplar entre un {LIQ_MIN:.0f} y {LIQ_MAX:.0f}% para aprovechar oportunidades del mercado.")
         if liq < 0.5:
-            f.append("Notamos que no tenés liquidez cargada. Es una decisión tuya, pero un colchón de liquidez da margen sin tener que vender inversiones a destiempo.")
+            # v1.5.92: redacción de Guille
+            f.append("Notamos que no tenés liquidez cargada. Es una decisión completamente tuya, por supuesto. "
+                     "Tené en cuenta que un colchón de liquidez te posiciona en el lugar en el que queremos estar cuando surgen las oportunidades.")
             aj_liq.append(f"Considerar armar un colchón de liquidez de {LIQ_MIN:.0f} a {LIQ_MAX:.0f}%. **Por qué:** te da margen para imprevistos y para aprovechar oportunidades del mercado sin vender inversiones a destiempo.")
         elif liq > LIQ_MAX:
             if rinde_frac >= 0.5:
@@ -1513,7 +1677,8 @@ def devolucion(res, edad, perfil, nombre=""):
     if b:
         v = b["valor"]
         lec = "se movió bastante más que el mercado" if v > 1.2 else "se movió algo más que el mercado" if v > 1.05 else "se movió casi igual que el mercado" if v >= 0.95 else "tendió a moverse menos que el mercado"
-        sec.append(("Sensibilidad al mercado (beta)", [f"El beta aproximado de tu Renta Variable es {v:.2f} (calculado sobre el {b['cubierto_pct']:.0f}% de ella para el que hay dato). "
+        v_txt = f"{v:.2f}".replace(".", ",")         # v1.5.92: coma decimal
+        sec.append(("Sensibilidad al mercado (beta)", [f"El beta aproximado de tu Renta Variable es {v_txt} (calculado sobre el {b['cubierto_pct']:.0f}% de ella para el que hay dato). "
                                                        f"Históricamente, ese nivel significa que tu Renta Variable {lec}: si el mercado se mueve 10%, tu Renta Variable tendió a moverse alrededor de {v * 10:.0f}%. Es una aproximación basada en el pasado, no una predicción."]))
     # ---------------- Conclusiones finales (orden de importancia: ponderaciones, sectores, empresas, geografía, liquidez)
     ajustes += aj_geo + aj_liq

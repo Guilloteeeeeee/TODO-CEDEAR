@@ -2,60 +2,61 @@
   "nota": "v1.5.76 — Empresas con financiera propia (Guille 17/11/2026: «sí, hagámoslo como hace SSD»). La financiera pide prestado para prestarles a quienes compran los productos de la empresa; sus intereses son el costo de ese negocio de préstamos y los pagan los intereses de sus clientes (igual que en un banco). Por eso, en el score de dividendos v1, la cobertura de intereses y la deuda neta ÷ EBITDA se miden SOLO del negocio industrial, como SSD y las calificadoras. v1.5.77 (Guille 17/11/2026: renovar cada trimestre en la misma tarea que el FFO, el CET1 y la solvencia): en lugar de anio puede ir hasta (AAAA-MM-DD, cierre del último trimestre): deuda y caja a esa fecha, intereses y ebit/ebitda de los 12 meses que terminan ahí (si falta ebit o ebitda se usa la columna de 12 meses de Yahoo); con más de 200 días avisa «renovar». Campos (montos en la moneda de los estados de la empresa, en unidades, no millones): anio = año fiscal de las cifras; intereses = intereses del negocio industrial (si falta, se usa la cobertura normal porque Yahoo ya trae los intereses sin la financiera); ebit = resultado operativo del negocio industrial (si falta, el consolidado de ese año, que en estas empresas ya tiene restados los intereses de la financiera); deuda y caja del negocio industrial (caja = efectivo y equivalentes más inversiones de corto plazo), o deuda_neta directa (negativa = le sobra caja); ebitda = del negocio industrial (si falta, el consolidado de ese año); medida, fuentes, cargado. pendiente = falta la cifra de deuda (se sigue usando la consolidada) y por qué no cambia el puntaje. Renovar cada año cuando sale el informe anual.",
   "datos": {
     "PCAR": {
-      "anio": 2025,
+      "hasta": "2026-09-30",
       "intereses": 0,
       "deuda": 0,
-      "caja": 9253700000,
-      "medida": "El negocio de camiones y repuestos (Truck, Parts and Other) no tiene deuda financiera: sus pasivos son solo cuentas a pagar, ingresos diferidos y otros (7.890,9 millones); toda la deuda es de PACCAR Financial Services. Caja = «Cash and marketable securities» de camiones y repuestos al 31/12/2025.",
+      "caja": 9238200000,
+      "medida": "El negocio de camiones y repuestos (Truck, Parts and Other) sigue sin deuda financiera al 30/09/2026: sus pasivos son solo «Accounts payable, accrued expenses and other» (5.407,2) y «Other liabilities» (2.241,9); su única línea de intereses, «Interest and other (income) expenses, net», es la parte de PACCAR en la pérdida de un joint venture, no intereses de deuda. Toda la deuda es de PACCAR Financial Services. Caja = «Cash and marketable securities» de camiones y repuestos: efectivo 5.990,2 + títulos negociables 3.248,0 = 9.238,2 millones de dólares.",
       "fuentes": [
-        "https://www.paccar.com/media/hnfncp5s/financials-january-1-2026.pdf"
+        "https://www.sec.gov/Archives/edgar/data/75362/000119312526436124/pcar-20260930.htm"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-28"
     },
     "DE": {
-      "anio": 2025,
-      "intereses": 372000000,
-      "ebit": 5517000000,
-      "deuda": 9170000000,
-      "caja": 6557000000,
-      "ebitda": 6797000000,
-      "medida": "Equipment Operations (Deere sin John Deere Financial), año fiscal cerrado el 2/11/2025, datos complementarios de consolidación del informe anual: gasto por intereses 372; resultado antes de impuestos 5.145 (+ intereses 372 = resultado operativo 5.517); amortizaciones 1.280 (EBITDA 6.797); préstamos de corto plazo 414 + de largo plazo 8.756 = deuda 9.170; efectivo 6.340 + inversiones 217 = caja 6.557. En millones de dólares.",
+      "hasta": "2026-11-01",
+      "intereses": 388000000,
+      "ebit": 5678000000,
+      "deuda": 9315000000,
+      "caja": 5333000000,
+      "ebitda": 7043000000,
+      "medida": "Equipment Operations (Deere sin John Deere Financial), año fiscal 2026 completo cerrado el 1/11/2026 (los 12 meses que terminan en «hasta»), datos complementarios de consolidación del comunicado del 4.º trimestre: gasto por intereses 388; resultado antes de impuestos 5.290 (+ intereses 388 = resultado operativo 5.678); amortizaciones 1.365 (EBITDA 7.043); préstamos de corto plazo 475 + de largo plazo 8.840 = deuda 9.315; efectivo 5.180 + inversiones 153 = caja 5.333. En millones de dólares.",
       "fuentes": [
-        "https://www.sec.gov/Archives/edgar/data/315189/000110465925122321/de-20251102x10k.htm"
+        "https://www.sec.gov/Archives/edgar/data/0000315189/000110465926131741/de-ex99d1.htm"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-28"
     },
     "GM": {
-      "anio": 2025,
-      "deuda": 16642000000,
-      "caja": 21747000000,
-      "medida": "Negocio automotor (sin GM Financial) al 31/12/2025: deuda de corto plazo 1.120 + de largo plazo 15.522 = 16.642; efectivo 15.062 + títulos de deuda negociables 6.685 = 21.747 (millones de dólares). Intereses: Yahoo ya trae los del negocio automotor («Automotive interest expense», 727 millones en 2025).",
+      "hasta": "2026-09-30",
+      "deuda": 16148000000,
+      "caja": 23116000000,
+      "medida": "Negocio automotor (sin GM Financial) al 30/09/2026, columna Automotive de «Combining Balance Sheet Information» (misma base que la del 31/12/2025): deuda de corto plazo y porción corriente 878 + de largo plazo 15.270 = 16.148; efectivo 18.765 + títulos de deuda negociables 4.351 = 23.116 (millones de dólares). Intereses: Yahoo ya trae los del negocio automotor («Automotive interest expense»).",
       "fuentes": [
-        "https://investor.gm.com/static-files/4b25227e-c523-46ab-af4c-0f4ad592a016",
-        "https://app.edgar.tools/companies/GM/disclosures/debt"
+        "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000056/gmq32026pressreleaseandfin.htm",
+        "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000059/gm-20260930.htm"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-28"
     },
     "F": {
-      "anio": 2025,
-      "deuda": 21900000000,
-      "caja": 28700000000,
-      "medida": "Ford sin Ford Credit («Company excluding Ford Credit») al 31/12/2025: deuda 21.900 millones; caja de la compañía 28.700 millones. Intereses: Yahoo ya trae los de la compañía sin Ford Credit («Interest expense on Company debt excluding Ford Credit»). Hoy Ford tiene pérdida operativa, así que su puntaje lo deciden los topes de pérdida.",
+      "hasta": "2026-09-30",
+      "deuda": 23689000000,
+      "caja": 25300000000,
+      "medida": "Ford sin Ford Credit («Company excluding Ford Credit») al 30/09/2026: deuda a pagar dentro del año 4.154 + de largo plazo 19.535 = 23.689 millones (balance suplementario del comunicado); caja = «Company Cash Balance» 25.300 millones (25,3 mil millones en la presentación; efectivo, equivalentes, títulos negociables y efectivo restringido). Intereses: Yahoo ya trae los de la compañía sin Ford Credit. Hoy Ford tiene pérdida operativa, así que su puntaje lo deciden los topes de pérdida.",
       "fuentes": [
-        "https://www.tradingview.com/news/tradingview:db9ed299b0aa5:0-ford-motor-co-sec-10-k-report/",
-        "https://app.edgar.tools/companies/F-PC"
+        "https://www.sec.gov/Archives/edgar/data/37996/000003799626000190/exhibit99tooctober282026.htm",
+        "https://s205.q4cdn.com/882619693/files/content_files/Ford-Motor-Company-Q3-2026-Earnings-Presentation.pdf"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-28"
     },
     "IBM": {
-      "anio": 2025,
-      "deuda": 46200000000,
-      "caja": 14500000000,
-      "medida": "IBM sin IBM Financing al 31/12/2025: deuda total 61.300 millones menos 15.100 de la deuda de IBM Financing = 46.200; efectivo, efectivo restringido e inversiones negociables 14.500. EBITDA: el consolidado (la parte de IBM Financing es chica). Intereses: Yahoo ya trae los que van a resultados fuera del costo de la financiera.",
+      "hasta": "2026-09-30",
+      "deuda": 51166000000,
+      "caja": 11106000000,
+      "medida": "IBM sin IBM Financing al 30/09/2026 (10-Q del 3T2026): deuda total 63.817 menos «Financing segment debt» 12.652 = «Non-Financing debt» 51.166 (así lo informa IBM, con su redondeo); efectivo, efectivo restringido y títulos negociables 11.106 (9.233 + 48 + 1.825). En millones de dólares. EBITDA: el consolidado de 12 meses (la parte de IBM Financing es chica). Intereses: Yahoo ya trae los que van a resultados fuera del costo de la financiera.",
       "fuentes": [
-        "https://pdf.dfcfw.com/pdf/H2_AN202601291818532532_1.pdf"
+        "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm",
+        "https://www.sec.gov/Archives/edgar/data/51143/000005114326000093/ibm-20261021xex991.htm"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-28"
     },
     "TM": {
       "anio": 2026,
@@ -70,29 +71,33 @@
       "cargado": "2026-11-17"
     },
     "HMC": {
-      "anio": 2026,
-      "deuda_neta": -3324500000000,
-      "medida": "Honda sin servicios financieros, al 31/03/2026: caja neta de 3,3245 billones de yenes (la empresa la informa así). Intereses: Yahoo ya trae los del negocio no financiero. Hoy Honda tiene pérdida operativa, así que su puntaje lo deciden los topes de pérdida.",
+      "hasta": "2026-09-30",
+      "deuda_neta": -3403500000000,
+      "medida": "Honda sin servicios financieros, al 30/09/2026: caja neta de 3,4035 billones de yenes («Net cash at end of period», cuadro «Cash Flows of Non-Financial Services Businesses»; efectivo 5.028,1 − pasivos financieros 1.624,5 mil millones). Intereses: Yahoo ya trae los del negocio no financiero. Hoy Honda tiene pérdida operativa, así que su puntaje lo deciden los topes de pérdida.",
       "fuentes": [
-        "https://www.nasdaq.com/articles/honda-motor-q4-earnings-call-highlights"
+        "https://global.honda/en/investors/library/financialresult/main/010/teaserItems3/016/linkList/00/link/FYE202703_2Q_financial_presentation_e.pdf"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-28"
     },
     "CAT": {
-      "anio": 2025,
-      "pendiente": "Falta la deuda de Caterpillar sin Cat Financial (no la encontré publicada fuera del informe anual completo). No cambia el puntaje: con la deuda consolidada ya está en la zona segura (2,1 veces el EBITDA) y sin la financiera solo puede bajar. Intereses: Yahoo ya trae los de Caterpillar sin Cat Financial («Interest expense excluding Financial Products»).",
+      "hasta": "2026-09-30",
+      "deuda": 10949000000,
+      "caja": 7102000000,
+      "medida": "Caterpillar sin Cat Financial: columna «Machinery, Power & Energy» (antes ME&T) de los datos complementarios de consolidación al 30/09/2026: préstamos de corto plazo 0 + deuda de largo plazo que vence en el año 36 + de largo plazo 10.913 = 10.949 (antes de eliminar 1.299 de deuda entre MP&E y Financial Products, como presenta la empresa esa columna); efectivo 7.102. En millones de dólares. Intereses: Yahoo ya trae los de Caterpillar sin Cat Financial («Interest expense excluding Financial Products»).",
       "fuentes": [
-        "https://s25.q4cdn.com/358376879/files/doc_financials/2025/q3/cat-20250930.pdf"
+        "https://www.sec.gov/Archives/edgar/data/18230/000001823026000052/ex991toformcat3q2026earnin.htm"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-28"
     },
     "HOG": {
-      "anio": 2025,
-      "pendiente": "Falta la deuda de Harley-Davidson sin su financiera (HDFS). No cambia el puntaje mientras tenga pérdida operativa en los últimos 12 meses (lo deciden los topes). Intereses: Yahoo ya trae los de la parte industrial (33 millones en 2025; los de la financiera van aparte, 389 millones).",
+      "hasta": "2026-09-30",
+      "deuda": 297400000,
+      "caja": 1409500000,
+      "medida": "Harley-Davidson sin su financiera (columna de las entidades no financieras, HDMC con LiveWire, nota 17 «Supplemental Consolidating Data» del 10-Q del 3T2026): deuda de corto plazo 0 + porción corriente 0 + «Long-term debt, net» 297,4 = 297,4; efectivo y equivalentes 1.409,5 (no hay línea de títulos negociables). En millones de dólares. Intereses: Yahoo ya trae los de la parte industrial. Hoy tiene pérdida operativa en los últimos 12 meses, así que su puntaje lo deciden los topes.",
       "fuentes": [
-        "https://app.edgar.tools/companies/HOG"
+        "https://www.sec.gov/Archives/edgar/data/793952/000079395226000070/hog-20260930.htm"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-28"
     }
   }
 }

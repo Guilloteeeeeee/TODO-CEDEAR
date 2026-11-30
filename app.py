@@ -6,7 +6,7 @@ y técnicas de Stock Analysis y Yahoo Finance (caché que se actualiza una vez p
 Ejecutar: streamlit run app.py
 """
 
-APP_VERSION = "1.5.91"
+APP_VERSION = "1.5.92"
 
 import re
 import contextlib
@@ -1796,13 +1796,15 @@ def _pais_sugerido(c, C, etfs=None):
         return _PAIS_ES.get(p, p)
     if c.get("clase") == "rf" and c.get("fuente") in ("tipo", "regla"):
         g = C._geo_rf(c)
-        return {"emergentes": "Argentina", "usa": "Estados Unidos", "desarrollados": "Europa"}.get(g, "") if g else ""
+        return {"argentina": "Argentina", "emergentes": "Argentina", "usa": "Estados Unidos", "desarrollados": "Europa"}.get(g, "") if g else ""
     if c.get("fuente") == "etf":      # v1.5.62: también los ETFs muestran su país o región en la tabla
         e = (etfs or {}).get(C.clave_tk(c["ticker"])) or {}
         if e.get("pais"):
             return _PAIS_ES.get(str(e["pais"]), str(e["pais"]))
         g = C._geo_de(c, etfs or {})
-        return {"usa": "Estados Unidos", "emergentes": "Mercados emergentes", "desarrollados": "Países desarrollados", "global": "Global"}.get(g, "")
+        if not g and e.get("holdings"):      # v1.5.92: temático o de minería: se ubica por el país de sus empresas
+            return "Varios (según sus empresas)"
+        return {"usa": "Estados Unidos", "argentina": "Argentina", "emergentes": "Mercados emergentes", "desarrollados": "Países desarrollados", "global": "Global"}.get(g, "")
     return ""
 
 
@@ -1855,11 +1857,11 @@ def _confirmar_lectura(pos, firma, empresas, etfs, C):
         st.warning("No hay posiciones en la tabla. Agregá al menos una fila con el ticker y el monto.")
         return None, ["al menos una posición en la tabla"], None
     # v1.5.70 (pedido de Guille): aviso si la moneda de la tabla no cierra con los % del archivo o con el precio por unidad de los CEDEARs; la persona corrige ahí mismo
+    avisos_moneda = []
     try:
         extras = {str(p["ticker"]).strip().upper(): {k: p[k] for k in ("pct_archivo", "cantidad", "precio") if k in p} for p in pos}
         ratios = {C.clave_tk(t): v.get("ratio") for t, v in __import__("data.cedears", fromlist=["cargar"]).cargar().items()}
-        for aviso in C.chequeo_monedas([dict(q, **extras.get(q["ticker"].upper(), {})) for q in out], empresas, ratios):
-            st.warning(aviso)
+        avisos_moneda = C.chequeo_monedas([dict(q, **extras.get(q["ticker"].upper(), {})) for q in out], empresas, ratios)
     except Exception:  # noqa: BLE001
         pass
     tot = {"usd": sum(q["monto"] for q in out if q["moneda"] == "usd"), "ars": sum(q["monto"] for q in out if q["moneda"] == "ars")}
@@ -1873,14 +1875,28 @@ def _confirmar_lectura(pos, firma, empresas, etfs, C):
         faltan.append("Elegí la **clase** de: " + ", ".join(sin_clase[:12]) + ("…" if len(sin_clase) > 12 else "") + ".")
     sin_pais = []
     for q in out:
-        if q["moneda"] and not q.get("pais"):
+        if not q.get("pais"):
             c = C.clasificar(q, empresas, etfs)
             if c["fuente"] in ("tipo", "regla") and (c["clase"] == "rv" or (c["clase"] == "rf" and not C._geo_rf(c))):
                 sin_pais.append(q["ticker"])
     if sin_pais:
-        st.caption("Para ubicar por país estas posiciones, completá la columna **País**: " + ", ".join(sin_pais[:12]) + ("…" if len(sin_pais) > 12 else "") + ". Si no, quedan como «sin ubicar».")
-    for t in faltan:
-        st.warning(t)
+        faltan.append("Completá el **país** de: " + ", ".join(sin_pais[:12]) + ("…" if len(sin_pais) > 12 else "") + ".")
+    # v1.5.92 (Guille): lo que no se pudo clasificar, lo que le falta un dato o lo que no cierra va EN ROJO y no deja avanzar hasta corregirlo
+    revisar = {}
+    for tk in sin_clase:
+        revisar.setdefault(tk, []).append("sin clase")
+    for tk in sin_moneda:
+        revisar.setdefault(tk, []).append("sin moneda")
+    for tk in sin_pais:
+        revisar.setdefault(tk, []).append("sin país")
+    if revisar:
+        filas_r = "".join(f"<li><b>{html.escape(str(tk))}</b>: {', '.join(m)}</li>" for tk, m in list(revisar.items())[:30])
+        st.markdown(f"<div class='cr-rojo'><b>Revisá estas filas antes de seguir</b> (corregilas en la tabla de arriba):<ul>{filas_r}</ul></div>", unsafe_allow_html=True)
+    if avisos_moneda:
+        st.markdown("<div class='cr-rojo'><b>Estos montos no cierran con la moneda elegida:</b><ul>" + "".join(f"<li>{html.escape(a)}</li>" for a in avisos_moneda) + "</ul></div>",
+                    unsafe_allow_html=True)
+        if not st.checkbox("Revisé los montos marcados en rojo y están bien", key="cr_mon_ok_" + str(abs(hash(str(avisos_moneda))) % 10**8)):
+            faltan.append("revisar los montos marcados en rojo (o tildar que están bien)")
     huella = str(abs(hash(str([(q["ticker"], round(q["monto"], 2), q["moneda"], q["tipo"], q.get("pais")) for q in out])) % 10**10))
     return out, faltan, huella
 
@@ -1892,6 +1908,8 @@ _CSS_PASOS = """<style>
 .cr-tit{font-size:1.2rem;font-weight:700;color:#9d174d}
 .st-key-cr_p2,.st-key-cr_p3,.st-key-cr_p4{background:linear-gradient(180deg,#fff7fa 0%,#fff 60%);border:1px solid #fbd5e1;border-radius:16px;padding:14px 18px 12px;margin-top:12px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
 .st-key-cr_p2 [data-testid="stFileUploaderDropzone"]{border:2px dashed #f4909f;background:#fff7fa;border-radius:14px}
+.cr-rojo{background:#fef2f2;border:1.5px solid #dc2626;border-left:6px solid #dc2626;color:#991b1b;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:.95rem}
+.cr-rojo ul{margin:6px 0 0 18px;padding:0}.cr-rojo li{margin:2px 0}.cr-rojo b{color:#7f1d1d}
 </style>"""
 
 
@@ -1971,7 +1989,7 @@ def _evaluar_cartera(df, C, CV):
                     empresas[C.clave_tk(r.get("ticker"))] = {"nombre": r.get("nombre"), "sector": r.get("sector"), "pais": r.get("pais"), "categoria": r.get("categoria"), "beta": r.get("beta"),
                                                              "precio_usd": r.get("precio_actual")}      # v1.5.70: para controlar la moneda por el precio por unidad
                 try:
-                    etfs = {C.clave_tk(e["ticker"]): e for e in __import__("data.etfs", fromlist=["cargar"]).cargar()}
+                    etfs = C.etfs_con_yahoo({C.clave_tk(e["ticker"]): e for e in __import__("data.etfs", fromlist=["cargar"]).cargar()})      # v1.5.92: + beta y tenencias
                 except Exception:  # noqa: BLE001
                     etfs = {}
                 pos_ok, faltan_tabla, huella = _confirmar_lectura(pos, _firma_arch, empresas, etfs, C)
@@ -1979,7 +1997,7 @@ def _evaluar_cartera(df, C, CV):
     # --- paso 4: descargo + botón
     with st.container(key="cr_p4"):
         st.markdown(_paso_html(4, "Descargo de responsabilidad"), unsafe_allow_html=True)
-        acepto = st.checkbox("Acepto que esta evaluación es una orientación educativa, automática y puede cometer errores. No constituye una recomendación ni asesoría personalizada de inversión. "
+        acepto = st.checkbox("Acepto que esta evaluación es una orientación educativa y automática que puede cometer errores. No constituye una recomendación ni asesoría personalizada de inversión. "
                              "Finanzas para Médicos se deslinda de cualquier responsabilidad y acciones que puedan derivar de la mala interpretación del análisis, siendo el inversor el único responsable de sus propias decisiones financieras.", key="cr_acepto")
         falta = []
         if edad is None:
@@ -2000,7 +2018,7 @@ def _evaluar_cartera(df, C, CV):
         if st.button("Análisis de Cartera de Inversión", key="cr_go", type="primary", disabled=not listo):
             st.session_state["cr_ok"] = (_firma, huella)
         if not listo:
-            st.warning("Para habilitar el análisis te falta: " + ", ".join(falta) + ".")
+            st.warning("Para habilitar el análisis te falta: " + ", ".join(x.rstrip(".") for x in falta) + ".")
             return
     if st.session_state.get("cr_ok") != (_firma, huella):
         st.caption("Tocá «Análisis de Cartera de Inversión» para ver la devolución.")

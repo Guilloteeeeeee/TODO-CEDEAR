@@ -17,21 +17,21 @@
       "hasta": "2026-09-30",
       "medida": "Standardized, Basilea III de EE.UU. (preliminar)",
       "fuentes": [
-        "https://www.stockhub.kr/en/insights/view_1791978175589_5eyg32da2",
+        "https://www.sec.gov/Archives/edgar/data/70858/000007085826000481/bac09302026ex991.htm",
         "https://www.federalreserve.gov/publications/files/large-bank-capital-requirements-20260624.pdf"
       ],
-      "cargado": "2026-11-17",
+      "cargado": "2026-11-28",
       "requisito": 10.0
     },
     "WFC": {
       "cet1": 10.0,
       "hasta": "2026-09-30",
-      "medida": "Standardized, Basilea III de EE.UU.",
+      "medida": "Standardized, Basilea III de EE.UU. (preliminar)",
       "fuentes": [
-        "https://www.familywealthreport.com/article.php/Wells-Fargo-Wealth-Management-Revenue-Rises-In-Q3-2026",
+        "https://www.sec.gov/Archives/edgar/data/72971/000007297126000318/wfc3qer10-13x26ex992xsuppl.htm",
         "https://www.federalreserve.gov/publications/files/large-bank-capital-requirements-20260624.pdf"
       ],
-      "cargado": "2026-11-17",
+      "cargado": "2026-11-28",
       "requisito": 8.5
     },
     "C": {
@@ -48,12 +48,12 @@
     "GS": {
       "cet1": 12.4,
       "hasta": "2026-09-30",
-      "medida": "Standardized, Basilea III de EE.UU.",
+      "medida": "Standardized, Basilea III de EE.UU. (preliminar)",
       "fuentes": [
-        "https://www.tradingkey.com/news/transcripts/262214752-tradingkey",
+        "https://www.sec.gov/Archives/edgar/data/886982/000088698226000529/a3q26gsearningsresults.htm",
         "https://www.federalreserve.gov/publications/files/large-bank-capital-requirements-20260624.pdf"
       ],
-      "cargado": "2026-11-17",
+      "cargado": "2026-11-28",
       "requisito": 11.4
     },
     "MS": {
@@ -61,10 +61,10 @@
       "hasta": "2026-09-30",
       "medida": "Standardized, Basilea III de EE.UU.",
       "fuentes": [
-        "https://last10k.com/sec-filings/ms/0000895421-26-000288.htm",
+        "https://www.sec.gov/Archives/edgar/data/895421/000089542126000288/a3q26msearningsrelease.htm",
         "https://www.federalreserve.gov/publications/files/large-bank-capital-requirements-20260624.pdf"
       ],
-      "cargado": "2026-11-17",
+      "cargado": "2026-11-28",
       "requisito": 11.8
     },
     "USB": {
@@ -83,10 +83,10 @@
       "hasta": "2026-09-30",
       "medida": "CET1 del comunicado de resultados (Basilea III de EE.UU.)",
       "fuentes": [
-        "https://last10k.com/sec-filings/bny/0001390777-26-000104.htm",
+        "https://www.sec.gov/Archives/edgar/data/1390777/000139077726000104/ex991_earningsreleasex3q26.htm",
         "https://www.federalreserve.gov/publications/files/large-bank-capital-requirements-20260624.pdf"
       ],
-      "cargado": "2026-11-17",
+      "cargado": "2026-11-28",
       "requisito": 8.5
     },
     "SCHW": {
@@ -161,9 +161,9 @@
       "hasta": "2026-09-30",
       "medida": "CET1 (BCE)",
       "fuentes": [
-        "https://www.taiwannews.com.tw/en/news/6467859"
+        "https://ing.com/binaries/content/assets/documents/results/3q2026/3q2026-ing-press-release.pdf"
       ],
-      "cargado": "2026-11-17",
+      "cargado": "2026-11-28",
       "requisito": 11.1
     },
     "MUFG": {
@@ -181,9 +181,9 @@
       "hasta": "2026-09-30",
       "medida": "CET1 regulatorio (Japón, preliminar)",
       "fuentes": [
-        "https://www.stocktitan.net/sec-filings/MFG/6-k-mizuho-financial-group-inc-current-report-foreign-issuer-5d12820711aa.html"
+        "https://www.sec.gov/Archives/edgar/data/1335730/000119312526459284/d147189d6k.htm"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-28"
     },
     "NMR": {
       "cet1": 12.6,
@@ -208,18 +208,18 @@
       "hasta": "2026-09-30",
       "medida": "CET1 (India, individual)",
       "fuentes": [
-        "https://hellobanker.in/hdfc-bank-q2-results-fy27-net-profit-rises-4-7-to-₹19510-crore-npa-ratio-improves-to-1-11/"
+        "https://www.sec.gov/Archives/edgar/data/0001144967/000119312526424680/d166042dex99.htm"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-28"
     },
     "IBN": {
       "cet1": 16.01,
       "hasta": "2026-09-30",
       "medida": "CET1 (India, individual)",
       "fuentes": [
-        "https://www.jmfinancialservices.in/market-news-and-insights/1737579"
+        "https://www.sec.gov/Archives/edgar/data/1103838/000095010326015987/dp255170_6k.htm"
       ],
-      "cargado": "2026-11-17",
+      "cargado": "2026-11-28",
       "requisito": 8.2
     },
     "ITUB": {
@@ -236,18 +236,18 @@
       "hasta": "2026-09-30",
       "medida": "Capital principal (Brasil)",
       "fuentes": [
-        "https://investalk.bb.com.br/noticias/mercado/BBDC3T26"
+        "https://filemanager-cdn.mziq.com/published/80f2e993-0a30-421a-9470-a4d5c8ad5e9f/2fc2aa4b-bbd1-4cdb-8289-25e73efb11c8"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-28"
     },
     "BSBR": {
       "cet1": 10.9,
       "hasta": "2026-09-30",
       "medida": "Capital principal (Brasil)",
       "fuentes": [
-        "https://visnoinvest.com.br/news/15934/santander-brasil-sanb11-registra-lucro-de-r-29-bi-no-3t26"
+        "https://filemanager-cdn.mziq.com/published/a2595886-9fbb-4339-8a38-71d6ce7c7d36/aded46c5-a172-483a-99ed-203137939fac"
       ],
-      "cargado": "2026-11-17",
+      "cargado": "2026-11-28",
       "nota": "Requisito regulatorio no encontrado en un documento de la empresa: se usa 9,5 % (piso de la zona gris)."
     },
     "BRK-B": {
@@ -286,8 +286,13 @@
       "cargado": "2026-11-17"
     },
     "NU": {
-      "pendiente": "banco: CET1 de septiembre de 2026 no encontrado todavía (solo el del conglomerado de Brasil a junio)",
-      "cargado": "2026-11-17"
+      "cet1": 12.1,
+      "hasta": "2026-09-30",
+      "medida": "CET1 del Conglomerado Prudencial Nu en Brasil (cabeza: Nu Pagamentos; Banco Central de Brasil), nota 33a de los estados financieros del 3T2026: capital ordinario 4.381.858 ÷ activos ponderados por riesgo 36.200.175 = 12,1 % (13,0 % al 31/12/2025). En la misma nota, México informa índice de capital de 16,4 % y Colombia de 17,3 %.",
+      "fuentes": [
+        "https://www.sec.gov/Archives/edgar/data/1691493/000129281426005272/nufs3q26_6k.htm"
+      ],
+      "cargado": "2026-11-28"
     },
     "XP": {
       "cet1": 17.2,

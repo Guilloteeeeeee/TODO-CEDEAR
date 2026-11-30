@@ -6,7 +6,7 @@
       "anio": 2025,
       "medida": "S&P-adjusted FFO-to-debt de 2025 (19,4 %), publicado por NextEra en su página para inversores de renta fija («Financial Strength»), con el umbral de baja de calificación de S&P (18 %).",
       "fuentes": [
-        "https://investor.nexteraenergy.com/fixed-income-investors/financial-strength"
+        "https://www.investor.nexteraenergy.com/fixed-income-investors/financial-strength"
       ],
       "cargado": "2026-11-17"
     },
@@ -20,24 +20,33 @@
       "cargado": "2026-11-17"
     },
     "CEG": {
-      "no_publica": "Constellation publica sus calificaciones (S&P BBB+, Moody's Baa1) y el umbral de Moody's (25 % de FFO/Deuda), pero no su FFO ÷ Deuda de S&P.",
+      "no_publica": "Constellation publica sus calificaciones y el umbral de Moody's (25 % de FFO/Deuda) y, en su presentación del 31/03/2026, las fórmulas de S&P y Moody's sin el número calculado; en la del 3T2026 solo «2.00 - 2.25x Debt/EBITDA». No publica su FFO ÷ Deuda.",
       "fuentes": [
-        "https://investors.constellationenergy.com/fixed-income-investors"
+        "https://investors.constellationenergy.com/static-files/2a1fcbce-ab5d-40fa-b349-5674d3287472",
+        "https://www.sec.gov/Archives/edgar/data/0001868275/000186827526000116/ceg-20261109992.htm"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-28"
     },
     "VST": {
-      "no_publica": "Vistra publica su objetivo de deuda neta ÷ EBITDA ajustado (alrededor de 2,3 veces a fines de 2027) y sus calificaciones, pero no su FFO ÷ Deuda de S&P.",
+      "no_publica": "Vistra publica deuda neta ÷ EBITDA ajustado (2,6 veces en su presentación del 1T2026; objetivo de alrededor de 2,3 veces a fines de 2027) y sus calificaciones, pero no su FFO ÷ Deuda.",
       "fuentes": [
-        "https://investor.vistracorp.com/2026-03-17-Vistra-Achieves-Investment-Grade-Credit-Ratings-from-S-P-and-Fitch"
+        "https://filecache.investorroom.com/mr5ir_vistracorp_ir/345/Q1%202026%20Results%20Presentation%20vFINAL%202026-06-12.pdf"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-28"
     },
     "KEP": {
-      "pendiente": "Todavía no buscado (KEPCO)."
+      "no_publica": "KEPCO no publica FFO ÷ Deuda. En su presentación de abril de 2026 publica el «Debt Ratio (Consolidated)» (416,9 % en 2025, 496,7 % en 2024), que es pasivo ÷ patrimonio, no FFO ÷ Deuda.",
+      "fuentes": [
+        "https://thedocs.worldbank.org/en/doc/cc60ba41a83327f159967a49498bf974-0350012026/original/1-2-KEPCO-presentation.pdf"
+      ],
+      "cargado": "2026-11-28"
     },
     "SBS": {
-      "pendiente": "Todavía no buscado (Sabesp)."
+      "no_publica": "Sabesp no publica FFO ÷ Deuda. Publica apalancamiento = deuda neta ÷ capital total (44 % al 30/09/2026) y las condiciones de sus préstamos (deuda neta ÷ EBITDA ajustado de 3,5 como máximo), sin el FFO ÷ Deuda.",
+      "fuentes": [
+        "https://www.sec.gov/Archives/edgar/data/0001170858/000129281426005160/sbsitr3q26_6k.htm"
+      ],
+      "cargado": "2026-11-28"
     }
   }
 }
