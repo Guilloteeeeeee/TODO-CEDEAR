@@ -975,6 +975,12 @@ def valoracion(categoria):
 EMP_MIN, EMP_MAX = 20, 30          # guía de cantidad de empresas individuales (pedido de Guille 01/11/2026)
 NOM_SUPER = {"ciclico": "cíclicas", "sensible": "sensibles", "defensivo": "defensivas"}
 PESO_MIN, PESO_MAX = 2.0, 5.0      # ideal de diversificación (no es una regla obligatoria): cada empresa (acción o CEDEAR) entre 2% y 5% de la Renta Variable (v1.5.70); los ETFs no entran
+BETA_ALTO, BETA_BAJO = 1.05, 0.95      # v1.5.93 (Guille: «corte más o menos 1»): por encima, más volátil que el mercado; por debajo, menos volátil; en el medio, en línea
+BETA_TXT_PERFIL = {      # v1.5.93: textos de Guille (beta mayor a 1), aprobados el 01/12/2026
+    "conserv": "Por definición, tu perfil de riesgo busca menos sobresaltos. Por eso sería prudente darle más lugar a empresas o ETFs más estables para que el Beta de tu cartera sea menor a 1.",
+    "moder": "Según tu perfil de riesgo, tu cartera debería buscar equilibrio entre crecimiento y estabilidad. Por eso sumar algunas empresas o ETFs más estables con Beta menor a 1 puede ayudar.",
+    "agres": "Si bien la naturaleza de tu perfil de riesgo permite más volatilidad, no deberías perder de vista la estabilidad. Por eso tener en cuenta empresas o ETFs con Beta menor a 1 puede ayudar.",
+}
 UMBRAL = 5.0          # puntos de diferencia a partir de los cuales se avisa (la devolución es una orientación, no un cálculo fino)
 GEO_CLAVES = ("usa", "desarrollados", "argentina", "emergentes", "fuera_sd", "global")
 NOM_GEO = {"usa": "Estados Unidos", "desarrollados": "Otros desarrollados", "argentina": "Argentina", "emergentes": "Emergentes", "fuera_sd": "Fuera de EE.UU. (sin detalle)",
@@ -1095,7 +1101,9 @@ def repartir(valores):
 # Aviso legal de la devolución de cartera (texto de Guille, 01/11/2026). Va en pantalla y en el PDF, y NO se agrega el aviso largo del sitio.
 # v1.5.70 (auditoría, aprobado por Guille): aviso corto al principio de la evaluación (pantalla y PDF), además del aviso legal del final
 AVISO_INICIO = ("Esta evaluación es educativa y automática: compara tu cartera con una cartera de referencia para tu edad y tu perfil. "
-                "No es una recomendación personalizada de inversión.")
+                "No es una recomendación personalizada de inversión. "
+                # v1.5.93 (idea de Guille, 01/12/2026)
+                "La intención no es que cambies tus tenencias si tenés motivos para tenerlas, sino ayudarte a tomar conciencia de cómo está armado hoy tu portfolio.")
 
 AVISO_CARTERA = (
     "Recordá que tenés absoluta responsabilidad de tus operaciones. Por lo tanto, hacé tus propios análisis y definí si las ideas descriptas en esta devolución son adecuadas para tus objetivos individuales. "
@@ -1363,23 +1371,21 @@ _PQ_BAJAR = {"rv": "hoy tenés más riesgo de caída del que suele ser razonable
              "efectivo": "la liquidez rinde poco y puede perder poder de compra frente a la inflación"}
 
 
-def _nom(lst, n=4):
-    """v1.5.92: nunca «y 1 más» (si falta uno solo, se lo nombra)."""
+def _nom(lst, n=None):
+    """v1.5.93 (Guille: «tenés que ser más preciso, no puede decir 2 más»): se nombran TODOS, nunca «y N más». `n` queda por compatibilidad."""
     lst = list(dict.fromkeys(str(x) for x in lst))
     if not lst:
         return ""
-    if len(lst) > n + 1:
-        return ", ".join(lst[:n]) + f" y {len(lst) - n} más"
     return lst[0] if len(lst) == 1 else ", ".join(lst[:-1]) + " y " + lst[-1]
 
 
-def _y(lst, n=4):
+def _y(lst, n=None):
     """Lista en castellano con «y» (o «e» antes de palabra que empieza con i / hi): «BTC e IBIT»."""
     t = _nom(lst, n)
     return re.sub(r" y ((?:[IiÍí]|[Hh][IiÍí])\w*)$", r" e \1", t)
 
 
-_CONT = {"ciclico": "cíclico", "sensible": "sensible", "defensivo": "defensivo"}
+_CONT = {"ciclico": "Cíclico", "sensible": "Sensible", "defensivo": "Defensivo"}      # v1.5.93 (Guille): sectores, supersectores e industrias siempre con mayúscula
 _SUPERS_TXT = {"ciclico": "Materiales Básicos, REITs, Financiero y Consumo Discrecional", "sensible": "Comunicación, Industrial, Tecnología y Energía",
                "defensivo": "Consumo Básico, Salud y Servicios Públicos"}
 _POR_QUE_SUMAR = {
@@ -1478,7 +1484,7 @@ def devolucion(res, edad, perfil, nombre=""):
     sec.append(("Estructura de tu cartera", f))
     falta = [k for k in ("rf", "rv", "oro", "efectivo") if k in claves and (d[k] < -UMBRAL or (k == "oro" and pi.get("oro", 0) < 0.5 and refk.get("oro", 0) >= 5))]
     pasa = sorted((k for k in claves if d[k] > UMBRAL), key=lambda k: -d[k])
-    aj_geo, aj_liq = [], []
+    aj_geo, aj_liq, aj_beta = [], [], []
     if falta:
         nom_f = [{"rf": "Renta Fija", "rv": "Renta Variable", "oro": "Oro", "efectivo": "Liquidez"}[k] for k in falta]
         pq = [_POR_QUE_SUMAR[k] for k in falta]
@@ -1565,22 +1571,24 @@ def devolucion(res, edad, perfil, nombre=""):
             for k in sobre:
                 t = f"**empresas del supersector {_CONT[k]} están sobreponderadas** (=={S(k)}==)"
                 if gtop and gtop[1] > 35 and sup_g == k:
-                    t += f" a expensas del sector {'tecnológico' if gtop[0] == 'Tecnología' else gtop[0]}"
+                    t += f" a expensas del sector {gtop[0]}"
                 partes_s.append(t)
             partes_s += [(f"**las del supersector {_CONT[k]} están infraponderadas** (=={S(k)}==)" if s[k] >= 0.5 else f"**no tenés empresas del supersector {_CONT[k]}**") for k in sub]
             f.append("Analizando tu caso vemos que " + " y ".join(partes_s) + ".")
             for k in sub:
                 if k == "defensivo":
-                    ajustes.append("Sumar empresas defensivas (consumo básico, salud, servicios públicos) para balancear la cartera. **Por qué:** son las que mejor aguantan cuando la economía se enfría, blindando tu cartera ante recesiones. Además se sostienen muy bien ante correcciones del mercado.")
+                    ajustes.append("Sumar empresas defensivas (Consumo Básico, Salud y Servicios Públicos) para balancear la cartera. **Por qué:** son las que mejor aguantan cuando la economía se enfría, blindando tu cartera ante recesiones. Además se sostienen muy bien ante correcciones del mercado.")
                 else:
-                    ajustes.append(f"Sumar empresas del supersector {_CONT[k]} ({_SUPERS_TXT[k].lower()}) para balancear la cartera. **Por qué:** así la cartera no depende tanto de un solo tipo de empresa y se acerca a una estructura que soporta mejor los distintos momentos del ciclo.")
+                    ajustes.append(f"Sumar empresas del supersector {_CONT[k]} ({_SUPERS_TXT[k]}) para balancear la cartera. **Por qué:** así la cartera no depende tanto de un solo tipo de empresa y se acerca a una estructura que soporta mejor los distintos momentos del ciclo.")
         else:
             f.append(f"Analizando tu caso vemos que **tus empresas están muy bien repartidas entre los supersectores** (Defensivo {S('defensivo')}, Sensible {S('sensible')}, Cíclico {S('ciclico')}).")
             bien.append("tus empresas están muy bien repartidas entre los supersectores")
         f.append(nota_sup)
         if gtop and gtop[1] > 35:
-            tk_g = [t for sct, lst in (res.get("sector_tk") or {}).items() if GICS_DE.get(sct) == gtop[0] for t in lst]
-            f2.append(f"Dentro del supersector {_CONT.get(sup_g, '')}, **{gtop[0]}**{f' ({_y(tk_g)})' if tk_g else ''} constituye el =={pct_txt(dgi.get(gtop[0], gtop[1]))}== de tus posiciones.")
+            # v1.5.93: todas las empresas del sector, de mayor a menor peso (antes iban agrupadas por industria), y la oración va justo arriba del gráfico de sectores
+            _peso_tk = {str(p["ticker"]): p.get("pct", 0) for p in ps}
+            tk_g = sorted((t for sct, lst in (res.get("sector_tk") or {}).items() if GICS_DE.get(sct) == gtop[0] for t in lst), key=lambda t: -_peso_tk.get(t, 0))
+            f.append(f"Dentro del supersector {_CONT.get(sup_g, '')}, **{gtop[0]}**{f' ({_y(tk_g)})' if tk_g else ''} constituye el =={pct_txt(dgi.get(gtop[0], gtop[1]))}== de tus posiciones.")
             ajustes.append(f"Considerar otros sectores además de {gtop[0]}. **Por qué:** si a ese sector le va mal, arrastra a buena parte de tus empresas al mismo tiempo.")
     if pe["rv"] >= 1:
         # v1.5.70 (decisión de Guille, 16/11/2026): el peso de cada empresa se mide sobre la Renta Variable, no sobre toda la cartera.
@@ -1611,7 +1619,7 @@ def devolucion(res, edad, perfil, nombre=""):
         if n_emp > 45:
             ajustes.append("Considerar si todas tus posiciones siguen teniendo sentido. **Por qué:** más de 40 a 50 acciones ya no disminuye el riesgo y puede atentar contra la rentabilidad.")
         if arriba:
-            ajustes.append(f"Si querés diversificar más, ir llevando de a poco las empresas que superan el {PESO_MAX:.0f}% de tu Renta Variable ({_y([p['ticker'] for p in arriba])}) hacia el rango de {PESO_MIN:.0f} a {PESO_MAX:.0f}%. **Por qué:** si una sola empresa tiene un mal momento, con ese peso arrastra mucho al total.")
+            ajustes.append(f"Para reducir el riesgo propio de cada empresa, ir llevando de a poco las que superan el {PESO_MAX:.0f}% de tu Renta Variable ({_y([p['ticker'] for p in arriba])}) hacia el rango de {PESO_MIN:.0f} a {PESO_MAX:.0f}%. **Por qué:** si una sola empresa tiene un mal momento, con ese peso arrastra mucho al total.")
         if len(abajo) >= 2:
             ajustes.append(f"Las empresas que pesan menos de {PESO_MIN:.0f}% de tu Renta Variable casi no mueven tu cartera: es una decisión tuya si las subís hacia el rango de {PESO_MIN:.0f} a {PESO_MAX:.0f}% o las dejás como están. **Por qué:** con menos de ese peso, aunque la empresa suba mucho, casi no cambia el resultado total.")
         f2.append(f"__Respecto a la distribución de empresas individuales, la teoría marca que idealmente hay que tener entre {EMP_MIN} y {EMP_MAX} posiciones, con un peso de {PESO_MIN:.0f} a {PESO_MAX:.0f}% de la Renta Variable en cada una. "
@@ -1663,21 +1671,44 @@ def devolucion(res, edad, perfil, nombre=""):
     b = res.get("beta")
     if b:
         v = b["valor"]
-        lec = "se movió bastante más que el mercado" if v > 1.2 else "se movió algo más que el mercado" if v > 1.05 else "se movió casi igual que el mercado" if v >= 0.95 else "tendió a moverse menos que el mercado"
+        lec = ("se movió bastante más que el mercado" if v > 1.2 else "se movió algo más que el mercado" if v > BETA_ALTO else "se movió casi igual que el mercado" if v >= BETA_BAJO
+               else "se movió algo menos que el mercado" if v >= 0.8 else "se movió bastante menos que el mercado")
         v_txt = f"{v:.2f}".replace(".", ",")         # v1.5.92: coma decimal
-        sec.append(("Sensibilidad al mercado (beta)", [f"El beta aproximado de tu Renta Variable es {v_txt}. "      # v1.5.92 (Guille): sin el % sobre el que se calculó
-                                                       f"Históricamente, ese nivel significa que tu Renta Variable {lec}: si el mercado se mueve 10%, tu Renta Variable tendió a moverse alrededor de {v * 10:.0f}%. Es una aproximación basada en el pasado, no una predicción."]))
+        fb = [f"El beta aproximado de tu Renta Variable es {v_txt}. "      # v1.5.92 (Guille): sin el % sobre el que se calculó
+              f"Históricamente, ese nivel significa que tu Renta Variable {lec}: si el mercado se mueve 10%, tu Renta Variable tendió a moverse alrededor de {v * 10:.0f}%. Es una aproximación basada en el pasado, no una predicción."]
+        # v1.5.93 (Guille: «tenemos que decir algo del beta alto o bajo según el caso, si no para qué lo mostramos»): qué significa, y si va o no con su perfil
+        p_n = norm(perfil)
+        if v > BETA_ALTO:
+            fb.append("Notamos que **la porción de Renta Variable de tu cartera es más volátil que el mercado de referencia**. "      # redacción de Guille (01/12)
+                      "Esto quiere decir que en las subas suele ganar más, pero en las caídas también suele perder más.")
+            txt_p = next((t_ for k_, t_ in BETA_TXT_PERFIL.items() if p_n.startswith(k_)), None)
+            if txt_p:
+                fb.append(txt_p)
+            if p_n.startswith("conserv") and not any(a.startswith("Sumar empresas defensivas") for a in ajustes):
+                aj_beta.append("Darle más lugar a empresas o ETFs más estables, para que el Beta de tu cartera sea menor a 1. **Por qué:** por definición, tu perfil de riesgo busca menos sobresaltos.")
+        elif v < BETA_BAJO:
+            t = ("Notamos que **la porción de Renta Variable de tu cartera es menos volátil que el mercado de referencia**. "
+                 "Esto quiere decir que en las caídas suele perder menos, aunque en las subas fuertes también suele ganar menos.")
+            if p_n.startswith("agres"):
+                t += f" Para un perfil {perfil.strip().capitalize()}, que busca más crecimiento, es un dato para tener en cuenta."
+            fb.append(t)
+        else:
+            fb.append("Notamos que **la porción de Renta Variable de tu cartera se mueve en línea con el mercado de referencia**: ni mucho más ni mucho menos volátil.")
+        fb.append("__Nota: El beta mide cuánto se movieron tus acciones cuando se movió el mercado (el S&P 500). Un beta de 1 se mueve igual que el mercado; "
+                  "más de 1, más que el mercado (sube más y cae más); menos de 1, menos que el mercado.__")
+        sec.append(("Sensibilidad al mercado (beta)", fb))
     # ---------------- Conclusiones finales (orden de importancia: ponderaciones, sectores, empresas, geografía, liquidez)
-    ajustes += aj_geo + aj_liq
+    ajustes += aj_beta + aj_geo + aj_liq
     f = ["Armar una cartera lleva tiempo, estudio y decisiones, y detrás de cada posición hay un esfuerzo que se reconoce. "
          "Puede que tu cartera tenga este diseño intencionalmente y lo respetamos. Recordá que nuestro análisis es una guía educativa y no una recomendación de inversión."]
-    if bien:
-        f.append("##Lo que no tocaríamos:")
-        f += [f"- {b_[:1].upper()}{b_[1:]}." for b_ in dict.fromkeys(bien)]
-    if ajustes:
-        f.append("##Comparada con la cartera de referencia para tu edad y perfil, estas serían las diferencias, en orden de importancia:")
-        f += [f"{n}. {a}" for n, a in enumerate(ajustes, 1)]
-    else:
+    # v1.5.93 (Guille): lo positivo y lo a mejorar en UNA sola lista (antes «Lo que no tocaríamos» quedaba suelto con un solo ítem)
+    items = [f"**Lo que no tocaríamos:** {b_[:1].upper()}{b_[1:]}." for b_ in dict.fromkeys(bien)] + ajustes
+    if items:
+        _cola = (": primero lo que no tocaríamos y después las diferencias, en orden de importancia:" if bien and ajustes
+                 else " (las diferencias, en orden de importancia):" if ajustes else ":")
+        f.append("##Comparada con la cartera de referencia para tu edad y perfil, esto es lo que vemos" + _cola)
+        f += [f"{n}. {a}" for n, a in enumerate(items, 1)]
+    if not ajustes:
         f.append("En tu caso no vemos ajustes importantes para proponerte. Te sugerimos revisarla una o dos veces al año para que las ponderaciones no se vayan corriendo.")
     sec.append(("Conclusiones finales", f))
     return sec

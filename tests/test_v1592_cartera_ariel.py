@@ -34,7 +34,7 @@ r = C.repartir({"rv": 34.2, "rf": 63.6, "oro": 0.2, "cripto": 2.0})
 chk(r["oro"] == 0.2 and abs(sum(r.values()) - 100) <= 0.5, f"repartir con un chico: {r}")
 chk(C._nom(["VIST", "MELI", "GOOGL", "TSM"]) == "VIST, MELI, GOOGL y TSM", "4 nombres")
 chk(C._nom(list("ABCDE")) == "A, B, C, D y E", "5 nombres: nunca «y 1 más»")
-chk(C._nom(list("ABCDEF")) == "A, B, C, D y 2 más", "6 nombres")
+chk(C._nom(list("ABCDEF")) == "A, B, C, D, E y F", "6 nombres: se nombran todos (Guille, 01/12)")
 
 # --- Argentina
 chk(C.region("Argentina") == "argentina" and C.region("Brasil") == "emergentes", "Argentina no es emergente")

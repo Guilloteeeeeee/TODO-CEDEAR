@@ -577,6 +577,15 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.93 — Evalúa tu Portfolio: ajustes de Guille sobre la evaluación de Jorge (01/12/2026)
+- **Sector principal**: «Dentro del supersector Sensible, Tecnología (…)» nombra todas sus empresas de mayor a menor peso (antes iban agrupadas por industria) y va justo arriba del gráfico de sectores. (IREN no figura en Tecnología porque Yahoo la clasifica como Servicios Financieros: en la app es Financiero / Pagos y datos.)
+- **Nunca «y N más»**: se nombran todas las empresas (`_nom`).
+- **Conclusiones en una sola lista numerada**: primero «Lo que no tocaríamos: …» y después las diferencias en orden de importancia. El punto de las que superan el 5% arranca «Para reducir el riesgo propio de cada empresa…» (antes «Si querés diversificar más…», que contradecía lo de los ETFs).
+- **Sectores, supersectores e industrias con mayúscula** (Sensible, Defensivo, Tecnología, Consumo Básico…).
+- **Leyenda al principio** (`AVISO_INICIO`): «La intención no es que cambies tus tenencias si tenés motivos para tenerlas, sino ayudarte a tomar conciencia de cómo está armado hoy tu portfolio.»
+- **Beta comentado** (Guille: «si no, para qué lo mostramos»; corte en 1 con una franja de 0,95 a 1,05 «en línea con el mercado»): más de 1,05 → «la porción de Renta Variable de tu cartera es más volátil que el mercado de referencia…» + texto por perfil (Conservador y Agresivo redactados por Guille; Moderado, también con su redacción; aprobados el 01/12); menos de 0,95 → «menos volátil que el mercado de referencia…» (+ frase para perfil Agresivo). Nota teórica siempre. Conservador con beta alto y sin el ajuste de defensivas: «Darle más lugar a empresas o ETFs más estables, para que el Beta de tu cartera sea menor a 1». `BETA_ALTO`, `BETA_BAJO`, `BETA_TXT_PERFIL`.
+- Pruebas: `tests/test_v1593_cartera_jorge.py` (OK 19).
+
 ### v1.5.92 — Evalúa tu Portfolio: ajustes de Guille sobre la evaluación de Ariel (30/11/2026)
 - **Argentina aparte** (decisión de Guille): MSCI la clasifica como mercado aislado («Standalone»), no como emergente. En la torta figura «Argentina»; para comparar con la cartera teórica suma dentro del 20% Internacional no USA. Bonos y ONs argentinos y acciones locales van a Argentina. Si pesa más de 15% (y el 20% se pasa de 30%) se comenta aparte.
 - **Un solo redondeo** (`tortas`, `repartir`, `pct_txt` en ui/cartera.py): la torta, la lista y el texto citan el mismo número; cada torta suma 100 y lo menor de 1% va con un decimal y coma (Oro 0,2% en los dos lados). Beta con coma (1,00).
