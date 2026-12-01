@@ -584,7 +584,8 @@ cedear-screener/
 - **Sectores, supersectores e industrias con mayúscula** (Sensible, Defensivo, Tecnología, Consumo Básico…).
 - **Leyenda al principio** (`AVISO_INICIO`): «La intención no es que cambies tus tenencias si tenés motivos para tenerlas, sino ayudarte a tomar conciencia de cómo está armado hoy tu portfolio.»
 - **Beta comentado** (Guille: «si no, para qué lo mostramos»; corte en 1 con una franja de 0,95 a 1,05 «en línea con el mercado»): más de 1,05 → «la porción de Renta Variable de tu cartera es más volátil que el mercado de referencia…» + texto por perfil (Conservador y Agresivo redactados por Guille; Moderado, también con su redacción; aprobados el 01/12); menos de 0,95 → «menos volátil que el mercado de referencia…» (+ frase para perfil Agresivo). Nota teórica siempre. Conservador con beta alto y sin el ajuste de defensivas: «Darle más lugar a empresas o ETFs más estables, para que el Beta de tu cartera sea menor a 1». `BETA_ALTO`, `BETA_BAJO`, `BETA_TXT_PERFIL`.
-- Pruebas: `tests/test_v1593_cartera_jorge.py` (OK 19).
+- **Cierre nuevo** (Guille, 01/12): «Hasta aquí nuestro aporte. Esperamos te sirva para tener otra mirada sobre tu portfolio. Si necesitás una consulta personalizada, contactanos.» + «Abrazo grande.»
+- Pruebas: `tests/test_v1593_cartera_jorge.py` (OK 20).
 
 ### v1.5.92 — Evalúa tu Portfolio: ajustes de Guille sobre la evaluación de Ariel (30/11/2026)
 - **Argentina aparte** (decisión de Guille): MSCI la clasifica como mercado aislado («Standalone»), no como emergente. En la torta figura «Argentina»; para comparar con la cartera teórica suma dentro del 20% Internacional no USA. Bonos y ONs argentinos y acciones locales van a Argentina. Si pesa más de 15% (y el 20% se pasa de 30%) se comenta aparte.

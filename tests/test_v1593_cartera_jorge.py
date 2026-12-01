@@ -69,6 +69,7 @@ _c = C.analizar([P("NVDA", 3000), P("AMD", 2000), P("KO", 2500), P("PG", 2500), 
 _cs = dict(C.devolucion(_c, 65, "Conservador", "X"))
 chk(_c["beta"]["valor"] <= C.BETA_ALTO or any("para que el Beta de tu cartera sea menor a 1" in x for x in _cs["Conclusiones finales"]) or any("Sumar empresas defensivas" in x for x in _cs["Conclusiones finales"]),
     "beta alto en conservador: ajuste en las conclusiones (salvo que ya esté el de defensivas)")
+chk(C.despedida("Jorge") == ("Hasta aquí nuestro aporte. Esperamos te sirva para tener otra mirada sobre tu portfolio. Si necesitás una consulta personalizada, contactanos.", "Abrazo grande."), "cierre nuevo de Guille")
 pdf = CI.pdf_informe(res, 65, "Conservador", nombre="Jorge")
 chk(pdf[:4] == b"%PDF", "PDF")
 h = CV.visual_html(res, 65, "Conservador", "Jorge", "01/12/2026")

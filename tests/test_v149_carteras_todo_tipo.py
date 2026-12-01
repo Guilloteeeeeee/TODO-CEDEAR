@@ -60,7 +60,7 @@ for nom, pos in casos.items():
                 duro = re.search(r"te pasás|te faltan|Ojo|mala noticia|demasiado|reducirla|Bajar |castig", txt)
                 chk(not duro, f"{nom}/{edad}/{perfil}: tono duro {duro and duro.group(0)}")
                 h = CV.visual_html(res, edad, perfil, "Ana", "02/11/2026", C.resumen_guardable(res, edad, perfil, "2026-10-01"))
-                chk("==" not in h and "**" not in h and "__" not in h and "Aviso Legal:" in h and "Abrazo grande y buenas inversiones." in h and "Hola Ana" in h and not re.search(r"\bNone\b|\bnan\b", h), f"{nom}: html")
+                chk("==" not in h and "**" not in h and "__" not in h and "Aviso Legal:" in h and "Abrazo grande." in h and "Hasta aquí nuestro aporte. Esperamos te sirva para tener otra mirada sobre tu portfolio." in h and "Hola Ana" in h and not re.search(r"\bNone\b|\bnan\b", h), f"{nom}: html")
                 if edad in (45, 72) and perfil == "Moderado":
                     pdf = CI.pdf_informe(res, edad, perfil, nombre="Ana"); chk(pdf[:4] == b"%PDF", f"{nom}: pdf")
             except Exception as e:

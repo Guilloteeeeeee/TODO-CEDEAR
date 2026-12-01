@@ -1715,10 +1715,9 @@ def devolucion(res, edad, perfil, nombre=""):
 
 
 def despedida(nombre=""):
-    """Cierre de la devolución (texto de Guille)."""
-    n = (nombre or "").strip() or "colega inversor"
-    return (f"Hasta aquí nuestro aporte, estimado {n}. Esperamos te sirva para tener otra mirada sobre tu portfolio y te ayude a construir el futuro financiero que te merecés. "
-            "Si necesitás una consulta personalizada podés contactarnos.", "Abrazo grande y buenas inversiones.")
+    """Cierre de la devolución (texto de Guille, 01/12/2026; `nombre` queda por compatibilidad: el cierre ya no lo usa)."""
+    return ("Hasta aquí nuestro aporte. Esperamos te sirva para tener otra mirada sobre tu portfolio. "
+            "Si necesitás una consulta personalizada, contactanos.", "Abrazo grande.")
 
 
 def saludo(nombre, edad=None, perfil=None):
