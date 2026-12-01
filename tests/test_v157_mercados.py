@@ -19,7 +19,7 @@ chk(nom[:3] == ["Dólar oficial", "Dólar MEP", "Dólar CCL"], "primero los tres
 chk("S&P 500" in nom and "VIX" in nom and "Petróleo Brent (US$)" in nom, "casilleros presentes")
 chk("Nasdaq" not in nom and "Merval" not in nom, "lo que no llegó se oculta")
 sp = next(i for i in it if i["nombre"] == "S&P 500")
-chk(sp["signo"] == -1 and sp["var"] == "-140,32" and sp["pct"] == "-1,82 %", f"S&P bajó: {sp}")
+chk(sp["signo"] == -1 and sp["var"] == "-140,32" and sp["pct"] == "-1,82%", f"S&P bajó: {sp}")
 vx = next(i for i in it if i["nombre"] == "VIX")
 chk(vx["signo"] == 1 and vx["var"].startswith("+") and vx["pct"].startswith("+"), "VIX sube con +")
 chk(next(i for i in it if i["nombre"] == "Petróleo Brent (US$)")["signo"] == 0, "sin variación")

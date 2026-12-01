@@ -13,7 +13,7 @@ INDICES = [
     ("Nasdaq", "^IXIC", 2, ""),
     ("Dow 30", "^DJI", 2, ""),
     ("Russell 2000", "^RUT", 2, ""),
-    ("Bono EE.UU. 10 años", "^TNX", 3, " %"),
+    ("Bono EE.UU. 10 años", "^TNX", 2, "%"),
     ("VIX", "^VIX", 2, ""),
     ("Oro (US$)", "GC=F", 2, ""),
     ("Petróleo Brent (US$)", "BZ=F", 2, ""),
@@ -109,7 +109,7 @@ def armar(indices, dolares):
         dif, pct = u - a, (u / a - 1) * 100
         sg = 1 if round(dif, dec) > 0 else (-1 if round(dif, dec) < 0 else 0)
         mas = "+" if sg > 0 else ""
-        items.append({"nombre": nom, "valor": num_es(u, dec) + suf, "var": mas + num_es(dif, dec), "pct": mas + num_es(pct, 2) + " %", "signo": sg})
+        items.append({"nombre": nom, "valor": num_es(u, dec) + suf, "var": mas + num_es(dif, dec), "pct": mas + num_es(pct, 2) + "%", "signo": sg})
     return items
 
 

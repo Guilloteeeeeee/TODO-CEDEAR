@@ -577,6 +577,9 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.94 — Bono a 10 años con 2 decimales (01/12/2026)
+- Barra de mercados: la tasa del bono de EE.UU. a 10 años se muestra con 2 decimales (antes 3) y el % va pegado al número en toda la barra (4,02%, -0,43%).
+
 ### v1.5.93 — Evalúa tu Portfolio: ajustes de Guille sobre la evaluación de Jorge (01/12/2026)
 - **Sector principal**: «Dentro del supersector Sensible, Tecnología (…)» nombra todas sus empresas de mayor a menor peso (antes iban agrupadas por industria) y va justo arriba del gráfico de sectores. (IREN no figura en Tecnología porque Yahoo la clasifica como Servicios Financieros: en la app es Financiero / Pagos y datos.)
 - **Nunca «y N más»**: se nombran todas las empresas (`_nom`).
