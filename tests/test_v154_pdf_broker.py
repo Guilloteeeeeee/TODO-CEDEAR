@@ -60,7 +60,7 @@ chk("no hay sectores para analizar" not in txt, "no dice «no hay sectores» si 
 chk("dosis chic" not in txt.lower(), "sin «dosis chica»")
 pos = [P("AAPL", 5000, "Cedear"), P("AL30", 1000, "Renta fija"), P("IRCPO", 1000, "Obligación negociable")]
 txt = " ".join(" ".join(ps) for _, ps in C.devolucion(C.analizar(pos, 40, "Moderado", emp, etfs), 40, "Moderado", ""))
-chk("el programa no evalúa la calidad de cada empresa emisora: sería prudente mirar la calificación crediticia de cada una" in txt, "frase de calificación crediticia")
+chk("El programa no evalúa la calidad de cada empresa emisora de los bonos corporativos (Obligaciones Negociables): sería prudente mirar la calificación crediticia de cada una" in txt, "frase de calificación crediticia")
 src = open(os.path.join(ROOT, "ui", "cartera.py"), encoding="utf-8").read()
 chk("dosis chic" not in src.lower(), "el código no tiene «dosis chica»")
 print(f"OK {ok} MAL {bad}")

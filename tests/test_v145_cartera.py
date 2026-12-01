@@ -65,7 +65,7 @@ chk(lq[0].startswith("La liquidez (efectivo"), "liquidez: primero la base teóri
 _e = {"AAPL": {"nombre": "Apple", "sector": "Tecnología", "pais": "Estados Unidos"}}
 _r = C.analizar([{"ticker": "AAPL", "monto": 7000, "tipo": ""}, {"ticker": "Adcap Money Market", "monto": 2000, "tipo": "Money Market"}, {"ticker": "Efectivo USD", "monto": 1000, "tipo": "efectivo"}], 45, "Moderado", _e, {})
 _l = " ".join(dict(C.devolucion(_r, 45, "Moderado", "Laura"))["Liquidez"])
-chk("esa liquidez está en Adcap Money Market (20%) y Efectivo USD (10%)" in _l, "liquidez: dice dónde está: " + _l[-200:])
+chk("Esa liquidez está en Adcap Money Market (20%) y Efectivo USD (10%)" in _l, "liquidez: dice dónde está: " + _l[-200:])
 _r2 = C.analizar([{"ticker": "AAPL", "monto": 6500, "tipo": ""}, {"ticker": "Adcap Money Market", "monto": 3500, "tipo": "Money Market"}], 45, "Moderado", _e, {})
 _l2 = " ".join(dict(C.devolucion(_r2, 45, "Moderado", "Laura"))["Liquidez"])
 chk("no es plata quieta" in _l2 and "sin rendimiento propio" not in _l2, "liquidez en Money Market: no dice que no rinde: " + _l2[:300])

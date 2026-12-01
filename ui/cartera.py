@@ -1447,9 +1447,9 @@ def devolucion(res, edad, perfil, nombre=""):
         elif d.get(k, 0) < -UMBRAL:
             obs.append(f"**{nombres[k]} no tiene presencia en tu portfolio**" if v < 0.5 else f"**{nombres[k]} tiene una presencia menor** (=={P(k)}==)")
     if obs:
-        t = "Al analizar tus posiciones notamos que " + " y que ".join(obs) + "."
+        t = " y ".join(obs) + "."      # v1.5.93 (Guille): sin «notamos que»; la frase arranca directo con la idea
     else:
-        t = ("Al analizar tus posiciones notamos que **la distribución entre Renta Variable y Renta Fija está muy en línea** con la cartera de referencia para " + tu_edad + ".")
+        t = ("**La distribución entre Renta Variable y Renta Fija está muy en línea** con la cartera de referencia para " + tu_edad + ".")
         bien.append("la distribución entre renta variable y renta fija está muy en línea con la de referencia")
     f.append(t)
     if pi.get("oro", 0) >= 0.5:
@@ -1466,11 +1466,11 @@ def devolucion(res, edad, perfil, nombre=""):
         f.append("Podría considerarse una posición pequeña de **Criptomonedas**: pueden sumar crecimiento, aunque son muy volátiles.")
     det = res.get("rf_det") or {}
     if det.get("ar"):
-        # v1.5.92 (Guille: la frase anterior no se entendía)
-        f.append("Tené presente que los bonos argentinos tienen más riesgo que los bonos de Estados Unidos o de Europa con grado de inversión (los de mejor calificación crediticia). "
-                 "En general, los bonos de plazo más corto sufren menos que los más largos si en el país cambian las condiciones.")
+        # v1.5.93 (redacción de Guille, 01/12/2026)
+        f.append("Los bonos argentinos tienen más riesgo que los bonos de Estados Unidos o de Europa con grado de inversión (los de mejor calificación crediticia). "
+                 "En general, los bonos de plazos más cortos sufren menos que los más largos si en el país cambian las condiciones macroeconómicas.")
     if det.get("on"):
-        f.append("Tené en cuenta que el programa no evalúa la calidad de cada empresa emisora: sería prudente mirar la calificación crediticia de cada una.")
+        f.append("El programa no evalúa la calidad de cada empresa emisora de los bonos corporativos (Obligaciones Negociables): sería prudente mirar la calificación crediticia de cada una.")
     if det.get("ext") and not det.get("ar") and not det.get("on"):
         bien.append("tu renta fija está en bonos de Estados Unidos o Europa, que suelen ser de los de menor riesgo")
     if pe["otros"] >= 5:
@@ -1514,19 +1514,19 @@ def devolucion(res, edad, perfil, nombre=""):
             obs_g = False
             if usa >= 97:
                 obs_g = True
-                f.append("Notamos que **estás expuesto puramente a Estados Unidos**. Si bien es la economía más importante del mundo, es importante estar diversificado en otros mercados.")
+                f.append("**Estás expuesto puramente a Estados Unidos**. Si bien es la economía más importante del mundo, es importante estar diversificado en otros mercados.")
             elif usa > GU + 10:
                 obs_g = True
-                f.append(f"Notamos que **tu cartera está muy concentrada en Estados Unidos** (=={G('usa')}==). Si bien es la economía más importante del mundo, es importante estar diversificado en otros mercados.")
+                f.append(f"**Tu cartera está muy concentrada en Estados Unidos** (=={G('usa')}==). Si bien es la economía más importante del mundo, es importante estar diversificado en otros mercados.")
             elif usa < GU - 15:
                 obs_g = True
-                f.append(f"Notamos que **Estados Unidos tiene una presencia menor** en tu cartera (=={G('usa')}==). Al ser la economía más importante del mundo, suele ser conveniente que ocupe el lugar principal.")
+                f.append(f"**Estados Unidos tiene una presencia menor** en tu cartera (=={G('usa')}==). Al ser la economía más importante del mundo, suele ser conveniente que ocupe el lugar principal.")
             if arg > 15 and intl > GD + 10:
                 obs_g = True
-                f.append(f"También notamos **una presencia importante de Argentina** (=={G('argentina')}==), que suele ser más volátil por su moneda, su política y su economía más cambiantes.")
+                f.append(f"**Argentina tiene una presencia importante** (=={G('argentina')}==), que suele ser más volátil por su moneda, su política y su economía más cambiantes.")
             if emer > GE + 10:
                 obs_g = True
-                f.append(f"También notamos **una presencia importante de mercados emergentes** (=={G('emergentes')}==), que suelen ser más volátiles por sus monedas, su política y su economía más cambiantes.")
+                f.append(f"**Los mercados emergentes tienen una presencia importante** (=={G('emergentes')}==), que suelen ser más volátiles por sus monedas, su política y su economía más cambiantes.")
             if usa > GU + 10:
                 aj_geo.append("Sumar otros países desarrollados (Europa, Japón, Canadá) y, en menor medida, emergentes. **Por qué:** hoy todo depende de una sola economía y de una sola moneda; repartir en otros países reduce ese riesgo.")
             elif usa < GU - 15:
@@ -1537,7 +1537,7 @@ def devolucion(res, edad, perfil, nombre=""):
                 aj_geo.append("Ir dándole más lugar a países desarrollados frente a los emergentes. **Por qué:** los desarrollados aportan más estabilidad a la cartera.")
             if not obs_g:
                 _arg_txt = f", Argentina {G('argentina')}" if dg.get("argentina", 0) > 0 else ""
-                f.append(f"Notamos que **tu distribución geográfica está muy bien equilibrada** (Estados Unidos {G('usa')}, otros desarrollados {G('desarrollados')}{_arg_txt}, emergentes {G('emergentes')}).")
+                f.append(f"**Tu distribución geográfica está muy bien equilibrada** (Estados Unidos {G('usa')}, otros desarrollados {G('desarrollados')}{_arg_txt}, emergentes {G('emergentes')}).")
                 bien.append("tu distribución geográfica está muy bien equilibrada")
         if dg.get("sin", 0) > 0:
             f.append(f"El =={G('sin')}== de tu Renta Variable y Renta Fija no pudo ubicarse por país (en el gráfico figura como «Sin ubicar»). "
@@ -1568,20 +1568,25 @@ def devolucion(res, edad, perfil, nombre=""):
         sup_g = next((SUPERSECTOR_DE[sct] for sct in SUPERSECTOR_DE if gtop and GICS_DE.get(sct) == gtop[0]), None)
         if sobre or sub:
             partes_s = []
+            # v1.5.93 (Guille): «Tu cartera tiene las empresas del supersector Sensible sobreponderadas (54%) y las del supersector Defensivo infraponderadas (27%).»
             for k in sobre:
-                t = f"**empresas del supersector {_CONT[k]} están sobreponderadas** (=={S(k)}==)"
+                t = f"**{'las del' if partes_s else 'las empresas del'} supersector {_CONT[k]} sobreponderadas** (=={S(k)}==)"
                 if gtop and gtop[1] > 35 and sup_g == k:
                     t += f" a expensas del sector {gtop[0]}"
                 partes_s.append(t)
-            partes_s += [(f"**las del supersector {_CONT[k]} están infraponderadas** (=={S(k)}==)" if s[k] >= 0.5 else f"**no tenés empresas del supersector {_CONT[k]}**") for k in sub]
-            f.append("Analizando tu caso vemos que " + " y ".join(partes_s) + ".")
+            for k in sub:
+                if s[k] >= 0.5:
+                    partes_s.append(f"**{'las del' if partes_s else 'las empresas del'} supersector {_CONT[k]} infraponderadas** (=={S(k)}==)")
+                else:
+                    partes_s.append(f"**ninguna empresa del supersector {_CONT[k]}**")
+            f.append("Tu cartera tiene " + " y ".join(partes_s) + ".")
             for k in sub:
                 if k == "defensivo":
                     ajustes.append("Sumar empresas defensivas (Consumo Básico, Salud y Servicios Públicos) para balancear la cartera. **Por qué:** son las que mejor aguantan cuando la economía se enfría, blindando tu cartera ante recesiones. Además se sostienen muy bien ante correcciones del mercado.")
                 else:
                     ajustes.append(f"Sumar empresas del supersector {_CONT[k]} ({_SUPERS_TXT[k]}) para balancear la cartera. **Por qué:** así la cartera no depende tanto de un solo tipo de empresa y se acerca a una estructura que soporta mejor los distintos momentos del ciclo.")
         else:
-            f.append(f"Analizando tu caso vemos que **tus empresas están muy bien repartidas entre los supersectores** (Defensivo {S('defensivo')}, Sensible {S('sensible')}, Cíclico {S('ciclico')}).")
+            f.append(f"**Tus empresas están muy bien repartidas entre los supersectores** (Defensivo {S('defensivo')}, Sensible {S('sensible')}, Cíclico {S('ciclico')}).")
             bien.append("tus empresas están muy bien repartidas entre los supersectores")
         f.append(nota_sup)
         if gtop and gtop[1] > 35:
@@ -1639,7 +1644,7 @@ def devolucion(res, edad, perfil, nombre=""):
         f.append(f"La liquidez (efectivo, cuentas remuneradas, cauciones) es optativa, pero en general habría que contemplar entre un {LIQ_MIN:.0f} y {LIQ_MAX:.0f}% para aprovechar oportunidades del mercado.")
         if liq < 0.5:
             # v1.5.92: redacción de Guille
-            f.append("Notamos que no tenés liquidez cargada. Es una decisión completamente tuya, por supuesto. "
+            f.append("No tenés liquidez cargada. Es una decisión completamente tuya, por supuesto. "
                      "Tené en cuenta que un colchón de liquidez te posiciona en el lugar en el que queremos estar cuando surgen las oportunidades.")
             aj_liq.append(f"Considerar armar un colchón de liquidez de {LIQ_MIN:.0f} a {LIQ_MAX:.0f}%. **Por qué:** te da margen para imprevistos y para aprovechar oportunidades del mercado sin vender inversiones a destiempo.")
         elif liq > LIQ_MAX:
@@ -1665,7 +1670,7 @@ def devolucion(res, edad, perfil, nombre=""):
         resto = sum(v for _, v in det[4:])
         if resto >= 0.5:
             partes.append(f"otras posiciones menores ({resto:.0f}%)")
-        f.append(f"Notamos que esa liquidez está en {_y(partes, 5)}. Los fondos Money Market, las cauciones y las cuentas remuneradas cuentan como liquidez porque se pueden rescatar rápido y casi no varían de precio.")
+        f.append(f"Esa liquidez está en {_y(partes, 5)}. Los fondos Money Market, las cauciones y las cuentas remuneradas cuentan como liquidez porque se pueden rescatar rápido y casi no varían de precio.")
     sec.append(("Liquidez", f))
     # ---------------- Beta (solo si hay datos)
     b = res.get("beta")
@@ -1679,7 +1684,7 @@ def devolucion(res, edad, perfil, nombre=""):
         # v1.5.93 (Guille: «tenemos que decir algo del beta alto o bajo según el caso, si no para qué lo mostramos»): qué significa, y si va o no con su perfil
         p_n = norm(perfil)
         if v > BETA_ALTO:
-            fb.append("Notamos que **la porción de Renta Variable de tu cartera es más volátil que el mercado de referencia**. "      # redacción de Guille (01/12)
+            fb.append("**La porción de Renta Variable de tu cartera es más volátil que el mercado de referencia**. "      # redacción de Guille (01/12)
                       "Esto quiere decir que en las subas suele ganar más, pero en las caídas también suele perder más.")
             txt_p = next((t_ for k_, t_ in BETA_TXT_PERFIL.items() if p_n.startswith(k_)), None)
             if txt_p:
@@ -1687,13 +1692,13 @@ def devolucion(res, edad, perfil, nombre=""):
             if p_n.startswith("conserv") and not any(a.startswith("Sumar empresas defensivas") for a in ajustes):
                 aj_beta.append("Darle más lugar a empresas o ETFs más estables, para que el Beta de tu cartera sea menor a 1. **Por qué:** por definición, tu perfil de riesgo busca menos sobresaltos.")
         elif v < BETA_BAJO:
-            t = ("Notamos que **la porción de Renta Variable de tu cartera es menos volátil que el mercado de referencia**. "
+            t = ("**La porción de Renta Variable de tu cartera es menos volátil que el mercado de referencia**. "
                  "Esto quiere decir que en las caídas suele perder menos, aunque en las subas fuertes también suele ganar menos.")
             if p_n.startswith("agres"):
                 t += f" Para un perfil {perfil.strip().capitalize()}, que busca más crecimiento, es un dato para tener en cuenta."
             fb.append(t)
         else:
-            fb.append("Notamos que **la porción de Renta Variable de tu cartera se mueve en línea con el mercado de referencia**: ni mucho más ni mucho menos volátil.")
+            fb.append("**La porción de Renta Variable de tu cartera se mueve en línea con el mercado de referencia**: ni mucho más ni mucho menos volátil.")
         fb.append("__Nota: El beta mide cuánto se movieron tus acciones cuando se movió el mercado (el S&P 500). Un beta de 1 se mueve igual que el mercado; "
                   "más de 1, más que el mercado (sube más y cae más); menos de 1, menos que el mercado.__")
         sec.append(("Sensibilidad al mercado (beta)", fb))

@@ -70,6 +70,10 @@ _cs = dict(C.devolucion(_c, 65, "Conservador", "X"))
 chk(_c["beta"]["valor"] <= C.BETA_ALTO or any("para que el Beta de tu cartera sea menor a 1" in x for x in _cs["Conclusiones finales"]) or any("Sumar empresas defensivas" in x for x in _cs["Conclusiones finales"]),
     "beta alto en conservador: ajuste en las conclusiones (salvo que ya esté el de defensivas)")
 chk(C.despedida("Jorge") == ("Hasta aquí nuestro aporte. Esperamos te sirva para tener otra mirada sobre tu portfolio. Si necesitás una consulta personalizada, contactanos.", "Abrazo grande."), "cierre nuevo de Guille")
+chk(not re.search(r"[Nn]otamos|vemos que", todo), "sin «notamos» ni «vemos que» (Guille, 01/12)")
+chk(any(x.startswith("Tu cartera tiene **las empresas del supersector Sensible sobreponderadas**") for x in f), "frase de supersectores nueva")
+chk("El programa no evalúa la calidad de cada empresa emisora de los bonos corporativos (Obligaciones Negociables)" in C.devolucion(C.analizar([P("ON YPF", 1000, "Obligación negociable"), P("KO", 1000)], 50, "Moderado", emp, etfs), 50, "Moderado")[1][1][-1]
+    or any("Obligaciones Negociables" in x for x in dict(C.devolucion(C.analizar([P("ON YPF", 1000, "Obligación negociable"), P("KO", 1000)], 50, "Moderado", emp, etfs), 50, "Moderado"))["Estructura de tu cartera"]), "frase de ONs")
 pdf = CI.pdf_informe(res, 65, "Conservador", nombre="Jorge")
 chk(pdf[:4] == b"%PDF", "PDF")
 h = CV.visual_html(res, 65, "Conservador", "Jorge", "01/12/2026")

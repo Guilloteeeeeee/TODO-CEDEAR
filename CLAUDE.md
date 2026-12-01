@@ -73,7 +73,7 @@ Este archivo existe para no tener que releer toda la app en cada sesión: buscá
 - `clasificar` → clase rv/rf/oro/cripto/efectivo/otros; `analizar` → `peso`, `peso_inv` (sin liquidez salvo 70+), `desvio`, `geo` (RV **y** RF; país declarado manda), `super`, `sectores_gics`, `rf_det`, `beta`.
 - `devolucion(res, edad, perfil, nombre)` → `[(título, [párrafos])]`: Objetivo como inversor · Estructura de tu cartera · Diversificación geográfica · Diversificación sectorial (+ «detalle GICS») · Liquidez (teoría primero) · (beta) · Conclusiones finales («Lo que no tocaríamos» + ajustes).
   `saludo()` ("Hola X.", sin edad ni perfil) y `despedida()` ("Hasta aquí nuestro aporte. Esperamos te sirva… contactanos." + "Abrazo grande.", Guille 01/12).
-- **Tono (modelo escrito por Guille, 02/11/2026)**: primero lo que *notamos*, después la base teórica (que va SIEMPRE); nunca "te pasás", "te faltan", "Ojo", "demasiado";
+- **Tono (modelo escrito por Guille, 02/11/2026; ajustado el 01/12/2026)**: primero la observación, **arrancando directo con la idea, sin «notamos que» / «también notamos» / «vemos que»** (Guille, 01/12), después la base teórica (que va SIEMPRE); nunca "te pasás", "te faltan", "Ojo", "demasiado";
   ajustes en positivo (aumentar, sumar, considerar) en orden de importancia con "Por qué:"; elogios solo cuando son ciertos; sectores GICS (no industrias).
 - `resumen_guardable` / `comparar`: el resumen viaja dentro del PDF descargado (`resumen_para_pdf` / `resumen_de_pdf`, en el campo «subject»); el inversor sube ese PDF la próxima vez. Sin .json. `AVISO_CARTERA`: único aviso legal de la evaluación.
 - Rentabilidad: `rentabilidad_con_fechas` (TIR / Dietz), `rentabilidad_anual` (rango estimado), `duracion_txt`. Todo en dólares.
