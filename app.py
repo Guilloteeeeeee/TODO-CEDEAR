@@ -6,7 +6,7 @@ y técnicas de Stock Analysis y Yahoo Finance (caché que se actualiza una vez p
 Ejecutar: streamlit run app.py
 """
 
-APP_VERSION = "1.5.94"
+APP_VERSION = "1.5.104"
 
 import re
 import contextlib
@@ -1835,6 +1835,7 @@ def _confirmar_lectura(pos, firma, empresas, etfs, C):
                        "Moneda": st.column_config.SelectboxColumn("Moneda", options=["Dólares", "Pesos", "Sin dato"]),
                        "Clase": st.column_config.SelectboxColumn("Clase", options=list(_CLASES_TABLA.values()) + ["Sin clasificar"])})
     out, sin_moneda, sin_clase = [], [], []
+    vence_de = {str(p["ticker"]).strip().upper(): p["vence"] for p in pos if p.get("vence")}
     for _, r in ed.iterrows():
         tk, mt = str(r.get("Activo") or "").strip(), r.get("Monto")
         if not tk or tk.lower() == "nan" or mt is None or pd.isna(mt) or float(mt) <= 0:
@@ -1848,6 +1849,8 @@ def _confirmar_lectura(pos, firma, empresas, etfs, C):
         q = {"ticker": tk, "monto": float(mt), "tipo": tipo, "moneda": mon}
         if pa:
             q["pais"] = pa
+        if vence_de.get(tk.upper()):          # v1.5.98: vencimiento leído del resumen del broker (para avisar lo que vence pronto)
+            q["vence"] = vence_de[tk.upper()]
         out.append(q)
         if not mon:
             sin_moneda.append(tk)

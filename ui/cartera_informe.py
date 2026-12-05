@@ -136,134 +136,437 @@ def _chip_txt(d, umbral=5.0):
     return "en línea"
 
 
+# --- v1.5.95: diseño nuevo del PDF (maqueta de Guille del 01/12/2026, estilo de la app) ------------------------------------------------------------
+OSCURO, VERDE, VERDE_OSC, VERDE_FONDO = "#1F2426", "#22C55E", "#15803D", "#F0FDF4"
+ROSA = "#E8668F"                     # el rosa de «Evalúa tu Portfolio» en la app
+TEXTO, TEXTO_SUAVE, BORDE, FONDO_SUAVE = "#1E293B", "#334155", "#E2E8F0", "#F8FAFC"     # Guille: cuerpo más oscuro, sin llegar a negro
+TITULO_IMG = os.path.join(_RAIZ, "assets", "marca", "titulo-todocedears.png")
+ESPACIO_MAX_EXTRA = 24              # v1.5.97: tope de aire agregado a cada espacio (puntos)
+PIE_TXT = NOMBRE                     # Guille: en el pie va solo «Finanzas para Médicos Argentina»
+
+
+def _caja(contenido, ancho, fondo="#FFFFFF", borde=BORDE, pad=8, radio=6, extra=0):
+    """Tarjeta con borde y esquinas redondeadas. contenido: flowable o lista de flowables (una fila por pieza, así una tarjeta larga se puede partir entre
+    páginas y no deja huecos en blanco). extra: alto que se agrega abajo para que varias tarjetas queden del mismo tamaño (v1.5.96)."""
+    from reportlab.platypus import Spacer, Table, TableStyle
+    filas = list(contenido) if isinstance(contenido, (list, tuple)) else [contenido]
+    if extra > 0.5:
+        filas.append(Spacer(1, extra))
+    t = Table([[x] for x in filas], colWidths=[ancho])
+    t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), _hex(fondo)), ("BOX", (0, 0), (-1, -1), 0.7, _hex(borde)),
+                           ("ROUNDEDCORNERS", [radio] * 4), ("LEFTPADDING", (0, 0), (-1, -1), pad), ("RIGHTPADDING", (0, 0), (-1, -1), pad),
+                           ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+                           ("TOPPADDING", (0, 0), (-1, 0), pad * 0.8), ("BOTTOMPADDING", (0, -1), (-1, -1), pad * 0.8), ("VALIGN", (0, 0), (-1, -1), "TOP")]))
+    return t
+
+
+def _iguales(fabrica, datos, ancho):
+    """Arma varias tarjetas del mismo alto (Guille: «que las tarjetas tengan el mismo tamaño aunque no tengan la misma cantidad de texto»).
+    fabrica(dato, extra) -> tarjeta."""
+    hs = [fabrica(d, 0).wrap(ancho, 10 ** 5)[1] for d in datos]
+    alto = max(hs or [0])
+    return [fabrica(d, alto - h) for d, h in zip(datos, hs)]
+
+
+def _ajustable(fabrica, escalas=(1, .94, .88, .82, .76, .7)):
+    """Bloque que no se parte (título + torta): si no entra en lo que queda de la página, se achica de a poco antes de pasar a la siguiente.
+    Así no queda el hueco en blanco que dejaba un gráfico entero mudándose de página (v1.5.96, pedido de Guille)."""
+    from reportlab.platypus import Flowable
+
+    class Ajustable(Flowable):
+        def __init__(self):
+            super().__init__()
+            self._t = None
+
+        def wrap(self, aw, ah):
+            for e in escalas:
+                t = fabrica(e)
+                w, h = t.wrap(aw, ah)
+                if h <= ah + 0.5:
+                    self._t, self.width, self.height = t, w, h
+                    return w, h
+            self._t = fabrica(1)
+            self.width, self.height = self._t.wrap(aw, ah)
+            return self.width, self.height
+
+        def split(self, aw, ah):
+            return []
+
+        def draw(self):
+            self._t.drawOn(self.canv, 0, 0)
+
+    return Ajustable()
+
+
+def _barrita(color=VERDE_OSC, alto=13, ancho=4.5):
+    from reportlab.graphics.shapes import Drawing, Rect
+    d = Drawing(ancho + 5, alto)
+    d.add(Rect(0, 0, ancho, alto, rx=ancho / 2, ry=ancho / 2, fillColor=_hex(color), strokeColor=None))
+    return d
+
+
+def _circulo(n, fondo=OSCURO, tam=13):
+    from reportlab.graphics.shapes import Circle, Drawing, String
+    d = Drawing(tam, tam)
+    d.add(Circle(tam / 2, tam / 2, tam / 2, fillColor=_hex(fondo), strokeColor=None))
+    d.add(String(tam / 2, tam / 2 - 2.6, str(n), fontName="Helvetica-Bold", fontSize=7.5, fillColor=_hex("#FFFFFF"), textAnchor="middle"))
+    return d
+
+
+def _icono_ok(tam=20):
+    from reportlab.graphics.shapes import Drawing, PolyLine, Rect
+    d = Drawing(tam, tam)
+    d.add(Rect(0, 0, tam, tam, rx=4, ry=4, fillColor=_hex("#16A34A"), strokeColor=None))
+    d.add(PolyLine([tam * .28, tam * .52, tam * .44, tam * .36, tam * .74, tam * .66], strokeColor=_hex("#FFFFFF"), strokeWidth=1.8, fillColor=None))
+    return d
+
+
 def pdf_informe(res, edad, perfil, aviso="", hoy=None, nombre="", previa=None):
-    """Bytes del PDF con la MISMA información que se ve en la app (saludo, tortas, barras, secciones, conclusiones y avisos) más el membrete con la fecha. Lanza ImportError si no está reportlab."""
-    from reportlab.lib import colors
+    """Bytes del PDF de la evaluación. v1.5.95: diseño de la maqueta de Guille (encabezado oscuro con el toro, «Finanzas para Médicos Argentina» y los autores a la
+    izquierda; TodoCedears + «Evaluación de tu Portfolio» en rosa + la fecha a la derecha; tortas en tarjetas; Renta Variable, Renta Fija, Oro y Criptomonedas en
+    tarjetas; Liquidez y Beta lado a lado; conclusiones numeradas). Lanza ImportError si no está reportlab."""
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.lib.units import mm
-    from reportlab.platypus import HRFlowable, Image, KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
-    from data import carteras_modelo as CM
+    from reportlab.platypus import (BaseDocTemplate, Frame, HRFlowable, KeepTogether, NextPageTemplate, PageTemplate, Paragraph, Spacer, Table, TableStyle)
     from ui import cartera_visual as CV
-    from ui.cartera import comparar, nivel
+    from ui.cartera import TIT_BETA, comparar, leyenda_estructura, tarjeta
 
-    azul, verde, gris = colors.HexColor("#1e3a8a"), colors.HexColor("#15803d"), colors.HexColor("#64748b")
+    W, H = A4
+    MX = 16 * mm
+    ancho = W - 2 * MX
     st = {
-        "tit": ParagraphStyle("tit", fontName="Helvetica-Bold", fontSize=17, leading=21, textColor=colors.HexColor("#111827")),
-        "sub": ParagraphStyle("sub", fontName="Helvetica", fontSize=9.5, leading=13, textColor=gris),
-        "h": ParagraphStyle("h", fontName="Helvetica-Bold", fontSize=13, leading=17, textColor=colors.HexColor("#111827"), spaceBefore=16, spaceAfter=3),
-        "p": ParagraphStyle("p", fontName="Helvetica", fontSize=10, leading=14, textColor=colors.HexColor("#1f2937"), alignment=4),
-        "li": ParagraphStyle("li", fontName="Helvetica", fontSize=9.6, leading=13.5, textColor=colors.HexColor("#1f2937"), leftIndent=11, firstLineIndent=-11, spaceAfter=3, alignment=4),
-        "pq": ParagraphStyle("pq", fontName="Helvetica", fontSize=8, leading=11, textColor=gris, spaceAfter=3, alignment=4),
-        "sm": ParagraphStyle("sm", fontName="Helvetica-Bold", fontSize=9.5, leading=12, textColor=colors.HexColor("#111827"), spaceBefore=6, spaceAfter=4, keepWithNext=1),
-        "marca": ParagraphStyle("marca", fontName="Helvetica-Bold", fontSize=13, leading=16, textColor=colors.HexColor("#111827")),
+        "hola": ParagraphStyle("hola", fontName="Helvetica-Bold", fontSize=14, leading=17, textColor=_hex("#111827")),
+        "intro": ParagraphStyle("intro", fontName="Helvetica", fontSize=9.4, leading=13.6, textColor=_hex(TEXTO_SUAVE), alignment=4),
+        "h": ParagraphStyle("h", fontName="Helvetica-Bold", fontSize=12.5, leading=15, textColor=_hex("#111827")),
+        "h2": ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=10.4, leading=12.5, textColor=_hex("#111827")),
+        "p": ParagraphStyle("p", fontName="Helvetica", fontSize=9.6, leading=13.8, textColor=_hex(TEXTO), alignment=4),
+        "pc": ParagraphStyle("pc", fontName="Helvetica", fontSize=9.1, leading=13, textColor=_hex(TEXTO), alignment=4),
+        "leyenda": ParagraphStyle("leyenda", fontName="Helvetica-Oblique", fontSize=7.8, leading=10, textColor=_hex("#64748B")),
+        "nota": ParagraphStyle("nota", fontName="Helvetica-Oblique", fontSize=8.6, leading=12, textColor=_hex(TEXTO_SUAVE), alignment=4),
+        "ley": ParagraphStyle("ley", fontName="Helvetica", fontSize=8.8, leading=11, textColor=_hex(TEXTO_SUAVE)),
+        "leyv": ParagraphStyle("leyv", fontName="Helvetica-Bold", fontSize=9, leading=11, textColor=_hex("#111827"), alignment=2),
+        "sub": ParagraphStyle("sub", fontName="Helvetica-Bold", fontSize=9.6, leading=13, textColor=_hex("#111827"), alignment=4),
+        "aviso": ParagraphStyle("aviso", fontName="Helvetica", fontSize=7.6, leading=10.2, textColor=_hex("#64748B"), alignment=4),
+        "badge": ParagraphStyle("badge", fontName="Helvetica-Bold", fontSize=9, leading=11, textColor=_hex("#111827"), alignment=1),
+        "badgeb": ParagraphStyle("badgeb", fontName="Helvetica-Bold", fontSize=9, leading=11, textColor=_hex(VERDE), alignment=1),
     }
-    colnivel = {"ok": "#16a34a", "warn": "#ea580c", "info": "#64748b"}
+    fecha = _fecha(hoy)
+    nom = (nombre or "").strip()
     buf = io.BytesIO()
 
-    def pie(canvas, doc):
-        canvas.saveState()
-        canvas.setStrokeColor(colors.HexColor("#e5e9f0"))
-        canvas.line(18 * mm, 15 * mm, A4[0] - 18 * mm, 15 * mm)
-        canvas.setFont("Helvetica", 7.5)
-        canvas.setFillColor(gris)
-        canvas.drawRightString(A4[0] - 18 * mm, 10 * mm, f"Página {doc.page}")
-        canvas.restoreState()
+    # ---------------- encabezados y pie (dibujados en el lienzo)
+    def _titulo_img(c, x, y, alto):
+        """Dibuja el título TodoCedears empezando en x; devuelve el x donde termina."""
+        if os.path.exists(TITULO_IMG):
+            from reportlab.lib.utils import ImageReader
+            ir = ImageReader(TITULO_IMG)
+            iw, ih = ir.getSize()
+            w = alto * iw / ih
+            c.drawImage(ir, x, y, w, alto, mask="auto")
+            return x + w
+        c.setFont("Helvetica-Bold", alto * 2.2)
+        c.setFillColor(_hex(VERDE))
+        c.drawString(x, y, "TodoCedears")
+        return x + c.stringWidth("TodoCedears", "Helvetica-Bold", alto * 2.2)
 
-    doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=20 * mm, title=f"{TITULO} - {NOMBRE}", author=NOMBRE,
-                            subject=resumen_para_pdf(res, edad, perfil, (hoy or datetime.date.today()).isoformat()))
-    ancho = A4[0] - 36 * mm
+    def _badge(c, x, y, texto, alto=5.6 * mm, tam=8.2):
+        w = c.stringWidth(texto, "Helvetica-Bold", tam) + 6 * mm
+        c.setFillColor(_hex(ROSA))
+        c.roundRect(x, y, w, alto, 1.6 * mm, stroke=0, fill=1)
+        c.setFillColor(_hex("#FFFFFF"))
+        c.setFont("Helvetica-Bold", tam)
+        c.drawCentredString(x + w / 2, y + alto / 2 - tam * 0.35, texto)
+        return x + w
 
-    def seccion(titulo, cuerpo, junto=2):
-        cuerpo = [c for c in cuerpo if c is not None]
-        return [KeepTogether([Paragraph(html.escape(titulo), st["h"]), HRFlowable(width="100%", thickness=0.6, color=colors.HexColor("#e3e8ee"), spaceAfter=8)] + cuerpo[:junto])] + cuerpo[junto:]
+    def _pie_pag(c, doc):
+        c.setStrokeColor(_hex(BORDE))
+        c.setLineWidth(0.6)
+        c.line(MX, 13 * mm, W - MX, 13 * mm)
+        c.setFont("Helvetica", 7.5)
+        c.setFillColor(_hex("#94A3B8"))
+        c.drawString(MX, 9 * mm, PIE_TXT)
+        c.drawRightString(W - MX, 9 * mm, f"Página {doc.page}")      # v1.5.98 (Guille): mismo estilo que «Finanzas para Médicos Argentina»
 
-    sec = dict(devolucion(res, edad, perfil, nombre))
-    pe, d = res["peso"], res["desvio"]
-    pi = res.get("peso_inv") or pe
-    ef = res.get("efectivo_propio")
-    ps = res["posiciones"]
-    # --- membrete
-    marca = [Paragraph(NOMBRE, st["marca"]), Paragraph(AUTORES, st["sub"])]
-    fch = Paragraph(f"Fecha del análisis:<br/><b>{_fecha(hoy)}</b>", ParagraphStyle("d", parent=st["sub"], alignment=2))
-    if os.path.exists(LOGO):
-        cab = Table([[Image(LOGO, 15 * mm, 15 * mm), marca, fch]], colWidths=[19 * mm, ancho - 19 * mm - 40 * mm, 40 * mm])
-    else:
-        cab = Table([[marca, fch]], colWidths=[ancho - 40 * mm, 40 * mm])
-    cab.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                             ("LINEBELOW", (0, 0), (-1, 0), 2, verde), ("BOTTOMPADDING", (0, 0), (-1, 0), 6)]))
-    s1, s2 = saludo(nombre, edad, perfil)
-    el = [cab, Spacer(1, 8), Paragraph(TITULO, st["tit"]), Spacer(1, 8), Paragraph(f"<b>{html.escape(s1)}</b>", st["p"]), Spacer(1, 3), Paragraph(html.escape(s2), st["p"]), Spacer(1, 4), Paragraph(f"<i>{html.escape(AVISO_INICIO)}</i>", st["pq"]), Spacer(1, 6)]
-    el += [Paragraph(_md(x), st["p"]) for x in sec.get("Objetivo como inversor", [])]
+    def primera(c, doc):
+        c.saveState()
+        alto = 25 * mm
+        c.setFillColor(_hex(OSCURO))
+        c.rect(0, H - alto, W, alto, stroke=0, fill=1)
+        c.setFillColor(_hex(VERDE))
+        c.rect(0, H - alto - 0.8 * mm, W, 0.8 * mm, stroke=0, fill=1)
+        # v1.5.97 (Guille): a la derecha «Finanzas para Médicos Argentina», los autores y el toro
+        HX = 12 * mm
+        x = W - HX
+        if os.path.exists(LOGO):
+            c.drawImage(LOGO, x - 15 * mm, H - alto + 5 * mm, 15 * mm, 15 * mm, mask="auto")
+            x -= 17.5 * mm
+        c.setFillColor(_hex("#FFFFFF"))
+        c.setFont("Helvetica-Bold", 10.5)
+        c.drawRightString(x, H - alto + 13.4 * mm, NOMBRE)
+        c.setFillColor(_hex("#D4D4D8"))
+        c.setFont("Helvetica", 7.6)
+        c.drawRightString(x, H - alto + 8.6 * mm, AUTORES)
+        x_der_libre = x - max(c.stringWidth(NOMBRE, "Helvetica-Bold", 10.5), c.stringWidth(AUTORES, "Helvetica", 7.6)) - 5 * mm
+        # a la izquierda: TodoCedears grande (ocupa el alto de las dos líneas) y a su derecha «Evaluación de tu Portfolio» en rosa con la fecha abajo
+        ancho_badge = c.stringWidth(TITULO, "Helvetica-Bold", 8.2) + 6 * mm
+        alto_tc = 10 * mm                  # TodoCedears ocupa el alto de «Evaluación de tu Portfolio» + la fecha
+        if os.path.exists(TITULO_IMG):
+            from reportlab.lib.utils import ImageReader
+            iw, ih = ImageReader(TITULO_IMG).getSize()
+            alto_tc = min(alto_tc, (x_der_libre - HX - 5 * mm - ancho_badge) * ih / iw)
+        y_bloque = H - alto + 7.2 * mm     # bloque de 10,6 mm centrado en la franja: rosa arriba, fecha abajo
+        xt = _titulo_img(c, HX, y_bloque + (10.6 * mm - alto_tc) / 2, alto_tc)
+        _badge(c, xt + 5 * mm, y_bloque + 5 * mm, TITULO)
+        c.setFillColor(_hex("#D4D4D8"))
+        c.setFont("Helvetica-Bold", 8.5)
+        c.drawCentredString(xt + 5 * mm + ancho_badge / 2, y_bloque + 0.3 * mm, fecha)
+        _pie_pag(c, doc)
+        c.restoreState()
 
-    # --- tortas (sin título ni texto adentro)
-    def torta(items, medida=30 * mm):
-        items = [(n, v, c) for n, v, c in items if v > 0]      # v1.5.92: llegan redondeados por tortas() (los mismos números que el texto)
+    def siguientes(c, doc):
+        c.saveState()
+        alto = 11 * mm
+        c.setFillColor(_hex(OSCURO))
+        c.rect(0, H - alto, W, alto, stroke=0, fill=1)
+        c.setFillColor(_hex(VERDE))
+        c.rect(0, H - alto - 0.6 * mm, W, 0.6 * mm, stroke=0, fill=1)
+        # izquierda: TodoCedears, el portfolio y la fecha; derecha: Finanzas para Médicos Argentina con el toro
+        xt = _titulo_img(c, MX, H - alto + 3.3 * mm, 3.9 * mm)
+        c.setFont("Helvetica", 8.2)
+        c.setFillColor(_hex("#D4D4D8"))
+        c.drawString(xt + 3 * mm, H - alto + 4 * mm, fecha)      # v1.5.98 (Guille): solo la fecha
+        x = W - MX
+        if os.path.exists(LOGO):
+            c.drawImage(LOGO, x - 7.4 * mm, H - alto + 1.8 * mm, 7.4 * mm, 7.4 * mm, mask="auto")
+            x -= 9.5 * mm
+        c.setFont("Helvetica-Bold", 8.8)
+        c.setFillColor(_hex("#FFFFFF"))
+        c.drawRightString(x, H - alto + 4 * mm, NOMBRE)
+        _pie_pag(c, doc)
+        c.restoreState()
+
+    # v1.5.97 (Guille): «en vez de un hueco enorme porque una torta no entra, aumentar el espaciado en general». Se arma dos veces: la primera mide cuánto
+    # sobra al pie de cada hoja; la segunda reparte ese sobrante entre los espacios de esa hoja (los gráficos no se achican y no queda un hueco solo).
+    from reportlab.platypus import Flowable
+
+    medida = {"vuelta": 1, "pag_de": {}, "sobra": {}, "extra": {}, "n": 0}
+
+    class Elastico(Flowable):
+        def __init__(self, alto, peso=1.0):
+            super().__init__()
+            medida["n"] += 1
+            self.id, self.base, self.peso = medida["n"], alto, peso
+
+        def wrap(self, aw, ah):
+            self.width, self.height = aw, self.base + medida["extra"].get(self.id, 0.0)
+            return self.width, self.height
+
+        def split(self, aw, ah):
+            return []
+
+        def draw(self):
+            if medida["vuelta"] == 1:
+                medida["pag_de"][self.id] = (self.canv.getPageNumber(), self.peso)
+
+    def E(alto, peso=1.0):
+        return Elastico(alto, peso)
+
+    class Documento(BaseDocTemplate):
+        def handle_pageEnd(self):
+            if medida["vuelta"] == 1 and getattr(self, "frame", None) is not None:
+                medida["sobra"][self.page] = max(0.0, self.frame._y - self.frame._y1p)
+            super().handle_pageEnd()
+
+    # ---------------- piezas
+    def titulo(t, estilo="h"):
+        tb = Table([[_barrita(alto=13 if estilo == "h" else 11), Paragraph(html.escape(t), st[estilo])]], colWidths=[9, None])
+        tb.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                                ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
+        return tb
+
+    def torta(items, e=1.0):
+        """Tarjeta con la torta y su leyenda; e < 1 la achica (para que entre en lo que queda de la página)."""
+        medida = 34 * mm * e
+        items = [(n, v, c) for n, v, c in items if v > 0]      # llegan redondeados por tortas() (los mismos números que el texto)
         tot = sum(v for _, v, _ in items) or 1
-        leyenda = [Paragraph(f'<font color="{c}"><b>•</b></font> {html.escape(n)}: <b>{pct_txt(v / tot * 100)}</b>', st["pq"]) for n, v, c in items] or [Paragraph("Sin inversiones cargadas en estos grupos.", st["pq"])]
-        celda = Table([[_pie([(v, c) for _, v, c in items], medida), leyenda]], colWidths=[medida + 4 * mm, 62 * mm], hAlign="CENTER")
-        celda.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]))
-        return [celda, Spacer(1, 8)]
+        ley_s, leyv_s = st["ley"], st["leyv"]
 
-    def cuerpo_de(frases):
+        def punto(c):
+            from reportlab.graphics.shapes import Circle, Drawing
+            d = Drawing(9, 9)
+            d.add(Circle(4, 4, 3.4, fillColor=_hex(c), strokeColor=None))
+            return d
+
+        filas = [[punto(c), Paragraph(html.escape(n), ley_s), Paragraph(pct_txt(v / tot * 100), leyv_s)] for n, v, c in items]
+        if not filas:
+            filas = [["", Paragraph("Sin inversiones cargadas en estos grupos.", ley_s), ""]]
+        ley_w = ancho - 34 * mm - 26 * mm      # la leyenda queda siempre en el mismo lugar aunque la torta se achique
+        ley = Table(filas, colWidths=[13, ley_w - 20 * mm - 13, 20 * mm])
+        ley.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), _hex(FONDO_SUAVE)), ("LINEBELOW", (0, 0), (-1, -1), 2.2 * e, _hex("#FFFFFF")),
+                                 ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 6), ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+                                 ("RIGHTPADDING", (0, 0), (0, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 2.6 * e), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.8 * e)]))
+        fila = Table([[_pie([(v, c) for _, v, c in items], medida), ley]], colWidths=[34 * mm + 8 * mm, None])
+        fila.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("ALIGN", (0, 0), (0, 0), "CENTER"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0)]))
+        return _caja(fila, ancho, pad=9 * max(e, .7))
+
+    def apilar(piezas):
+        tb = Table([[x] for x in piezas], colWidths=[ancho])
+        tb.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
+        return tb
+
+    def nota(x, w):
+        t = re.sub(r"^__(.*)__$", r"\1", x.strip())
+        t = _md(t).replace("Nota:", "<b>Nota:</b>", 1)
+        return _caja(Paragraph(t, st["nota"]), w, fondo=FONDO_SUAVE, pad=7)
+
+    def tarjetas(lst, w):
+        celdas = []
+        cw = (w - 4 * mm) / 2
+        for x in lst:
+            k, t = tarjeta(x)
+            col = CV.COL_CLASE.get(k, "#111827")
+            txt = _md(t).replace("<b>", f'<font color="{col}"><b>', 1).replace("</b>", "</b></font>", 1)
+            celdas.append(txt)
+        celdas = _iguales(lambda t_, ex: _caja(Paragraph(t_, st["pc"]), cw, fondo=FONDO_SUAVE, pad=7, extra=ex), celdas, cw)      # v1.5.96: todas del mismo tamaño
+        filas = [celdas[i:i + 2] + ([""] if len(celdas[i:i + 2]) == 1 else []) for i in range(0, len(celdas), 2)]
+        tb = Table(filas, colWidths=[cw + 2 * mm, cw + 2 * mm])
+        tb.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (0, -1), 2 * mm),
+                                ("RIGHTPADDING", (1, 0), (1, -1), 0), ("LEFTPADDING", (1, 0), (1, -1), 2 * mm), ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 4 * mm)]))
+        return tb
+
+    def cuerpo(frases, w=ancho, estilo="p", elastico=True):
+        esp = E if elastico else (lambda a, p=1.0: Spacer(1, a))      # dentro de las tarjetas, espacios fijos
         out, i = [], 0
+        frases = list(frases)
         while i < len(frases):
             x = frases[i]
-            if x.startswith("- "):
-                while i < len(frases) and frases[i].startswith("- "):
-                    out += [Paragraph(f"•&nbsp;&nbsp;{_md(frases[i][2:])}", st["li"]), Spacer(1, 2)]
-                    i += 1
-                out.append(Spacer(1, 4))
+            if tarjeta(x):
+                j = i
+                while j < len(frases) and tarjeta(frases[j]):
+                    j += 1
+                out += [tarjetas(frases[i:j], w)]
+                i = j
                 continue
-            out += [Paragraph(_md(x), st["p"]), Spacer(1, 6)]
+            if x.strip().startswith("__Nota:"):
+                out += [nota(x, w), esp(10)]
+            elif x.startswith("- "):
+                out += [Paragraph(f"•&nbsp;&nbsp;{_md(x[2:])}", st[estilo]), esp(4, .5)]
+            else:
+                out += [Paragraph(_md(x), st[estilo]), esp(8)]
             i += 1
         return out
-    parrafos = cuerpo_de
-    tor = tortas(res)          # v1.5.92: mismos números en la torta, en la lista y en el texto
-    el += seccion("Estructura de tu Cartera", torta([(n, v, CV.COL_CLASE[k]) for k, n, v in tor["clases"]]) + parrafos(sec["Estructura de tu cartera"]), junto=3)
-    cuerpo = torta([(n, v, CV.COL_GEO[k]) for k, n, v in tor["geo"]]) if tor["geo"] else []
-    el += seccion("Diversificación Geográfica", cuerpo + parrafos(sec["Diversificación geográfica"]), junto=3)
-    c1 = torta([(n, v, CV.COL_SUP[k]) for k, n, v in tor["super"]]) if tor["super"] else []
-    c2 = torta([(n, v, CV.COL_GICS[i % len(CV.COL_GICS)]) for i, (_, n, v) in enumerate(tor["gics"])]) if tor["gics"] else []
-    el += seccion("Diversificación Sectorial", c1 + parrafos(sec["Diversificación sectorial"]) + c2 + parrafos(sec.get("Diversificación sectorial (detalle GICS)", [])), junto=3)
-    el += seccion("Liquidez", parrafos(sec["Liquidez"]))
-    if "Sensibilidad al mercado (beta)" in sec:
-        el += seccion("Sensibilidad al mercado (beta)", parrafos(sec["Sensibilidad al mercado (beta)"]))
-    comp = comparar(previa, res) if previa else []
-    if comp:
-        el += seccion("Comparación con tu evaluación anterior", parrafos(comp))
-    fr = sec["Conclusiones finales"]
-    cuerpo = parrafos([fr[0]])
-    i = 1
-    while i < len(fr):
-        x = fr[i]
-        m = re.match(r"^([0-9]+)[.] (.*)$", x)
-        if x.startswith("##"):
-            cuerpo += [Paragraph(f"<b>{_md(x.lstrip('#'))}</b>", st["sm"])]
-            i += 1
-        elif x.startswith("- "):
-            j = i
-            while j < len(fr) and fr[j].startswith("- "):
-                j += 1
-            cuerpo += parrafos(fr[i:j])
-            i = j
-        elif m:
-            txt = m.group(2)
-            if " **Por qué:** " in txt:
-                a_, b_ = txt.split(" **Por qué:** ", 1)
-                txt_h = f"<b>{_md(a_)}</b> <i>Por qué: {_md(b_)}</i>"
-            else:
-                txt_h = _md(txt)
-            cuerpo += [Paragraph(f"<b>{m.group(1)}.</b>&nbsp;{txt_h}", st["li"]), Spacer(1, 3)]
-            i += 1
+
+    def seccion(t, items_torta, resto, leyenda=""):
+        """Título + torta juntos (no se separan ni se achican); el aire que sobra en la hoja se reparte entre los espacios (v1.5.97).
+        leyenda: aclaración chica debajo del gráfico (v1.5.98: «Porcentajes sobre lo invertido…»)."""
+        if items_torta:
+            ley = [Spacer(1, 4), Paragraph(html.escape(leyenda), st["leyenda"])] if leyenda else []
+            return [E(16), KeepTogether([titulo(t), E(10, .5), torta(items_torta)] + ley), E(12), *resto]
+        return [E(16), KeepTogether([titulo(t), E(10, .5)] + resto[:1]), *resto[1:]]
+
+    def armar():
+        sec = dict(devolucion(res, edad, perfil, nombre))
+        tor = tortas(res)
+        el = [NextPageTemplate("resto")]
+        # saludo, intro y objetivo
+        s1, s2 = saludo(nombre, edad, perfil)
+        el += [Paragraph(html.escape(s1), st["hola"]), E(9, .6), Paragraph(html.escape(s2 + " " + AVISO_INICIO), st["intro"]), E(14)]
+        obj = sec.get("Objetivo como inversor", [])
+        if obj:
+            t_obj = _md(" ".join(obj)).replace("<b>Objetivo:</b>", f'<font color="{VERDE_OSC}"><b>Objetivo:</b></font>', 1)
+            fila = Table([[_icono_ok(), Paragraph(t_obj, st["p"])]], colWidths=[10 * mm, None])
+            fila.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 0)]))
+            el += [_caja(fila, ancho, fondo=VERDE_FONDO, borde="#A7E3BC", pad=9)]
+        # estructura
+        el += seccion("Estructura de tu Cartera", [(n, v, CV.COL_CLASE[k]) for k, n, v in tor["clases"]], cuerpo(sec["Estructura de tu cartera"]), leyenda_estructura(res))
+        # geografía
+        el += seccion("Diversificación Geográfica", [(n, v, CV.COL_GEO[k]) for k, n, v in tor["geo"]] if tor["geo"] else None, cuerpo(sec["Diversificación geográfica"]))
+        # sectores
+        c1 = [(n, v, CV.COL_SUP[k]) for k, n, v in tor["super"]] if tor["super"] else None
+        resto = cuerpo(sec["Diversificación sectorial"])
+        if tor["gics"]:
+            _g = [(n, v, CV.COL_GICS[i % len(CV.COL_GICS)]) for i, (_, n, v) in enumerate(tor["gics"])]
+            resto += [E(4), torta(_g), E(12)]
+        resto += cuerpo(sec.get("Diversificación sectorial (detalle GICS)", []))
+        el += seccion("Diversificación Sectorial", c1, resto)
+
+        # liquidez y beta, lado a lado y del mismo alto (v1.5.96: el valor del beta con el mismo estilo que el de la liquidez)
+        def tarjeta_sec(dato, extra=0):
+            t, valor, frases, w = dato
+            cab = Table([[titulo(t, "h2"), Paragraph(valor, st["badge"]) if valor else ""]], colWidths=[w - 2 * 8 - 14 * mm, 14 * mm])
+            sty = [("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 1), ("BOTTOMPADDING", (0, 0), (-1, -1), 1)]
+            if valor:
+                sty += [("BACKGROUND", (1, 0), (1, 0), _hex("#F1F5F9")), ("ROUNDEDCORNERS", [3] * 4)]
+            cab.setStyle(TableStyle(sty))
+            return _caja([cab, Spacer(1, 8)] + cuerpo(frases, w - 16, "pc", elastico=False), w, pad=8, extra=extra)
+
+        liq_v = pct_txt(res["peso"].get("efectivo", 0.0))
+        b = res.get("beta")
+        beta_v = f"{b['valor']:.2f}".replace(".", ",") if (b and TIT_BETA in sec) else ""
+        if TIT_BETA in sec:
+            w2 = (ancho - 5 * mm) / 2
+            ca, cb = _iguales(tarjeta_sec, [("Liquidez", liq_v, sec["Liquidez"], w2), (TIT_BETA, beta_v, sec[TIT_BETA], w2)], w2)
+            lado = Table([[ca, cb]], colWidths=[w2 + 2.5 * mm, w2 + 2.5 * mm])
+            lado.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (0, 0), 2.5 * mm),
+                                      ("LEFTPADDING", (1, 0), (1, 0), 2.5 * mm), ("RIGHTPADDING", (1, 0), (1, 0), 0), ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
+            el += [E(16), lado]
         else:
-            cuerpo += parrafos([x])
-            i += 1
-    d1, d2 = despedida(nombre)
-    cuerpo += [Spacer(1, 8), Paragraph(html.escape(d1), st["p"]), Spacer(1, 4), Paragraph(f"<b>{html.escape(d2)}</b>", st["p"])]
-    el += seccion("Conclusiones Finales", cuerpo, junto=4)
-    el += [Spacer(1, 14), Paragraph(f"<b>Aviso Legal:</b> {html.escape(AVISO_CARTERA[0])}", st["pq"])]
-    doc.build(el, onFirstPage=pie, onLaterPages=pie)
+            el += [E(16), tarjeta_sec(("Liquidez", liq_v, sec["Liquidez"], ancho))]
+
+        comp = comparar(previa, res) if previa else []
+        if comp:
+            el += seccion("Comparación con tu evaluación anterior", None, cuerpo(comp))
+
+        # conclusiones
+        fr = sec["Conclusiones finales"]
+        items, intro = [], []
+        for x in fr:
+            m = re.match(r"^([0-9]+)[.] (.*)$", x)
+            if m:
+                txt = m.group(2)
+                if " **Por qué:** " in txt:
+                    a_, b_ = txt.split(" **Por qué:** ", 1)
+                    txt_h = f'<b>{_md(a_)}</b> <font color="{VERDE_OSC}"><b>Por qué:</b></font> {_md(b_)}'
+                else:
+                    txt_h = _md(txt)
+                fila = Table([[_circulo(m.group(1)), Paragraph(txt_h, st["pc"])]], colWidths=[7 * mm, None])
+                fila.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
+                items += [_caja(fila, ancho, pad=7), E(6, .6)]
+            elif x.startswith("##"):
+                intro += [Paragraph(_md(x.lstrip("#")), st["p"]), E(9)]      # v1.5.96 (Guille): sin negrita
+            else:
+                intro += cuerpo([x])
+        d1, d2 = despedida(nombre)          # v1.5.98 (Guille): «Abrazo grande.» como el texto de al lado, en negrita (no verde)
+        cierre = Table([[Paragraph(html.escape(d1), st["pc"]), Paragraph(f'<b>{html.escape(d2)}</b>', ParagraphStyle("d2", parent=st["pc"], alignment=2))]],
+                       colWidths=[ancho - 30 * mm, 30 * mm])
+        cierre.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0)]))
+        el += [E(16), KeepTogether([titulo("Conclusiones Finales"), E(10, .5)] + intro + items[:2])] + items[2:]      # la frase que abre la lista no queda sola al pie
+        el += [E(6), KeepTogether([HRFlowable(width="100%", thickness=0.6, color=_hex(BORDE), spaceAfter=7), cierre, Spacer(1, 9),
+               _caja(Paragraph(f"<b>Aviso Legal:</b> {html.escape(AVISO_CARTERA[0])}", st["aviso"]), ancho, fondo="#F1F5F9", borde="#F1F5F9", pad=7)])]      # el aviso no queda solo en una página
+        return el
+
+    def construir(destino):
+        doc = Documento(destino, pagesize=A4, leftMargin=MX, rightMargin=MX, topMargin=34 * mm, bottomMargin=19 * mm, title=f"{TITULO} - {NOMBRE}", author=NOMBRE,
+                              subject=resumen_para_pdf(res, edad, perfil, (hoy or datetime.date.today()).isoformat()))
+        f1 = Frame(MX, 19 * mm, ancho, H - 34 * mm - 19 * mm, id="f1", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
+        f2 = Frame(MX, 19 * mm, ancho, H - 18 * mm - 19 * mm, id="f2", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
+        doc.addPageTemplates([PageTemplate(id="primera", frames=[f1], onPage=primera), PageTemplate(id="resto", frames=[f2], onPage=siguientes)])
+        medida["n"] = 0
+        doc.build(armar())
+
+    construir(io.BytesIO())          # 1ª vuelta: medir el sobrante de cada hoja
+    if medida["pag_de"]:
+        ultima = max(pg for pg, _ in medida["pag_de"].values())
+        pesos = {}
+        for pg, peso in medida["pag_de"].values():
+            pesos[pg] = pesos.get(pg, 0.0) + peso
+        for k, (pg, peso) in medida["pag_de"].items():
+            sobra = medida["sobra"].get(pg, 0.0) - 1.5          # un poquito de margen para que nada cambie de hoja
+            if pg != ultima and sobra > 0 and pesos.get(pg):
+                medida["extra"][k] = min(sobra * peso / pesos[pg], ESPACIO_MAX_EXTRA)
+    medida["vuelta"] = 2
+    construir(buf)                   # 2ª vuelta: con el aire repartido
     return buf.getvalue()
 
 
@@ -278,6 +581,6 @@ def html_informe(res, edad, perfil, aviso="", hoy=None, nombre="", previa=None):
             "body{font-family:Arial,Helvetica,sans-serif;color:#1f2937;max-width:820px;margin:24px auto;padding:0 16px;font-size:14px;line-height:1.5}"
             ".mb{display:flex;align-items:center;gap:14px;border-bottom:3px solid #15803d;padding-bottom:8px;margin-bottom:14px}.mb b{font-size:20px}.mb small{display:block;color:#64748b}"
             + CV.CSS + "</style></head><body>"
-            f"<div class='mb'>{logo}<div><b>{html.escape(NOMBRE)}</b><small>{html.escape(AUTORES)}</small></div><div style='margin-left:auto;color:#64748b;text-align:right'>Fecha del análisis<br><b>{_fecha(hoy)}</b></div></div>"
+            f"<div class='mb'><div><span style='background:#e8668f;color:#fff;font-weight:700;border-radius:6px;padding:3px 10px'>{html.escape(TITULO)}</span><br><b style='color:#64748b'>{_fecha(hoy)}</b></div><div style='margin-left:auto;text-align:right'><b>{html.escape(NOMBRE)}</b><small>{html.escape(AUTORES)}</small></div>{logo}</div>"
             + CV.visual_html(res, edad, perfil, nombre, _fecha(hoy), previa)
             + "</body></html>").encode("utf-8")

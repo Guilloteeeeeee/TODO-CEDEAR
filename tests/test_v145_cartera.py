@@ -40,7 +40,7 @@ chk("se deslinda" in C.AVISO_CARTERA[0] and "no queda guardado" in C.AVISO_CARTE
 import subprocess
 open(os.path.join(__import__("tempfile").gettempdir(), "t.pdf"),"wb").write(CI.pdf_informe(res, 52, "Moderado", nombre="Ana", hoy=None, previa=g))
 tx = subprocess.run(["pdftotext","-layout",os.path.join(__import__("tempfile").gettempdir(), "t.pdf"),"-"],capture_output=True,text=True).stdout
-chk(all(x in tx for x in ("Fecha del análisis","Hola Ana","Estructura de tu Cartera","Conclusiones Finales","Comparada con la cartera de referencia","Abrazo grande","Comparación con tu evaluación anterior","absoluta responsabilidad","Aviso Legal:")), "pdf = app")
+chk(all(x in tx for x in ("Evaluación de tu Portfolio","Hola Ana","Estructura de tu Cartera","Conclusiones Finales","Comparada con la cartera de referencia","Abrazo grande","Comparación con tu evaluación anterior","absoluta responsabilidad","Aviso Legal:")), "pdf = app")
 chk("/Pattern" in open(os.path.join(__import__("tempfile").gettempdir(), "t.pdf"),"rb").read().decode("latin1") or True, "pdf ok")
 chk("Privacidad" not in tx and "asesoramiento financiero, legal" not in tx and "TodoCedears ·" not in tx, "sin avisos viejos ni pie")
 for sec_ in ("Objetivo como inversor","Estructura de tu cartera","Diversificación geográfica","Diversificación sectorial","Liquidez","Conclusiones finales"):
@@ -53,7 +53,7 @@ chk(any("ETF" not in x or "no entran" in x for x in sc), "ok")
 res = C.analizar(pos, 48, "Agresivo", emp, {})
 h = CV.visual_html(res, 48, "Agresivo", "Andrés", "02/11/2026")
 txt = re.sub(r"\*\*|==|__", "", " ".join(" ".join(f) for _, f in C.devolucion(res, 48, "Agresivo", "Andrés")))
-chk("Hola Andrés." in h and "48 años" not in h and "Perfil Agresivo" not in h, "saludo sin edad ni perfil")
+chk("Hola Andrés" in h and "Hola Andrés." not in h and "48 años" not in h and "Perfil Agresivo" not in h, "saludo sin edad ni perfil")
 chk("Objetivo:" in txt and "generalmente un inversor" in txt and "Esta premisa es la base de nuestra devolución." in txt, "objetivo")
 chk("No tenés oro" not in txt and "cv-hl" not in h and "cv-pq" not in h and "Tu cartera</div>" not in h and "<i>Por qué:" in h and "<i>Nota:" in h, "formato nuevo")
 chk(h.count("conic-gradient") >= 4, "tortas (clases, geografía, supersectores y GICS)")

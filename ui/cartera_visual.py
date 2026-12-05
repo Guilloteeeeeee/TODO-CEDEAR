@@ -4,7 +4,7 @@ import html
 import re
 
 from data import carteras_modelo as CM
-from ui.cartera import AVISO_CARTERA, AVISO_INICIO, CLASES, NOM_GEO, NOM_SUP, despedida, saludo, LIQ_MAX, LIQ_MIN, comparar, devolucion, nivel, pct_txt, tortas
+from ui.cartera import AVISO_CARTERA, AVISO_INICIO, CLASES, NOM_GEO, NOM_SUP, TIT_BETA, despedida, saludo, LIQ_MAX, LIQ_MIN, comparar, devolucion, nivel, pct_txt, leyenda_estructura, tarjeta, tortas
 
 COL_CLASE = {"rv": "#2563eb", "rf": "#7c3aed", "efectivo": "#14b8a6", "oro": "#f59e0b", "cripto": "#ec4899", "otros": "#94a3b8"}
 COL_GEO = {"usa": "#2563eb", "desarrollados": "#0ea5e9", "argentina": "#75aadb", "emergentes": "#f97316", "fuera_sd": "#8b5cf6", "global": "#14b8a6", "sin": "#cbd5e1"}
@@ -51,6 +51,8 @@ CSS = """
 .cv-bd{flex:1 1 300px}.cv-bt{font-weight:800;color:#334155;font-size:.92rem;margin:0 0 8px}.cv-bd .cv-donut{width:130px;height:130px}.cv-bd .cv-donut::after{inset:28px}.cv-bd .cv-lg{font-size:.88rem;flex:1 1 140px}
 .cv-dos{display:flex;gap:22px;flex-wrap:wrap}
 .cv-av{background:#f8fafc;border:1px solid #e5e9f0;border-radius:12px;padding:10px 14px;color:#64748b;font-size:.8rem;line-height:1.5;margin:4px 0 8px;text-align:justify}.cv-av p{margin:0 0 6px}
+.cv-tjs{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px;margin:4px 0 14px}.cv-tj{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;font-size:.93rem;line-height:1.55;color:#1e293b;text-align:justify}
+@media (max-width:640px){.cv-tjs{grid-template-columns:1fr}}
 .cv-p{text-align:justify;line-height:1.68;margin:0 0 13px;font-size:.97rem;color:#1f2937}.cv-p:last-child{margin-bottom:2px}.cv-hl{font-weight:700}.cv-dos{justify-content:center}.cv-dos .cv-bd{flex:0 1 430px}.cv-dos .cv-bt{text-align:center}.cv-dos .cv-top{justify-content:center}.cv-c .cv-dos{margin:4px 0 16px}.cv-sal{font-size:.98rem;line-height:1.6;color:#0f172a;margin:0 0 6px;text-align:justify}.cv-n li>div,.cv-con,.cv-pasos li>div,.cv-intro{text-align:justify}.cv-ayuda{text-align:justify}
 @media (max-width:640px){.cv-row{grid-template-columns:1fr auto}.cv-row .cv-bar{grid-column:1 / -1;order:3}.cv-row{grid-template-columns:1fr auto}.cv-donut{margin:0 auto}.cv-c{padding:16px 14px}}
 """
@@ -167,10 +169,23 @@ def _parrafos(frases):
     return "".join(f'<p class="cv-p">{_md(x)}</p>' for x in frases)
 
 
+def _tarjeta_html(x):
+    k, t = tarjeta(x)
+    return f'<div class="cv-tj">{_md(t).replace("<b>", f"<b style=\"color:{COL_CLASE.get(k, "#0f172a")}\">", 1)}</div>'
+
+
 def _cuerpo(frases):
-    """Párrafos, y las listas con guion (- ) como viñetas."""
-    out, ul = [], []
-    for x in frases:
+    """Párrafos, las listas con guion (- ) como viñetas y (v1.5.95) las tarjetas de Renta Variable, Renta Fija, Oro y Criptomonedas en una grilla de 2."""
+    out, ul, tj = [], [], []
+    for x in list(frases) + [None]:
+        if x is not None and tarjeta(x):
+            tj.append(_tarjeta_html(x))
+            continue
+        if tj:
+            out.append(f'<div class="cv-tjs">{"".join(tj)}</div>')
+            tj = []
+        if x is None:
+            break
         if x.startswith("- "):
             ul.append(f"<li>{_md(x[2:])}</li>")
             continue
@@ -198,15 +213,17 @@ def visual_html(res, edad, perfil, nombre="", fecha="", previa=None):
     out.append(_card("Evaluación de tu Portfolio", f'<p class="cv-p"><b>{html.escape(s1)}</b></p><p class="cv-p">{html.escape(s2)}</p><p class="cv-p"><i>{html.escape(AVISO_INICIO)}</i></p>' + _cuerpo(sec.get("Objetivo como inversor", [])),
                      pie=html.escape(str(fecha))))
     tor = tortas(res)          # v1.5.92: mismos números que el texto
-    out.append(_card("Estructura de tu Cartera", _bloque_donut(tor["clases"]) + _cuerpo(sec["Estructura de tu cartera"])))
+    _ley = leyenda_estructura(res)
+    _ley_h = f'<div style="font-size:.8rem;color:#64748b;font-style:italic;margin:-4px 0 10px">{html.escape(_ley)}</div>' if _ley else ""
+    out.append(_card("Estructura de tu Cartera", _bloque_donut(tor["clases"]) + _ley_h + _cuerpo(sec["Estructura de tu cartera"])))
     cuerpo = _bloque([(n, v, COL_GEO[k]) for k, n, v in tor["geo"]]) if tor["geo"] else ""
     out.append(_card("Diversificación Geográfica", cuerpo + _cuerpo(sec["Diversificación geográfica"])))
     c1 = _bloque([(n, v, COL_SUP[k]) for k, n, v in tor["super"]]) if tor["super"] else ""
     c2 = _bloque([(n, v, COL_GICS[i % len(COL_GICS)]) for i, (_, n, v) in enumerate(tor["gics"])]) if tor["gics"] else ""
     out.append(_card("Diversificación Sectorial", c1 + _cuerpo(sec["Diversificación sectorial"]) + c2 + _cuerpo(sec.get("Diversificación sectorial (detalle GICS)", []))))
     out.append(_card("Liquidez", _cuerpo(sec["Liquidez"])))
-    if "Sensibilidad al mercado (beta)" in sec:
-        out.append(_card("Sensibilidad al mercado (beta)", _cuerpo(sec["Sensibilidad al mercado (beta)"])))
+    if TIT_BETA in sec:
+        out.append(_card(TIT_BETA, _cuerpo(sec[TIT_BETA])))
     comp = comparar(previa, res) if previa else []
     if comp:
         out.append(_card("Comparación con tu evaluación anterior", _cuerpo(comp)))
@@ -216,7 +233,7 @@ def visual_html(res, edad, perfil, nombre="", fecha="", previa=None):
     while i < len(fr):
         x = fr[i]
         if x.startswith("##"):
-            cuerpo += f'<div class="cv-ay" style="margin:14px 0 8px">{_md(x.lstrip("#"))}</div>'
+            cuerpo += f'<div class="cv-ay" style="margin:14px 0 8px;font-weight:400;text-align:justify">{_md(x.lstrip("#"))}</div>'
             i += 1
         elif x.startswith("- "):
             j = i

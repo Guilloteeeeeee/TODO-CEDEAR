@@ -1,0 +1,157 @@
+"""v1.5.98 (análisis 1 de Guille, 05/12/2026): ETFs de un solo sector en la Diversificación Sectorial (opción A), ONs concentradas en un sector,
+bonos que vencen pronto, leyenda del gráfico de Estructura, bonos TZV/TAMAR reconocidos como argentinos. Cartera armada con las posiciones de un
+resumen de Balanz (solo tickers y montos, sin datos personales)."""
+import datetime
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from ui import cartera as C, cartera_informe as CI, cartera_visual as CV  # noqa: E402
+import data.etfs as DE  # noqa: E402
+
+ok = bad = 0
+
+
+def chk(c, m):
+    global ok, bad
+    if c:
+        ok += 1
+    else:
+        bad += 1
+        print("MAL:", m)
+
+
+rows = json.load(open(os.path.join(ROOT, "data", "cache_datos.json"), encoding="utf-8"))["data"]
+emp = {C.clave_tk(r["ticker"]): {"nombre": r.get("nombre"), "sector": r.get("sector"), "pais": r.get("pais"), "categoria": r.get("categoria"), "beta": r.get("beta")} for r in rows}
+etfs = C.etfs_con_yahoo({C.clave_tk(e["ticker"]): e for e in DE.cargar()})
+
+
+def P(t, m, tipo, vence=None):
+    d = {"ticker": t, "monto": m, "tipo": tipo, "moneda": "usd"}
+    if vence:
+        d["vence"] = vence
+    return d
+
+
+pos = [P("Efectivo en pesos", 3043, "Efectivo"), P("Efectivo en dólares", 2870, "Efectivo"),
+       P("AO27", 5578, "Bonos", "2027-10-29"), P("TMVE8", 975, "Bonos", "2028-01-31"), P("TTD26", 1864, "Bonos", "2026-12-15"), P("TZV27", 96, "Bonos", "2027-06-30"),
+       P("TZX27", 570, "Bonos", "2027-06-30")]
+pos += [P(t, m, "Cedears") for t, m in {"DIA": 135, "EEM": 562, "GLD": 88, "IEUR": 1229, "NVDA": 123, "QQQ": 35, "RSP": 305, "SPHQ": 643, "SPY": 983, "VALE": 262,
+                                         "VEA": 1161, "XLB": 381, "XLC": 690, "XLE": 365, "XLF": 360, "XLI": 927, "XLK": 732, "XLP": 1625, "XLRE": 382, "XLU": 752,
+                                         "XLV": 1799, "XLY": 773}.items()]
+pos += [P(t, m, "Corporativos") for t, m in {"IRCPO": 1166, "PLC4O": 1037, "TLCPO": 1011, "TSC4O": 982, "TTCAO": 2051, "VSCVO": 1078, "VSCXO": 950, "YM34O": 2433,
+                                              "YM44O": 955, "YMCXO": 1081}.items()]
+res = C.analizar(pos, 65, "Conservador", emp, etfs)
+res["hoy"] = datetime.date(2026, 12, 4)
+
+# 1) sectores: los 11 ETFs sectoriales cuentan (antes: solo NVDA y VALE = 68% Cíclico / 32% Sensible / 0% Defensivo)
+s = res["super"]
+chk(abs(s["defensivo"] - 45.5) < 1 and abs(s["sensible"] - 30.9) < 1 and abs(s["ciclico"] - 23.5) < 1, f"supersectores con los ETFs sectoriales: {s}")
+chk(abs(res["sector_ubicado_pct"] - 64.5) < 1, "se ubica el 64,5% de la Renta Variable (acciones + ETFs de un sector)")
+chk(C.sector_de_etf("XLV") == "Salud" and C.sector_de_etf("SPY", etfs) is None, "XLV es Salud; SPY es amplio")
+sec = dict(C.devolucion(res, 65, "Conservador", "Gabriela"))
+todo = " ".join(" ".join(v) for v in sec.values())
+concl = " ".join(sec["Conclusiones finales"])
+chk("Sumar empresas defensivas" not in concl and "además de Materiales Básicos" not in concl, "ya no pide sumar defensivas ni otros sectores además de Materiales")
+chk("**Tus empresas y ETFs están muy bien repartidos entre los supersectores**" in todo, "v1.5.102: con acciones y ETFs sectoriales, texto de Guille")
+chk("Este punto mira" not in todo and "no entran porque" not in todo, "v1.5.99: sin la frase que Guille no pidió")
+chk("19 ETFs de Renta Variable" in todo, "los ETFs se cuentan como de Renta Variable (GLD va en Oro)")
+
+# 2) ONs concentradas en Energía (8 de 10, 83%)
+chk(C.emisor_on("YMCXO") == ("YPF", "Energía") and C.emisor_on("ZZ12O") is None and C.emisor_on("AAPL") is None, "emisor por código de BYMA, sin adivinar")
+chk("se concentran en el sector **Energía**: el ==83%==" in todo and "TTCAO" in todo, "aviso de ONs concentradas en Energía")
+chk("sumar Obligaciones Negociables de otros sectores además de Energía" in concl, "ajuste de ONs en las conclusiones")
+
+# 3) bonos que vencen pronto
+chk("**TTD26 vence el 15/12/2026** (dentro de 11 días)" in todo and "==5%== de lo invertido" in todo, "aviso de TTD26 que vence pronto")
+res2 = dict(res, hoy=datetime.date(2026, 10, 1))
+chk("vence el" not in " ".join(" ".join(v) for v in dict(C.devolucion(res2, 65, "Conservador", "Gabriela")).values()), "sin aviso si falta más de un mes")
+chk(C.vencimiento_de("BONO NACION TASA DUAL 15/12/26 $ CG") == datetime.date(2026, 12, 15) and C.vencimiento_de("VTO. 31/01/2028") == datetime.date(2028, 1, 31)
+    and C.vencimiento_de("Notes due 2033") is None, "lectura de la fecha de vencimiento")
+
+# 4) bonos argentinos nuevos y geografía sin «Sin ubicar»
+chk(C.subtipo_rf("TMVE8") == "ar" and C.subtipo_rf("TZV27") == "ar", "TMVE8 y TZV27 son bonos argentinos")
+chk("Sin ubicar" not in todo and abs(res["geo"]["argentina"] - 60.5) < 1, "Argentina 61% sin posiciones sin ubicar")
+
+# 5) leyenda del gráfico de Estructura
+chk(C.leyenda_estructura(res) == "Porcentajes sobre lo invertido. No se contempla la liquidez.", "leyenda de Guille")
+h = CV.visual_html(res, 65, "Conservador", "Gabriela", "04/12/2026", None)
+chk("Porcentajes sobre lo invertido. No se contempla la liquidez." in h, "leyenda en pantalla")
+pdf = CI.pdf_informe(res, 65, "Conservador", nombre="Gabriela", hoy=datetime.date(2026, 12, 4))
+try:
+    import io
+    from pypdf import PdfReader
+    tx = "\n".join(p.extract_text() for p in PdfReader(io.BytesIO(pdf)).pages)
+    chk("Porcentajes sobre lo invertido. No se contempla la liquidez." in tx, "leyenda en el PDF")
+    chk("Portfolio de" not in tx, "encabezados sin «Portfolio de» (solo la fecha)")
+except ImportError:
+    pass
+sin_liq = C.analizar([q for q in pos if q["tipo"] != "Efectivo"], 65, "Conservador", emp, etfs)
+chk(C.leyenda_estructura(sin_liq) == "", "sin liquidez no va la leyenda")
+
+# v1.5.99 (Guille): con menos del 25% de la Renta Variable ubicado por sector, no hay conclusiones de sectores
+amplia = [P("SPY", 5000, "Cedears"), P("VEA", 3000, "Cedears"), P("VALE", 262, "Cedears"), P("NVDA", 123, "Cedears"), P("AO27", 4000, "Bonos")]
+ra = C.analizar(amplia, 65, "Conservador", emp, etfs)
+sa = dict(C.devolucion(ra, 65, "Conservador", "X"))
+ta = " ".join(sa["Diversificación sectorial"])
+ca = " ".join(sa["Conclusiones finales"])
+chk(ra["sector_ubicado_pct"] < C.SECTOR_MIN_UBICADO, "la cartera de prueba tiene poco ubicado por sector")
+chk("La mayor parte de tu Renta Variable está en ETFs amplios, que ya vienen diversificados entre sectores. El resto de tus posiciones (acciones sueltas y ETFs de un solo sector) son apenas el =="
+    in ta and "daría una idea equivocada de cómo está ponderada tu cartera." in ta, "v1.5.103: texto de Guille con el % ubicado")
+chk(C.tortas(ra)["super"] == [] and C.tortas(ra)["gics"] == [], "v1.5.102: con menos del 25% ubicado, sin tortas de sectores")
+chk("Sumar empresas" not in ca and "Considerar otros sectores" not in ca and "muy bien repartid" not in ca, "sin conclusiones de sectores")
+# v1.5.100 (Guille): con solo ETFs, «Tus empresas (vía ETFs) están muy bien repartidas…»
+solo_etf = [P(t, m, "Cedears") for t, m in {"RSP": 211, "SPHQ": 163, "SPY": 181, "VEA": 246, "XLC": 138, "XLE": 66, "XLF": 121, "XLI": 71, "XLK": 123, "XLP": 311,
+                                             "XLRE": 98, "XLU": 141, "XLV": 350, "XLY": 154}.items()] + [P("AO27", 2072, "Bonos")]
+rs = C.analizar(solo_etf, 50, "Moderado", emp, etfs)
+ss = dict(C.devolucion(rs, 50, "Moderado", "X"))
+chk("**Tus empresas (vía ETFs) están muy bien repartidas entre los supersectores**" in " ".join(ss["Diversificación sectorial"])
+    and "**Tus empresas (vía ETFs) están muy bien repartidas** entre los supersectores." in " ".join(ss["Conclusiones finales"]), "texto de Guille con solo ETFs")
+chk("(vía ETFs)" not in todo, "con acciones sueltas sigue «Tus empresas»")
+# v1.5.101 (Guille): sector que falta, XME / URA, texto de «Sin ubicar»
+chk("De los 11 sectores, el único que no tenés es **Materiales Básicos**." in " ".join(ss["Diversificación sectorial"])
+    and "Considerar sumar empresas o ETFs del sector Materiales Básicos." in " ".join(ss["Conclusiones finales"]), "sector que falta (Materiales Básicos)")
+chk("De los 11 sectores" not in todo, "Gabriela tiene los 11 sectores: sin aviso")
+chk(C.sector_de_etf("XME") == "Materiales Básicos" and C.sector_de_etf("URA") == "Energía", "XME = Materiales Básicos, URA = Energía")
+rx = C.analizar([P("SPY", 1000, "Cedears"), P("XYZ Corp", 50, "Acciones"), P("AO27", 500, "Bonos")], 50, "Moderado", emp, etfs)
+tx_g = " ".join(dict(C.devolucion(rx, 50, "Moderado", "X")).get("Diversificación geográfica", []))
+chk("Si nos indicás el país en el paso 3 («Esto es lo que leímos»), lo afinamos." in tx_g and "Excel" not in tx_g, "texto de «Sin ubicar» aprobado por Guille")
+# v1.5.102: Beta bajo con perfil Agresivo (Guille: que no choque con el Objetivo por edad)
+rb = dict(res, beta={"valor": 0.82, "cubierto_pct": 100.0})
+tb = " ".join(dict(C.devolucion(rb, 55, "Agresivo", "X")).get(C.TIT_BETA, []))
+chk("Según el objetivo para tu edad y perfil de riesgo, es un dato para tener en cuenta." in tb and "busca más crecimiento" not in tb, "frase del Beta de Guille")
+
+# v1.5.102: Tenencias de INVIU (Excel con fórmulas sin el resultado guardado: el monto sale de cantidad × precio y el TC MEP del archivo)
+import io as _io
+import openpyxl
+wb = openpyxl.Workbook()
+ws = wb.active
+for fila in [[None], ["Fecha de solicitud:", "30/11/2026"], ["TC USD MEP:", 1659.356], ["TC USD CCL:", 1757.598], [None], ["Tenencias en Portfolio"],
+             ["Tipo de Activo: Moneda"], ["Ticker", "Nombre", "Cantidad", "Garantía", "Disponibles", "Moneda", "Precio actual", "Monto $", "Equivalente U$S"],
+             ["ARS", "Pesos", "=SUM(D9:E9)", 0, 7354.4375, "ARS", 1, "=C9*G9", "=C9*G9/B3"], ["USD", "Dólar", "=SUM(D10:E10)", 0, 100.4, "ARS", 1659.356, "=1", "=1"],
+             ["Tipo de Activo: Bonos"], ["Ticker", "Nombre", "Cantidad", "Garantía", "Disponibles", "Moneda", "Precio actual", "Monto $", "Equivalente U$S"],
+             ["AO27", "USD BONO TESORO NACIONAL 6% Vto. 29/10/2027", "=1", 0, 1019, "ARS", 1688, "=1", "=1"],
+             ["YM34O", "YPF SA Vto. 17/01/2034", "=1", 0, 1000, "ARS", 1726.5, "=1", "=1"],
+             ["Tipo de Activo: Cedear"], ["Ticker", "Nombre", "Cantidad", "Garantía", "Disponibles", "Moneda", "Precio actual", "Monto $", "Equivalente U$S"],
+             ["XLV", "THE HEALTH CARE SELECT SECTOR SPDR FUND", "=1", 0, 51, "ARS", 11100, "=1", "=1"]]:
+    ws.append(fila)
+bio = _io.BytesIO()
+wb.save(bio)
+pi, ni = C.leer_archivo_info("Tenencias.xlsx", bio.getvalue())
+dpi = {p["ticker"]: p for p in pi}
+chk(len(pi) == 5 and abs(dpi["AO27"]["monto"] - 1019 * 1688 / 1659.356) < 0.05 and dpi["AO27"]["tipo"] == "Bonos" and dpi["AO27"].get("vence") == "2027-10-29",
+    "INVIU: bono con monto, tipo y vencimiento")
+chk(dpi["YM34O"]["tipo"] == "Obligación negociable" and C.subtipo_rf("YM34O", dpi["YM34O"]["tipo"]) == "on", "INVIU: la ON se reconoce aunque venga en «Bonos»")
+chk(abs(dpi["Efectivo en dólares"]["monto"] - 100.4) < 0.01 and dpi["Efectivo en pesos"]["tipo"] == "Efectivo" and dpi["XLV"]["tipo"] == "Cedear", "INVIU: efectivo y CEDEARs")
+chk(C.sector_de_etf("SMH") == "Tecnología", "v1.5.103: SMH = Tecnología")
+# v1.5.104 (Guille): las partes de la liquidez suman el total que se muestra
+rl = C.analizar([P("Fondo MM", 1740, "Money Market"), P("Efectivo en pesos", 1620, "Efectivo"), P("SPY", 4000, "Cedears"), P("AO27", 2640, "Bonos")], 50, "Moderado", emp, etfs)
+tl = " ".join(dict(C.devolucion(rl, 50, "Moderado", "X"))["Liquidez"])
+import re as _re
+_tot = int(_re.search(r"Tenés ==(\d+)%== de liquidez", tl).group(1))
+_partes = [int(x) for x in _re.findall(r"\((\d+)%\)", tl.split("Esa liquidez está en")[1].split(".")[0])]
+chk(_tot == sum(_partes), f"liquidez: {_tot}% = suma de las partes {_partes}")
+print(f"OK {ok} MAL {bad}")
+sys.exit(1 if bad else 0)

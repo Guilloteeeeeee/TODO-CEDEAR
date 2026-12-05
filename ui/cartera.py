@@ -4,6 +4,7 @@ qué dice el screener de las empresas que tiene. Sin recomendaciones de compra o
 Todo se calcula con reglas (sin IA paga) y la cartera no se guarda. Las funciones de acá no usan Streamlit: se prueban solas."""
 import html
 import io
+import datetime
 import re
 import unicodedata
 
@@ -16,12 +17,35 @@ SUPERSECTOR_DE = {   # sector de la app -> supersector (estructura Cíclico / Se
     "Comunicación": "sensible", "Telecomunicaciones": "sensible", "Industrial": "sensible", "Semiconductores": "sensible", "Software y nube": "sensible",
     "Hardware y servicios TI": "sensible", "Energía": "sensible",
     "Consumo Básico": "defensivo", "Salud": "defensivo", "Utilities": "defensivo",
+    # v1.5.98: nombres GICS directos (los usan los ETFs de un solo sector)
+    "Tecnología": "sensible", "Industria": "sensible", "Finanzas": "ciclico", "Inmobiliario": "ciclico", "Servicios Públicos": "defensivo",
 }
 GICS_DE = {   # sector de la app -> sector GICS (solo sectores, sin industrias)
     "Materiales Básicos": "Materiales Básicos", "REITs": "Inmobiliario", "Bancos y seguros": "Finanzas", "Pagos y datos": "Finanzas", "Consumo Discrecional": "Consumo Discrecional",
     "Comunicación": "Comunicación", "Telecomunicaciones": "Comunicación", "Industrial": "Industria", "Semiconductores": "Tecnología", "Software y nube": "Tecnología",
     "Hardware y servicios TI": "Tecnología", "Energía": "Energía", "Consumo Básico": "Consumo Básico", "Salud": "Salud", "Utilities": "Servicios Públicos",
+    "Tecnología": "Tecnología", "Industria": "Industria", "Finanzas": "Finanzas", "Inmobiliario": "Inmobiliario", "Servicios Públicos": "Servicios Públicos",
 }
+# v1.5.98 (decisión de Guille, 05/12/2026, opción A): los ETFs de UN solo sector cuentan en la Diversificación Sectorial como ese sector.
+# Los ETFs amplios (SPY, VEA, QQQ…) no se abren por dentro: ya vienen repartidos entre todos los sectores.
+SECTOR_ETF = {"XLB": "Materiales Básicos", "XLRE": "Inmobiliario", "XLF": "Finanzas", "XLY": "Consumo Discrecional", "XLC": "Comunicación", "XLI": "Industria",
+              "XLK": "Tecnología", "XLE": "Energía", "XLP": "Consumo Básico", "XLV": "Salud", "XLU": "Servicios Públicos",
+              "XME": "Materiales Básicos", "URA": "Energía", "SMH": "Tecnología"}      # v1.5.103 (Guille): SMH (semiconductores) = Tecnología      # v1.5.101 (Guille): XME = Materiales Básicos; URA (uranio) = Energía
+SECTORES_GICS = ("Materiales Básicos", "Inmobiliario", "Finanzas", "Consumo Discrecional", "Comunicación", "Industria", "Tecnología", "Energía", "Consumo Básico",
+                 "Salud", "Servicios Públicos")      # los 11 sectores del GICS
+SECTOR_FALTA_MIN_ETF, SECTOR_FALTA_MAX = 3, 2      # v1.5.101 (Guille): con 3 o más ETFs sectoriales y 1 o 2 sectores sin nada, se nombran
+_SECTOR_YAHOO = {"Tecnología": "Tecnología", "Comunicaciones": "Comunicación", "Industriales": "Industria", "Energía": "Energía", "Servicios financieros": "Finanzas",
+                 "Consumo discrecional": "Consumo Discrecional", "Inmobiliario": "Inmobiliario", "Materiales básicos": "Materiales Básicos", "Salud": "Salud",
+                 "Consumo defensivo": "Consumo Básico", "Servicios públicos": "Servicios Públicos"}
+# v1.5.98 (decisión de Guille, 05/12/2026): emisor de cada Obligación Negociable por las 2 primeras letras del ticker de BYMA (emisor + clase + moneda: YMCXO = YM + CX + O).
+# Solo códigos verificados (resúmenes de broker, listados de ARCA y notas de mercado); un código que no está acá queda sin ubicar y no se adivina.
+EMISOR_ON = {"YM": ("YPF", "Energía"), "YC": ("YPF", "Energía"), "VS": ("Vista Energy", "Energía"), "TT": ("Tecpetrol", "Energía"), "PL": ("Pluspetrol", "Energía"),
+             "TS": ("TGS", "Energía"), "CP": ("CGC", "Energía"), "MG": ("Pampa Energía", "Servicios Públicos"), "GN": ("Genneia", "Servicios Públicos"),
+             "CM": ("Central Térmica Roca", "Servicios Públicos"), "IR": ("IRSA", "Inmobiliario"), "TL": ("Telecom Argentina", "Comunicación"),
+             "BY": ("Banco Galicia", "Finanzas"), "TN": ("Tarjeta Naranja", "Finanzas"), "AE": ("Aeropuertos Argentina 2000", "Industria")}
+SECTOR_MIN_UBICADO = 25.0     # v1.5.99 (Guille): con menos de este % de la Renta Variable ubicado por sector, no hay conclusiones de sectores
+ON_CONCENTRADA = 50.0         # % de lo que hay en ONs a partir del cual se avisa que están concentradas en un sector
+VENCE_PRONTO_DIAS = 30        # bonos u ONs que vencen dentro de estos días: esa plata vuelve pronto como liquidez
 NOMBRE_SUPER = {"ciclico": "cíclico", "sensible": "sensible", "defensivo": "defensivo"}
 _USA = {"united states", "estados unidos", "usa", "ee uu", "eeuu", "us"}
 _EMERGENTES = {"brazil", "brasil", "china", "india", "taiwan", "taiwán", "mexico", "méxico", "south korea", "corea del sur", "south africa", "sudafrica", "sudáfrica",
@@ -462,6 +486,63 @@ def _filas_csv(datos):
     return [list(r) for r in csv.reader(io.StringIO(txt), delimiter=mejor)]
 
 
+def _inviu_filas(filas):
+    """v1.5.102: «Tenencias» de INVIU (Excel). Sus columnas «Monto $» y «Equivalente U$S» son fórmulas sin el resultado guardado, así que el monto se calcula
+    con la misma fórmula de INVIU: cantidad (Garantía + Disponibles) × Precio actual, pasado a dólares con su TC MEP (y CCL para la moneda «USDC»).
+    Devuelve [] si el archivo no tiene ese formato."""
+    def txt(x):
+        return str(x if x is not None else "").strip()
+    mep = ccl = None
+    for f in filas[:12]:
+        c = [txt(x) for x in f]
+        if c and norm(c[0]).startswith("tc usd mep"):
+            mep = numero(c[1]) if len(c) > 1 else None
+        if c and norm(c[0]).startswith("tc usd ccl"):
+            ccl = numero(c[1]) if len(c) > 1 else None
+    if not mep or mep <= 0:
+        return []
+    out, tipo, col = [], "", None
+    for f in filas:
+        c = [txt(x) for x in f]
+        if not any(c):
+            continue
+        if norm(c[0]).startswith("tipo de activo") and ":" in c[0]:
+            tipo = c[0].split(":", 1)[1].strip()
+            continue
+        n = [norm(x) for x in c]
+        if n and n[0] == "ticker" and "disponibles" in n and "precio actual" in n:
+            col = {k: n.index(k) for k in ("ticker", "nombre", "garantia", "disponibles", "moneda", "precio actual") if k in n}
+            continue
+        if not col or not c[col["ticker"]]:
+            continue
+        cant = (numero(c[col["garantia"]]) or 0.0) + (numero(c[col["disponibles"]]) or 0.0) if "garantia" in col else (numero(c[col["disponibles"]]) or 0.0)
+        precio = numero(c[col["precio actual"]])
+        if not cant or not precio:
+            continue
+        mon = c[col["moneda"]].upper() if "moneda" in col else "ARS"
+        usd = cant * precio * (ccl or mep) / mep if mon == "USDC" else (cant * precio / mep if mon == "ARS" else cant * precio)
+        if usd <= 0:
+            continue
+        tk, nom = c[col["ticker"]].upper(), c[col["nombre"]] if "nombre" in col else ""
+        t_ = norm(tipo)
+        if t_ == "moneda":
+            out.append({"ticker": "Efectivo en pesos" if tk == "ARS" else "Efectivo en dólares", "monto": usd, "tipo": "Efectivo", "moneda": "usd"})
+            continue
+        if t_ == "bonos":
+            # INVIU pone bonos y ONs juntos: una ON de BYMA es emisor (2 letras) + clase (2) + moneda (O/D/C), y no es un bono soberano
+            tipo_p = "Obligación negociable" if (not _es_rf_ar(clave_tk(tk)) and re.fullmatch(r"[A-Z]{2}[A-Z0-9]{2}[ODC]", tk)) else "Bonos"
+        elif t_ in ("cedear", "cedears"):
+            tipo_p = "Cedear"
+        else:
+            tipo_p = tipo
+        q = {"ticker": _ticker_limpio(tk), "monto": usd, "tipo": tipo_p, "moneda": "usd"}
+        vto = vencimiento_de(nom) if clase_de_tipo(tipo_p) == "rf" else None
+        if vto:
+            q["vence"] = vto.isoformat()
+        out.append(q)
+    return _agrupar_pdf(out) if len(out) >= 2 else []
+
+
 def leer_archivo_info(nombre, datos):
     """(posiciones, nota) desde un .xlsx / .xlsm / .xls / .csv / .txt (bytes). Si el Excel tiene varias hojas usa la que tenga más posiciones y lo avisa en `nota`.
     Lanza ValueError con un mensaje claro si no se puede leer."""
@@ -482,6 +563,10 @@ def leer_archivo_info(nombre, datos):
         raise ValueError("Ese formato de Excel viejo (.xls) no se puede leer acá: guardalo como .xlsx o .csv y subilo de nuevo.") from e
     except Exception as e:  # noqa: BLE001
         raise ValueError("No pude leer el archivo. Probá con el Excel de ejemplo (botón de arriba) o guardalo como .xlsx o .csv.") from e
+    for nom, df in hojas.items():      # v1.5.102: Tenencias de INVIU (montos con fórmulas sin resultado guardado)
+        inv = _inviu_filas(df.values.tolist())
+        if inv:
+            return inv, ("Incluí el efectivo que figura en tu resumen." if any(p["tipo"] == "Efectivo" for p in inv) else "")
     mejor, mejor_n, mejor_t = None, 0, 0.0
     for nom, df in hojas.items():
         try:
@@ -687,11 +772,20 @@ def leer_pdf_info(datos):
                 continue
             tipo = seccion
             if norm(seccion) in _FONDOS_TIT:
-                tipo = "Money Market" if re.search(r"money market|liquidez|ahorro|plazo fijo|caucion", norm(desc)) else "Fondo común de inversión"
+                if "corto plazo" in norm(desc) and not re.search(r"money market|liquidez|plazo fijo|caucion", norm(desc)):
+                    tipo = "Renta fija corto plazo"      # v1.5.103/104 (Guille): «Ahorro corto plazo» (BCAHA) y «Dólar Corto Plazo» (ESTRA1A) de Balanz son Renta Fija de corto plazo de Argentina, no liquidez
+                else:
+                    tipo = "Money Market" if re.search(r"money market|liquidez|ahorro|plazo fijo|caucion", norm(desc)) else "Fondo común de inversión"
             elif not clase_de_tipo(tipo):
                 d = norm(desc)
                 tipo = "Cedear" if d.startswith("cedear") else ("Obligación negociable" if re.search(r"\bon\b", d) else ("Bono" if re.search(r"\b(bono|letra|lecap|boncap)\b", d) else ""))
-            out.append({"ticker": _ticker_limpio(tk), "monto": valor, "tipo": tipo, "moneda": mon})
+            q_ = {"ticker": _ticker_limpio(tk), "monto": valor, "tipo": tipo, "moneda": mon}
+            if tipo == "Renta fija corto plazo":
+                q_["pais"] = "Argentina"
+            vto_ = vencimiento_de(desc) if clase_de_tipo(tipo) == "rf" else None      # v1.5.98: para avisar de lo que vence pronto
+            if vto_:
+                q_["vence"] = vto_.isoformat()
+            out.append(q_)
     notas = []
     if out:
         out = _agrupar_pdf(out)
@@ -882,6 +976,7 @@ _RF_AR = (
     r"^[ST]\d{1,2}[A-Z]\d[DC]?$",                     # Letras y Bonos capitalizables (LECAP / BONCAP): S31G6, S30S6, T15E7...
     r"^X\d{2}[A-Z]\d$",                               # Letras ajustadas por CER (LECER)
     r"^TZX[A-Z0-9]{2,3}[DC]?$", r"^TX\d{2}[DC]?$",      # Bonos ajustados por CER (Boncer): TZX26, TZXD6, TX26, TX28
+    r"^TZV[A-Z0-9]{2,3}[DC]?$", r"^TM[A-Z]{2}\d[DC]?$",  # v1.5.98: dólar linked cupón cero (TZV27) y duales TAMAR / dólar linked (TMVE8)
     r"^(DICP|PARP|CUAP|DIP0|PAP0|CUAP)[DC]?$",          # Discount, Par y Cuasipar
     r"^TT[A-Z]\d{2}[DC]?$", r"^TV\d{2}[DC]?$", r"^TY\d{2}P$",   # Duales, dolar linked y Bonte
     r"^AO\d{2}[DC]?$",                                # Bonos del Tesoro Nacional en dólares (AO27, AO28)
@@ -982,8 +1077,26 @@ BETA_TXT_PERFIL = {      # v1.5.93: textos de Guille (beta mayor a 1), aprobados
     "agres": "Si bien la naturaleza de tu perfil de riesgo permite más volatilidad, no deberías perder de vista la estabilidad. Por eso tener en cuenta empresas o ETFs con Beta menor a 1 puede ayudar.",
 }
 UMBRAL = 5.0          # puntos de diferencia a partir de los cuales se avisa (la devolución es una orientación, no un cálculo fino)
+TARJETA = "[[tarjeta:"            # v1.5.95: prefijo de un párrafo que se muestra como tarjeta («[[tarjeta:oro]]**Oro 3% (GLD).** …»)
+TIT_BETA = "Sensibilidad del Portfolio (Beta)"      # v1.5.96 (Guille; antes «Sensibilidad al mercado (beta)»)
+
+
+LEYENDA_ESTRUCTURA = "Porcentajes sobre lo invertido. No se contempla la liquidez."      # v1.5.98: texto de Guille, debajo del gráfico de Estructura
+
+
+def leyenda_estructura(res):
+    """v1.5.98: la aclaración va solo cuando hay liquidez y la torta no la incluye (en 70+ la liquidez es parte de la cartera de referencia)."""
+    return LEYENDA_ESTRUCTURA if res and not res.get("efectivo_propio") and (res.get("liquidez") or 0) >= 0.05 else ""
+
+
+def tarjeta(x):
+    """«[[tarjeta:oro]]**Oro 3%.** texto» -> ("oro", "**Oro 3%.** texto"); cualquier otro párrafo -> None."""
+    m = re.match(r"^\[\[tarjeta:(\w+)\]\](.*)$", str(x or ""), re.S)
+    return (m.group(1), m.group(2)) if m else None
+
 GEO_CLAVES = ("usa", "desarrollados", "argentina", "emergentes", "fuera_sd", "global")
-NOM_GEO = {"usa": "Estados Unidos", "desarrollados": "Otros desarrollados", "argentina": "Argentina", "emergentes": "Emergentes", "fuera_sd": "Fuera de EE.UU. (sin detalle)",
+NOM_GEO = {"usa": "Estados Unidos (USA)", "desarrollados": "Desarrollados No USA",      # v1.5.95 (Guille)
+            "argentina": "Argentina", "emergentes": "Emergentes", "fuera_sd": "Fuera de EE.UU. (sin detalle)",
            "global": "Global (mezcla)", "sin": "Sin ubicar"}
 _CAT_ETF_GEO = {"usa": "usa", "usa segun sectores": "usa", "internacionales no usa": "fuera_sd", "internacionales con usa": "global"}
 
@@ -1065,6 +1178,8 @@ def etfs_con_yahoo(etfs, ruta=None):
             e["beta"] = _flt(y.get("beta"))
         if not e.get("holdings") and y.get("holdings"):
             e["holdings"] = y["holdings"]
+        if not e.get("sectores") and y.get("sectores"):
+            e["sectores"] = y["sectores"]
         out[k] = e
     return out
 
@@ -1225,6 +1340,40 @@ def comparar(previa, res):
     return f
 
 
+def sector_de_etf(ticker, etfs=None):
+    """v1.5.98: sector GICS de un ETF de UN solo sector (XLK → Tecnología); None para los amplios. Usa la tabla SECTOR_ETF y, para otros ETFs de la categoría
+    «USA según Sectores», el sector de Yahoo que pese 80% o más."""
+    k = clave_tk(ticker)
+    if k in SECTOR_ETF:
+        return SECTOR_ETF[k]
+    e = (etfs or {}).get(k) or {}
+    if e.get("categoria") == "USA según Sectores":
+        top = max(e.get("sectores") or [], key=lambda x: x.get("pct") or 0, default=None)
+        if top and (top.get("pct") or 0) >= 80:
+            return _SECTOR_YAHOO.get(top.get("nombre"))
+    return None
+
+
+def emisor_on(ticker):
+    """v1.5.98: (emisor, sector GICS) de una ON por las 2 primeras letras del ticker de BYMA; None si el código no está verificado."""
+    t = clave_tk(re.sub(r"\.BA$", "", str(ticker or "").strip(), flags=re.I))
+    if re.fullmatch(r"[A-Z]{2}[A-Z0-9]{2}[ODC]", t):
+        return EMISOR_ON.get(t[:2])
+    return None
+
+
+def vencimiento_de(texto):
+    """v1.5.98: fecha de vencimiento (date) que figura en la descripción del broker («15/12/26», «VTO. 31/01/2028», «V30/06/27»); None si no hay una fecha completa."""
+    import datetime as _dt
+    for d, m, a in re.findall(r"(?<!\d)(\d{1,2})/(\d{1,2})/(\d{2}|\d{4})(?!\d)", str(texto or "")):
+        a = int(a) + (2000 if len(a) == 2 else 0)
+        try:
+            return _dt.date(a, int(m), int(d))
+        except ValueError:
+            continue
+    return None
+
+
 def analizar(posiciones, edad, perfil, empresas, etfs):
     """Resultado con los porcentajes de la cartera, los desvios contra la referencia (interna) y los detalles; None si la edad no es valida o no hay nada para analizar."""
     ref = CM.referencia(edad, perfil)
@@ -1272,7 +1421,13 @@ def analizar(posiciones, edad, perfil, empresas, etfs):
     geo_base = rv_total + rf_total
     sup = {"ciclico": 0.0, "sensible": 0.0, "defensivo": 0.0}
     sect, sect_tk, gics = {}, {}, {}
-    for p in sorted(emp, key=lambda q: -q["monto"]):
+    etf_sec = []
+    for p in rv:
+        if p["fuente"] == "etf":
+            sct = sector_de_etf(p["ticker"], etfs)
+            if sct:
+                etf_sec.append(dict(p, info={"sector": sct}))
+    for p in sorted(emp + etf_sec, key=lambda q: -q["monto"]):
         s = p["info"].get("sector")
         if SUPERSECTOR_DE.get(s):
             sup[SUPERSECTOR_DE[s]] += p["monto"]
@@ -1303,7 +1458,22 @@ def analizar(posiciones, edad, perfil, empresas, etfs):
             num_b += b * p["monto"]
             den_b += p["monto"]
     beta = {"valor": num_b / den_b, "cubierto_pct": den_b / rv_total * 100} if den_b and rv_total and den_b / rv_total >= 0.5 else None
+    # v1.5.98: ONs por sector del emisor y bonos/ONs con fecha de vencimiento (la lee el resumen del broker)
+    on_sec, on_tot = {}, 0.0
+    venc = []
+    for p in rf_pos:
+        if subtipo_rf(p["ticker"], p.get("tipo")) == "on":
+            on_tot += p["monto"]
+            em = emisor_on(p["ticker"])
+            if em:
+                d = on_sec.setdefault(em[1], {"monto": 0.0, "tk": []})
+                d["monto"] += p["monto"]
+                d["tk"].append(str(p["ticker"]))
+        if p.get("vence"):
+            venc.append((str(p["ticker"]), p["vence"], p["monto"] / total * 100 / base * 100))      # % de lo invertido (misma base que la Estructura)
     return {
+        "on_sectores": {k: {"pct": v["monto"] / on_tot * 100, "tk": v["tk"]} for k, v in on_sec.items()} if on_tot else {}, "n_on": sum(1 for p in rf_pos if subtipo_rf(p["ticker"], p.get("tipo")) == "on"),
+        "vencimientos": venc, "n_etf_sector": len(etf_sec), "etf_amplios": [str(p["ticker"]) for p in rv if p["fuente"] == "etf" and not sector_de_etf(p["ticker"], etfs)],
         "peso_inv": peso_inv, "etf_rv_pct": (etf_m / rv_total * 100) if rv_total else 0.0, "n_etfs": sum(1 for p in rv if p["fuente"] == "etf"), "rf_det": rf_det, "beta": beta,
         "rango": nombre_rango, "efectivo_propio": sep_efectivo, "liquidez": liq, "total": total, "peso": peso, "desvio": desvio, "rv_total": rv_total, "n_empresas": len(emp),
         "geo": ({k: v / geo_base * 100 for k, v in geo.items()} if geo_base and geo_tot else None), "geo_ubicado_pct": (geo_tot / geo_base * 100) if geo_base else 0.0,
@@ -1341,6 +1511,8 @@ def tortas(res):
         r = repartir(vals)
         out["geo"] = [(k, NOM_GEO[k], r[k]) for k in vals]
     sp = res.get("super")
+    if sp and res.get("sector_ubicado_pct", 100) < SECTOR_MIN_UBICADO:
+        sp = None          # v1.5.102 (Guille): con muy poco ubicado por sector, sin tortas de sectores
     if sp:
         r = repartir({k: sp[k] for k in ("defensivo", "sensible", "ciclico")})
         out["super"] = [(k, NOM_SUP[k], r[k]) for k in ("defensivo", "sensible", "ciclico")]
@@ -1439,31 +1611,31 @@ def devolucion(res, edad, perfil, nombre=""):
     sec.append(("Objetivo como inversor", f))
     # ---------------- Estructura de tu cartera
     f = []
-    obs = []
+    # v1.5.95 (Guille, 01/12/2026): Renta Variable, Renta Fija, Oro y Criptomonedas van como TARJETAS debajo del gráfico (prefijo TARJETA + clave),
+    # con el % directo en el título («Oro 3% (GLD).», sin «en un»)
     for k in ("rv", "rf"):
-        v, r_ = pi.get(k, 0.0), refk.get(k, 0)
+        v = pi.get(k, 0.0)
         if d.get(k, 0) > UMBRAL:
-            obs.append(f"**{nombres[k]} ocupa un lugar considerable** en tu portfolio (=={P(k)}==)")
+            t = "Ocupa un lugar considerable en tu portfolio."
         elif d.get(k, 0) < -UMBRAL:
-            obs.append(f"**{nombres[k]} no tiene presencia en tu portfolio**" if v < 0.5 else f"**{nombres[k]} tiene una presencia menor** (=={P(k)}==)")
-    if obs:
-        t = " y ".join(obs) + "."      # v1.5.93 (Guille): sin «notamos que»; la frase arranca directo con la idea
-    else:
-        t = ("**La distribución entre Renta Variable y Renta Fija está muy en línea** con la cartera de referencia para " + tu_edad + ".")
-        bien.append("la distribución entre renta variable y renta fija está muy en línea con la de referencia")
-    f.append(t)
+            t = "No tiene presencia en tu portfolio." if v < 0.5 else "Tiene una presencia menor."
+        else:
+            t = "Está en línea con la cartera de referencia para " + tu_edad + "."
+        f.append(f"{TARJETA}{k}]]**{nombres[k]} {P(k)}.** {t}")
+    if all(abs(d.get(k, 0)) <= UMBRAL for k in ("rv", "rf")):
+        bien.append("**La distribución entre Renta Variable y Renta Fija** está muy en línea con la de referencia.")
+    _oro_txt = "El Oro suele funcionar como reaseguro contra la inflación y como sostén de la cartera en momentos de incertidumbre."
     if pi.get("oro", 0) >= 0.5:
-        f.append(f"**Oro** en un =={P('oro')}=={_de('oro')}. El Oro suele funcionar como reaseguro contra la inflación y como sostén de la cartera en momentos de incertidumbre.")
+        f.append(f"{TARJETA}oro]]**Oro {P('oro')}{_de('oro')}.** {_oro_txt}")
     elif pi.get("oro", 0) > 0 and refk.get("oro", 0) > 0:
         # v1.5.70 (redacción de Guille, 16/11/2026): con menos de 0,5% ya tiene algo de oro; no se lo trata como si no tuviera
-        f.append(f"Tu exposición a **Oro** es pequeña (=={P('oro')}=={_de('oro').replace(' (', ', ').rstrip(')') if _de('oro') else ''}). Sería prudente aumentar tu exposición a Oro. "
-                 "El Oro suele funcionar como reaseguro contra la inflación y como sostén de la cartera en momentos de incertidumbre.")
+        f.append(f"{TARJETA}oro]]**Oro {P('oro')}{_de('oro')}.** Tu exposición a Oro es pequeña. Sería prudente aumentar tu exposición a Oro. {_oro_txt}")
     elif refk.get("oro", 0) > 0:
-        f.append("Sería importante considerar al **Oro**. El Oro suele funcionar como reaseguro contra la inflación y como sostén de la cartera en momentos de incertidumbre.")
+        f.append(f"{TARJETA}oro]]**Oro 0%.** Sería importante considerar al Oro. {_oro_txt}")
     if pi.get("cripto", 0) >= 0.5:
-        f.append(f"**Criptomonedas** en un =={P('cripto')}=={_de('cripto')}. Los criptoactivos pueden sumar crecimiento pero son muy volátiles.")
+        f.append(f"{TARJETA}cripto]]**Criptomonedas {P('cripto')}{_de('cripto')}.** Los criptoactivos pueden sumar crecimiento pero son muy volátiles.")
     elif refk.get("cripto", 0) > 0:
-        f.append("Podría considerarse una posición pequeña de **Criptomonedas**: pueden sumar crecimiento, aunque son muy volátiles.")
+        f.append(f"{TARJETA}cripto]]**Criptomonedas 0%.** Podría considerarse una posición pequeña: pueden sumar crecimiento, aunque son muy volátiles.")
     det = res.get("rf_det") or {}
     if det.get("ar"):
         # v1.5.93 (redacción de Guille, 01/12/2026)
@@ -1471,8 +1643,28 @@ def devolucion(res, edad, perfil, nombre=""):
                  "En general, los bonos de plazos más cortos sufren menos que los más largos si en el país cambian las condiciones macroeconómicas.")
     if det.get("on"):
         f.append("El programa no evalúa la calidad de cada empresa emisora de los bonos corporativos (Obligaciones Negociables): sería prudente mirar la calificación crediticia de cada una.")
+        # v1.5.98 (decisión de Guille, 05/12/2026): ONs concentradas en un solo sector
+        top_on = max((res.get("on_sectores") or {}).items(), key=lambda kv: kv[1]["pct"], default=None)
+        if top_on and res.get("n_on", 0) >= 2 and len(top_on[1]["tk"]) >= 2 and top_on[1]["pct"] >= ON_CONCENTRADA:
+            f.append(f"Tus Obligaciones Negociables se concentran en el sector **{top_on[0]}**: el =={pct_txt(top_on[1]['pct'])}== de lo que tenés en ONs ({_y(top_on[1]['tk'])}). "
+                     "Si a ese sector le va mal, varias de tus ONs se ven afectadas al mismo tiempo.")
+            ajustes.append(f"Considerar sumar Obligaciones Negociables de otros sectores además de {top_on[0]}. **Por qué:** así una mala racha de un solo sector no afecta a buena parte de tu Renta Fija.")
+    # v1.5.98 (decisión de Guille, 05/12/2026): bonos u ONs que vencen pronto vuelven como liquidez
+    _hoy = res.get("hoy") or datetime.date.today()
+    pronto = []
+    for tk_, vto_, pc_ in res.get("vencimientos") or []:
+        try:
+            d_ = datetime.date.fromisoformat(str(vto_))
+        except ValueError:
+            continue
+        if 0 <= (d_ - _hoy).days <= VENCE_PRONTO_DIAS:
+            pronto.append((tk_, d_, pc_))
+    for tk_, d_, pc_ in sorted(pronto, key=lambda x: x[1]):
+        dias = (d_ - _hoy).days
+        cuando = "hoy" if dias == 0 else ("mañana" if dias == 1 else f"dentro de {dias} días")
+        f.append(f"**{tk_} vence el {d_.strftime('%d/%m/%Y')}** ({cuando}): esa parte de tu cartera (=={pct_txt(pc_)}== de lo invertido) va a volver pronto como liquidez.")
     if det.get("ext") and not det.get("ar") and not det.get("on"):
-        bien.append("tu renta fija está en bonos de Estados Unidos o Europa, que suelen ser de los de menor riesgo")
+        bien.append("**Tu Renta Fija está en bonos de Estados Unidos o Europa**, que suelen ser de los de menor riesgo.")
     if pe["otros"] >= 5:
         f.append(f"Tenés {pe['otros']:.0f}% en otras materias primas (metales, granos, energía): no las comparamos con la cartera de referencia.")
     if res["sin_clasificar"]:
@@ -1537,11 +1729,11 @@ def devolucion(res, edad, perfil, nombre=""):
                 aj_geo.append("Ir dándole más lugar a países desarrollados frente a los emergentes. **Por qué:** los desarrollados aportan más estabilidad a la cartera.")
             if not obs_g:
                 _arg_txt = f", Argentina {G('argentina')}" if dg.get("argentina", 0) > 0 else ""
-                f.append(f"**Tu distribución geográfica está muy bien equilibrada** (Estados Unidos {G('usa')}, otros desarrollados {G('desarrollados')}{_arg_txt}, emergentes {G('emergentes')}).")
-                bien.append("tu distribución geográfica está muy bien equilibrada")
+                f.append(f"**Tu distribución geográfica está muy bien equilibrada** (Estados Unidos {G('usa')}, Desarrollados No USA {G('desarrollados')}{_arg_txt}, emergentes {G('emergentes')}).")
+                bien.append("**Tu distribución geográfica** está muy bien equilibrada.")
         if dg.get("sin", 0) > 0:
             f.append(f"El =={G('sin')}== de tu Renta Variable y Renta Fija no pudo ubicarse por país (en el gráfico figura como «Sin ubicar»). "
-                     "Si completás la columna **País** del Excel, la afinamos.")
+                     "Si nos indicás el país en el paso 3 («Esto es lo que leímos»), lo afinamos.")      # v1.5.101: texto aprobado por Guille
     f.append(f"__Nota: La diversificación geográfica es clave. Nuestro enfoque teórico pone a Estados Unidos como el país con más asignación ({GU}%), sin dejar de lado otros países desarrollados y Argentina ({GD}%) y mercados emergentes ({GE}%).__")
     sec.append(("Diversificación geográfica", f))
     # ---------------- Diversificación sectorial: primero los supersectores y después el detalle por sector GICS (+ empresas individuales)
@@ -1555,7 +1747,14 @@ def devolucion(res, edad, perfil, nombre=""):
     if pi.get("rv", 0) < 1:      # v1.5.4: se mira lo invertido (la misma base del texto de arriba), no el total con liquidez
         f.append("Como no tenés Renta Variable, no hay sectores para analizar.")
     elif not s:
-        f.append("No pudimos ubicar por sector tus posiciones de Renta Variable (los ETFs no se abren por dentro), así que este punto queda sin analizar.")
+        f.append("No pudimos ubicar por sector tus posiciones de Renta Variable (los ETFs amplios no se abren por dentro), así que este punto queda sin analizar.")
+        f.append(nota_sup)
+    elif res.get("sector_ubicado_pct", 0) < SECTOR_MIN_UBICADO:
+        # v1.5.99 (Guille, 05/12/2026): si lo que se puede ubicar por sector es menos del 25% de la Renta Variable, no se sacan conclusiones de sectores
+        # v1.5.103: texto aprobado por Guille (05/12/2026)
+        f.append("La mayor parte de tu Renta Variable está en ETFs amplios, que ya vienen diversificados entre sectores. El resto de tus posiciones (acciones sueltas y "
+                 f"ETFs de un solo sector) son apenas el =={pct_txt(res.get('sector_ubicado_pct', 0))}== de tu Renta Variable: sacar conclusiones de sectores con una "
+                 "parte tan chica daría una idea equivocada de cómo está ponderada tu cartera.")
         f.append(nota_sup)
     else:
         dif = {k: s[k] - CM.SUPERSECTOR[k] for k in s}
@@ -1586,8 +1785,21 @@ def devolucion(res, edad, perfil, nombre=""):
                 else:
                     ajustes.append(f"Sumar empresas del supersector {_CONT[k]} ({_SUPERS_TXT[k]}) para balancear la cartera. **Por qué:** así la cartera no depende tanto de un solo tipo de empresa y se acerca a una estructura que soporta mejor los distintos momentos del ciclo.")
         else:
-            f.append(f"**Tus empresas están muy bien repartidas entre los supersectores** (Defensivo {S('defensivo')}, Sensible {S('sensible')}, Cíclico {S('ciclico')}).")
-            bien.append("tus empresas están muy bien repartidas entre los supersectores")
+            # v1.5.100 (texto de Guille, 05/12/2026): si no hay acciones sueltas, las empresas están dentro de los ETFs
+            # v1.5.102 (Guille): con acciones y ETFs de un sector, «Tus empresas y ETFs están muy bien repartidos»
+            _tus, _rep = (("Tus empresas (vía ETFs)", "repartidas") if not res.get("n_empresas")
+                          else ("Tus empresas y ETFs", "repartidos") if res.get("n_etf_sector") else ("Tus empresas", "repartidas"))
+            f.append(f"**{_tus} están muy bien {_rep} entre los supersectores** (Defensivo {S('defensivo')}, Sensible {S('sensible')}, Cíclico {S('ciclico')}).")
+            bien.append(f"**{_tus} están muy bien {_rep}** entre los supersectores.")
+        # v1.5.101 (aprobado por Guille, 05/12/2026): el o los sectores que faltan
+        faltan_s = [g for g in SECTORES_GICS if g not in dict(res.get("sectores_gics") or [])]
+        if res.get("n_etf_sector", 0) >= SECTOR_FALTA_MIN_ETF and 1 <= len(faltan_s) <= SECTOR_FALTA_MAX:
+            if len(faltan_s) == 1:
+                f.append(f"De los 11 sectores, el único que no tenés es **{faltan_s[0]}**.")
+                ajustes.append(f"Considerar sumar empresas o ETFs del sector {faltan_s[0]}. **Por qué:** así tu Renta Variable abarca todos los sectores de la economía.")
+            else:
+                f.append(f"De los 11 sectores, los únicos que no tenés son **{faltan_s[0]}** y **{faltan_s[1]}**.")
+                ajustes.append(f"Considerar sumar empresas o ETFs de los sectores {faltan_s[0]} y {faltan_s[1]}. **Por qué:** así tu Renta Variable abarca todos los sectores de la economía.")
         f.append(nota_sup)
         if gtop and gtop[1] > 35:
             # v1.5.93: todas las empresas del sector, de mayor a menor peso (antes iban agrupadas por industria), y la oración va justo arriba del gráfico de sectores
@@ -1607,7 +1819,7 @@ def devolucion(res, edad, perfil, nombre=""):
         if n_emp:
             partes_e.append(f"{n_emp} empresa{'s' if n_emp != 1 else ''} individual{'es' if n_emp != 1 else ''}")
         if n_etf:
-            partes_e.append(f"{n_etf} ETF{'s' if n_etf != 1 else ''}")
+            partes_e.append(f"{n_etf} ETF{'s' if n_etf != 1 else ''} de Renta Variable")
         if partes_e:
             t = "En cuanto a tus posiciones, tenés " + " y ".join(partes_e) + "."
             if arriba:
@@ -1616,9 +1828,9 @@ def devolucion(res, edad, perfil, nombre=""):
                 t += f" {_y([p['ticker'] for p in abajo])} pesan menos del {PESO_MIN:.0f}% de tu Renta Variable."
             f2.append(t)
         if emp_ps and not arriba and len(abajo) < 2 and n_emp >= EMP_MIN:
-            bien.append(f"tenés {n_emp} empresas individuales y cada una pesa entre {PESO_MIN:.0f} y {PESO_MAX:.0f}% de tu Renta Variable")
+            bien.append(f"**Tenés {n_emp} empresas individuales** y cada una pesa entre {PESO_MIN:.0f} y {PESO_MAX:.0f}% de tu Renta Variable.")
         elif n_etf and n_emp < EMP_MIN:
-            bien.append("usás ETFs, que resuelven buena parte de la diversificación")
+            bien.append("**Invertís en ETFs**, lo cual resuelve buena parte de la diversificación.")      # v1.5.96: redacción de Guille
         if 0 < n_emp < EMP_MIN and not n_etf:
             ajustes.append(f"Sumar de a poco más empresas, o algún ETF, para acercarte a las {EMP_MIN} posiciones. **Por qué:** con más posiciones, una sola que tenga un mal momento pesa menos en el total.")
         if n_emp > 45:
@@ -1660,16 +1872,20 @@ def devolucion(res, edad, perfil, nombre=""):
             f.append(f"Según el archivo proporcionado, cerca del =={liq:.0f}%== de tu cartera estaría en efectivo; si es así, **está dentro del rango sugerido.**")
         elif liq >= LIQ_MIN:
             f.append(f"Tenés =={liq:.0f}%== de liquidez, **dentro del rango sugerido: está perfecto.**")
-            bien.append(f"tu liquidez ({liq:.0f}%) está en un muy buen nivel")
+            bien.append(f"**Tu liquidez ({liq:.0f}%)** está en un muy buen nivel.")
         else:
             f.append(f"Tenés =={liq:.0f}%== de liquidez, un poco por debajo del rango sugerido.")
     # v1.5.11: aclarar DÓNDE está la liquidez (a veces es un fondo Money Market y la persona no lo reconoce como liquidez)
-    det = [(n, v) for n, v in (res.get("liq_det") or []) if v >= 0.5 and "estimad" not in norm(n)]      # v1.5.70: la estimada ya se explicó arriba
+    todas = [(n, v) for n, v in (res.get("liq_det") or []) if "estimad" not in norm(n)]      # v1.5.70: la estimada ya se explicó arriba
+    det = [(n, v) for n, v in todas if v >= 0.5]
     if det and liq >= 0.5:
-        partes = [f"{n} ({v:.0f}%)" for n, v in det[:4]]
-        resto = sum(v for _, v in det[4:])
-        if resto >= 0.5:
-            partes.append(f"otras posiciones menores ({resto:.0f}%)")
+        # v1.5.104 (Guille): las partes suman exactamente el total que se muestra (mismo método que las tortas: mayor resto)
+        grupos = [(n, v) for n, v in todas[:4]] + ([("otras posiciones menores", sum(v for _, v in todas[4:]))] if len(todas) > 4 else [])
+        meta = int(f"{liq:.0f}") if len(todas) == len(res.get("liq_det") or []) else int(f"{sum(v for _, v in todas):.0f}")
+        ent = {i: int(v) for i, (_, v) in enumerate(grupos)}
+        for i in sorted(range(len(grupos)), key=lambda i: -(grupos[i][1] - int(grupos[i][1])))[:max(meta - sum(ent.values()), 0)]:
+            ent[i] += 1
+        partes = [f"{n} ({ent[i]}%)" for i, (n, _) in enumerate(grupos) if ent[i] >= 1]
         f.append(f"Esa liquidez está en {_y(partes, 5)}. Los fondos Money Market, las cauciones y las cuentas remuneradas cuentan como liquidez porque se pueden rescatar rápido y casi no varían de precio.")
     sec.append(("Liquidez", f))
     # ---------------- Beta (solo si hay datos)
@@ -1695,23 +1911,21 @@ def devolucion(res, edad, perfil, nombre=""):
             t = ("**La porción de Renta Variable de tu cartera es menos volátil que el mercado de referencia**. "
                  "Esto quiere decir que en las caídas suele perder menos, aunque en las subas fuertes también suele ganar menos.")
             if p_n.startswith("agres"):
-                t += f" Para un perfil {perfil.strip().capitalize()}, que busca más crecimiento, es un dato para tener en cuenta."
+                t += " Según el objetivo para tu edad y perfil de riesgo, es un dato para tener en cuenta."      # v1.5.102 (Guille): no choca con el Objetivo por edad
             fb.append(t)
         else:
             fb.append("**La porción de Renta Variable de tu cartera se mueve en línea con el mercado de referencia**: ni mucho más ni mucho menos volátil.")
         fb.append("__Nota: El beta mide cuánto se movieron tus acciones cuando se movió el mercado (el S&P 500). Un beta de 1 se mueve igual que el mercado; "
                   "más de 1, más que el mercado (sube más y cae más); menos de 1, menos que el mercado.__")
-        sec.append(("Sensibilidad al mercado (beta)", fb))
+        sec.append((TIT_BETA, fb))
     # ---------------- Conclusiones finales (orden de importancia: ponderaciones, sectores, empresas, geografía, liquidez)
     ajustes += aj_beta + aj_geo + aj_liq
     f = ["Armar una cartera lleva tiempo, estudio y decisiones, y detrás de cada posición hay un esfuerzo que se reconoce. "
          "Puede que tu cartera tenga este diseño intencionalmente y lo respetamos. Recordá que nuestro análisis es una guía educativa y no una recomendación de inversión."]
     # v1.5.93 (Guille): lo positivo y lo a mejorar en UNA sola lista (antes «Lo que no tocaríamos» quedaba suelto con un solo ítem)
-    items = [f"**Lo que no tocaríamos:** {b_[:1].upper()}{b_[1:]}." for b_ in dict.fromkeys(bien)] + ajustes
+    items = list(dict.fromkeys(bien)) + ajustes      # v1.5.96 (Guille): lo positivo sin rótulo, con su idea en negrita (antes «Punto a favor:» / «Lo que no tocaríamos:»)
     if items:
-        _cola = (": primero lo que no tocaríamos y después las diferencias, en orden de importancia:" if bien and ajustes
-                 else " (las diferencias, en orden de importancia):" if ajustes else ":")
-        f.append("##Comparada con la cartera de referencia para tu edad y perfil, esto es lo que vemos" + _cola)
+        f.append("##Comparada con la cartera de referencia para tu edad y perfil de riesgo, esto es lo que vemos" + (" en orden de importancia:" if ajustes else ":"))      # v1.5.96: texto de Guille, sin negrita
         f += [f"{n}. {a}" for n, a in enumerate(items, 1)]
     if not ajustes:
         f.append("En tu caso no vemos ajustes importantes para proponerte. Te sugerimos revisarla una o dos veces al año para que las ponderaciones no se vayan corriendo.")
@@ -1728,7 +1942,7 @@ def despedida(nombre=""):
 def saludo(nombre, edad=None, perfil=None):
     """Encabezado de la devolución (texto de Guille). v1.5.3: solo «Hola Nombre.» (sin edad ni perfil)."""
     n = (nombre or "").strip()
-    return (f"Hola {n}." if n else "Hola, colega inversor.", "Todo inversor de éxito evalúa periódicamente su portfolio. Agradecemos que lo hagas con nosotros.")
+    return (f"Hola {n}" if n else "Hola, colega inversor", "Todo inversor de éxito evalúa periódicamente su portfolio. Agradecemos que lo hagas con nosotros.")
 
 
 _WARN = ("pasan de", "pesan menos de", "te pasás", "te faltan", "muy concentrada", "poco estados", "los emergentes pesan", "hay poco", "hay mucho", "un solo sector", "tu mayor posición", "posiciones más grandes",

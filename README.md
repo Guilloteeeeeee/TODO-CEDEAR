@@ -577,6 +577,65 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.104 — Evalúa tu Portfolio: redondeo de la Liquidez y fondos de corto plazo (05/12/2026)
+- Las partes de la liquidez («Esa liquidez está en…») suman exactamente el total que se muestra (mismo método que las tortas).
+- Fondos de Balanz con «corto plazo» en el nombre (BCAHA, ESTRA1A) = Renta Fija de corto plazo de Argentina.
+
+### v1.5.103 — Evalúa tu Portfolio: respuestas de Guille al análisis 5 (05/12/2026)
+- Con poco ubicado por sector, texto de Guille: «La mayor parte de tu Renta Variable está en ETFs amplios, que ya vienen diversificados entre sectores. El resto de tus posiciones (acciones sueltas y ETFs de un solo sector) son apenas el X% de tu Renta Variable: sacar conclusiones de sectores con una parte tan chica daría una idea equivocada de cómo está ponderada tu cartera.»
+- SMH cuenta como Tecnología.
+- Fondos «Ahorro corto plazo» (BCAHA de Balanz): Renta Fija de corto plazo de Argentina, no liquidez.
+
+### v1.5.102 — Evalúa tu Portfolio: respuestas de Guille y lectura de INVIU (05/12/2026)
+- Con menos del 25% de la Renta Variable ubicado por sector: sin tortas de sectores (Guille: «no corresponde»).
+- Carteras con acciones y ETFs sectoriales: «**Tus empresas y ETFs están muy bien repartidos** entre los supersectores» (texto de Guille).
+- Beta bajo con perfil Agresivo: «Según el objetivo para tu edad y perfil de riesgo, es un dato para tener en cuenta.» (antes «Para un perfil Agresivo, que busca más crecimiento…», chocaba con el Objetivo por edad).
+- Lectura del Excel de **Tenencias de INVIU**: sus montos son fórmulas sin el resultado guardado; ahora se calculan como lo hace INVIU (cantidad × precio, TC MEP/CCL del archivo). Efectivo, bonos, ONs (vienen mezcladas con los bonos) con su vencimiento, y CEDEARs.
+
+### v1.5.101 — Evalúa tu Portfolio: respuestas de Guille a los análisis 3 y 4 (05/12/2026)
+- «Sin ubicar»: «Si nos indicás el país en el paso 3 («Esto es lo que leímos»), lo afinamos.» (antes hablaba de la columna País del Excel aunque se subiera un PDF).
+- XME cuenta como Materiales Básicos y URA como Energía en Diversificación Sectorial. XME figura con país Estados Unidos (era lo que quedaba «Sin ubicar» en la cartera de Mario).
+- Sector que falta: con 3 o más ETFs sectoriales y 1 o 2 de los 11 sectores sin ninguna posición: «De los 11 sectores, el único que no tenés es **Materiales Básicos**.» y el ajuste «Considerar sumar empresas o ETFs del sector Materiales Básicos. **Por qué:** así tu Renta Variable abarca todos los sectores de la economía.»
+- Corea del Sur sigue en Emergentes (decisión de Guille).
+
+### v1.5.100 — Evalúa tu Portfolio: respuestas de Guille al análisis 2 (05/12/2026)
+- Con solo ETFs (sin acciones sueltas): «**Tus empresas (vía ETFs) están muy bien repartidas** entre los supersectores» (texto de Guille), en Sectores y en Conclusiones.
+- Quedan como están (decisión de Guille): textos de la v1.5.98, sin aviso de plazo largo de la Renta Fija, sin aviso de saldos negativos en pesos.
+
+### v1.5.99 — Evalúa tu Portfolio: correcciones de Guille al análisis 1 (05/12/2026)
+- Se sacó la frase «Este punto mira tus empresas y tus ETFs de un solo sector…» (Guille no la pidió).
+- Si lo que se puede ubicar por sector es menos del 25% de la Renta Variable, no hay conclusiones de sectores y va el texto de Guille: «La mayor parte de tu Renta Variable está en ETFs amplios, que ya vienen diversificados entre sectores. El resto de tus posiciones son escasas para sacar conclusiones relevantes.»
+- ETFs repetidos: queda como estaba (sin aviso).
+
+### v1.5.98 — Evalúa tu Portfolio: análisis 1 de Guille (cartera de Balanz, 05/12/2026)
+- **Diversificación Sectorial (error):** los ETFs de un solo sector (XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY) cuentan como su sector (decisión de Guille: opción A). Antes solo contaban las acciones sueltas: con 2 acciones y 11 ETFs sectoriales daba 68% Cíclico y pedía sumar defensivas cuando la cartera ya tenía 45% Defensivo.
+- **Renta Fija:** aviso cuando las ONs se concentran en un sector (50% o más de lo que hay en ONs; emisor por las 2 primeras letras del ticker de BYMA, solo códigos verificados) con su ajuste; aviso de bonos u ONs que vencen dentro de 30 días (fecha leída del resumen del broker). TMVE8 (dual TAMAR) y TZV27 (dólar linked) se reconocen como bonos argentinos.
+- **Estructura:** leyenda debajo del gráfico «Porcentajes sobre lo invertido. No se contempla la liquidez.» (cuando hay liquidez).
+- «N ETFs de Renta Variable» (GLD va en Oro).
+- PDF: encabezados de las páginas 2 en adelante solo con la fecha; número de página con el mismo estilo que «Finanzas para Médicos Argentina»; «Abrazo grande.» como el texto de al lado, en negrita; la frase que abre la lista de conclusiones no queda sola al pie.
+- Prueba nueva: `tests/test_v1598_cartera_gabriela.py`.
+
+### v1.5.97 — Evalúa tu Portfolio: más aire en el PDF (05/12/2026)
+- Los gráficos ya no se achican. El PDF se arma en dos vueltas: la primera mide cuánto sobra al pie de cada hoja y la segunda reparte ese lugar entre los espacios de la hoja (títulos, párrafos, tarjetas). Todas las hojas menos la última llegan hasta abajo, sin un hueco grande. Base de espaciado más generosa.
+- Liquidez y Beta siempre lado a lado (si no entran, pasan juntas a la hoja siguiente y el sobrante se reparte).
+- Encabezado: TodoCedears más grande ocupando el alto de las dos líneas; a su derecha «Evaluación de tu Portfolio» en rosa con la fecha abajo.
+- Notas en cursiva.
+
+### v1.5.96 — Evalúa tu Portfolio: ajustes de Guille al diseño nuevo (01/12/2026)
+- Encabezado espejado: a la izquierda TodoCedears, «Evaluación de tu Portfolio» en rosa y la fecha; a la derecha «Finanzas para Médicos Argentina», los autores y el toro.
+- Sin huecos en blanco: el título con su torta se achica un poco si no entra en lo que queda de la página (hasta 70%) en vez de pasar entero a la siguiente; Liquidez y Beta van lado a lado y, si no entran, una debajo de la otra cortándose entre párrafos. El cierre y el Aviso Legal van juntos.
+- Tarjetas del mismo tamaño (Renta Variable/Renta Fija/Oro/Cripto y Liquidez/Beta), en el PDF y en pantalla. Leyenda de las tortas con puntos de color.
+- «Sensibilidad del Portfolio (Beta)»; su valor con el mismo estilo que el de la liquidez.
+- Lo positivo de las conclusiones sin rótulo, con la idea en negrita («**Invertís en ETFs**, lo cual resuelve buena parte de la diversificación.»). Frase antes de la lista, sin negrita: «Comparada con la cartera de referencia para tu edad y perfil de riesgo, esto es lo que vemos en orden de importancia:».
+
+### v1.5.95 — Evalúa tu Portfolio: PDF con el diseño nuevo (01/12/2026)
+- PDF con la estética de la maqueta de Guille: encabezado oscuro con línea verde; a la izquierda el toro, «Finanzas para Médicos Argentina» y los autores; a la derecha TodoCedears, «Evaluación de tu Portfolio» en rosa (como en la app) y solo la fecha. En las páginas siguientes, encabezado chico.
+- «Hola Jorge» más chico y sin punto; objetivo en tarjeta verde; títulos con barrita verde; tortas con su leyenda en tarjetas; notas en recuadro gris; Liquidez y Beta lado a lado con su valor; conclusiones numeradas en tarjetas (todas iguales) con «Por qué:» en verde; «Abrazo grande.» en verde; Aviso Legal en recuadro gris.
+- Renta Variable, Renta Fija, Oro y Criptomonedas en tarjetas debajo del gráfico (también en pantalla), con el % directo (sin «en un»).
+- «Estados Unidos (USA)», «Desarrollados No USA», «Sensibilidad de la cartera (Beta)»; el punto positivo de las conclusiones ahora dice «Punto a favor:» (antes «Lo que no tocaríamos por ahora»).
+- Pie: solo «Finanzas para Médicos Argentina» y el número de página. Letra del cuerpo más oscura (#1E293B, sin llegar a negro). Sin saltos de página forzados (se acabó el hueco en blanco después de la Nota de Estructura).
+- Prueba nueva: `tests/test_v1595_pdf_nuevo.py`.
+
 ### v1.5.94 — Bono a 10 años con 2 decimales (01/12/2026)
 - Barra de mercados: la tasa del bono de EE.UU. a 10 años se muestra con 2 decimales (antes 3) y el % va pegado al número en toda la barra (4,02%, -0,43%).
 
