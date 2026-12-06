@@ -146,6 +146,31 @@ chk(len(pi) == 5 and abs(dpi["AO27"]["monto"] - 1019 * 1688 / 1659.356) < 0.05 a
 chk(dpi["YM34O"]["tipo"] == "Obligación negociable" and C.subtipo_rf("YM34O", dpi["YM34O"]["tipo"]) == "on", "INVIU: la ON se reconoce aunque venga en «Bonos»")
 chk(abs(dpi["Efectivo en dólares"]["monto"] - 100.4) < 0.01 and dpi["Efectivo en pesos"]["tipo"] == "Efectivo" and dpi["XLV"]["tipo"] == "Cedear", "INVIU: efectivo y CEDEARs")
 chk(C.sector_de_etf("SMH") == "Tecnología", "v1.5.103: SMH = Tecnología")
+chk(C.emisor_on("PN42O") == ("Pan American Energy", "Energía") and C.emisor_on("DNC7O")[1] == "Servicios Públicos" and C.emisor_on("RUCDO")[1] == "Servicios Públicos",
+    "v1.5.105: Pan American Energy (Energía), Edenor y MSU Energy (Servicios Públicos)")
+chk(C.emisor_on("MR46O") == ("Generación Mediterránea", "Servicios Públicos"), "v1.5.106: Generación Mediterránea = Servicios Públicos")
+_c = C.clasificar(P("AAPL.E", 100, "Acciones"), emp, etfs)
+_b = C.clasificar(P("BA.C", 100, "Acciones"), emp, etfs)
+chk(_c["fuente"] == "empresa" and _c["ticker"] == "AAPL" and "Bank of America" in str((_b.get("info") or {}).get("nombre")),
+    "v1.5.106: «AAPL.E» se reconoce como AAPL y «BA.C» sigue siendo Bank of America")
+# v1.5.107 (Guille): SCHD es ETF solo para la evaluación; atomización con más de 40 empresas + ETFs; emisores y bonos del informe de Inviu
+_s = C.clasificar(P("SCHD.E", 100, "Acciones"), emp, etfs)
+chk(_s["fuente"] == "etf" and _s["ticker"] == "SCHD" and C._geo_de(_s, etfs) == "usa", "v1.5.107: SCHD (y SCHD.E) = ETF de USA en la evaluación")
+chk("SCHD" not in {C.clave_tk(e["ticker"]) for e in DE.cargar()}, "v1.5.107: SCHD no entra en la tabla de ETFs")
+_emps = [k for k, v in emp.items() if str(v.get("pais") or "").lower() in ("united states", "estados unidos")][:35]
+_rv = [P(k, 100, "Cedears") for k in _emps] + [P(k, 100, "Cedears") for k in ("SPY", "QQQ", "VIG", "XLE", "XLV", "SCHD")]
+_ra = C.analizar(_rv, 45, "Moderado", emp, etfs)
+_dv = dict(C.devolucion(_ra, 45, "Moderado", "X"))
+_txt = " ".join(_dv["Diversificación sectorial (detalle GICS)"]) + " ".join(_dv["Conclusiones finales"])
+chk(f"Tu Renta Variable tiene **{len(_emps) + 6} posiciones** ({len(_emps)} empresas y 6 ETFs)" in _txt and "Considerar agrupar las posiciones más chicas" in _txt,
+    "v1.5.107: aviso de atomización con más de 40 posiciones")
+_rb = C.analizar(_rv[:30] + _rv[-6:], 45, "Moderado", emp, etfs)
+chk("agrupar las posiciones" not in str(C.devolucion(_rb, 45, "Moderado", "X")), "v1.5.107: con 36 posiciones no hay aviso de atomización")
+chk(all(C.emisor_on(t)[1] == s for t, s in (("RCCJC", "Consumo Básico"), ("LOC3D", "Materiales Básicos"), ("LMS7D", "Materiales Básicos"), ("NPCAD", "Servicios Públicos"),
+    ("TBC6O", "Servicios Públicos"), ("HBC4C", "Finanzas"), ("BACAC", "Finanzas"), ("MTCGC", "Consumo Básico"), ("SNS9O", "Consumo Básico"), ("ARC1C", "Industria"), ("CLSIC", "Industria"))),
+    "v1.5.107: emisores de ONs del informe de Inviu")
+chk(all(C.subtipo_rf(t) == "ar" for t in ("BPA7D", "BPY6D", "SF27D", "CH24D", "SA24D", "BA27", "GE30", "TO26", "D16E6", "PMM29")),
+    "v1.5.107: BOPREAL, provincias, Globales en euros, Bonte y letras dólar linked = Renta Fija Argentina (no ONs)")
 # v1.5.104 (Guille): las partes de la liquidez suman el total que se muestra
 rl = C.analizar([P("Fondo MM", 1740, "Money Market"), P("Efectivo en pesos", 1620, "Efectivo"), P("SPY", 4000, "Cedears"), P("AO27", 2640, "Bonos")], 50, "Moderado", emp, etfs)
 tl = " ".join(dict(C.devolucion(rl, 50, "Moderado", "X"))["Liquidez"])

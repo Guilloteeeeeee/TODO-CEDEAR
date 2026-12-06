@@ -42,7 +42,15 @@ _SECTOR_YAHOO = {"Tecnología": "Tecnología", "Comunicaciones": "Comunicación"
 EMISOR_ON = {"YM": ("YPF", "Energía"), "YC": ("YPF", "Energía"), "VS": ("Vista Energy", "Energía"), "TT": ("Tecpetrol", "Energía"), "PL": ("Pluspetrol", "Energía"),
              "TS": ("TGS", "Energía"), "CP": ("CGC", "Energía"), "MG": ("Pampa Energía", "Servicios Públicos"), "GN": ("Genneia", "Servicios Públicos"),
              "CM": ("Central Térmica Roca", "Servicios Públicos"), "IR": ("IRSA", "Inmobiliario"), "TL": ("Telecom Argentina", "Comunicación"),
-             "BY": ("Banco Galicia", "Finanzas"), "TN": ("Tarjeta Naranja", "Finanzas"), "AE": ("Aeropuertos Argentina 2000", "Industria")}
+             "BY": ("Banco Galicia", "Finanzas"), "TN": ("Tarjeta Naranja", "Finanzas"), "AE": ("Aeropuertos Argentina 2000", "Industria"),
+             # v1.5.105: verificados en el resumen de Balanz (PN42O «ON PAN AMERICAN ENERGY», DNC7O «ON EDENOR», RUCDO «MSU ENERGY»)
+             "PN": ("Pan American Energy", "Energía"), "DN": ("Edenor", "Servicios Públicos"), "RU": ("MSU Energy", "Servicios Públicos"),
+             "MR": ("Generación Mediterránea", "Servicios Públicos"),      # v1.5.106: generadora eléctrica del grupo Albanesi (MR35O, MR39O, MRCAO)
+             # v1.5.107: verificados con el emisor en el «Informe diario de renta fija» de Inviu que pasó Guille (15/05/2025); sector GICS
+             "RC": ("Arcor", "Consumo Básico"), "MT": ("Mastellone Hermanos", "Consumo Básico"), "SN": ("San Miguel", "Consumo Básico"),
+             "LO": ("Loma Negra", "Materiales Básicos"), "LM": ("Aluar", "Materiales Básicos"), "NP": ("Central Puerto", "Servicios Públicos"),
+             "TB": ("Central Térmica Barragán", "Servicios Públicos"), "HB": ("Banco Hipotecario", "Finanzas"), "BA": ("Banco Macro", "Finanzas"),
+             "AR": ("Aeropuertos Argentina 2000", "Industria"), "CL": ("CLISA", "Industria")}
 SECTOR_MIN_UBICADO = 25.0     # v1.5.99 (Guille): con menos de este % de la Renta Variable ubicado por sector, no hay conclusiones de sectores
 ON_CONCENTRADA = 50.0         # % de lo que hay en ONs a partir del cual se avisa que están concentradas en un sector
 VENCE_PRONTO_DIAS = 30        # bonos u ONs que vencen dentro de estos días: esa plata vuelve pronto como liquidez
@@ -972,7 +980,7 @@ def clase_de_tipo(tipo):
 
 # Renta fija argentina por formato de ticker (BYMA). No es una lista completa: lo que no se reconoce se pide en la columna Tipo.
 _RF_AR = (
-    r"^(AL|GD|AE)\d{2}[DC]?$",                        # Bonares y Globales: AL29, AL30, AL35, AE38, AL41, GD29, GD30, GD35, GD38, GD41, GD46 (y sus versiones D / C)
+    r"^(AL|GD|AE|GE)\d{2}[DC]?$",                     # Bonares y Globales: AL29, AL30, AL35, AE38, AL41, GD29, GD30, GD35, GD38, GD41, GD46 (y sus versiones D / C); GE = Globales en euros (v1.5.107)
     r"^[ST]\d{1,2}[A-Z]\d[DC]?$",                     # Letras y Bonos capitalizables (LECAP / BONCAP): S31G6, S30S6, T15E7...
     r"^X\d{2}[A-Z]\d$",                               # Letras ajustadas por CER (LECER)
     r"^TZX[A-Z0-9]{2,3}[DC]?$", r"^TX\d{2}[DC]?$",      # Bonos ajustados por CER (Boncer): TZX26, TZXD6, TX26, TX28
@@ -980,7 +988,11 @@ _RF_AR = (
     r"^(DICP|PARP|CUAP|DIP0|PAP0|CUAP)[DC]?$",          # Discount, Par y Cuasipar
     r"^TT[A-Z]\d{2}[DC]?$", r"^TV\d{2}[DC]?$", r"^TY\d{2}P$",   # Duales, dolar linked y Bonte
     r"^AO\d{2}[DC]?$",                                # Bonos del Tesoro Nacional en dólares (AO27, AO28)
-    r"^BPO[A-Z]\d[DC]?$", r"^CO\d{2}[DC]?$",           # Provincia de Buenos Aires (BPOA7...) y Cordoba (CO26...)
+    r"^BPO[A-Z]\d[DC]?$", r"^CO\d{2}[DC]?$",           # BOPREAL del BCRA (BPOA7...) y Córdoba (CO26...)
+    # v1.5.107: del «Informe diario de renta fija» de Inviu (15/05/2025)
+    r"^BP([A-D]7|J5|Y6)[DC]$", r"^BP(J25|Y26)$",        # BOPREAL en dólares (BPA7D…BPD7D, BPJ5D, BPY6D) y series 2 y 3
+    r"^TO\d{2}[DC]?$", r"^D\d{2}[A-Z]\d[DC]?$",         # Bonte tasa fija (TO26) y letras dólar linked (D16E6)
+    r"^(BA|CH|COR|ERF|JUS|NDT|PMM|PUL|RND|SA|SF|TFU)\d{2}[DC]?$",   # provincias y ciudades: CABA (BA27), Chaco (CH24D), Ciudad de Córdoba (COR27), Entre Ríos (ERF25), Jujuy (JUS22), Neuquén (NDT25), Mendoza (PMM29), Chubut (PUL26), Río Negro (RND25), Salta (SA24D), Santa Fe (SF27D), Tierra del Fuego (TFU27)
 )
 # Acciones argentinas mas comunes (panel lider y algunas del general) -> sector de la app, para poder evaluar la diversificacion. Pais: Argentina.
 ACCIONES_AR = {"GGAL": "Bancos y seguros", "BMA": "Bancos y seguros", "BBAR": "Bancos y seguros", "SUPV": "Bancos y seguros", "BYMA": "Bancos y seguros",
@@ -1017,8 +1029,16 @@ def _alias_tk(tk, empresas):
 def clasificar(pos, empresas, etfs):
     """Agrega a la posicion: 'clase' (o None), 'fuente' ('empresa' | 'etf' | 'tipo' | 'regla'), 'info' (datos de la empresa si es una de la lista).
     `empresas`: {CLAVE_TICKER: {nombre, sector, pais, categoria}}; `etfs`: {CLAVE_TICKER: {categoria, ...}}."""
-    tk = _alias_tk(clave_tk(re.sub(r"\.BA$", "", str(pos["ticker"]).strip(), flags=re.I)), empresas)
+    crudo = re.sub(r"\.BA$", "", str(pos["ticker"]).strip(), flags=re.I)
+    tk = _alias_tk(clave_tk(crudo), empresas)
     pos = dict(pos)
+    m_suf = re.fullmatch(r"(.+)\.[EDC]", crudo.upper())
+    if tk not in empresas and tk not in etfs and m_suf:
+        # v1.5.106: especie en dólares con sufijo (Balanz: «SCHD.E»). Solo se quita si sin el sufijo es una empresa o un ETF conocido
+        # (así «BA.C» sigue siendo Bank of America y no Boeing)
+        base = _alias_tk(clave_tk(m_suf.group(1)), empresas)
+        if base in empresas or base in etfs:
+            tk, pos["ticker"] = base, m_suf.group(1)
     pos["clase"], pos["fuente"], pos["info"] = None, None, None
     por_tipo = clase_de_tipo(pos.get("tipo"))
     nom = norm(pos["ticker"])
@@ -1068,6 +1088,7 @@ def valoracion(categoria):
 # --- analisis ---------------------------------------------------------------------------------------------------------------------
 
 EMP_MIN, EMP_MAX = 20, 30          # guía de cantidad de empresas individuales (pedido de Guille 01/11/2026)
+RV_POSICIONES_MAX = 40             # v1.5.107 (Guille): con más empresas + ETFs de Renta Variable que esto, aviso de atomización
 NOM_SUPER = {"ciclico": "cíclicas", "sensible": "sensibles", "defensivo": "defensivas"}
 PESO_MIN, PESO_MAX = 2.0, 5.0      # ideal de diversificación (no es una regla obligatoria): cada empresa (acción o CEDEAR) entre 2% y 5% de la Renta Variable (v1.5.70); los ETFs no entran
 BETA_ALTO, BETA_BAJO = 1.05, 0.95      # v1.5.93 (Guille: «corte más o menos 1»): por encima, más volátil que el mercado; por debajo, menos volátil; en el medio, en línea
@@ -1159,11 +1180,21 @@ def _geo_tenencias(e, empresas):
     return {g: v / cub for g, v in rep.items()}
 
 
+# v1.5.107 (Guille): ETFs que no son CEDEAR ni van en la tabla de ETFs, pero que la evaluación de carteras tiene que reconocer como ETF
+# (se compran directo en el exterior o por la mesa del broker). Amplios: no se abren por sector.
+ETFS_EVALUACION = {"SCHD": {"ticker": "SCHD", "nombre": "Schwab U.S. Dividend Equity ETF", "categoria": "USA", "pais": "Estados Unidos",
+                            "descripcion": "Empresas de Estados Unidos que pagan dividendos."}}
+
+
 def etfs_con_yahoo(etfs, ruta=None):
     """v1.5.92: suma a cada ETF (data/etfs.csv) el beta y las principales tenencias de data/etfs_yahoo.json (los baja bajar_etfs_yahoo.bat),
-    para el beta de la cartera y para ubicar por país los ETFs temáticos. No pisa lo que ya trae el ETF."""
+    para el beta de la cartera y para ubicar por país los ETFs temáticos. No pisa lo que ya trae el ETF.
+    v1.5.107: suma también los ETFs que solo reconoce la evaluación (ETFS_EVALUACION)."""
     import json
     import os
+    etfs = dict(etfs or {})
+    for k, e in ETFS_EVALUACION.items():
+        etfs.setdefault(k, dict(e))
     ruta = ruta or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "etfs_yahoo.json")
     try:
         with open(ruta, encoding="utf-8") as fh:
@@ -1833,8 +1864,13 @@ def devolucion(res, edad, perfil, nombre=""):
             bien.append("**Invertís en ETFs**, lo cual resuelve buena parte de la diversificación.")      # v1.5.96: redacción de Guille
         if 0 < n_emp < EMP_MIN and not n_etf:
             ajustes.append(f"Sumar de a poco más empresas, o algún ETF, para acercarte a las {EMP_MIN} posiciones. **Por qué:** con más posiciones, una sola que tenga un mal momento pesa menos en el total.")
-        if n_emp > 45:
-            ajustes.append("Considerar si todas tus posiciones siguen teniendo sentido. **Por qué:** más de 40 a 50 acciones ya no disminuye el riesgo y puede atentar contra la rentabilidad.")
+        if n_emp + n_etf > RV_POSICIONES_MAX:
+            # v1.5.107 (Guille): atomización con la regla simple (empresas + ETFs de Renta Variable), no con el monto promedio de cada posición
+            _det = " y ".join(x for x in (f"{n_emp} empresa{'s' if n_emp != 1 else ''}" if n_emp else "", f"{n_etf} ETF{'s' if n_etf != 1 else ''}" if n_etf else "") if x)
+            f2.append(f"Tu Renta Variable tiene **{n_emp + n_etf} posiciones** ({_det}). Más allá de {RV_POSICIONES_MAX}, sumar posiciones ya no baja el riesgo de forma apreciable "
+                      "y hace más difícil seguir y rebalancear la cartera.")
+            ajustes.append("Considerar agrupar las posiciones más chicas en menos instrumentos. **Por qué:** con menos posiciones, cada una pesa lo suficiente para mover tu cartera "
+                           "y es más simple de seguir y de rebalancear.")
         if arriba:
             ajustes.append(f"Para reducir el riesgo propio de cada empresa, ir llevando de a poco las que superan el {PESO_MAX:.0f}% de tu Renta Variable ({_y([p['ticker'] for p in arriba])}) hacia el rango de {PESO_MIN:.0f} a {PESO_MAX:.0f}%. **Por qué:** si una sola empresa tiene un mal momento, con ese peso arrastra mucho al total.")
         if len(abajo) >= 2:

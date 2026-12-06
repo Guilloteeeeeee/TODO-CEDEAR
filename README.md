@@ -577,6 +577,19 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.107 — Evalúa tu Portfolio: atomización, SCHD y renta fija argentina (05/12/2026)
+- Atomización (decisión de Guille): con más de 40 posiciones de Renta Variable (empresas + ETFs) se avisa en «Diversificación sectorial (detalle GICS)» y se suma el ajuste «Considerar agrupar las posiciones más chicas en menos instrumentos». Reemplaza el ajuste viejo de más de 45 empresas. «Invertís en ETFs» queda como estaba.
+- SCHD (Schwab U.S. Dividend Equity ETF) se reconoce como ETF de USA solo en la evaluación (`ETFS_EVALUACION`); no entra en la tabla de ETFs.
+- Emisores de ONs del informe de renta fija de Inviu: Arcor, Mastellone, San Miguel (Consumo Básico), Loma Negra, Aluar (Materiales Básicos), Central Puerto, CT Barragán (Servicios Públicos), Banco Hipotecario, Banco Macro (Finanzas), AA2000 (AR) y CLISA (Industria). Capex y Cresud quedan sin sector hasta que decida Guille.
+- Renta Fija Argentina: BOPREAL en dólares (BPA7D…, BPJ5D, BPY6D), bonos de provincias y ciudades, Globales en euros (GE), Bonte (TO26) y letras dólar linked (D16E6). Antes algunos se tomaban como ONs.
+
+### v1.5.106 — Evalúa tu Portfolio: Generación Mediterránea y especies con sufijo (05/12/2026)
+- Emisor de ONs MR = Generación Mediterránea (grupo Albanesi), Servicios Públicos.
+- Tickers con sufijo de especie (Balanz: «AAPL.E») se reconocen como la empresa o el ETF sin el sufijo, solo si sin él es uno conocido («BA.C» sigue siendo Bank of America).
+
+### v1.5.105 — Evalúa tu Portfolio: emisores de ONs (05/12/2026)
+- Se suman a la tabla de emisores de ONs, verificados en el resumen de Balanz: Pan American Energy (PN, Energía), Edenor (DN, Servicios Públicos) y MSU Energy (RU, Servicios Públicos).
+
 ### v1.5.104 — Evalúa tu Portfolio: redondeo de la Liquidez y fondos de corto plazo (05/12/2026)
 - Las partes de la liquidez («Esa liquidez está en…») suman exactamente el total que se muestra (mismo método que las tortas).
 - Fondos de Balanz con «corto plazo» en el nombre (BCAHA, ESTRA1A) = Renta Fija de corto plazo de Argentina.
