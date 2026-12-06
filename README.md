@@ -577,6 +577,12 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.109 — Evalúa tu Portfolio: lista de ONs y bonos argentinos de Guille (06/12/2026)
+- `data/rf_argentina.json`: 645 tickers (577 de ONs, 30 soberanos, 26 de provincias y ciudades, 12 BOPREAL) copiados por Guille de Club FCI, con vencimiento y, en las ONs, emisor y sector GICS. Se arma con `data/referencias/armar_rf_argentina.py` desde los textos de `data/referencias/rf_argentina_2026-12-06/`.
+- La lista manda sobre las reglas por letras: AES Argentina (AEC2O, AEC3O) ya no se toma como Aeropuertos; ONs de Supervielle (BPC…) y Promedon (PBS…) son ONs; 22 tickers de soberanos, provincias y BOPREAL que no se reconocían ahora sí.
+- Si el resumen del broker no trae la fecha de vencimiento, se usa la de la lista (para la Renta Fija de plazo largo y los vencimientos próximos).
+- Sectores de Guille (06/12): PCR y PCR / Luz de Tres Picos = Materiales Básicos; Mirgor y Havanna = Consumo Discrecional; Fiplasto = Industria; MSU S.A., Inversora Juramento y Vitalcan = Consumo Básico; Futuros y Opciones = Finanzas. Sin sector (decisión de Guille): Tango Energy, Energy Solar 360, DQD, Gente de la Pampa, Hijos de Salvador Muñoz.
+
 ### v1.5.108 — Evalúa tu Portfolio: Renta Fija de plazo largo, Capex y Cresud (05/12/2026)
 - Observación de Renta Fija de plazo largo (regla de Guille): si los bonos de gobierno y las ONs con vencimiento en más de 5 años (solo los que tienen la fecha registrada en el resumen del broker) superan el 50% de la Renta Fija, en Estructura va `RF_LARGO_TXT`, sin porcentajes y sin ajuste en las conclusiones.
 - Emisores: Capex (CA) = Energía; Cresud (CS) = Industria (conglomerado). La acción CRES también pasa a Industria.

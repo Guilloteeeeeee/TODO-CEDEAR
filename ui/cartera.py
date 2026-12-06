@@ -540,7 +540,11 @@ def _inviu_filas(filas):
             continue
         if t_ == "bonos":
             # INVIU pone bonos y ONs juntos: una ON de BYMA es emisor (2 letras) + clase (2) + moneda (O/D/C), y no es un bono soberano
-            tipo_p = "Obligación negociable" if (not _es_rf_ar(clave_tk(tk)) and re.fullmatch(r"[A-Z]{2}[A-Z0-9]{2}[ODC]", tk)) else "Bonos"
+            _r = rf_tabla().get(clave_tk(tk))
+            if _r:      # v1.5.109: la lista de Guille manda
+                tipo_p = "Obligación negociable" if _r.get("tipo") == "on" else "Bonos"
+            else:
+                tipo_p = "Obligación negociable" if (not _es_rf_ar(clave_tk(tk)) and re.fullmatch(r"[A-Z]{2}[A-Z0-9]{2}[ODC]", tk)) else "Bonos"
         elif t_ in ("cedear", "cedears"):
             tipo_p = "Cedear"
         else:
@@ -992,7 +996,7 @@ _RF_AR = (
     r"^AO\d{2}[DC]?$",                                # Bonos del Tesoro Nacional en dólares (AO27, AO28)
     r"^BPO[A-Z]\d[DC]?$", r"^CO\d{2}[DC]?$",           # BOPREAL del BCRA (BPOA7...) y Córdoba (CO26...)
     # v1.5.107: del «Informe diario de renta fija» de Inviu (15/05/2025)
-    r"^BP([A-D]7|J5|Y6)[DC]$", r"^BP(J25|Y26)$",        # BOPREAL en dólares (BPA7D…BPD7D, BPJ5D, BPY6D) y series 2 y 3
+    r"^BP([A-D][78]|J5|Y6)[DC]$", r"^BP(J25|Y26)$",        # BOPREAL en dólares (BPA7D…BPD7D, BPJ5D, BPY6D) y series 2 y 3
     r"^TO\d{2}[DC]?$", r"^D\d{2}[A-Z]\d[DC]?$",         # Bonte tasa fija (TO26) y letras dólar linked (D16E6)
     r"^(BA|CH|COR|ERF|JUS|NDT|PMM|PUL|RND|SA|SF|TFU)\d{2}[DC]?$",   # provincias y ciudades: CABA (BA27), Chaco (CH24D), Ciudad de Córdoba (COR27), Entre Ríos (ERF25), Jujuy (JUS22), Neuquén (NDT25), Mendoza (PMM29), Chubut (PUL26), Río Negro (RND25), Salta (SA24D), Santa Fe (SF27D), Tierra del Fuego (TFU27)
 )
@@ -1003,7 +1007,38 @@ ACCIONES_AR = {"GGAL": "Bancos y seguros", "BMA": "Bancos y seguros", "BBAR": "B
                "CRES": "Industria", "COME": None, "VALO": None, "MIRG": None, "AGRO": None, "CVH": None, "HARG": None, "METR": None, "BHIP": None}
 
 
+_RF_TABLA = None
+
+
+def rf_tabla():
+    """v1.5.109: lista de ONs y bonos argentinos que pasó Guille (Club FCI, 06/12/2026) en data/rf_argentina.json:
+    ticker → tipo (on / soberano / bcra / provincial), vencimiento y, en las ONs, emisor y sector GICS (None = a decidir por Guille)."""
+    global _RF_TABLA
+    if _RF_TABLA is None:
+        import json
+        import os
+        try:
+            ruta = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "rf_argentina.json")
+            _RF_TABLA = json.load(open(ruta, encoding="utf-8")).get("bonos") or {}
+        except Exception:
+            _RF_TABLA = {}
+    return _RF_TABLA
+
+
+def _de_tabla(ticker):
+    return rf_tabla().get(clave_tk(re.sub(r"\.BA$", "", str(ticker or "").strip(), flags=re.I)))
+
+
+def vence_tabla(ticker):
+    """v1.5.109: fecha de vencimiento (aaaa-mm-dd) según la lista de Guille, o None."""
+    r = _de_tabla(ticker)
+    return r.get("vence") if r else None
+
+
 def _es_rf_ar(tk):
+    r = rf_tabla().get(tk)
+    if r:      # v1.5.109: manda la lista (una ON no es bono soberano aunque su ticker se parezca)
+        return r.get("tipo") != "on"
     return any(re.match(p, tk) for p in _RF_AR)
 
 
@@ -1060,7 +1095,7 @@ def clasificar(pos, empresas, etfs):
         pos.update(clase="rv", fuente="empresa", info={"nombre": tk, "sector": sct, "pais": pa, "categoria": None}, ticker=str(pos["ticker"]).upper())
     elif por_tipo:
         pos.update(clase=por_tipo, fuente="tipo")
-    elif _es_rf_ar(tk):
+    elif _es_rf_ar(tk) or tk in rf_tabla():      # v1.5.109: también las ONs de la lista de Guille
         pos.update(clase="rf", fuente="regla")
     elif (" " in nom or len(nom) >= 5 or nom in ("oro", "cash", "on")) and clase_de_tipo(pos["ticker"]):      # el nombre mismo lo dice: "Dólares", "ON YPF", "Bono AL30", "Plazo fijo", "Caución"
         pos.update(clase=clase_de_tipo(pos["ticker"]), fuente="tipo")
@@ -1275,6 +1310,8 @@ def subtipo_rf(ticker, tipo=""):
     t = norm(f"{ticker} {tipo or ''}")
     if re.search(r"\b(treasury|treasuries|t bill|tbill|bund|bunds|gilt)\b", t) or "tesoro de ee" in t or "tesoro de estados" in t or "tesoro estadounidense" in t:
         return "ext"
+    if (rf_tabla().get(tk) or {}).get("tipo") == "on":      # v1.5.109
+        return "on"
     if _es_rf_ar(tk) or "sobera" in t or re.search(r"\b(bonar|bonares|global|globales|letra|letras|lecap|boncap|lecer|boncer|bopreal|tesoro nacional|bono argentino)\b", t):
         return "ar"
     if "corpor" in t or "obligacion" in t or "negociable" in t or re.search(r"\b(on|ons)\b", t):
@@ -1390,6 +1427,9 @@ def sector_de_etf(ticker, etfs=None):
 def emisor_on(ticker):
     """v1.5.98: (emisor, sector GICS) de una ON por las 2 primeras letras del ticker de BYMA; None si el código no está verificado."""
     t = clave_tk(re.sub(r"\.BA$", "", str(ticker or "").strip(), flags=re.I))
+    r = rf_tabla().get(t)
+    if r:      # v1.5.109: la lista de Guille manda (así AEC3O es AES y no Aeropuertos); sin sector decidido → None
+        return (r["emisor"], r["sector"]) if r.get("tipo") == "on" and r.get("sector") else None
     if re.fullmatch(r"[A-Z]{2}[A-Z0-9]{2}[ODC]", t):
         return EMISOR_ON.get(t[:2])
     return None
@@ -1527,9 +1567,10 @@ def analizar(posiciones, edad, perfil, empresas, etfs):
                 d = on_sec.setdefault(em[1], {"monto": 0.0, "tk": []})
                 d["monto"] += p["monto"]
                 d["tk"].append(str(p["ticker"]))
-        if p.get("vence"):
-            rf_venc.append((str(p["ticker"]), p["vence"], p["monto"]))      # v1.5.108: para la observación de Renta Fija de plazo largo
-            venc.append((str(p["ticker"]), p["vence"], p["monto"] / total * 100 / base * 100))      # % de lo invertido (misma base que la Estructura)
+        _vto = p.get("vence") or vence_tabla(p["ticker"])      # v1.5.109: si el resumen del broker no trae la fecha, la de la lista de Guille
+        if _vto:
+            rf_venc.append((str(p["ticker"]), _vto, p["monto"]))      # v1.5.108: para la observación de Renta Fija de plazo largo
+            venc.append((str(p["ticker"]), _vto, p["monto"] / total * 100 / base * 100))      # % de lo invertido (misma base que la Estructura)
     return {
         "on_sectores": {k: {"pct": v["monto"] / on_tot * 100, "tk": v["tk"]} for k, v in on_sec.items()} if on_tot else {}, "n_on": sum(1 for p in rf_pos if subtipo_rf(p["ticker"], p.get("tipo")) == "on"),
         "vencimientos": venc, "rf_venc": rf_venc, "rf_tot": sum(p["monto"] for p in rf_pos), "n_etf_sector": len(etf_sec), "etf_amplios": [str(p["ticker"]) for p in rv if p["fuente"] == "etf" and not sector_de_etf(p["ticker"], etfs)],

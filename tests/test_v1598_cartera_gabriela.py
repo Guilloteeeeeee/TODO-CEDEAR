@@ -176,15 +176,30 @@ chk(C.emisor_on("CAC5C")[1] == "Energía" and C.emisor_on("CS38D")[1] == "Indust
 import datetime as _dt
 # v1.5.108 (regla de Guille): Renta Fija con vencimiento en más de 5 años (solo la que tiene fecha) por encima del 50% de la Renta Fija
 _rfs = [P("YM34O", 400, "Obligaciones negociables", vence="2034-01-17"), P("GD38", 200, "Bonos", vence="2038-01-09"),
-        P("PN42O", 300, "Obligaciones negociables", vence="2027-04-17"), P("TTCAO", 100, "Obligaciones negociables"), P("SPY", 1000, "Cedears")]
+        P("PN42O", 300, "Obligaciones negociables", vence="2027-04-17"), P("ZZZ1O", 100, "Obligaciones negociables"), P("SPY", 1000, "Cedears")]
 _rl = C.analizar(_rfs, 45, "Moderado", emp, etfs); _rl["hoy"] = _dt.date(2026, 12, 5)
 _dl = dict(C.devolucion(_rl, 45, "Moderado", "X"))
 chk(round(C.rf_largo(_rl)["pct"]) == 60 and C.RF_LARGO_TXT in " ".join(_dl["Estructura de tu cartera"]) and "plazos largos" not in " ".join(_dl["Conclusiones finales"]),
     "v1.5.108: observación de Renta Fija larga (60%, gobierno + corporativa), solo en Estructura")
-_rfs[0] = P("YM34O", 300, "Obligaciones negociables", vence="2034-01-17"); _rfs[3] = P("TTCAO", 200, "Obligaciones negociables")
+_rfs[0] = P("YM34O", 300, "Obligaciones negociables", vence="2034-01-17"); _rfs[3] = P("ZZZ1O", 200, "Obligaciones negociables")
 _rl = C.analizar(_rfs, 45, "Moderado", emp, etfs); _rl["hoy"] = _dt.date(2026, 12, 5)
 chk(round(C.rf_largo(_rl)["pct"]) == 50 and "plazos largos" not in str(C.devolucion(_rl, 45, "Moderado", "X")),
     "v1.5.108: con 50% justo (y la ON sin fecha no cuenta como larga) no hay observación")
+# v1.5.109: lista de ONs y bonos de Guille (Club FCI, 06/12/2026) en data/rf_argentina.json
+_tb = C.rf_tabla()
+chk(len(_tb) > 600 and _tb["AEC3O"]["emisor"] == "AES Argentina Generación", "v1.5.109: la lista de ONs y bonos se lee")
+chk(C.emisor_on("AEC3O") == ("AES Argentina Generación", "Servicios Públicos") and C.emisor_on("AERDO")[0] == "Aeropuertos Argentina 2000",
+    "v1.5.109: AEC3O es AES (no Aeropuertos) y AERDO sigue siendo Aeropuertos")
+chk(C.emisor_on("HJCLO") == ("John Deere Credit", "Finanzas") and C.emisor_on("MIC6O") == ("Mirgor", "Consumo Discrecional") and C.emisor_on("PQCSO")[1] == "Materiales Básicos"
+    and C.emisor_on("LQC1O")[1] == "Materiales Básicos" and C.emisor_on("FPC1O")[1] == "Industria" and C.emisor_on("PECNO") is None,
+    "v1.5.109: sectores de Guille (Mirgor, PCR, Fiplasto…); Tango Energy sin sector")
+chk(all(C.subtipo_rf(x) == "ar" for x in ("AN29", "BA7DD", "BB37D", "BDC33", "SJO35", "PBA27", "BPA8D", "S24DD")), "v1.5.109: soberanos, provincias y BOPREAL de la lista = Renta Fija Argentina")
+chk(C.subtipo_rf("BPCXD") == "on" and C.subtipo_rf("PBS2M") == "on", "v1.5.109: ONs de Supervielle y Promedon son ONs")
+_c = C.clasificar(P("TTCAO", 100, ""), emp, etfs)
+chk(_c["clase"] == "rf" and C.vence_tabla("TTCAO") == "2033-01-22", "v1.5.109: ON de la lista sin tipo = Renta Fija, con su vencimiento")
+_rl = C.analizar([P("TTCAO", 600, "Obligaciones negociables"), P("PN42O", 400, "Obligaciones negociables"), P("SPY", 1000, "Cedears")], 45, "Moderado", emp, etfs)
+_rl["hoy"] = _dt.date(2026, 12, 6)
+chk(round(C.rf_largo(_rl)["pct"]) == 60, "v1.5.109: la fecha de la lista cuenta para la Renta Fija larga cuando el broker no la trae")
 # v1.5.104 (Guille): las partes de la liquidez suman el total que se muestra
 rl = C.analizar([P("Fondo MM", 1740, "Money Market"), P("Efectivo en pesos", 1620, "Efectivo"), P("SPY", 4000, "Cedears"), P("AO27", 2640, "Bonos")], 50, "Moderado", emp, etfs)
 tl = " ".join(dict(C.devolucion(rl, 50, "Moderado", "X"))["Liquidez"])

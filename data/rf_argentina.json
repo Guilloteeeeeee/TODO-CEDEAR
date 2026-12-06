@@ -1,0 +1,4386 @@
+{
+ "fuente": "Club FCI (clubfci2.netlify.app), lista copiada por Guille el 06/12/2026",
+ "fecha": "2026-12-06",
+ "nota": "Ticker -> tipo (on / soberano / bcra / provincial), vencimiento y, en las ONs, emisor y sector GICS (null = sin sector por decisión de Guille). Renovar cuando Guille pase una lista nueva (salen ONs nuevas).",
+ "bonos": {
+  "AE38": {
+   "tipo": "soberano",
+   "nombre": "BONAR 2038",
+   "vence": "2038-01-09"
+  },
+  "AE38D": {
+   "tipo": "soberano",
+   "nombre": "BONAR 2038",
+   "vence": "2038-01-09"
+  },
+  "AEC2D": {
+   "tipo": "on",
+   "nombre": "AES ARG. GENERACION C2",
+   "vence": "2027-08-30",
+   "emisor": "AES Argentina Generación",
+   "sector": "Servicios Públicos"
+  },
+  "AEC2O": {
+   "tipo": "on",
+   "nombre": "AES ARG. GENERACION C2",
+   "vence": "2027-08-30",
+   "emisor": "AES Argentina Generación",
+   "sector": "Servicios Públicos"
+  },
+  "AEC3D": {
+   "tipo": "on",
+   "nombre": "AES ARG. GENERACION C3",
+   "vence": "2028-08-06",
+   "emisor": "AES Argentina Generación",
+   "sector": "Servicios Públicos"
+  },
+  "AEC3O": {
+   "tipo": "on",
+   "nombre": "AES ARG. GENERACION C3",
+   "vence": "2028-08-06",
+   "emisor": "AES Argentina Generación",
+   "sector": "Servicios Públicos"
+  },
+  "AERBD": {
+   "tipo": "on",
+   "nombre": "AEROPUERTOS ARG. 2000 C11",
+   "vence": "2026-12-15",
+   "emisor": "Aeropuertos Argentina 2000",
+   "sector": "Industria"
+  },
+  "AERBO": {
+   "tipo": "on",
+   "nombre": "AEROPUERTOS ARG. 2000 C11",
+   "vence": "2026-12-15",
+   "emisor": "Aeropuertos Argentina 2000",
+   "sector": "Industria"
+  },
+  "AERDD": {
+   "tipo": "on",
+   "nombre": "AEROPUERTOS ARG. 2000 C12",
+   "vence": "2036-11-05",
+   "emisor": "Aeropuertos Argentina 2000",
+   "sector": "Industria"
+  },
+  "AERDO": {
+   "tipo": "on",
+   "nombre": "AEROPUERTOS ARG. 2000 C12",
+   "vence": "2036-11-05",
+   "emisor": "Aeropuertos Argentina 2000",
+   "sector": "Industria"
+  },
+  "AFCJD": {
+   "tipo": "on",
+   "nombre": "BANCO COMAFI C18",
+   "vence": "2027-02-06",
+   "emisor": "Banco Comafi",
+   "sector": "Finanzas"
+  },
+  "AFCJO": {
+   "tipo": "on",
+   "nombre": "BANCO COMAFI C18",
+   "vence": "2027-02-06",
+   "emisor": "Banco Comafi",
+   "sector": "Finanzas"
+  },
+  "AFCLD": {
+   "tipo": "on",
+   "nombre": "BANCO COMAFI C20",
+   "vence": "2027-08-06",
+   "emisor": "Banco Comafi",
+   "sector": "Finanzas"
+  },
+  "AFCLO": {
+   "tipo": "on",
+   "nombre": "BANCO COMAFI C20",
+   "vence": "2027-08-06",
+   "emisor": "Banco Comafi",
+   "sector": "Finanzas"
+  },
+  "AFCMD": {
+   "tipo": "on",
+   "nombre": "BANCO COMAFI C21",
+   "vence": "2027-04-17",
+   "emisor": "Banco Comafi",
+   "sector": "Finanzas"
+  },
+  "AFCMO": {
+   "tipo": "on",
+   "nombre": "BANCO COMAFI C21",
+   "vence": "2027-04-17",
+   "emisor": "Banco Comafi",
+   "sector": "Finanzas"
+  },
+  "AFCOD": {
+   "tipo": "on",
+   "nombre": "BANCO COMAFI C23",
+   "vence": "2027-10-24",
+   "emisor": "Banco Comafi",
+   "sector": "Finanzas"
+  },
+  "AFCOO": {
+   "tipo": "on",
+   "nombre": "BANCO COMAFI C23",
+   "vence": "2027-10-24",
+   "emisor": "Banco Comafi",
+   "sector": "Finanzas"
+  },
+  "AFCPD": {
+   "tipo": "on",
+   "nombre": "BANCO COMAFI C24",
+   "vence": "2028-06-05",
+   "emisor": "Banco Comafi",
+   "sector": "Finanzas"
+  },
+  "AFCPO": {
+   "tipo": "on",
+   "nombre": "BANCO COMAFI C24",
+   "vence": "2028-06-05",
+   "emisor": "Banco Comafi",
+   "sector": "Finanzas"
+  },
+  "AFCQD": {
+   "tipo": "on",
+   "nombre": "BANCO COMAFI C25",
+   "vence": "2027-12-06",
+   "emisor": "Banco Comafi",
+   "sector": "Finanzas"
+  },
+  "AFCQO": {
+   "tipo": "on",
+   "nombre": "BANCO COMAFI C25",
+   "vence": "2027-12-06",
+   "emisor": "Banco Comafi",
+   "sector": "Finanzas"
+  },
+  "AFCRD": {
+   "tipo": "on",
+   "nombre": "BANCO COMAFI C26",
+   "vence": "2027-08-26",
+   "emisor": "Banco Comafi",
+   "sector": "Finanzas"
+  },
+  "AFCRO": {
+   "tipo": "on",
+   "nombre": "BANCO COMAFI C26",
+   "vence": "2027-08-26",
+   "emisor": "Banco Comafi",
+   "sector": "Finanzas"
+  },
+  "AL29": {
+   "tipo": "soberano",
+   "nombre": "BONAR 2029",
+   "vence": "2029-07-09"
+  },
+  "AL29D": {
+   "tipo": "soberano",
+   "nombre": "BONAR 2029",
+   "vence": "2029-07-09"
+  },
+  "AL30": {
+   "tipo": "soberano",
+   "nombre": "BONAR 2030",
+   "vence": "2030-07-09"
+  },
+  "AL30D": {
+   "tipo": "soberano",
+   "nombre": "BONAR 2030",
+   "vence": "2030-07-09"
+  },
+  "AL35": {
+   "tipo": "soberano",
+   "nombre": "BONAR 2035",
+   "vence": "2035-07-09"
+  },
+  "AL35D": {
+   "tipo": "soberano",
+   "nombre": "BONAR 2035",
+   "vence": "2035-07-09"
+  },
+  "AL41": {
+   "tipo": "soberano",
+   "nombre": "BONAR 2041",
+   "vence": "2041-07-09"
+  },
+  "AL41D": {
+   "tipo": "soberano",
+   "nombre": "BONAR 2041",
+   "vence": "2041-07-09"
+  },
+  "AN29": {
+   "tipo": "soberano",
+   "nombre": "BONAR 2029N",
+   "vence": "2029-11-30"
+  },
+  "AN29D": {
+   "tipo": "soberano",
+   "nombre": "BONAR 2029N",
+   "vence": "2029-11-30"
+  },
+  "AO27": {
+   "tipo": "soberano",
+   "nombre": "BONAR 2027",
+   "vence": "2027-10-29"
+  },
+  "AO27D": {
+   "tipo": "soberano",
+   "nombre": "BONAR 2027",
+   "vence": "2027-10-29"
+  },
+  "AO28": {
+   "tipo": "soberano",
+   "nombre": "BONAR 2028",
+   "vence": "2028-10-31"
+  },
+  "AO28D": {
+   "tipo": "soberano",
+   "nombre": "BONAR 2028",
+   "vence": "2028-10-31"
+  },
+  "AO29": {
+   "tipo": "soberano",
+   "nombre": "BONAR 2029",
+   "vence": "2029-10-31"
+  },
+  "AO29D": {
+   "tipo": "soberano",
+   "nombre": "BONAR 2029",
+   "vence": "2029-10-31"
+  },
+  "ARC1D": {
+   "tipo": "on",
+   "nombre": "Aeropuertos Arg. 2000 C1",
+   "vence": "2031-08-01",
+   "emisor": "Aeropuertos Argentina 2000",
+   "sector": "Industria"
+  },
+  "ARC1O": {
+   "tipo": "on",
+   "nombre": "Aeropuertos Arg. 2000 C1",
+   "vence": "2031-08-01",
+   "emisor": "Aeropuertos Argentina 2000",
+   "sector": "Industria"
+  },
+  "BA37D": {
+   "tipo": "provincial",
+   "nombre": "PBA 2037",
+   "vence": "2037-09-01"
+  },
+  "BA7DD": {
+   "tipo": "provincial",
+   "nombre": "PBA 2037",
+   "vence": "2037-09-01"
+  },
+  "BACGD": {
+   "tipo": "on",
+   "nombre": "MACRO C.G.",
+   "vence": "2029-06-23",
+   "emisor": "Banco Macro",
+   "sector": "Finanzas"
+  },
+  "BACGO": {
+   "tipo": "on",
+   "nombre": "MACRO C.G.",
+   "vence": "2029-06-23",
+   "emisor": "Banco Macro",
+   "sector": "Finanzas"
+  },
+  "BACHD": {
+   "tipo": "on",
+   "nombre": "MACRO C.H.",
+   "vence": "2031-01-28",
+   "emisor": "Banco Macro",
+   "sector": "Finanzas"
+  },
+  "BACHO": {
+   "tipo": "on",
+   "nombre": "MACRO C.H.",
+   "vence": "2031-01-28",
+   "emisor": "Banco Macro",
+   "sector": "Finanzas"
+  },
+  "BB37D": {
+   "tipo": "provincial",
+   "nombre": "PBA 2037 B",
+   "vence": "2037-09-01"
+  },
+  "BB7DD": {
+   "tipo": "provincial",
+   "nombre": "PBA 2037 B",
+   "vence": "2037-09-01"
+  },
+  "BC33D": {
+   "tipo": "provincial",
+   "nombre": "CIUDAD DE BS AS S13",
+   "vence": "2033-11-26"
+  },
+  "BC36D": {
+   "tipo": "provincial",
+   "nombre": "CIUDAD DE BS AS S14",
+   "vence": "2036-05-13"
+  },
+  "BDC33": {
+   "tipo": "provincial",
+   "nombre": "CIUDAD DE BS AS S13",
+   "vence": "2033-11-26"
+  },
+  "BDC36": {
+   "tipo": "provincial",
+   "nombre": "CIUDAD DE BS AS S14",
+   "vence": "2036-05-13"
+  },
+  "BF40D": {
+   "tipo": "on",
+   "nombre": "BANCO BBVA ARGENTINA C40",
+   "vence": "2027-08-27",
+   "emisor": "BBVA Argentina",
+   "sector": "Finanzas"
+  },
+  "BF40O": {
+   "tipo": "on",
+   "nombre": "BANCO BBVA ARGENTINA C40",
+   "vence": "2027-08-27",
+   "emisor": "BBVA Argentina",
+   "sector": "Finanzas"
+  },
+  "BF44D": {
+   "tipo": "on",
+   "nombre": "BANCO BBVA ARGENTINA C44",
+   "vence": "2028-05-08",
+   "emisor": "BBVA Argentina",
+   "sector": "Finanzas"
+  },
+  "BF44O": {
+   "tipo": "on",
+   "nombre": "BANCO BBVA ARGENTINA C44",
+   "vence": "2028-05-08",
+   "emisor": "BBVA Argentina",
+   "sector": "Finanzas"
+  },
+  "BF45D": {
+   "tipo": "on",
+   "nombre": "BANCO BBVA ARGENTINA C45",
+   "vence": "2027-05-08",
+   "emisor": "BBVA Argentina",
+   "sector": "Finanzas"
+  },
+  "BF45O": {
+   "tipo": "on",
+   "nombre": "BANCO BBVA ARGENTINA C45",
+   "vence": "2027-05-08",
+   "emisor": "BBVA Argentina",
+   "sector": "Finanzas"
+  },
+  "BF48D": {
+   "tipo": "on",
+   "nombre": "BANCO BBVA ARGENTINA C48",
+   "vence": "2028-01-24",
+   "emisor": "BBVA Argentina",
+   "sector": "Finanzas"
+  },
+  "BF48O": {
+   "tipo": "on",
+   "nombre": "BANCO BBVA ARGENTINA C48",
+   "vence": "2028-01-24",
+   "emisor": "BBVA Argentina",
+   "sector": "Finanzas"
+  },
+  "BF49D": {
+   "tipo": "on",
+   "nombre": "BANCO BBVA ARGENTINA C49",
+   "vence": "2027-07-24",
+   "emisor": "BBVA Argentina",
+   "sector": "Finanzas"
+  },
+  "BF49O": {
+   "tipo": "on",
+   "nombre": "BANCO BBVA ARGENTINA C49",
+   "vence": "2027-07-24",
+   "emisor": "BBVA Argentina",
+   "sector": "Finanzas"
+  },
+  "BF50D": {
+   "tipo": "on",
+   "nombre": "BANCO BBVA ARGENTINA C50",
+   "vence": "2028-07-24",
+   "emisor": "BBVA Argentina",
+   "sector": "Finanzas"
+  },
+  "BF50O": {
+   "tipo": "on",
+   "nombre": "BANCO BBVA ARGENTINA C50",
+   "vence": "2028-07-24",
+   "emisor": "BBVA Argentina",
+   "sector": "Finanzas"
+  },
+  "BGC5D": {
+   "tipo": "on",
+   "nombre": "BANCO PATAGONIA C5",
+   "vence": "2027-09-25",
+   "emisor": "Banco Patagonia",
+   "sector": "Finanzas"
+  },
+  "BGC5O": {
+   "tipo": "on",
+   "nombre": "BANCO PATAGONIA C5",
+   "vence": "2027-09-25",
+   "emisor": "Banco Patagonia",
+   "sector": "Finanzas"
+  },
+  "BGC6D": {
+   "tipo": "on",
+   "nombre": "BANCO PATAGONIA C6",
+   "vence": "2028-09-25",
+   "emisor": "Banco Patagonia",
+   "sector": "Finanzas"
+  },
+  "BGC6O": {
+   "tipo": "on",
+   "nombre": "BANCO PATAGONIA C6",
+   "vence": "2028-09-25",
+   "emisor": "Banco Patagonia",
+   "sector": "Finanzas"
+  },
+  "BPA7D": {
+   "tipo": "bcra",
+   "nombre": "BOPREAL S1A 2027",
+   "vence": "2027-10-31"
+  },
+  "BPA8D": {
+   "tipo": "bcra",
+   "nombre": "BOPREAL S4A 2028",
+   "vence": "2028-10-31"
+  },
+  "BPB7D": {
+   "tipo": "bcra",
+   "nombre": "BOPREAL S1B 2027",
+   "vence": "2027-10-31"
+  },
+  "BPB8D": {
+   "tipo": "bcra",
+   "nombre": "BOPREAL S4B 2028",
+   "vence": "2028-10-31"
+  },
+  "BPC7D": {
+   "tipo": "bcra",
+   "nombre": "BOPREAL S1C 2027",
+   "vence": "2027-10-31"
+  },
+  "BPCTD": {
+   "tipo": "on",
+   "nombre": "BANCO SUPERVIELLE CT",
+   "vence": "2027-08-26",
+   "emisor": "Banco Supervielle",
+   "sector": "Finanzas"
+  },
+  "BPCTO": {
+   "tipo": "on",
+   "nombre": "BANCO SUPERVIELLE CT",
+   "vence": "2027-08-26",
+   "emisor": "Banco Supervielle",
+   "sector": "Finanzas"
+  },
+  "BPCVD": {
+   "tipo": "on",
+   "nombre": "BANCO SUPERVIELLE CV",
+   "vence": "2027-05-05",
+   "emisor": "Banco Supervielle",
+   "sector": "Finanzas"
+  },
+  "BPCVO": {
+   "tipo": "on",
+   "nombre": "BANCO SUPERVIELLE CV",
+   "vence": "2027-05-05",
+   "emisor": "Banco Supervielle",
+   "sector": "Finanzas"
+  },
+  "BPCWD": {
+   "tipo": "on",
+   "nombre": "BANCO SUPERVIELLE C.W",
+   "vence": "2028-08-07",
+   "emisor": "Banco Supervielle",
+   "sector": "Finanzas"
+  },
+  "BPCXD": {
+   "tipo": "on",
+   "nombre": "BANCO SUPERVIELLE C.X",
+   "vence": "2027-08-07",
+   "emisor": "Banco Supervielle",
+   "sector": "Finanzas"
+  },
+  "BPD7D": {
+   "tipo": "bcra",
+   "nombre": "BOPREAL S1D 2027",
+   "vence": "2027-10-31"
+  },
+  "BPOA7": {
+   "tipo": "bcra",
+   "nombre": "BOPREAL S1A 2027",
+   "vence": "2027-10-31"
+  },
+  "BPOA8": {
+   "tipo": "bcra",
+   "nombre": "BOPREAL S4A 2028",
+   "vence": "2028-10-31"
+  },
+  "BPOB7": {
+   "tipo": "bcra",
+   "nombre": "BOPREAL S1B 2027",
+   "vence": "2027-10-31"
+  },
+  "BPOB8": {
+   "tipo": "bcra",
+   "nombre": "BOPREAL S4B 2028",
+   "vence": "2028-10-31"
+  },
+  "BPOC7": {
+   "tipo": "bcra",
+   "nombre": "BOPREAL S1C 2027",
+   "vence": "2027-10-31"
+  },
+  "BPOD7": {
+   "tipo": "bcra",
+   "nombre": "BOPREAL S1D 2027",
+   "vence": "2027-10-31"
+  },
+  "BVCRD": {
+   "tipo": "on",
+   "nombre": "BANCO BST C26",
+   "vence": "2027-01-15",
+   "emisor": "Banco BST",
+   "sector": "Finanzas"
+  },
+  "BVCRO": {
+   "tipo": "on",
+   "nombre": "BANCO BST C26",
+   "vence": "2027-01-15",
+   "emisor": "Banco BST",
+   "sector": "Finanzas"
+  },
+  "BVCVD": {
+   "tipo": "on",
+   "nombre": "BANCO BST C29",
+   "vence": "2027-07-19",
+   "emisor": "Banco BST",
+   "sector": "Finanzas"
+  },
+  "BVCVO": {
+   "tipo": "on",
+   "nombre": "BANCO BST C29",
+   "vence": "2027-07-19",
+   "emisor": "Banco BST",
+   "sector": "Finanzas"
+  },
+  "BY34D": {
+   "tipo": "on",
+   "nombre": "BANCO GALICIA C34",
+   "vence": "2028-08-31",
+   "emisor": "Banco Galicia",
+   "sector": "Finanzas"
+  },
+  "BY34O": {
+   "tipo": "on",
+   "nombre": "BANCO GALICIA C34",
+   "vence": "2028-08-31",
+   "emisor": "Banco Galicia",
+   "sector": "Finanzas"
+  },
+  "BYCHD": {
+   "tipo": "on",
+   "nombre": "GALICIA C16",
+   "vence": "2028-10-10",
+   "emisor": "Banco Galicia",
+   "sector": "Finanzas"
+  },
+  "BYCHO": {
+   "tipo": "on",
+   "nombre": "GALICIA C16",
+   "vence": "2028-10-10",
+   "emisor": "Banco Galicia",
+   "sector": "Finanzas"
+  },
+  "BYCXD": {
+   "tipo": "on",
+   "nombre": "BANCO GALICIA C31",
+   "vence": "2026-12-30",
+   "emisor": "Banco Galicia",
+   "sector": "Finanzas"
+  },
+  "BYCXO": {
+   "tipo": "on",
+   "nombre": "BANCO GALICIA C31",
+   "vence": "2026-12-30",
+   "emisor": "Banco Galicia",
+   "sector": "Finanzas"
+  },
+  "BYY2D": {
+   "tipo": "on",
+   "nombre": "BANCO GALICIA C32 S2",
+   "vence": "2028-06-05",
+   "emisor": "Banco Galicia",
+   "sector": "Finanzas"
+  },
+  "BYY2O": {
+   "tipo": "on",
+   "nombre": "BANCO GALICIA C32 S2",
+   "vence": "2028-06-05",
+   "emisor": "Banco Galicia",
+   "sector": "Finanzas"
+  },
+  "BYY3D": {
+   "tipo": "on",
+   "nombre": "BANCO GALICIA C32 S3",
+   "vence": "2027-12-05",
+   "emisor": "Banco Galicia",
+   "sector": "Finanzas"
+  },
+  "BYY3O": {
+   "tipo": "on",
+   "nombre": "BANCO GALICIA C32 S3",
+   "vence": "2027-12-05",
+   "emisor": "Banco Galicia",
+   "sector": "Finanzas"
+  },
+  "BYZ1D": {
+   "tipo": "on",
+   "nombre": "BANCO GALICIA C33 S1",
+   "vence": "2027-08-02",
+   "emisor": "Banco Galicia",
+   "sector": "Finanzas"
+  },
+  "BYZ1O": {
+   "tipo": "on",
+   "nombre": "BANCO GALICIA C33 S1",
+   "vence": "2027-08-02",
+   "emisor": "Banco Galicia",
+   "sector": "Finanzas"
+  },
+  "BYZ2D": {
+   "tipo": "on",
+   "nombre": "BANCO GALICIA C33 S2",
+   "vence": "2029-07-30",
+   "emisor": "Banco Galicia",
+   "sector": "Finanzas"
+  },
+  "BYZ2O": {
+   "tipo": "on",
+   "nombre": "BANCO GALICIA C33 S2",
+   "vence": "2029-07-30",
+   "emisor": "Banco Galicia",
+   "sector": "Finanzas"
+  },
+  "CAC5D": {
+   "tipo": "on",
+   "nombre": "CAPEX S.A. 2028 C5",
+   "vence": "2028-08-25",
+   "emisor": "Capex",
+   "sector": "Energía"
+  },
+  "CAC5O": {
+   "tipo": "on",
+   "nombre": "CAPEX S.A. 2028 C5",
+   "vence": "2028-08-25",
+   "emisor": "Capex",
+   "sector": "Energía"
+  },
+  "CACBD": {
+   "tipo": "on",
+   "nombre": "CAPEX S.A. 2028 C11",
+   "vence": "2028-06-17",
+   "emisor": "Capex",
+   "sector": "Energía"
+  },
+  "CACBO": {
+   "tipo": "on",
+   "nombre": "CAPEX S.A. 2028 C11",
+   "vence": "2028-06-17",
+   "emisor": "Capex",
+   "sector": "Energía"
+  },
+  "CACDD": {
+   "tipo": "on",
+   "nombre": "CAPEX S.A. 2029 C12",
+   "vence": "2029-06-04",
+   "emisor": "Capex",
+   "sector": "Energía"
+  },
+  "CACDO": {
+   "tipo": "on",
+   "nombre": "CAPEX S.A. 2029 C12",
+   "vence": "2029-06-04",
+   "emisor": "Capex",
+   "sector": "Energía"
+  },
+  "CACED": {
+   "tipo": "on",
+   "nombre": "CAPEX S.A. 2030 C13",
+   "vence": "2030-11-18",
+   "emisor": "Capex",
+   "sector": "Energía"
+  },
+  "CACEO": {
+   "tipo": "on",
+   "nombre": "CAPEX S.A. 2030 C13",
+   "vence": "2030-11-18",
+   "emisor": "Capex",
+   "sector": "Energía"
+  },
+  "CIC8D": {
+   "tipo": "on",
+   "nombre": "CNH IND.CAPITAL ARGENTINA C8",
+   "vence": "2028-11-12",
+   "emisor": "CNH Industrial Capital",
+   "sector": "Finanzas"
+  },
+  "CIC8O": {
+   "tipo": "on",
+   "nombre": "CNH IND.CAPITAL ARGENTINA C8",
+   "vence": "2028-11-12",
+   "emisor": "CNH Industrial Capital",
+   "sector": "Finanzas"
+  },
+  "CIC9D": {
+   "tipo": "on",
+   "nombre": "CNH IND.CAPITAL ARGENTINA C9",
+   "vence": "2027-05-21",
+   "emisor": "CNH Industrial Capital",
+   "sector": "Finanzas"
+  },
+  "CIC9O": {
+   "tipo": "on",
+   "nombre": "CNH IND.CAPITAL ARGENTINA C9",
+   "vence": "2027-05-21",
+   "emisor": "CNH Industrial Capital",
+   "sector": "Finanzas"
+  },
+  "CICAD": {
+   "tipo": "on",
+   "nombre": "CNH IND.CAPITAL ARGENTINA C10",
+   "vence": "2028-06-03",
+   "emisor": "CNH Industrial Capital",
+   "sector": "Finanzas"
+  },
+  "CICAO": {
+   "tipo": "on",
+   "nombre": "CNH IND.CAPITAL ARGENTINA C10",
+   "vence": "2028-06-03",
+   "emisor": "CNH Industrial Capital",
+   "sector": "Finanzas"
+  },
+  "CICBD": {
+   "tipo": "on",
+   "nombre": "CNH IND.CAPITAL ARGENTINA C11",
+   "vence": "2029-02-09",
+   "emisor": "CNH Industrial Capital",
+   "sector": "Finanzas"
+  },
+  "CICBO": {
+   "tipo": "on",
+   "nombre": "CNH IND.CAPITAL ARGENTINA C11",
+   "vence": "2029-02-09",
+   "emisor": "CNH Industrial Capital",
+   "sector": "Finanzas"
+  },
+  "CICDD": {
+   "tipo": "on",
+   "nombre": "CNH IND.CAPITAL ARGENTINA C12",
+   "vence": "2029-11-03",
+   "emisor": "CNH Industrial Capital",
+   "sector": "Finanzas"
+  },
+  "CICDO": {
+   "tipo": "on",
+   "nombre": "CNH IND.CAPITAL ARGENTINA C12",
+   "vence": "2029-11-03",
+   "emisor": "CNH Industrial Capital",
+   "sector": "Finanzas"
+  },
+  "CLI1D": {
+   "tipo": "on",
+   "nombre": "CLISA COMP. LAT. INF. SERV. 2034",
+   "vence": "2034-12-10",
+   "emisor": "CLISA",
+   "sector": "Industria"
+  },
+  "CLI1O": {
+   "tipo": "on",
+   "nombre": "CLISA COMP. LAT. INF. SERV. 2034",
+   "vence": "2034-12-10",
+   "emisor": "CLISA",
+   "sector": "Industria"
+  },
+  "CLSID": {
+   "tipo": "on",
+   "nombre": "CLISA GARANTIZADAS 2031",
+   "vence": "2031-12-10",
+   "emisor": "CLISA",
+   "sector": "Industria"
+  },
+  "CLSIO": {
+   "tipo": "on",
+   "nombre": "CLISA GARANTIZADAS 2031",
+   "vence": "2031-12-10",
+   "emisor": "CLISA",
+   "sector": "Industria"
+  },
+  "CO32": {
+   "tipo": "provincial",
+   "nombre": "CORDOBA 2032",
+   "vence": "2032-07-02"
+  },
+  "CO32D": {
+   "tipo": "provincial",
+   "nombre": "CORDOBA 2032",
+   "vence": "2032-07-02"
+  },
+  "CO35": {
+   "tipo": "provincial",
+   "nombre": "CORDOBA 2035",
+   "vence": "2035-02-03"
+  },
+  "CO35D": {
+   "tipo": "provincial",
+   "nombre": "CORDOBA 2035",
+   "vence": "2035-02-03"
+  },
+  "COC4D": {
+   "tipo": "on",
+   "nombre": "BANCOR C4",
+   "vence": "2029-08-10",
+   "emisor": "Bancor",
+   "sector": "Finanzas"
+  },
+  "COC4O": {
+   "tipo": "on",
+   "nombre": "BANCOR C4",
+   "vence": "2029-08-10",
+   "emisor": "Bancor",
+   "sector": "Finanzas"
+  },
+  "CP36D": {
+   "tipo": "on",
+   "nombre": "CGC C36",
+   "vence": "2027-10-10",
+   "emisor": "CGC",
+   "sector": "Energía"
+  },
+  "CP36O": {
+   "tipo": "on",
+   "nombre": "CGC C36",
+   "vence": "2027-10-10",
+   "emisor": "CGC",
+   "sector": "Energía"
+  },
+  "CP37D": {
+   "tipo": "on",
+   "nombre": "COMP. GRAL DE COMB. C37",
+   "vence": "2027-03-10",
+   "emisor": "CGC",
+   "sector": "Energía"
+  },
+  "CP37O": {
+   "tipo": "on",
+   "nombre": "COMP. GRAL DE COMB. C37",
+   "vence": "2027-03-10",
+   "emisor": "CGC",
+   "sector": "Energía"
+  },
+  "CP38D": {
+   "tipo": "on",
+   "nombre": "COMP. GRAL DE COMB. C38",
+   "vence": "2030-11-28",
+   "emisor": "CGC",
+   "sector": "Energía"
+  },
+  "CP38O": {
+   "tipo": "on",
+   "nombre": "COMP. GRAL DE COMB. C38",
+   "vence": "2030-11-28",
+   "emisor": "CGC",
+   "sector": "Energía"
+  },
+  "CP39O": {
+   "tipo": "on",
+   "nombre": "CGC CL.39 (DL)",
+   "vence": "2027-03-29",
+   "emisor": "CGC",
+   "sector": "Energía"
+  },
+  "CP40D": {
+   "tipo": "on",
+   "nombre": "COMP. GRAL DE COMB. C40",
+   "vence": "2028-03-09",
+   "emisor": "CGC",
+   "sector": "Energía"
+  },
+  "CP40O": {
+   "tipo": "on",
+   "nombre": "COMP. GRAL DE COMB. C40",
+   "vence": "2028-03-09",
+   "emisor": "CGC",
+   "sector": "Energía"
+  },
+  "CP41D": {
+   "tipo": "on",
+   "nombre": "CIA. GRAL. COMBUSTIBLES C41",
+   "vence": "2029-09-07",
+   "emisor": "CGC",
+   "sector": "Energía"
+  },
+  "CP41O": {
+   "tipo": "on",
+   "nombre": "CIA. GRAL. COMBUSTIBLES C41",
+   "vence": "2029-09-07",
+   "emisor": "CGC",
+   "sector": "Energía"
+  },
+  "CS44D": {
+   "tipo": "on",
+   "nombre": "CRESUD C44",
+   "vence": "2027-01-17",
+   "emisor": "Cresud",
+   "sector": "Industria"
+  },
+  "CS44O": {
+   "tipo": "on",
+   "nombre": "CRESUD C44",
+   "vence": "2027-01-17",
+   "emisor": "Cresud",
+   "sector": "Industria"
+  },
+  "CS47D": {
+   "tipo": "on",
+   "nombre": "CRESUD C47",
+   "vence": "2028-11-15",
+   "emisor": "Cresud",
+   "sector": "Industria"
+  },
+  "CS47O": {
+   "tipo": "on",
+   "nombre": "CRESUD C47",
+   "vence": "2028-11-15",
+   "emisor": "Cresud",
+   "sector": "Industria"
+  },
+  "CS48D": {
+   "tipo": "on",
+   "nombre": "CRESUD C48",
+   "vence": "2028-07-11",
+   "emisor": "Cresud",
+   "sector": "Industria"
+  },
+  "CS48O": {
+   "tipo": "on",
+   "nombre": "CRESUD C48",
+   "vence": "2028-07-11",
+   "emisor": "Cresud",
+   "sector": "Industria"
+  },
+  "CS49D": {
+   "tipo": "on",
+   "nombre": "CRESUD C49",
+   "vence": "2027-09-02",
+   "emisor": "Cresud",
+   "sector": "Industria"
+  },
+  "CS49O": {
+   "tipo": "on",
+   "nombre": "CRESUD C49",
+   "vence": "2027-09-02",
+   "emisor": "Cresud",
+   "sector": "Industria"
+  },
+  "CS50D": {
+   "tipo": "on",
+   "nombre": "CRESUD C50",
+   "vence": "2029-03-10",
+   "emisor": "Cresud",
+   "sector": "Industria"
+  },
+  "CS50O": {
+   "tipo": "on",
+   "nombre": "CRESUD C50",
+   "vence": "2029-03-10",
+   "emisor": "Cresud",
+   "sector": "Industria"
+  },
+  "CS51D": {
+   "tipo": "on",
+   "nombre": "CRESUD C51",
+   "vence": "2027-01-20",
+   "emisor": "Cresud",
+   "sector": "Industria"
+  },
+  "CS51O": {
+   "tipo": "on",
+   "nombre": "CRESUD C51",
+   "vence": "2027-01-20",
+   "emisor": "Cresud",
+   "sector": "Industria"
+  },
+  "CS52D": {
+   "tipo": "on",
+   "nombre": "CRESUD C52",
+   "vence": "2028-04-30",
+   "emisor": "Cresud",
+   "sector": "Industria"
+  },
+  "CS52O": {
+   "tipo": "on",
+   "nombre": "CRESUD C52",
+   "vence": "2028-04-30",
+   "emisor": "Cresud",
+   "sector": "Industria"
+  },
+  "CS53D": {
+   "tipo": "on",
+   "nombre": "CRESUD C53",
+   "vence": "2030-04-30",
+   "emisor": "Cresud",
+   "sector": "Industria"
+  },
+  "CS53O": {
+   "tipo": "on",
+   "nombre": "CRESUD C53",
+   "vence": "2030-04-30",
+   "emisor": "Cresud",
+   "sector": "Industria"
+  },
+  "CWC6D": {
+   "tipo": "on",
+   "nombre": "CROWN POINT ENERGIA C6",
+   "vence": "2027-10-30",
+   "emisor": "Crown Point Energía",
+   "sector": "Energía"
+  },
+  "CWC6O": {
+   "tipo": "on",
+   "nombre": "CROWN POINT ENERGIA C6",
+   "vence": "2027-10-30",
+   "emisor": "Crown Point Energía",
+   "sector": "Energía"
+  },
+  "CWCAD": {
+   "tipo": "on",
+   "nombre": "CROWN POINT ENERGIA C.X",
+   "vence": "2029-09-03",
+   "emisor": "Crown Point Energía",
+   "sector": "Energía"
+  },
+  "CWCAO": {
+   "tipo": "on",
+   "nombre": "CROWN POINT ENERGIA C.X",
+   "vence": "2029-09-03",
+   "emisor": "Crown Point Energía",
+   "sector": "Energía"
+  },
+  "DEC2D": {
+   "tipo": "on",
+   "nombre": "EDESA C.2",
+   "vence": "2027-02-24",
+   "emisor": "EDESA",
+   "sector": "Servicios Públicos"
+  },
+  "DEC2O": {
+   "tipo": "on",
+   "nombre": "EDESA C.2",
+   "vence": "2027-02-24",
+   "emisor": "EDESA",
+   "sector": "Servicios Públicos"
+  },
+  "DEC4D": {
+   "tipo": "on",
+   "nombre": "EDESA C4",
+   "vence": "2028-07-03",
+   "emisor": "EDESA",
+   "sector": "Servicios Públicos"
+  },
+  "DEC4O": {
+   "tipo": "on",
+   "nombre": "EDESA C4",
+   "vence": "2028-07-03",
+   "emisor": "EDESA",
+   "sector": "Servicios Públicos"
+  },
+  "DHSMD": {
+   "tipo": "on",
+   "nombre": "CREDICUOTAS CONSUMO S21",
+   "vence": "2027-05-28",
+   "emisor": "Credicuotas",
+   "sector": "Finanzas"
+  },
+  "DHSMO": {
+   "tipo": "on",
+   "nombre": "CREDICUOTAS CONSUMO S21",
+   "vence": "2027-05-28",
+   "emisor": "Credicuotas",
+   "sector": "Finanzas"
+  },
+  "DHSOD": {
+   "tipo": "on",
+   "nombre": "CREDICUOTAS CONSUMO S23",
+   "vence": "2027-08-18",
+   "emisor": "Credicuotas",
+   "sector": "Finanzas"
+  },
+  "DHSOO": {
+   "tipo": "on",
+   "nombre": "CREDICUOTAS CONSUMO S23",
+   "vence": "2027-08-18",
+   "emisor": "Credicuotas",
+   "sector": "Finanzas"
+  },
+  "DHSPD": {
+   "tipo": "on",
+   "nombre": "CREDICUOTAS CONSUMO S24",
+   "vence": "2027-09-28",
+   "emisor": "Credicuotas",
+   "sector": "Finanzas"
+  },
+  "DHSPO": {
+   "tipo": "on",
+   "nombre": "CREDICUOTAS CONSUMO S24",
+   "vence": "2027-09-28",
+   "emisor": "Credicuotas",
+   "sector": "Finanzas"
+  },
+  "DKC1D": {
+   "tipo": "on",
+   "nombre": "CENTRAL DOCK SUD C1",
+   "vence": "2028-09-28",
+   "emisor": "Central Dock Sud",
+   "sector": "Servicios Públicos"
+  },
+  "DKC1O": {
+   "tipo": "on",
+   "nombre": "CENTRAL DOCK SUD C1",
+   "vence": "2028-09-28",
+   "emisor": "Central Dock Sud",
+   "sector": "Servicios Públicos"
+  },
+  "DN1AD": {
+   "tipo": "on",
+   "nombre": "EDENOR C10 ADIC.",
+   "vence": "2033-04-28",
+   "emisor": "Edenor",
+   "sector": "Servicios Públicos"
+  },
+  "DN1AO": {
+   "tipo": "on",
+   "nombre": "EDENOR C10 ADIC.",
+   "vence": "2033-04-28",
+   "emisor": "Edenor",
+   "sector": "Servicios Públicos"
+  },
+  "DNC5D": {
+   "tipo": "on",
+   "nombre": "EDENOR C5",
+   "vence": "2028-08-05",
+   "emisor": "Edenor",
+   "sector": "Servicios Públicos"
+  },
+  "DNC5O": {
+   "tipo": "on",
+   "nombre": "EDENOR C5",
+   "vence": "2028-08-05",
+   "emisor": "Edenor",
+   "sector": "Servicios Públicos"
+  },
+  "DNC7D": {
+   "tipo": "on",
+   "nombre": "EDENOR C7",
+   "vence": "2030-10-24",
+   "emisor": "Edenor",
+   "sector": "Servicios Públicos"
+  },
+  "DNC7O": {
+   "tipo": "on",
+   "nombre": "EDENOR C7",
+   "vence": "2030-10-24",
+   "emisor": "Edenor",
+   "sector": "Servicios Públicos"
+  },
+  "DNCAD": {
+   "tipo": "on",
+   "nombre": "EDENOR C10",
+   "vence": "2033-04-28",
+   "emisor": "Edenor",
+   "sector": "Servicios Públicos"
+  },
+  "DNCAO": {
+   "tipo": "on",
+   "nombre": "EDENOR C10",
+   "vence": "2033-04-28",
+   "emisor": "Edenor",
+   "sector": "Servicios Públicos"
+  },
+  "DNCBD": {
+   "tipo": "on",
+   "nombre": "EDENOR C11",
+   "vence": "2029-07-03",
+   "emisor": "Edenor",
+   "sector": "Servicios Públicos"
+  },
+  "DNCBO": {
+   "tipo": "on",
+   "nombre": "EDENOR C11",
+   "vence": "2029-07-03",
+   "emisor": "Edenor",
+   "sector": "Servicios Públicos"
+  },
+  "DQS1D": {
+   "tipo": "on",
+   "nombre": "DQD S1",
+   "vence": "2027-08-27",
+   "emisor": "DQD",
+   "sector": null
+  },
+  "DQS1L": {
+   "tipo": "on",
+   "nombre": "DQD S1",
+   "vence": "2027-08-27",
+   "emisor": "DQD",
+   "sector": null
+  },
+  "EAC2O": {
+   "tipo": "on",
+   "nombre": "MSU GREEN ENERGY CL.2 (DL)",
+   "vence": "2033-10-12",
+   "emisor": "MSU Green Energy",
+   "sector": "Servicios Públicos"
+  },
+  "EAC3D": {
+   "tipo": "on",
+   "nombre": "MSU GREEN ENERGY C3",
+   "vence": "2028-12-20",
+   "emisor": "MSU Green Energy",
+   "sector": "Servicios Públicos"
+  },
+  "EAC3O": {
+   "tipo": "on",
+   "nombre": "MSU GREEN ENERGY C3",
+   "vence": "2028-12-20",
+   "emisor": "MSU Green Energy",
+   "sector": "Servicios Públicos"
+  },
+  "EAC4D": {
+   "tipo": "on",
+   "nombre": "MSU GREEN ENERGY C4",
+   "vence": "2036-06-16",
+   "emisor": "MSU Green Energy",
+   "sector": "Servicios Públicos"
+  },
+  "EAC4O": {
+   "tipo": "on",
+   "nombre": "MSU GREEN ENERGY C4",
+   "vence": "2036-06-16",
+   "emisor": "MSU Green Energy",
+   "sector": "Servicios Públicos"
+  },
+  "EMC1D": {
+   "tipo": "on",
+   "nombre": "COMPANIA MEGA C1",
+   "vence": "2027-07-04",
+   "emisor": "Compañía Mega",
+   "sector": "Energía"
+  },
+  "EMC1O": {
+   "tipo": "on",
+   "nombre": "COMPANIA MEGA C1",
+   "vence": "2027-07-04",
+   "emisor": "Compañía Mega",
+   "sector": "Energía"
+  },
+  "EOC1D": {
+   "tipo": "on",
+   "nombre": "EPEC C1",
+   "vence": "2028-02-28",
+   "emisor": "EPEC",
+   "sector": "Servicios Públicos"
+  },
+  "EOC1O": {
+   "tipo": "on",
+   "nombre": "EPEC C1",
+   "vence": "2028-02-28",
+   "emisor": "EPEC",
+   "sector": "Servicios Públicos"
+  },
+  "FO4AD": {
+   "tipo": "on",
+   "nombre": "FUTUROS Y OPCIONES S4 C.A",
+   "vence": "2027-07-20",
+   "emisor": "Futuros y Opciones",
+   "sector": "Finanzas"
+  },
+  "FO4AO": {
+   "tipo": "on",
+   "nombre": "FUTUROS Y OPCIONES S4 C.A",
+   "vence": "2027-07-20",
+   "emisor": "Futuros y Opciones",
+   "sector": "Finanzas"
+  },
+  "FPC1D": {
+   "tipo": "on",
+   "nombre": "FIPLASTO S1",
+   "vence": "2028-02-10",
+   "emisor": "Fiplasto",
+   "sector": "Industria"
+  },
+  "FPC1O": {
+   "tipo": "on",
+   "nombre": "FIPLASTO S1",
+   "vence": "2028-02-10",
+   "emisor": "Fiplasto",
+   "sector": "Industria"
+  },
+  "FYC1D": {
+   "tipo": "on",
+   "nombre": "FARMCITY C1",
+   "vence": "2029-05-11",
+   "emisor": "Farmcity",
+   "sector": "Consumo Básico"
+  },
+  "FYC1O": {
+   "tipo": "on",
+   "nombre": "FARMCITY C1",
+   "vence": "2029-05-11",
+   "emisor": "Farmcity",
+   "sector": "Consumo Básico"
+  },
+  "GD29": {
+   "tipo": "soberano",
+   "nombre": "GLOBAL 2029",
+   "vence": "2029-07-09"
+  },
+  "GD29D": {
+   "tipo": "soberano",
+   "nombre": "GLOBAL 2029",
+   "vence": "2029-07-09"
+  },
+  "GD30": {
+   "tipo": "soberano",
+   "nombre": "GLOBAL 2030",
+   "vence": "2030-07-09"
+  },
+  "GD30D": {
+   "tipo": "soberano",
+   "nombre": "GLOBAL 2030",
+   "vence": "2030-07-09"
+  },
+  "GD35": {
+   "tipo": "soberano",
+   "nombre": "GLOBAL 2035",
+   "vence": "2035-07-09"
+  },
+  "GD35D": {
+   "tipo": "soberano",
+   "nombre": "GLOBAL 2035",
+   "vence": "2035-07-09"
+  },
+  "GD38": {
+   "tipo": "soberano",
+   "nombre": "GLOBAL 2038",
+   "vence": "2038-01-09"
+  },
+  "GD38D": {
+   "tipo": "soberano",
+   "nombre": "GLOBAL 2038",
+   "vence": "2038-01-09"
+  },
+  "GD41": {
+   "tipo": "soberano",
+   "nombre": "GLOBAL 2041",
+   "vence": "2041-07-09"
+  },
+  "GD41D": {
+   "tipo": "soberano",
+   "nombre": "GLOBAL 2041",
+   "vence": "2041-07-09"
+  },
+  "GD46": {
+   "tipo": "soberano",
+   "nombre": "GLOBAL 2046",
+   "vence": "2046-07-09"
+  },
+  "GD46D": {
+   "tipo": "soberano",
+   "nombre": "GLOBAL 2046",
+   "vence": "2046-07-09"
+  },
+  "GN42O": {
+   "tipo": "on",
+   "nombre": "GENNEIA C42 (DL)",
+   "vence": "2027-05-16",
+   "emisor": "Genneia",
+   "sector": "Servicios Públicos"
+  },
+  "GN43D": {
+   "tipo": "on",
+   "nombre": "GENNEIA C43",
+   "vence": "2027-03-08",
+   "emisor": "Genneia",
+   "sector": "Servicios Públicos"
+  },
+  "GN43O": {
+   "tipo": "on",
+   "nombre": "GENNEIA C43",
+   "vence": "2027-03-08",
+   "emisor": "Genneia",
+   "sector": "Servicios Públicos"
+  },
+  "GN47D": {
+   "tipo": "on",
+   "nombre": "GENNEIA S.A. C47",
+   "vence": "2028-10-17",
+   "emisor": "Genneia",
+   "sector": "Servicios Públicos"
+  },
+  "GN47O": {
+   "tipo": "on",
+   "nombre": "GENNEIA S.A. C47",
+   "vence": "2028-10-17",
+   "emisor": "Genneia",
+   "sector": "Servicios Públicos"
+  },
+  "GN48D": {
+   "tipo": "on",
+   "nombre": "GENNEIA S.A. C48",
+   "vence": "2028-03-05",
+   "emisor": "Genneia",
+   "sector": "Servicios Públicos"
+  },
+  "GN48O": {
+   "tipo": "on",
+   "nombre": "GENNEIA S.A. C48",
+   "vence": "2028-03-05",
+   "emisor": "Genneia",
+   "sector": "Servicios Públicos"
+  },
+  "GN49D": {
+   "tipo": "on",
+   "nombre": "GENNEIA S.A. C49",
+   "vence": "2033-12-02",
+   "emisor": "Genneia",
+   "sector": "Servicios Públicos"
+  },
+  "GN49O": {
+   "tipo": "on",
+   "nombre": "GENNEIA S.A. C49",
+   "vence": "2033-12-02",
+   "emisor": "Genneia",
+   "sector": "Servicios Públicos"
+  },
+  "GN50D": {
+   "tipo": "on",
+   "nombre": "GENNEIA S.A. C50",
+   "vence": "2029-11-05",
+   "emisor": "Genneia",
+   "sector": "Servicios Públicos"
+  },
+  "GN50O": {
+   "tipo": "on",
+   "nombre": "GENNEIA S.A. C50",
+   "vence": "2029-11-05",
+   "emisor": "Genneia",
+   "sector": "Servicios Públicos"
+  },
+  "GNCXD": {
+   "tipo": "on",
+   "nombre": "GENNEIA S.A. C31",
+   "vence": "2027-09-02",
+   "emisor": "Genneia",
+   "sector": "Servicios Públicos"
+  },
+  "GNCXO": {
+   "tipo": "on",
+   "nombre": "GENNEIA S.A. C31",
+   "vence": "2027-09-02",
+   "emisor": "Genneia",
+   "sector": "Servicios Públicos"
+  },
+  "GOC4D": {
+   "tipo": "on",
+   "nombre": "GENERACION LITORAL C4",
+   "vence": "2030-10-28",
+   "emisor": "Generación Litoral",
+   "sector": "Servicios Públicos"
+  },
+  "GOC4O": {
+   "tipo": "on",
+   "nombre": "GENERACION LITORAL C4",
+   "vence": "2030-10-28",
+   "emisor": "Generación Litoral",
+   "sector": "Servicios Públicos"
+  },
+  "GPS1M": {
+   "tipo": "on",
+   "nombre": "GENTE DE LA PAMPA S1 (DL)",
+   "vence": "2027-01-31",
+   "emisor": "Gente de la Pampa",
+   "sector": null
+  },
+  "GYC4D": {
+   "tipo": "on",
+   "nombre": "ENERGY SOLAR 360 C4",
+   "vence": "2027-10-30",
+   "emisor": "Energy Solar 360",
+   "sector": null
+  },
+  "GYC4O": {
+   "tipo": "on",
+   "nombre": "ENERGY SOLAR 360 C4",
+   "vence": "2027-10-30",
+   "emisor": "Energy Solar 360",
+   "sector": null
+  },
+  "GYC5D": {
+   "tipo": "on",
+   "nombre": "ENERGY SOLAR 360 C5",
+   "vence": "2027-09-05",
+   "emisor": "Energy Solar 360",
+   "sector": null
+  },
+  "GYC5O": {
+   "tipo": "on",
+   "nombre": "ENERGY SOLAR 360 C5",
+   "vence": "2027-09-05",
+   "emisor": "Energy Solar 360",
+   "sector": null
+  },
+  "HBCFD": {
+   "tipo": "on",
+   "nombre": "BANCO HIPOTECARIO C14",
+   "vence": "2027-02-23",
+   "emisor": "Banco Hipotecario",
+   "sector": "Finanzas"
+  },
+  "HBCFO": {
+   "tipo": "on",
+   "nombre": "BANCO HIPOTECARIO C14",
+   "vence": "2027-02-23",
+   "emisor": "Banco Hipotecario",
+   "sector": "Finanzas"
+  },
+  "HBCGD": {
+   "tipo": "on",
+   "nombre": "BANCO HIPOTECARIO C15",
+   "vence": "2027-08-24",
+   "emisor": "Banco Hipotecario",
+   "sector": "Finanzas"
+  },
+  "HBCGO": {
+   "tipo": "on",
+   "nombre": "BANCO HIPOTECARIO C15",
+   "vence": "2027-08-24",
+   "emisor": "Banco Hipotecario",
+   "sector": "Finanzas"
+  },
+  "HBCHD": {
+   "tipo": "on",
+   "nombre": "BANCO HIPOTECARIO C16",
+   "vence": "2027-11-04",
+   "emisor": "Banco Hipotecario",
+   "sector": "Finanzas"
+  },
+  "HBCHO": {
+   "tipo": "on",
+   "nombre": "BANCO HIPOTECARIO C16",
+   "vence": "2027-11-04",
+   "emisor": "Banco Hipotecario",
+   "sector": "Finanzas"
+  },
+  "HBCID": {
+   "tipo": "on",
+   "nombre": "BANCO HIPOTECARIO C17",
+   "vence": "2028-11-04",
+   "emisor": "Banco Hipotecario",
+   "sector": "Finanzas"
+  },
+  "HBCIO": {
+   "tipo": "on",
+   "nombre": "BANCO HIPOTECARIO C17",
+   "vence": "2028-11-04",
+   "emisor": "Banco Hipotecario",
+   "sector": "Finanzas"
+  },
+  "HJCGD": {
+   "tipo": "on",
+   "nombre": "JOHN DEERE CREDIT C15",
+   "vence": "2028-10-21",
+   "emisor": "John Deere Credit",
+   "sector": "Finanzas"
+  },
+  "HJCGO": {
+   "tipo": "on",
+   "nombre": "JOHN DEERE CREDIT C15",
+   "vence": "2028-10-21",
+   "emisor": "John Deere Credit",
+   "sector": "Finanzas"
+  },
+  "HJCHD": {
+   "tipo": "on",
+   "nombre": "JOHN DEERE CREDIT C16",
+   "vence": "2028-01-17",
+   "emisor": "John Deere Credit",
+   "sector": "Finanzas"
+  },
+  "HJCHO": {
+   "tipo": "on",
+   "nombre": "JOHN DEERE CREDIT C16",
+   "vence": "2028-01-17",
+   "emisor": "John Deere Credit",
+   "sector": "Finanzas"
+  },
+  "HJCID": {
+   "tipo": "on",
+   "nombre": "JOHN DEERE CREDIT C17",
+   "vence": "2027-05-26",
+   "emisor": "John Deere Credit",
+   "sector": "Finanzas"
+  },
+  "HJCIO": {
+   "tipo": "on",
+   "nombre": "JOHN DEERE CREDIT C17",
+   "vence": "2027-05-26",
+   "emisor": "John Deere Credit",
+   "sector": "Finanzas"
+  },
+  "HJCJD": {
+   "tipo": "on",
+   "nombre": "JOHN DEERE CREDIT C18",
+   "vence": "2027-07-25",
+   "emisor": "John Deere Credit",
+   "sector": "Finanzas"
+  },
+  "HJCJO": {
+   "tipo": "on",
+   "nombre": "JOHN DEERE CREDIT C18",
+   "vence": "2027-07-25",
+   "emisor": "John Deere Credit",
+   "sector": "Finanzas"
+  },
+  "HJCKD": {
+   "tipo": "on",
+   "nombre": "JOHN DEERE CREDIT C19",
+   "vence": "2029-01-16",
+   "emisor": "John Deere Credit",
+   "sector": "Finanzas"
+  },
+  "HJCKO": {
+   "tipo": "on",
+   "nombre": "JOHN DEERE CREDIT C19",
+   "vence": "2029-01-16",
+   "emisor": "John Deere Credit",
+   "sector": "Finanzas"
+  },
+  "HJCLD": {
+   "tipo": "on",
+   "nombre": "JOHN DEERE CREDIT C20",
+   "vence": "2028-12-08",
+   "emisor": "John Deere Credit",
+   "sector": "Finanzas"
+  },
+  "HJCLO": {
+   "tipo": "on",
+   "nombre": "JOHN DEERE CREDIT C20",
+   "vence": "2028-12-08",
+   "emisor": "John Deere Credit",
+   "sector": "Finanzas"
+  },
+  "HJCMD": {
+   "tipo": "on",
+   "nombre": "JOHN DEERE CREDIT C21",
+   "vence": "2029-03-28",
+   "emisor": "John Deere Credit",
+   "sector": "Finanzas"
+  },
+  "HJCMO": {
+   "tipo": "on",
+   "nombre": "JOHN DEERE CREDIT C21",
+   "vence": "2029-03-28",
+   "emisor": "John Deere Credit",
+   "sector": "Finanzas"
+  },
+  "HVS1D": {
+   "tipo": "on",
+   "nombre": "HAVANNA S1",
+   "vence": "2028-07-08",
+   "emisor": "Havanna",
+   "sector": "Consumo Discrecional"
+  },
+  "HVS1O": {
+   "tipo": "on",
+   "nombre": "HAVANNA S1",
+   "vence": "2028-07-08",
+   "emisor": "Havanna",
+   "sector": "Consumo Discrecional"
+  },
+  "ICC6D": {
+   "tipo": "on",
+   "nombre": "ICBC ARGENTINA C6",
+   "vence": "2027-05-22",
+   "emisor": "ICBC Argentina",
+   "sector": "Finanzas"
+  },
+  "ICC6O": {
+   "tipo": "on",
+   "nombre": "ICBC ARGENTINA C6",
+   "vence": "2027-05-22",
+   "emisor": "ICBC Argentina",
+   "sector": "Finanzas"
+  },
+  "ICC9D": {
+   "tipo": "on",
+   "nombre": "ICBC ARGENTINA C9",
+   "vence": "2027-08-28",
+   "emisor": "ICBC Argentina",
+   "sector": "Finanzas"
+  },
+  "ICC9O": {
+   "tipo": "on",
+   "nombre": "ICBC ARGENTINA C9",
+   "vence": "2027-08-28",
+   "emisor": "ICBC Argentina",
+   "sector": "Finanzas"
+  },
+  "IE1MD": {
+   "tipo": "on",
+   "nombre": "IEB CONSTRUCCIONES C1",
+   "vence": "2027-08-10",
+   "emisor": "IEB Construcciones",
+   "sector": "Industria"
+  },
+  "IES1M": {
+   "tipo": "on",
+   "nombre": "IEB CONSTRUCCIONES C1",
+   "vence": "2027-08-10",
+   "emisor": "IEB Construcciones",
+   "sector": "Industria"
+  },
+  "IRCFD": {
+   "tipo": "on",
+   "nombre": "IRSA C13 (Canje RPC2O)",
+   "vence": "2028-06-22",
+   "emisor": "IRSA",
+   "sector": "Inmobiliario"
+  },
+  "IRCFO": {
+   "tipo": "on",
+   "nombre": "IRSA C13 (Canje RPC2O)",
+   "vence": "2028-06-22",
+   "emisor": "IRSA",
+   "sector": "Inmobiliario"
+  },
+  "IRCJD": {
+   "tipo": "on",
+   "nombre": "IRSA C18",
+   "vence": "2027-02-28",
+   "emisor": "IRSA",
+   "sector": "Inmobiliario"
+  },
+  "IRCJO": {
+   "tipo": "on",
+   "nombre": "IRSA C18",
+   "vence": "2027-02-28",
+   "emisor": "IRSA",
+   "sector": "Inmobiliario"
+  },
+  "IRCND": {
+   "tipo": "on",
+   "nombre": "IRSA C22",
+   "vence": "2027-10-23",
+   "emisor": "IRSA",
+   "sector": "Inmobiliario"
+  },
+  "IRCNO": {
+   "tipo": "on",
+   "nombre": "IRSA C22",
+   "vence": "2027-10-23",
+   "emisor": "IRSA",
+   "sector": "Inmobiliario"
+  },
+  "IRCOD": {
+   "tipo": "on",
+   "nombre": "IRSA C23",
+   "vence": "2029-10-23",
+   "emisor": "IRSA",
+   "sector": "Inmobiliario"
+  },
+  "IRCOO": {
+   "tipo": "on",
+   "nombre": "IRSA C23",
+   "vence": "2029-10-23",
+   "emisor": "IRSA",
+   "sector": "Inmobiliario"
+  },
+  "IRCPD": {
+   "tipo": "on",
+   "nombre": "IRSA C24",
+   "vence": "2035-03-31",
+   "emisor": "IRSA",
+   "sector": "Inmobiliario"
+  },
+  "IRCPO": {
+   "tipo": "on",
+   "nombre": "IRSA C24",
+   "vence": "2035-03-31",
+   "emisor": "IRSA",
+   "sector": "Inmobiliario"
+  },
+  "IRCQD": {
+   "tipo": "on",
+   "nombre": "IRSA C25",
+   "vence": "2027-06-08",
+   "emisor": "IRSA",
+   "sector": "Inmobiliario"
+  },
+  "IRCQO": {
+   "tipo": "on",
+   "nombre": "IRSA C25",
+   "vence": "2027-06-08",
+   "emisor": "IRSA",
+   "sector": "Inmobiliario"
+  },
+  "JNC6D": {
+   "tipo": "on",
+   "nombre": "INVERSORA JURAMENTO SA C6",
+   "vence": "2027-10-03",
+   "emisor": "Inversora Juramento",
+   "sector": "Consumo Básico"
+  },
+  "JNC6O": {
+   "tipo": "on",
+   "nombre": "INVERSORA JURAMENTO SA C6",
+   "vence": "2027-10-03",
+   "emisor": "Inversora Juramento",
+   "sector": "Consumo Básico"
+  },
+  "JNC7D": {
+   "tipo": "on",
+   "nombre": "INVERSORA JURAMENTO C7",
+   "vence": "2028-06-25",
+   "emisor": "Inversora Juramento",
+   "sector": "Consumo Básico"
+  },
+  "JNC7O": {
+   "tipo": "on",
+   "nombre": "INVERSORA JURAMENTO C7",
+   "vence": "2028-06-25",
+   "emisor": "Inversora Juramento",
+   "sector": "Consumo Básico"
+  },
+  "LDCGD": {
+   "tipo": "on",
+   "nombre": "LEDESMA C15",
+   "vence": "2027-10-04",
+   "emisor": "Ledesma",
+   "sector": "Consumo Básico"
+  },
+  "LDCGO": {
+   "tipo": "on",
+   "nombre": "LEDESMA C15",
+   "vence": "2027-10-04",
+   "emisor": "Ledesma",
+   "sector": "Consumo Básico"
+  },
+  "LECGD": {
+   "tipo": "on",
+   "nombre": "ALBANESI ENERGIA C15",
+   "vence": "2027-08-28",
+   "emisor": "Albanesi Energía",
+   "sector": "Servicios Públicos"
+  },
+  "LECGO": {
+   "tipo": "on",
+   "nombre": "ALBANESI ENERGIA C15",
+   "vence": "2027-08-28",
+   "emisor": "Albanesi Energía",
+   "sector": "Servicios Públicos"
+  },
+  "LMS7D": {
+   "tipo": "on",
+   "nombre": "ALUAR ALUMINIO ARG.S7",
+   "vence": "2028-10-12",
+   "emisor": "Aluar",
+   "sector": "Materiales Básicos"
+  },
+  "LMS7O": {
+   "tipo": "on",
+   "nombre": "ALUAR ALUMINIO ARG.S7",
+   "vence": "2028-10-12",
+   "emisor": "Aluar",
+   "sector": "Materiales Básicos"
+  },
+  "LMS8D": {
+   "tipo": "on",
+   "nombre": "ALUAR ALUMINIO ARG.S8",
+   "vence": "2027-03-21",
+   "emisor": "Aluar",
+   "sector": "Materiales Básicos"
+  },
+  "LMS8O": {
+   "tipo": "on",
+   "nombre": "ALUAR ALUMINIO ARG.S8",
+   "vence": "2027-03-21",
+   "emisor": "Aluar",
+   "sector": "Materiales Básicos"
+  },
+  "LOC5D": {
+   "tipo": "on",
+   "nombre": "LOMA NEGRA C5",
+   "vence": "2027-07-24",
+   "emisor": "Loma Negra",
+   "sector": "Materiales Básicos"
+  },
+  "LOC5O": {
+   "tipo": "on",
+   "nombre": "LOMA NEGRA C5",
+   "vence": "2027-07-24",
+   "emisor": "Loma Negra",
+   "sector": "Materiales Básicos"
+  },
+  "LOC6D": {
+   "tipo": "on",
+   "nombre": "LOMA NEGRA C6",
+   "vence": "2029-01-23",
+   "emisor": "Loma Negra",
+   "sector": "Materiales Básicos"
+  },
+  "LOC6O": {
+   "tipo": "on",
+   "nombre": "LOMA NEGRA C6",
+   "vence": "2029-01-23",
+   "emisor": "Loma Negra",
+   "sector": "Materiales Básicos"
+  },
+  "LOC7D": {
+   "tipo": "on",
+   "nombre": "LOMA NEGRA C7",
+   "vence": "2029-10-22",
+   "emisor": "Loma Negra",
+   "sector": "Materiales Básicos"
+  },
+  "LOC7O": {
+   "tipo": "on",
+   "nombre": "LOMA NEGRA C7",
+   "vence": "2029-10-22",
+   "emisor": "Loma Negra",
+   "sector": "Materiales Básicos"
+  },
+  "LQC1D": {
+   "tipo": "on",
+   "nombre": "PCR/LDTP C1",
+   "vence": "2034-07-28",
+   "emisor": "PCR / Luz de Tres Picos",
+   "sector": "Materiales Básicos"
+  },
+  "LQC1O": {
+   "tipo": "on",
+   "nombre": "PCR/LDTP C1",
+   "vence": "2034-07-28",
+   "emisor": "PCR / Luz de Tres Picos",
+   "sector": "Materiales Básicos"
+  },
+  "LR7BD": {
+   "tipo": "on",
+   "nombre": "LAB.RICHMOND S7 C.B",
+   "vence": "2026-12-10",
+   "emisor": "Laboratorios Richmond",
+   "sector": "Salud"
+  },
+  "LR7BO": {
+   "tipo": "on",
+   "nombre": "LAB.RICHMOND S7 C.B",
+   "vence": "2026-12-10",
+   "emisor": "Laboratorios Richmond",
+   "sector": "Salud"
+  },
+  "LR8BD": {
+   "tipo": "on",
+   "nombre": "LAB. RICHMOND S8 CB",
+   "vence": "2028-07-31",
+   "emisor": "Laboratorios Richmond",
+   "sector": "Salud"
+  },
+  "LR8BO": {
+   "tipo": "on",
+   "nombre": "LAB. RICHMOND S8 CB",
+   "vence": "2028-07-31",
+   "emisor": "Laboratorios Richmond",
+   "sector": "Salud"
+  },
+  "LR8CO": {
+   "tipo": "on",
+   "nombre": "LAB. RICHMOND S8 CL.C (DL)",
+   "vence": "2028-07-31",
+   "emisor": "Laboratorios Richmond",
+   "sector": "Salud"
+  },
+  "LUC5D": {
+   "tipo": "on",
+   "nombre": "LUZ TRES PICOS SA C5",
+   "vence": "2029-02-26",
+   "emisor": "Luz de Tres Picos",
+   "sector": "Servicios Públicos"
+  },
+  "LUC5O": {
+   "tipo": "on",
+   "nombre": "LUZ TRES PICOS SA C5",
+   "vence": "2029-02-26",
+   "emisor": "Luz de Tres Picos",
+   "sector": "Servicios Públicos"
+  },
+  "MCC1D": {
+   "tipo": "on",
+   "nombre": "PECOM Servicios Energia C1",
+   "vence": "2029-03-10",
+   "emisor": "PECOM Servicios Energía",
+   "sector": "Energía"
+  },
+  "MCC1O": {
+   "tipo": "on",
+   "nombre": "PECOM Servicios Energia C1",
+   "vence": "2029-03-10",
+   "emisor": "PECOM Servicios Energía",
+   "sector": "Energía"
+  },
+  "MCC2D": {
+   "tipo": "on",
+   "nombre": "PECOM SERVICIOS ENERGIA C2",
+   "vence": "2027-06-02",
+   "emisor": "PECOM Servicios Energía",
+   "sector": "Energía"
+  },
+  "MCC2O": {
+   "tipo": "on",
+   "nombre": "PECOM SERVICIOS ENERGIA C2",
+   "vence": "2027-06-02",
+   "emisor": "PECOM Servicios Energía",
+   "sector": "Energía"
+  },
+  "MCC3D": {
+   "tipo": "on",
+   "nombre": "PECOM Servicios Energia C3",
+   "vence": "2030-05-11",
+   "emisor": "PECOM Servicios Energía",
+   "sector": "Energía"
+  },
+  "MCC3O": {
+   "tipo": "on",
+   "nombre": "PECOM Servicios Energia C3",
+   "vence": "2030-05-11",
+   "emisor": "PECOM Servicios Energía",
+   "sector": "Energía"
+  },
+  "MGCEO": {
+   "tipo": "on",
+   "nombre": "PAMPA ENERGIA C13 (DL)",
+   "vence": "2027-12-19",
+   "emisor": "Pampa Energía",
+   "sector": "Servicios Públicos"
+  },
+  "MGCMD": {
+   "tipo": "on",
+   "nombre": "PAMPA ENERGIA C21 2031",
+   "vence": "2031-09-10",
+   "emisor": "Pampa Energía",
+   "sector": "Servicios Públicos"
+  },
+  "MGCMO": {
+   "tipo": "on",
+   "nombre": "PAMPA ENERGIA C21 2031",
+   "vence": "2031-09-10",
+   "emisor": "Pampa Energía",
+   "sector": "Servicios Públicos"
+  },
+  "MGCND": {
+   "tipo": "on",
+   "nombre": "PAMPA ENERGIA C22",
+   "vence": "2028-10-04",
+   "emisor": "Pampa Energía",
+   "sector": "Servicios Públicos"
+  },
+  "MGCNO": {
+   "tipo": "on",
+   "nombre": "PAMPA ENERGIA C22",
+   "vence": "2028-10-04",
+   "emisor": "Pampa Energía",
+   "sector": "Servicios Públicos"
+  },
+  "MGCOD": {
+   "tipo": "on",
+   "nombre": "PAMPA ENERGIA C23 2034",
+   "vence": "2034-12-16",
+   "emisor": "Pampa Energía",
+   "sector": "Servicios Públicos"
+  },
+  "MGCOO": {
+   "tipo": "on",
+   "nombre": "PAMPA ENERGIA C23 2034",
+   "vence": "2034-12-16",
+   "emisor": "Pampa Energía",
+   "sector": "Servicios Públicos"
+  },
+  "MGCQD": {
+   "tipo": "on",
+   "nombre": "PAMPA ENERGIA C25",
+   "vence": "2028-08-06",
+   "emisor": "Pampa Energía",
+   "sector": "Servicios Públicos"
+  },
+  "MGCQO": {
+   "tipo": "on",
+   "nombre": "PAMPA ENERGIA C25",
+   "vence": "2028-08-06",
+   "emisor": "Pampa Energía",
+   "sector": "Servicios Públicos"
+  },
+  "MGCRD": {
+   "tipo": "on",
+   "nombre": "PAMPA ENERGIA C26 2037",
+   "vence": "2037-11-14",
+   "emisor": "Pampa Energía",
+   "sector": "Servicios Públicos"
+  },
+  "MGCRO": {
+   "tipo": "on",
+   "nombre": "PAMPA ENERGIA C26 2037",
+   "vence": "2037-11-14",
+   "emisor": "Pampa Energía",
+   "sector": "Servicios Públicos"
+  },
+  "MGCTD": {
+   "tipo": "on",
+   "nombre": "PAMPA ENERGIA C27",
+   "vence": "2029-04-01",
+   "emisor": "Pampa Energía",
+   "sector": "Servicios Públicos"
+  },
+  "MGCTO": {
+   "tipo": "on",
+   "nombre": "PAMPA ENERGIA C27",
+   "vence": "2029-04-01",
+   "emisor": "Pampa Energía",
+   "sector": "Servicios Públicos"
+  },
+  "MGCUD": {
+   "tipo": "on",
+   "nombre": "PAMPA ENERGIA C28",
+   "vence": "2030-08-21",
+   "emisor": "Pampa Energía",
+   "sector": "Servicios Públicos"
+  },
+  "MGCUO": {
+   "tipo": "on",
+   "nombre": "PAMPA ENERGIA C28",
+   "vence": "2030-08-21",
+   "emisor": "Pampa Energía",
+   "sector": "Servicios Públicos"
+  },
+  "MGCVD": {
+   "tipo": "on",
+   "nombre": "PAMPA ENERGIA C29",
+   "vence": "2030-11-02",
+   "emisor": "Pampa Energía",
+   "sector": "Servicios Públicos"
+  },
+  "MGCVO": {
+   "tipo": "on",
+   "nombre": "PAMPA ENERGIA C29",
+   "vence": "2030-11-02",
+   "emisor": "Pampa Energía",
+   "sector": "Servicios Públicos"
+  },
+  "MIC4D": {
+   "tipo": "on",
+   "nombre": "MIRGOR C4",
+   "vence": "2027-07-29",
+   "emisor": "Mirgor",
+   "sector": "Consumo Discrecional"
+  },
+  "MIC4O": {
+   "tipo": "on",
+   "nombre": "MIRGOR C4",
+   "vence": "2027-07-29",
+   "emisor": "Mirgor",
+   "sector": "Consumo Discrecional"
+  },
+  "MIC6D": {
+   "tipo": "on",
+   "nombre": "MIRGOR C6",
+   "vence": "2028-05-28",
+   "emisor": "Mirgor",
+   "sector": "Consumo Discrecional"
+  },
+  "MIC6O": {
+   "tipo": "on",
+   "nombre": "MIRGOR C6",
+   "vence": "2028-05-28",
+   "emisor": "Mirgor",
+   "sector": "Consumo Discrecional"
+  },
+  "MJC1D": {
+   "tipo": "on",
+   "nombre": "MINAS ARG. S.A. C1",
+   "vence": "2027-02-19",
+   "emisor": "Minas Argentinas",
+   "sector": "Materiales Básicos"
+  },
+  "MR43O": {
+   "tipo": "on",
+   "nombre": "GEMSA-CTR CL.43 (DL)",
+   "vence": "2036-06-30",
+   "emisor": "Generación Mediterránea",
+   "sector": "Servicios Públicos"
+  },
+  "MR44D": {
+   "tipo": "on",
+   "nombre": "GEMSA-CTR C44",
+   "vence": "2036-06-30",
+   "emisor": "Generación Mediterránea",
+   "sector": "Servicios Públicos"
+  },
+  "MR44O": {
+   "tipo": "on",
+   "nombre": "GEMSA-CTR C44",
+   "vence": "2036-06-30",
+   "emisor": "Generación Mediterránea",
+   "sector": "Servicios Públicos"
+  },
+  "MR45D": {
+   "tipo": "on",
+   "nombre": "GEMSA-CTR C45",
+   "vence": "2036-06-30",
+   "emisor": "Generación Mediterránea",
+   "sector": "Servicios Públicos"
+  },
+  "MR45O": {
+   "tipo": "on",
+   "nombre": "GEMSA-CTR C45",
+   "vence": "2036-06-30",
+   "emisor": "Generación Mediterránea",
+   "sector": "Servicios Públicos"
+  },
+  "MR46D": {
+   "tipo": "on",
+   "nombre": "GEN.MEDITERRANEA C46",
+   "vence": "2034-12-31",
+   "emisor": "Generación Mediterránea",
+   "sector": "Servicios Públicos"
+  },
+  "MR46O": {
+   "tipo": "on",
+   "nombre": "GEN.MEDITERRANEA C46",
+   "vence": "2034-12-31",
+   "emisor": "Generación Mediterránea",
+   "sector": "Servicios Públicos"
+  },
+  "MR47D": {
+   "tipo": "on",
+   "nombre": "GEN.MEDITERRANEA C47",
+   "vence": "2036-06-30",
+   "emisor": "Generación Mediterránea",
+   "sector": "Servicios Públicos"
+  },
+  "MR47O": {
+   "tipo": "on",
+   "nombre": "GEN.MEDITERRANEA C47",
+   "vence": "2036-06-30",
+   "emisor": "Generación Mediterránea",
+   "sector": "Servicios Públicos"
+  },
+  "MR48D": {
+   "tipo": "on",
+   "nombre": "GEMSA-CTR C48",
+   "vence": "2034-12-31",
+   "emisor": "Generación Mediterránea",
+   "sector": "Servicios Públicos"
+  },
+  "MR48O": {
+   "tipo": "on",
+   "nombre": "GEMSA-CTR C48",
+   "vence": "2034-12-31",
+   "emisor": "Generación Mediterránea",
+   "sector": "Servicios Públicos"
+  },
+  "MR49O": {
+   "tipo": "on",
+   "nombre": "GEMSA-CTR CL.49 (DL)",
+   "vence": "2034-12-31",
+   "emisor": "Generación Mediterránea",
+   "sector": "Servicios Públicos"
+  },
+  "MR50O": {
+   "tipo": "on",
+   "nombre": "GEMSA-CTR CL.50 (DL)",
+   "vence": "2036-06-30",
+   "emisor": "Generación Mediterránea",
+   "sector": "Servicios Públicos"
+  },
+  "MSSFD": {
+   "tipo": "on",
+   "nombre": "MSU S.A. C14",
+   "vence": "2027-07-23",
+   "emisor": "MSU S.A.",
+   "sector": "Consumo Básico"
+  },
+  "MSSFO": {
+   "tipo": "on",
+   "nombre": "MSU S.A. C14",
+   "vence": "2027-07-23",
+   "emisor": "MSU S.A.",
+   "sector": "Consumo Básico"
+  },
+  "MSSGD": {
+   "tipo": "on",
+   "nombre": "MSU S.A. C15",
+   "vence": "2029-04-16",
+   "emisor": "MSU S.A.",
+   "sector": "Consumo Básico"
+  },
+  "MSSGO": {
+   "tipo": "on",
+   "nombre": "MSU S.A. C15",
+   "vence": "2029-04-16",
+   "emisor": "MSU S.A.",
+   "sector": "Consumo Básico"
+  },
+  "MTC2D": {
+   "tipo": "on",
+   "nombre": "MASTELLONE C2",
+   "vence": "2028-06-22",
+   "emisor": "Mastellone Hermanos",
+   "sector": "Consumo Básico"
+  },
+  "MTC2O": {
+   "tipo": "on",
+   "nombre": "MASTELLONE C2",
+   "vence": "2028-06-22",
+   "emisor": "Mastellone Hermanos",
+   "sector": "Consumo Básico"
+  },
+  "MU32D": {
+   "tipo": "on",
+   "nombre": "HIJOS DE SALVADOR MUNOZ C3 S2",
+   "vence": "2027-12-19",
+   "emisor": "Hijos de Salvador Muñoz",
+   "sector": null
+  },
+  "MU32O": {
+   "tipo": "on",
+   "nombre": "HIJOS DE SALVADOR MUNOZ C3 S2",
+   "vence": "2027-12-19",
+   "emisor": "Hijos de Salvador Muñoz",
+   "sector": null
+  },
+  "MUC4D": {
+   "tipo": "on",
+   "nombre": "HIJOS DE SALVADOR MUNOZ C4",
+   "vence": "2027-10-27",
+   "emisor": "Hijos de Salvador Muñoz",
+   "sector": null
+  },
+  "MUC4O": {
+   "tipo": "on",
+   "nombre": "HIJOS DE SALVADOR MUNOZ C4",
+   "vence": "2027-10-27",
+   "emisor": "Hijos de Salvador Muñoz",
+   "sector": null
+  },
+  "NDG34": {
+   "tipo": "provincial",
+   "nombre": "NEUQUEN 2034",
+   "vence": "2034-08-25"
+  },
+  "NDG4D": {
+   "tipo": "provincial",
+   "nombre": "NEUQUEN 2034",
+   "vence": "2034-08-25"
+  },
+  "NDT25": {
+   "tipo": "provincial",
+   "nombre": "NEUQUEN 2030 (EX2025)",
+   "vence": "2030-04-27"
+  },
+  "NDT5D": {
+   "tipo": "provincial",
+   "nombre": "NEUQUEN 2030 (EX2025)",
+   "vence": "2030-04-27"
+  },
+  "NPCCD": {
+   "tipo": "on",
+   "nombre": "CENTRAL PUERTO S.A. Clase C",
+   "vence": "2029-08-25",
+   "emisor": "Central Puerto",
+   "sector": "Servicios Públicos"
+  },
+  "NPCCO": {
+   "tipo": "on",
+   "nombre": "CENTRAL PUERTO S.A. Clase C",
+   "vence": "2029-08-25",
+   "emisor": "Central Puerto",
+   "sector": "Servicios Públicos"
+  },
+  "NPCDD": {
+   "tipo": "on",
+   "nombre": "CENTRAL PUERTO C.D",
+   "vence": "2030-04-30",
+   "emisor": "Central Puerto",
+   "sector": "Servicios Públicos"
+  },
+  "NPCDO": {
+   "tipo": "on",
+   "nombre": "CENTRAL PUERTO C.D",
+   "vence": "2030-04-30",
+   "emisor": "Central Puerto",
+   "sector": "Servicios Públicos"
+  },
+  "NPCED": {
+   "tipo": "on",
+   "nombre": "CENTRAL PUERTO C.E",
+   "vence": "2029-07-27",
+   "emisor": "Central Puerto",
+   "sector": "Servicios Públicos"
+  },
+  "NPCEO": {
+   "tipo": "on",
+   "nombre": "CENTRAL PUERTO C.E",
+   "vence": "2029-07-27",
+   "emisor": "Central Puerto",
+   "sector": "Servicios Públicos"
+  },
+  "NPCFD": {
+   "tipo": "on",
+   "nombre": "CENTRAL PUERTO C.F",
+   "vence": "2029-10-08",
+   "emisor": "Central Puerto",
+   "sector": "Servicios Públicos"
+  },
+  "NPCFO": {
+   "tipo": "on",
+   "nombre": "CENTRAL PUERTO C.F",
+   "vence": "2029-10-08",
+   "emisor": "Central Puerto",
+   "sector": "Servicios Públicos"
+  },
+  "OLC5D": {
+   "tipo": "on",
+   "nombre": "OLEODUCTOS DEL VALLE C5",
+   "vence": "2028-06-12",
+   "emisor": "Oleoductos del Valle",
+   "sector": "Energía"
+  },
+  "OLC5O": {
+   "tipo": "on",
+   "nombre": "OLEODUCTOS DEL VALLE C5",
+   "vence": "2028-06-12",
+   "emisor": "Oleoductos del Valle",
+   "sector": "Energía"
+  },
+  "OLC6D": {
+   "tipo": "on",
+   "nombre": "OLEODUCTOS DEL VALLE C6",
+   "vence": "2029-06-05",
+   "emisor": "Oleoductos del Valle",
+   "sector": "Energía"
+  },
+  "OLC6O": {
+   "tipo": "on",
+   "nombre": "OLEODUCTOS DEL VALLE C6",
+   "vence": "2029-06-05",
+   "emisor": "Oleoductos del Valle",
+   "sector": "Energía"
+  },
+  "OLC7D": {
+   "tipo": "on",
+   "nombre": "OLEODUCTOS DEL VALLE C7",
+   "vence": "2030-02-23",
+   "emisor": "Oleoductos del Valle",
+   "sector": "Energía"
+  },
+  "OLC7O": {
+   "tipo": "on",
+   "nombre": "OLEODUCTOS DEL VALLE C7",
+   "vence": "2030-02-23",
+   "emisor": "Oleoductos del Valle",
+   "sector": "Energía"
+  },
+  "OT41D": {
+   "tipo": "on",
+   "nombre": "OILTANKING EBYTEM S4 C1",
+   "vence": "2028-01-17",
+   "emisor": "OTAmerica Ebytem",
+   "sector": "Energía"
+  },
+  "OT41O": {
+   "tipo": "on",
+   "nombre": "OILTANKING EBYTEM S4 C1",
+   "vence": "2028-01-17",
+   "emisor": "OTAmerica Ebytem",
+   "sector": "Energía"
+  },
+  "OT42D": {
+   "tipo": "on",
+   "nombre": "OILTANKING EBYTEM S4 C2",
+   "vence": "2030-01-17",
+   "emisor": "OTAmerica Ebytem",
+   "sector": "Energía"
+  },
+  "OT42O": {
+   "tipo": "on",
+   "nombre": "OILTANKING EBYTEM S4 C2",
+   "vence": "2030-01-17",
+   "emisor": "OTAmerica Ebytem",
+   "sector": "Energía"
+  },
+  "OTS2D": {
+   "tipo": "on",
+   "nombre": "OILTANKING EBYTEM S2",
+   "vence": "2027-04-24",
+   "emisor": "OTAmerica Ebytem",
+   "sector": "Energía"
+  },
+  "OTS2O": {
+   "tipo": "on",
+   "nombre": "OILTANKING EBYTEM S2",
+   "vence": "2027-04-24",
+   "emisor": "OTAmerica Ebytem",
+   "sector": "Energía"
+  },
+  "OTS3D": {
+   "tipo": "on",
+   "nombre": "OILTANKING EBYTEM S3",
+   "vence": "2028-11-01",
+   "emisor": "OTAmerica Ebytem",
+   "sector": "Energía"
+  },
+  "OTS3O": {
+   "tipo": "on",
+   "nombre": "OILTANKING EBYTEM S3",
+   "vence": "2028-11-01",
+   "emisor": "OTAmerica Ebytem",
+   "sector": "Energía"
+  },
+  "OTS6D": {
+   "tipo": "on",
+   "nombre": "OTAMERICA EBYTEM S6",
+   "vence": "2029-07-29",
+   "emisor": "OTAmerica Ebytem",
+   "sector": "Energía"
+  },
+  "OTS6O": {
+   "tipo": "on",
+   "nombre": "OTAMERICA EBYTEM S6",
+   "vence": "2029-07-29",
+   "emisor": "OTAmerica Ebytem",
+   "sector": "Energía"
+  },
+  "OTS7D": {
+   "tipo": "on",
+   "nombre": "OTAMERICA EBYTEM S7",
+   "vence": "2030-09-25",
+   "emisor": "OTAmerica Ebytem",
+   "sector": "Energía"
+  },
+  "OTS7O": {
+   "tipo": "on",
+   "nombre": "OTAMERICA EBYTEM S7",
+   "vence": "2030-09-25",
+   "emisor": "OTAmerica Ebytem",
+   "sector": "Energía"
+  },
+  "OZC3D": {
+   "tipo": "on",
+   "nombre": "EDEMSA ENERGIA MENDOCINA C3",
+   "vence": "2027-11-29",
+   "emisor": "EDEMSA",
+   "sector": "Servicios Públicos"
+  },
+  "OZC3O": {
+   "tipo": "on",
+   "nombre": "EDEMSA ENERGIA MENDOCINA C3",
+   "vence": "2027-11-29",
+   "emisor": "EDEMSA",
+   "sector": "Servicios Públicos"
+  },
+  "OZC8D": {
+   "tipo": "on",
+   "nombre": "EDEMSA C8",
+   "vence": "2033-06-11",
+   "emisor": "EDEMSA",
+   "sector": "Servicios Públicos"
+  },
+  "OZC8O": {
+   "tipo": "on",
+   "nombre": "EDEMSA C8",
+   "vence": "2033-06-11",
+   "emisor": "EDEMSA",
+   "sector": "Servicios Públicos"
+  },
+  "PB1MD": {
+   "tipo": "on",
+   "nombre": "PROMEDON S1",
+   "vence": "2028-12-23",
+   "emisor": "Promedon",
+   "sector": "Salud"
+  },
+  "PB2MD": {
+   "tipo": "on",
+   "nombre": "PROMEDON S2",
+   "vence": "2029-09-14",
+   "emisor": "Promedon",
+   "sector": "Salud"
+  },
+  "PBA27": {
+   "tipo": "provincial",
+   "nombre": "BUENOS AIRES 2027",
+   "vence": "2027-04-30"
+  },
+  "PBS1M": {
+   "tipo": "on",
+   "nombre": "PROMEDON S1",
+   "vence": "2028-12-23",
+   "emisor": "Promedon",
+   "sector": "Salud"
+  },
+  "PBS2M": {
+   "tipo": "on",
+   "nombre": "PROMEDON S2",
+   "vence": "2029-09-14",
+   "emisor": "Promedon",
+   "sector": "Salud"
+  },
+  "PECKO": {
+   "tipo": "on",
+   "nombre": "TANGO ENERGY CL.19 (DL)",
+   "vence": "2030-08-25",
+   "emisor": "Tango Energy",
+   "sector": null
+  },
+  "PECMO": {
+   "tipo": "on",
+   "nombre": "TANGO ENERGY CL.21 (DL)",
+   "vence": "2032-08-25",
+   "emisor": "Tango Energy",
+   "sector": null
+  },
+  "PECND": {
+   "tipo": "on",
+   "nombre": "TANGO ENERGY ARGENTINA C22",
+   "vence": "2032-08-25",
+   "emisor": "Tango Energy",
+   "sector": null
+  },
+  "PECNO": {
+   "tipo": "on",
+   "nombre": "TANGO ENERGY ARGENTINA C22",
+   "vence": "2032-08-25",
+   "emisor": "Tango Energy",
+   "sector": null
+  },
+  "PFC2D": {
+   "tipo": "on",
+   "nombre": "PROFERTIL C2",
+   "vence": "2027-07-14",
+   "emisor": "Profertil",
+   "sector": "Materiales Básicos"
+  },
+  "PFC2O": {
+   "tipo": "on",
+   "nombre": "PROFERTIL C2",
+   "vence": "2027-07-14",
+   "emisor": "Profertil",
+   "sector": "Materiales Básicos"
+  },
+  "PFC3D": {
+   "tipo": "on",
+   "nombre": "PROFERTIL C3",
+   "vence": "2029-11-08",
+   "emisor": "Profertil",
+   "sector": "Materiales Básicos"
+  },
+  "PFC3O": {
+   "tipo": "on",
+   "nombre": "PROFERTIL C3",
+   "vence": "2029-11-08",
+   "emisor": "Profertil",
+   "sector": "Materiales Básicos"
+  },
+  "PFC4D": {
+   "tipo": "on",
+   "nombre": "PROFERTIL C4",
+   "vence": "2030-02-28",
+   "emisor": "Profertil",
+   "sector": "Materiales Básicos"
+  },
+  "PFC4O": {
+   "tipo": "on",
+   "nombre": "PROFERTIL C4",
+   "vence": "2030-02-28",
+   "emisor": "Profertil",
+   "sector": "Materiales Básicos"
+  },
+  "PHC4D": {
+   "tipo": "on",
+   "nombre": "PUENTE HNOS. C4",
+   "vence": "2029-05-12",
+   "emisor": "Puente Hnos.",
+   "sector": "Finanzas"
+  },
+  "PHC4O": {
+   "tipo": "on",
+   "nombre": "PUENTE HNOS. C4",
+   "vence": "2029-05-12",
+   "emisor": "Puente Hnos.",
+   "sector": "Finanzas"
+  },
+  "PLC1D": {
+   "tipo": "on",
+   "nombre": "PLUSPETROL SA C1",
+   "vence": "2028-01-27",
+   "emisor": "Pluspetrol",
+   "sector": "Energía"
+  },
+  "PLC1O": {
+   "tipo": "on",
+   "nombre": "PLUSPETROL SA C1",
+   "vence": "2028-01-27",
+   "emisor": "Pluspetrol",
+   "sector": "Energía"
+  },
+  "PLC2D": {
+   "tipo": "on",
+   "nombre": "PLUSPETROL SA C2",
+   "vence": "2030-01-27",
+   "emisor": "Pluspetrol",
+   "sector": "Energía"
+  },
+  "PLC2O": {
+   "tipo": "on",
+   "nombre": "PLUSPETROL SA C2",
+   "vence": "2030-01-27",
+   "emisor": "Pluspetrol",
+   "sector": "Energía"
+  },
+  "PLC3D": {
+   "tipo": "on",
+   "nombre": "PLUSPETROL SA C3",
+   "vence": "2028-04-30",
+   "emisor": "Pluspetrol",
+   "sector": "Energía"
+  },
+  "PLC3O": {
+   "tipo": "on",
+   "nombre": "PLUSPETROL SA C3",
+   "vence": "2028-04-30",
+   "emisor": "Pluspetrol",
+   "sector": "Energía"
+  },
+  "PLC4D": {
+   "tipo": "on",
+   "nombre": "PLUSPETROL SA C4",
+   "vence": "2032-05-30",
+   "emisor": "Pluspetrol",
+   "sector": "Energía"
+  },
+  "PLC4O": {
+   "tipo": "on",
+   "nombre": "PLUSPETROL SA C4",
+   "vence": "2032-05-30",
+   "emisor": "Pluspetrol",
+   "sector": "Energía"
+  },
+  "PLC5D": {
+   "tipo": "on",
+   "nombre": "PLUSPETROL SA C5",
+   "vence": "2031-05-18",
+   "emisor": "Pluspetrol",
+   "sector": "Energía"
+  },
+  "PLC5O": {
+   "tipo": "on",
+   "nombre": "PLUSPETROL SA C5",
+   "vence": "2031-05-18",
+   "emisor": "Pluspetrol",
+   "sector": "Energía"
+  },
+  "PLC6D": {
+   "tipo": "on",
+   "nombre": "PLUSPETROL SA C6",
+   "vence": "2029-02-27",
+   "emisor": "Pluspetrol",
+   "sector": "Energía"
+  },
+  "PLC6O": {
+   "tipo": "on",
+   "nombre": "PLUSPETROL SA C6",
+   "vence": "2029-02-27",
+   "emisor": "Pluspetrol",
+   "sector": "Energía"
+  },
+  "PLC7D": {
+   "tipo": "on",
+   "nombre": "PLUSPETROL S.A. C7",
+   "vence": "2037-09-30",
+   "emisor": "Pluspetrol",
+   "sector": "Energía"
+  },
+  "PLC7O": {
+   "tipo": "on",
+   "nombre": "PLUSPETROL S.A. C7",
+   "vence": "2037-09-30",
+   "emisor": "Pluspetrol",
+   "sector": "Energía"
+  },
+  "PM29D": {
+   "tipo": "provincial",
+   "nombre": "MENDOZA 2029",
+   "vence": "2029-03-19"
+  },
+  "PMD26": {
+   "tipo": "provincial",
+   "nombre": "MENDOZA 2026",
+   "vence": "2026-12-20"
+  },
+  "PMM29": {
+   "tipo": "provincial",
+   "nombre": "MENDOZA 2029",
+   "vence": "2029-03-19"
+  },
+  "PN34D": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C34",
+   "vence": "2027-09-27",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PN34O": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C34",
+   "vence": "2027-09-27",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PN35D": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C35",
+   "vence": "2029-09-27",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PN35O": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C35",
+   "vence": "2029-09-27",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PN36D": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C36",
+   "vence": "2031-11-13",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PN36O": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C36",
+   "vence": "2031-11-13",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PN37D": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C37",
+   "vence": "2028-11-13",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PN37O": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C37",
+   "vence": "2028-11-13",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PN38D": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C38",
+   "vence": "2027-08-11",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PN38O": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C38",
+   "vence": "2027-08-11",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PN41D": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C42",
+   "vence": "2029-08-27",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PN41O": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C42",
+   "vence": "2029-08-27",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PN42D": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C42",
+   "vence": "2027-04-17",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PN42O": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C42",
+   "vence": "2027-04-17",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PN43D": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C43",
+   "vence": "2037-01-15",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PN43O": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C43",
+   "vence": "2037-01-15",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PNDCD": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C12",
+   "vence": "2027-04-30",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PNDCO": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C12",
+   "vence": "2027-04-30",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PNECO": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY CL.13 (DL)",
+   "vence": "2031-07-12",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PNXCD": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C31",
+   "vence": "2032-04-30",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PNXCO": {
+   "tipo": "on",
+   "nombre": "PAN AMERICAN ENERGY C31",
+   "vence": "2032-04-30",
+   "emisor": "Pan American Energy",
+   "sector": "Energía"
+  },
+  "PQCRD": {
+   "tipo": "on",
+   "nombre": "PETROQ. COMODORO RIV. C.R.",
+   "vence": "2028-10-22",
+   "emisor": "Petroquímica Comodoro Rivadavia",
+   "sector": "Materiales Básicos"
+  },
+  "PQCRO": {
+   "tipo": "on",
+   "nombre": "PETROQ. COMODORO RIV. C.R.",
+   "vence": "2028-10-22",
+   "emisor": "Petroquímica Comodoro Rivadavia",
+   "sector": "Materiales Básicos"
+  },
+  "PQCSD": {
+   "tipo": "on",
+   "nombre": "PETROQ. COMODORO RIV. C.S.",
+   "vence": "2031-02-17",
+   "emisor": "Petroquímica Comodoro Rivadavia",
+   "sector": "Materiales Básicos"
+  },
+  "PQCSO": {
+   "tipo": "on",
+   "nombre": "PETROQ. COMODORO RIV. C.S.",
+   "vence": "2031-02-17",
+   "emisor": "Petroquímica Comodoro Rivadavia",
+   "sector": "Materiales Básicos"
+  },
+  "PQCTD": {
+   "tipo": "on",
+   "nombre": "PETROQ. COMODORO RIV. C.T.",
+   "vence": "2028-07-21",
+   "emisor": "Petroquímica Comodoro Rivadavia",
+   "sector": "Materiales Básicos"
+  },
+  "PQCTO": {
+   "tipo": "on",
+   "nombre": "PETROQ. COMODORO RIV. C.T.",
+   "vence": "2028-07-21",
+   "emisor": "Petroquímica Comodoro Rivadavia",
+   "sector": "Materiales Básicos"
+  },
+  "PUC2D": {
+   "tipo": "on",
+   "nombre": "PETROLEOS SUDAMERICANOS C2",
+   "vence": "2027-08-28",
+   "emisor": "Petróleos Sudamericanos",
+   "sector": "Energía"
+  },
+  "PUC2O": {
+   "tipo": "on",
+   "nombre": "PETROLEOS SUDAMERICANOS C2",
+   "vence": "2027-08-28",
+   "emisor": "Petróleos Sudamericanos",
+   "sector": "Energía"
+  },
+  "PZCGD": {
+   "tipo": "on",
+   "nombre": "PLAZA LOGISTICA C15",
+   "vence": "2028-06-04",
+   "emisor": "Plaza Logística",
+   "sector": "Inmobiliario"
+  },
+  "PZCGO": {
+   "tipo": "on",
+   "nombre": "PLAZA LOGISTICA C15",
+   "vence": "2028-06-04",
+   "emisor": "Plaza Logística",
+   "sector": "Inmobiliario"
+  },
+  "RAC5D": {
+   "tipo": "on",
+   "nombre": "RAGHSA 2030 C5",
+   "vence": "2030-04-24",
+   "emisor": "RAGHSA",
+   "sector": "Inmobiliario"
+  },
+  "RAC5O": {
+   "tipo": "on",
+   "nombre": "RAGHSA 2030 C5",
+   "vence": "2030-04-24",
+   "emisor": "RAGHSA",
+   "sector": "Inmobiliario"
+  },
+  "RAC8D": {
+   "tipo": "on",
+   "nombre": "RAGHSA C8",
+   "vence": "2036-08-04",
+   "emisor": "RAGHSA",
+   "sector": "Inmobiliario"
+  },
+  "RAC8O": {
+   "tipo": "on",
+   "nombre": "RAGHSA C8",
+   "vence": "2036-08-04",
+   "emisor": "RAGHSA",
+   "sector": "Inmobiliario"
+  },
+  "RC1CD": {
+   "tipo": "on",
+   "nombre": "ARCOR 2033 C1",
+   "vence": "2033-07-31",
+   "emisor": "Arcor",
+   "sector": "Consumo Básico"
+  },
+  "RC1CO": {
+   "tipo": "on",
+   "nombre": "ARCOR 2033 C1",
+   "vence": "2033-07-31",
+   "emisor": "Arcor",
+   "sector": "Consumo Básico"
+  },
+  "RC5CD": {
+   "tipo": "on",
+   "nombre": "ARCOR S.A.I.C. C5",
+   "vence": "2029-05-21",
+   "emisor": "Arcor",
+   "sector": "Consumo Básico"
+  },
+  "RC5CO": {
+   "tipo": "on",
+   "nombre": "ARCOR S.A.I.C. C5",
+   "vence": "2029-05-21",
+   "emisor": "Arcor",
+   "sector": "Consumo Básico"
+  },
+  "RC7CD": {
+   "tipo": "on",
+   "nombre": "ARCOR C7",
+   "vence": "2029-10-05",
+   "emisor": "Arcor",
+   "sector": "Consumo Básico"
+  },
+  "RC7CO": {
+   "tipo": "on",
+   "nombre": "ARCOR C7",
+   "vence": "2029-10-05",
+   "emisor": "Arcor",
+   "sector": "Consumo Básico"
+  },
+  "RCCRD": {
+   "tipo": "on",
+   "nombre": "ARCOR 2027 C26",
+   "vence": "2027-05-09",
+   "emisor": "Arcor",
+   "sector": "Consumo Básico"
+  },
+  "RCCRO": {
+   "tipo": "on",
+   "nombre": "ARCOR 2027 C26",
+   "vence": "2027-05-09",
+   "emisor": "Arcor",
+   "sector": "Consumo Básico"
+  },
+  "RUCDD": {
+   "tipo": "on",
+   "nombre": "MSU ENERGY S.A. C12",
+   "vence": "2030-12-05",
+   "emisor": "MSU Energy",
+   "sector": "Servicios Públicos"
+  },
+  "RUCDO": {
+   "tipo": "on",
+   "nombre": "MSU ENERGY S.A. C12",
+   "vence": "2030-12-05",
+   "emisor": "MSU Energy",
+   "sector": "Servicios Públicos"
+  },
+  "RUCED": {
+   "tipo": "on",
+   "nombre": "MSU ENERGY S.A. C13",
+   "vence": "2027-10-30",
+   "emisor": "MSU Energy",
+   "sector": "Servicios Públicos"
+  },
+  "RUCEO": {
+   "tipo": "on",
+   "nombre": "MSU ENERGY S.A. C13",
+   "vence": "2027-10-30",
+   "emisor": "MSU Energy",
+   "sector": "Servicios Públicos"
+  },
+  "RZ8BO": {
+   "tipo": "on",
+   "nombre": "RIZOBACTER S8 CL.B (DL)",
+   "vence": "2029-09-03",
+   "emisor": "Rizobacter",
+   "sector": "Materiales Básicos"
+  },
+  "RZ9BD": {
+   "tipo": "on",
+   "nombre": "RIZOBACTER ARGENTINA S9 CB",
+   "vence": "2029-09-03",
+   "emisor": "Rizobacter",
+   "sector": "Materiales Básicos"
+  },
+  "RZ9BO": {
+   "tipo": "on",
+   "nombre": "RIZOBACTER ARGENTINA S9 CB",
+   "vence": "2029-09-03",
+   "emisor": "Rizobacter",
+   "sector": "Materiales Básicos"
+  },
+  "RZABD": {
+   "tipo": "on",
+   "nombre": "RIZOBACTER ARG. S.10 CL.A",
+   "vence": "2029-09-03",
+   "emisor": "Rizobacter",
+   "sector": "Materiales Básicos"
+  },
+  "RZABO": {
+   "tipo": "on",
+   "nombre": "RIZOBACTER ARG. S.10 CL.A",
+   "vence": "2029-09-03",
+   "emisor": "Rizobacter",
+   "sector": "Materiales Básicos"
+  },
+  "RZBAO": {
+   "tipo": "on",
+   "nombre": "RIZOBACTER S11 CL.A (DL)",
+   "vence": "2029-09-03",
+   "emisor": "Rizobacter",
+   "sector": "Materiales Básicos"
+  },
+  "RZBBD": {
+   "tipo": "on",
+   "nombre": "RIZOBACTER ARG. S.11 CL.B",
+   "vence": "2029-09-03",
+   "emisor": "Rizobacter",
+   "sector": "Materiales Básicos"
+  },
+  "RZBBO": {
+   "tipo": "on",
+   "nombre": "RIZOBACTER ARG. S.11 CL.B",
+   "vence": "2029-09-03",
+   "emisor": "Rizobacter",
+   "sector": "Materiales Básicos"
+  },
+  "RZBCD": {
+   "tipo": "on",
+   "nombre": "RIZOBACTER ARG. S.11 CL.C",
+   "vence": "2029-09-03",
+   "emisor": "Rizobacter",
+   "sector": "Materiales Básicos"
+  },
+  "RZBCO": {
+   "tipo": "on",
+   "nombre": "RIZOBACTER ARG. S.11 CL.C",
+   "vence": "2029-09-03",
+   "emisor": "Rizobacter",
+   "sector": "Materiales Básicos"
+  },
+  "S24DD": {
+   "tipo": "provincial",
+   "nombre": "SALTA 2027",
+   "vence": "2027-12-01"
+  },
+  "SA24D": {
+   "tipo": "provincial",
+   "nombre": "SALTA 2027",
+   "vence": "2027-12-01"
+  },
+  "SBC1D": {
+   "tipo": "on",
+   "nombre": "SCANIA CREDIT ARG. C1",
+   "vence": "2027-09-05",
+   "emisor": "Scania Credit",
+   "sector": "Finanzas"
+  },
+  "SBC1O": {
+   "tipo": "on",
+   "nombre": "SCANIA CREDIT ARG. C1",
+   "vence": "2027-09-05",
+   "emisor": "Scania Credit",
+   "sector": "Finanzas"
+  },
+  "SBC2D": {
+   "tipo": "on",
+   "nombre": "SCANIA CREDIT ARG. C2",
+   "vence": "2029-01-16",
+   "emisor": "Scania Credit",
+   "sector": "Finanzas"
+  },
+  "SBC2O": {
+   "tipo": "on",
+   "nombre": "SCANIA CREDIT ARG. C2",
+   "vence": "2029-01-16",
+   "emisor": "Scania Credit",
+   "sector": "Finanzas"
+  },
+  "SBC3D": {
+   "tipo": "on",
+   "nombre": "SCANIA CREDIT ARG. C3",
+   "vence": "2029-05-26",
+   "emisor": "Scania Credit",
+   "sector": "Finanzas"
+  },
+  "SBC3O": {
+   "tipo": "on",
+   "nombre": "SCANIA CREDIT ARG. C3",
+   "vence": "2029-05-26",
+   "emisor": "Scania Credit",
+   "sector": "Finanzas"
+  },
+  "SBC4D": {
+   "tipo": "on",
+   "nombre": "SCANIA CREDIT ARG. C4",
+   "vence": "2029-09-08",
+   "emisor": "Scania Credit",
+   "sector": "Finanzas"
+  },
+  "SBC4O": {
+   "tipo": "on",
+   "nombre": "SCANIA CREDIT ARG. C4",
+   "vence": "2029-09-08",
+   "emisor": "Scania Credit",
+   "sector": "Finanzas"
+  },
+  "SFD34": {
+   "tipo": "provincial",
+   "nombre": "SANTA FE 34",
+   "vence": "2034-12-11"
+  },
+  "SFD4D": {
+   "tipo": "provincial",
+   "nombre": "SANTA FE 34",
+   "vence": "2034-12-11"
+  },
+  "SIC1D": {
+   "tipo": "on",
+   "nombre": "SIDERSA C1",
+   "vence": "2026-12-09",
+   "emisor": "Sidersa",
+   "sector": "Materiales Básicos"
+  },
+  "SIC1O": {
+   "tipo": "on",
+   "nombre": "SIDERSA C1",
+   "vence": "2026-12-09",
+   "emisor": "Sidersa",
+   "sector": "Materiales Básicos"
+  },
+  "SIC2D": {
+   "tipo": "on",
+   "nombre": "SIDERSA S.A. CL.2",
+   "vence": "2029-06-19",
+   "emisor": "Sidersa",
+   "sector": "Materiales Básicos"
+  },
+  "SIC2O": {
+   "tipo": "on",
+   "nombre": "SIDERSA S.A. CL.2",
+   "vence": "2029-06-19",
+   "emisor": "Sidersa",
+   "sector": "Materiales Básicos"
+  },
+  "SJO35": {
+   "tipo": "provincial",
+   "nombre": "SAN JUAN 2035",
+   "vence": "2035-10-01"
+  },
+  "SJO5D": {
+   "tipo": "provincial",
+   "nombre": "SAN JUAN 2035",
+   "vence": "2035-10-01"
+  },
+  "SNABD": {
+   "tipo": "on",
+   "nombre": "SAN MIGUEL S.X C.B",
+   "vence": "2029-07-14",
+   "emisor": "San Miguel",
+   "sector": "Consumo Básico"
+  },
+  "SNABO": {
+   "tipo": "on",
+   "nombre": "SAN MIGUEL S.X C.B",
+   "vence": "2029-07-14",
+   "emisor": "San Miguel",
+   "sector": "Consumo Básico"
+  },
+  "SNEAO": {
+   "tipo": "on",
+   "nombre": "SAN MIGUEL S13 CL.A (DL)",
+   "vence": "2029-07-14",
+   "emisor": "San Miguel",
+   "sector": "Consumo Básico"
+  },
+  "SNEBD": {
+   "tipo": "on",
+   "nombre": "SAN MIGUEL S.XIII C.B",
+   "vence": "2029-07-14",
+   "emisor": "San Miguel",
+   "sector": "Consumo Básico"
+  },
+  "SNEBO": {
+   "tipo": "on",
+   "nombre": "SAN MIGUEL S.XIII C.B",
+   "vence": "2029-07-14",
+   "emisor": "San Miguel",
+   "sector": "Consumo Básico"
+  },
+  "SNSBD": {
+   "tipo": "on",
+   "nombre": "SAN MIGUEL C11",
+   "vence": "2029-07-14",
+   "emisor": "San Miguel",
+   "sector": "Consumo Básico"
+  },
+  "SNSBO": {
+   "tipo": "on",
+   "nombre": "SAN MIGUEL C11",
+   "vence": "2029-07-14",
+   "emisor": "San Miguel",
+   "sector": "Consumo Básico"
+  },
+  "SNSDD": {
+   "tipo": "on",
+   "nombre": "SAN MIGUEL S.12",
+   "vence": "2029-07-14",
+   "emisor": "San Miguel",
+   "sector": "Consumo Básico"
+  },
+  "SNSDO": {
+   "tipo": "on",
+   "nombre": "SAN MIGUEL S.12",
+   "vence": "2029-07-14",
+   "emisor": "San Miguel",
+   "sector": "Consumo Básico"
+  },
+  "STCFD": {
+   "tipo": "on",
+   "nombre": "GRUPO ST C14",
+   "vence": "2027-02-18",
+   "emisor": "Grupo ST",
+   "sector": "Finanzas"
+  },
+  "STCFO": {
+   "tipo": "on",
+   "nombre": "GRUPO ST C14",
+   "vence": "2027-02-18",
+   "emisor": "Grupo ST",
+   "sector": "Finanzas"
+  },
+  "T641D": {
+   "tipo": "on",
+   "nombre": "TARJETA NARANJA CL.64 S1",
+   "vence": "2027-04-30",
+   "emisor": "Tarjeta Naranja",
+   "sector": "Finanzas"
+  },
+  "T641O": {
+   "tipo": "on",
+   "nombre": "TARJETA NARANJA CL.64 S1",
+   "vence": "2027-04-30",
+   "emisor": "Tarjeta Naranja",
+   "sector": "Finanzas"
+  },
+  "T672D": {
+   "tipo": "on",
+   "nombre": "TARJETA NARANJA CL.67 S2",
+   "vence": "2027-02-22",
+   "emisor": "Tarjeta Naranja",
+   "sector": "Finanzas"
+  },
+  "T672O": {
+   "tipo": "on",
+   "nombre": "TARJETA NARANJA CL.67 S2",
+   "vence": "2027-02-22",
+   "emisor": "Tarjeta Naranja",
+   "sector": "Finanzas"
+  },
+  "T673D": {
+   "tipo": "on",
+   "nombre": "TARJETA NARANJA CL.67 S3",
+   "vence": "2027-11-22",
+   "emisor": "Tarjeta Naranja",
+   "sector": "Finanzas"
+  },
+  "T673O": {
+   "tipo": "on",
+   "nombre": "TARJETA NARANJA CL.67 S3",
+   "vence": "2027-11-22",
+   "emisor": "Tarjeta Naranja",
+   "sector": "Finanzas"
+  },
+  "T682D": {
+   "tipo": "on",
+   "nombre": "TARJETA NARANJA CL.68 S2",
+   "vence": "2028-04-29",
+   "emisor": "Tarjeta Naranja",
+   "sector": "Finanzas"
+  },
+  "T682O": {
+   "tipo": "on",
+   "nombre": "TARJETA NARANJA CL.68 S2",
+   "vence": "2028-04-29",
+   "emisor": "Tarjeta Naranja",
+   "sector": "Finanzas"
+  },
+  "TBCAD": {
+   "tipo": "on",
+   "nombre": "CT BARRAGAN C10",
+   "vence": "2028-01-03",
+   "emisor": "Central Térmica Barragán",
+   "sector": "Servicios Públicos"
+  },
+  "TBCAO": {
+   "tipo": "on",
+   "nombre": "CT BARRAGAN C10",
+   "vence": "2028-01-03",
+   "emisor": "Central Térmica Barragán",
+   "sector": "Servicios Públicos"
+  },
+  "TLCDO": {
+   "tipo": "on",
+   "nombre": "TELECOM ARGENTINA CL.12 (DL)",
+   "vence": "2027-03-09",
+   "emisor": "Telecom Argentina",
+   "sector": "Comunicación"
+  },
+  "TLCMD": {
+   "tipo": "on",
+   "nombre": "TELECOM C21 2031",
+   "vence": "2031-07-18",
+   "emisor": "Telecom Argentina",
+   "sector": "Comunicación"
+  },
+  "TLCMO": {
+   "tipo": "on",
+   "nombre": "TELECOM C21 2031",
+   "vence": "2031-07-18",
+   "emisor": "Telecom Argentina",
+   "sector": "Comunicación"
+  },
+  "TLCOD": {
+   "tipo": "on",
+   "nombre": "TELECOM C23 2028",
+   "vence": "2028-11-28",
+   "emisor": "Telecom Argentina",
+   "sector": "Comunicación"
+  },
+  "TLCOO": {
+   "tipo": "on",
+   "nombre": "TELECOM C23 2028",
+   "vence": "2028-11-28",
+   "emisor": "Telecom Argentina",
+   "sector": "Comunicación"
+  },
+  "TLCPD": {
+   "tipo": "on",
+   "nombre": "TELECOM C.24 2033",
+   "vence": "2033-05-28",
+   "emisor": "Telecom Argentina",
+   "sector": "Comunicación"
+  },
+  "TLCPO": {
+   "tipo": "on",
+   "nombre": "TELECOM C.24 2033",
+   "vence": "2033-05-28",
+   "emisor": "Telecom Argentina",
+   "sector": "Comunicación"
+  },
+  "TLCQD": {
+   "tipo": "on",
+   "nombre": "TELECOM ARGENTINA C25",
+   "vence": "2027-07-02",
+   "emisor": "Telecom Argentina",
+   "sector": "Comunicación"
+  },
+  "TLCQO": {
+   "tipo": "on",
+   "nombre": "TELECOM ARGENTINA C25",
+   "vence": "2027-07-02",
+   "emisor": "Telecom Argentina",
+   "sector": "Comunicación"
+  },
+  "TLCTD": {
+   "tipo": "on",
+   "nombre": "TELECOM C.27 2036",
+   "vence": "2036-01-20",
+   "emisor": "Telecom Argentina",
+   "sector": "Comunicación"
+  },
+  "TLCTO": {
+   "tipo": "on",
+   "nombre": "TELECOM C.27 2036",
+   "vence": "2036-01-20",
+   "emisor": "Telecom Argentina",
+   "sector": "Comunicación"
+  },
+  "TLCUD": {
+   "tipo": "on",
+   "nombre": "TELECOM C.28 2029",
+   "vence": "2029-03-05",
+   "emisor": "Telecom Argentina",
+   "sector": "Comunicación"
+  },
+  "TLCUO": {
+   "tipo": "on",
+   "nombre": "TELECOM C.28 2029",
+   "vence": "2029-03-05",
+   "emisor": "Telecom Argentina",
+   "sector": "Comunicación"
+  },
+  "TLCVD": {
+   "tipo": "on",
+   "nombre": "TELECOM ARGENTINA C29",
+   "vence": "2027-05-29",
+   "emisor": "Telecom Argentina",
+   "sector": "Comunicación"
+  },
+  "TLCVO": {
+   "tipo": "on",
+   "nombre": "TELECOM ARGENTINA C29",
+   "vence": "2027-05-29",
+   "emisor": "Telecom Argentina",
+   "sector": "Comunicación"
+  },
+  "TLCWD": {
+   "tipo": "on",
+   "nombre": "TELECOM ARGENTINA C30",
+   "vence": "2030-05-29",
+   "emisor": "Telecom Argentina",
+   "sector": "Comunicación"
+  },
+  "TLCWO": {
+   "tipo": "on",
+   "nombre": "TELECOM ARGENTINA C30",
+   "vence": "2030-05-29",
+   "emisor": "Telecom Argentina",
+   "sector": "Comunicación"
+  },
+  "TSC3D": {
+   "tipo": "on",
+   "nombre": "TRANS. GAS DEL SUR 2031",
+   "vence": "2031-07-24",
+   "emisor": "TGS",
+   "sector": "Energía"
+  },
+  "TSC3O": {
+   "tipo": "on",
+   "nombre": "TRANS. GAS DEL SUR 2031",
+   "vence": "2031-07-24",
+   "emisor": "TGS",
+   "sector": "Energía"
+  },
+  "TSC4D": {
+   "tipo": "on",
+   "nombre": "TRANS. GAS DEL SUR 2035",
+   "vence": "2035-11-20",
+   "emisor": "TGS",
+   "sector": "Energía"
+  },
+  "TSC4O": {
+   "tipo": "on",
+   "nombre": "TRANS. GAS DEL SUR 2035",
+   "vence": "2035-11-20",
+   "emisor": "TGS",
+   "sector": "Energía"
+  },
+  "TT1AD": {
+   "tipo": "on",
+   "nombre": "TECPETROL C10",
+   "vence": "2033-01-22",
+   "emisor": "Tecpetrol",
+   "sector": "Energía"
+  },
+  "TT1AO": {
+   "tipo": "on",
+   "nombre": "TECPETROL C10",
+   "vence": "2033-01-22",
+   "emisor": "Tecpetrol",
+   "sector": "Energía"
+  },
+  "TTC8D": {
+   "tipo": "on",
+   "nombre": "TECPETROL S.A. C8",
+   "vence": "2027-10-24",
+   "emisor": "Tecpetrol",
+   "sector": "Energía"
+  },
+  "TTC8O": {
+   "tipo": "on",
+   "nombre": "TECPETROL S.A. C8",
+   "vence": "2027-10-24",
+   "emisor": "Tecpetrol",
+   "sector": "Energía"
+  },
+  "TTC9D": {
+   "tipo": "on",
+   "nombre": "TECPETROL S.A. C.9",
+   "vence": "2029-10-24",
+   "emisor": "Tecpetrol",
+   "sector": "Energía"
+  },
+  "TTC9O": {
+   "tipo": "on",
+   "nombre": "TECPETROL S.A. C.9",
+   "vence": "2029-10-24",
+   "emisor": "Tecpetrol",
+   "sector": "Energía"
+  },
+  "TTCAD": {
+   "tipo": "on",
+   "nombre": "TECPETROL S.A. C.10",
+   "vence": "2033-01-22",
+   "emisor": "Tecpetrol",
+   "sector": "Energía"
+  },
+  "TTCAO": {
+   "tipo": "on",
+   "nombre": "TECPETROL S.A. C.10",
+   "vence": "2033-01-22",
+   "emisor": "Tecpetrol",
+   "sector": "Energía"
+  },
+  "TTCBD": {
+   "tipo": "on",
+   "nombre": "TECPETROL S.A. C11",
+   "vence": "2027-10-16",
+   "emisor": "Tecpetrol",
+   "sector": "Energía"
+  },
+  "TTCBO": {
+   "tipo": "on",
+   "nombre": "TECPETROL S.A. C11",
+   "vence": "2027-10-16",
+   "emisor": "Tecpetrol",
+   "sector": "Energía"
+  },
+  "TTCDD": {
+   "tipo": "on",
+   "nombre": "TECPETROL S.A. C.12",
+   "vence": "2030-11-03",
+   "emisor": "Tecpetrol",
+   "sector": "Energía"
+  },
+  "TTCDO": {
+   "tipo": "on",
+   "nombre": "TECPETROL S.A. C.12",
+   "vence": "2030-11-03",
+   "emisor": "Tecpetrol",
+   "sector": "Energía"
+  },
+  "TTCED": {
+   "tipo": "on",
+   "nombre": "TECPETROL S.A. C13",
+   "vence": "2029-05-21",
+   "emisor": "Tecpetrol",
+   "sector": "Energía"
+  },
+  "TTCEO": {
+   "tipo": "on",
+   "nombre": "TECPETROL S.A. C13",
+   "vence": "2029-05-21",
+   "emisor": "Tecpetrol",
+   "sector": "Energía"
+  },
+  "VAC3P": {
+   "tipo": "on",
+   "nombre": "VITALCAN CL.3 (DL)",
+   "vence": "2027-10-27",
+   "emisor": "Vitalcan",
+   "sector": "Consumo Básico"
+  },
+  "VBC1D": {
+   "tipo": "on",
+   "nombre": "BANCO DE VALORES C1",
+   "vence": "2027-03-11",
+   "emisor": "Banco de Valores",
+   "sector": "Finanzas"
+  },
+  "VBC1O": {
+   "tipo": "on",
+   "nombre": "BANCO DE VALORES C1",
+   "vence": "2027-03-11",
+   "emisor": "Banco de Valores",
+   "sector": "Finanzas"
+  },
+  "VMC1D": {
+   "tipo": "on",
+   "nombre": "VMOS C1",
+   "vence": "2030-09-22",
+   "emisor": "VMOS",
+   "sector": "Energía"
+  },
+  "VMC1O": {
+   "tipo": "on",
+   "nombre": "VMOS C1",
+   "vence": "2030-09-22",
+   "emisor": "VMOS",
+   "sector": "Energía"
+  },
+  "VSCJO": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C18 (DL)",
+   "vence": "2027-03-03",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCKO": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C19 (DL)",
+   "vence": "2028-03-03",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCMO": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY CL.21 (DL)",
+   "vence": "2028-08-11",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCOD": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C23",
+   "vence": "2027-03-06",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCOO": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C23",
+   "vence": "2027-03-06",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCPD": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C24",
+   "vence": "2029-05-03",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCPO": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C24",
+   "vence": "2029-05-03",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCQO": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY CL.25 (DL)",
+   "vence": "2028-07-08",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCRD": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C26",
+   "vence": "2031-10-10",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCRO": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C26",
+   "vence": "2031-10-10",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCTD": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C27",
+   "vence": "2035-12-10",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCTO": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C27",
+   "vence": "2035-12-10",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCUD": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C28",
+   "vence": "2030-03-07",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCUO": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C28",
+   "vence": "2030-03-07",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCVD": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C29",
+   "vence": "2033-06-10",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCVO": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C29",
+   "vence": "2033-06-10",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCXD": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C31",
+   "vence": "2038-04-08",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCXO": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C31",
+   "vence": "2038-04-08",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCYD": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C32",
+   "vence": "2028-01-16",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCYO": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C32",
+   "vence": "2028-01-16",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCZD": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C33",
+   "vence": "2029-07-16",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "VSCZO": {
+   "tipo": "on",
+   "nombre": "VISTA ENERGY C33",
+   "vence": "2029-07-16",
+   "emisor": "Vista Energy",
+   "sector": "Energía"
+  },
+  "WBS3D": {
+   "tipo": "on",
+   "nombre": "BANCO MARIVA S3",
+   "vence": "2027-07-06",
+   "emisor": "Banco Mariva",
+   "sector": "Finanzas"
+  },
+  "WBS3O": {
+   "tipo": "on",
+   "nombre": "BANCO MARIVA S3",
+   "vence": "2027-07-06",
+   "emisor": "Banco Mariva",
+   "sector": "Finanzas"
+  },
+  "XMC1D": {
+   "tipo": "on",
+   "nombre": "MINERA EXAR C1",
+   "vence": "2027-11-11",
+   "emisor": "Minera Exar",
+   "sector": "Materiales Básicos"
+  },
+  "XMC1O": {
+   "tipo": "on",
+   "nombre": "MINERA EXAR C1",
+   "vence": "2027-11-11",
+   "emisor": "Minera Exar",
+   "sector": "Materiales Básicos"
+  },
+  "YCAMD": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C53",
+   "vence": "2027-07-21",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YCAMO": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C53",
+   "vence": "2027-07-21",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YFCGD": {
+   "tipo": "on",
+   "nombre": "YPF ENERGIA ELECTRICA C15",
+   "vence": "2027-02-27",
+   "emisor": "YPF Luz",
+   "sector": "Servicios Públicos"
+  },
+  "YFCGO": {
+   "tipo": "on",
+   "nombre": "YPF ENERGIA ELECTRICA C15",
+   "vence": "2027-02-27",
+   "emisor": "YPF Luz",
+   "sector": "Servicios Públicos"
+  },
+  "YFCID": {
+   "tipo": "on",
+   "nombre": "YPF ENERGIA ELECTRICA C17",
+   "vence": "2027-06-13",
+   "emisor": "YPF Luz",
+   "sector": "Servicios Públicos"
+  },
+  "YFCIO": {
+   "tipo": "on",
+   "nombre": "YPF ENERGIA ELECTRICA C17",
+   "vence": "2027-06-13",
+   "emisor": "YPF Luz",
+   "sector": "Servicios Públicos"
+  },
+  "YFCJD": {
+   "tipo": "on",
+   "nombre": "YPF ENERGIA ELECTRICA C18",
+   "vence": "2032-10-16",
+   "emisor": "YPF Luz",
+   "sector": "Servicios Públicos"
+  },
+  "YFCJO": {
+   "tipo": "on",
+   "nombre": "YPF ENERGIA ELECTRICA C18",
+   "vence": "2032-10-16",
+   "emisor": "YPF Luz",
+   "sector": "Servicios Públicos"
+  },
+  "YFCLD": {
+   "tipo": "on",
+   "nombre": "YPF ENERGIA ELECTRICA C20",
+   "vence": "2028-11-22",
+   "emisor": "YPF Luz",
+   "sector": "Servicios Públicos"
+  },
+  "YFCLO": {
+   "tipo": "on",
+   "nombre": "YPF ENERGIA ELECTRICA C20",
+   "vence": "2028-11-22",
+   "emisor": "YPF Luz",
+   "sector": "Servicios Públicos"
+  },
+  "YFCMD": {
+   "tipo": "on",
+   "nombre": "YPF ENERGIA ELECTRICA C21",
+   "vence": "2027-05-20",
+   "emisor": "YPF Luz",
+   "sector": "Servicios Públicos"
+  },
+  "YFCMO": {
+   "tipo": "on",
+   "nombre": "YPF ENERGIA ELECTRICA C21",
+   "vence": "2027-05-20",
+   "emisor": "YPF Luz",
+   "sector": "Servicios Públicos"
+  },
+  "YFCOD": {
+   "tipo": "on",
+   "nombre": "YPF ENERGIA ELECTRICA C23",
+   "vence": "2028-12-15",
+   "emisor": "YPF Luz",
+   "sector": "Servicios Públicos"
+  },
+  "YFCOO": {
+   "tipo": "on",
+   "nombre": "YPF ENERGIA ELECTRICA C23",
+   "vence": "2028-12-15",
+   "emisor": "YPF Luz",
+   "sector": "Servicios Públicos"
+  },
+  "YFCPD": {
+   "tipo": "on",
+   "nombre": "YPF ENERGIA ELECTRICA C24",
+   "vence": "2029-08-18",
+   "emisor": "YPF Luz",
+   "sector": "Servicios Públicos"
+  },
+  "YFCPO": {
+   "tipo": "on",
+   "nombre": "YPF ENERGIA ELECTRICA C24",
+   "vence": "2029-08-18",
+   "emisor": "YPF Luz",
+   "sector": "Servicios Públicos"
+  },
+  "YM34D": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C34",
+   "vence": "2034-01-17",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM34O": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C34",
+   "vence": "2034-01-17",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM35D": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C35",
+   "vence": "2027-02-27",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM35O": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C35",
+   "vence": "2027-02-27",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM37D": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C37",
+   "vence": "2027-05-07",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM37O": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C37",
+   "vence": "2027-05-07",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM38D": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C38",
+   "vence": "2027-07-22",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM38O": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C38",
+   "vence": "2027-07-22",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM39D": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C39",
+   "vence": "2030-07-22",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM39O": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C39",
+   "vence": "2030-07-22",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM40D": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C40",
+   "vence": "2028-08-28",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM40O": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C40",
+   "vence": "2028-08-28",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM41D": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C41",
+   "vence": "2027-01-08",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM41O": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C41",
+   "vence": "2027-01-08",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM42D": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C42",
+   "vence": "2029-03-02",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM42O": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C42",
+   "vence": "2029-03-02",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM43D": {
+   "tipo": "on",
+   "nombre": "YPF C43",
+   "vence": "2030-04-14",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM43O": {
+   "tipo": "on",
+   "nombre": "YPF C43",
+   "vence": "2030-04-14",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM44D": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C44",
+   "vence": "2035-06-18",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YM44O": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C44",
+   "vence": "2035-06-18",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YMC1D": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C1",
+   "vence": "2029-06-27",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YMC1O": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C1",
+   "vence": "2029-06-27",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YMCID": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C17",
+   "vence": "2029-06-30",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YMCIO": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C17",
+   "vence": "2029-06-30",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YMCJD": {
+   "tipo": "on",
+   "nombre": "YPF S.A.",
+   "vence": "2033-09-30",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YMCJO": {
+   "tipo": "on",
+   "nombre": "YPF S.A.",
+   "vence": "2033-09-30",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YMCRO": {
+   "tipo": "on",
+   "nombre": "YPF C. (DL)",
+   "vence": "2028-09-12",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YMCXD": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C31",
+   "vence": "2031-09-11",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YMCXO": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C31",
+   "vence": "2031-09-11",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YMCYD": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C32",
+   "vence": "2028-10-10",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YMCYO": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C32",
+   "vence": "2028-10-10",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YMCZD": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C33",
+   "vence": "2028-10-10",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "YMCZO": {
+   "tipo": "on",
+   "nombre": "YPF S.A. C33",
+   "vence": "2028-10-10",
+   "emisor": "YPF",
+   "sector": "Energía"
+  },
+  "ZPC2D": {
+   "tipo": "on",
+   "nombre": "PLAZA LOGISTICA C2",
+   "vence": "2027-06-02",
+   "emisor": "Plaza Logística",
+   "sector": "Inmobiliario"
+  },
+  "ZPC2O": {
+   "tipo": "on",
+   "nombre": "PLAZA LOGISTICA C2",
+   "vence": "2027-06-02",
+   "emisor": "Plaza Logística",
+   "sector": "Inmobiliario"
+  },
+  "ZPC3D": {
+   "tipo": "on",
+   "nombre": "PLAZA LOGISTICA C3",
+   "vence": "2027-09-03",
+   "emisor": "Plaza Logística",
+   "sector": "Inmobiliario"
+  },
+  "ZPC3O": {
+   "tipo": "on",
+   "nombre": "PLAZA LOGISTICA C3",
+   "vence": "2027-09-03",
+   "emisor": "Plaza Logística",
+   "sector": "Inmobiliario"
+  },
+  "ZPC5D": {
+   "tipo": "on",
+   "nombre": "PLAZA LOGISTICA C5",
+   "vence": "2029-06-26",
+   "emisor": "Plaza Logística",
+   "sector": "Inmobiliario"
+  },
+  "ZPC5O": {
+   "tipo": "on",
+   "nombre": "PLAZA LOGISTICA C5",
+   "vence": "2029-06-26",
+   "emisor": "Plaza Logística",
+   "sector": "Inmobiliario"
+  },
+  "ZPC6D": {
+   "tipo": "on",
+   "nombre": "PLAZA LOGISTICA C6",
+   "vence": "2030-10-19",
+   "emisor": "Plaza Logística",
+   "sector": "Inmobiliario"
+  },
+  "ZPC6O": {
+   "tipo": "on",
+   "nombre": "PLAZA LOGISTICA C6",
+   "vence": "2030-10-19",
+   "emisor": "Plaza Logística",
+   "sector": "Inmobiliario"
+  },
+  "ZZC1D": {
+   "tipo": "on",
+   "nombre": "CAMUZZI GAS PAMPEANA C1",
+   "vence": "2027-02-21",
+   "emisor": "Camuzzi Gas Pampeana",
+   "sector": "Servicios Públicos"
+  },
+  "ZZC1O": {
+   "tipo": "on",
+   "nombre": "CAMUZZI GAS PAMPEANA C1",
+   "vence": "2027-02-21",
+   "emisor": "Camuzzi Gas Pampeana",
+   "sector": "Servicios Públicos"
+  }
+ }
+}
