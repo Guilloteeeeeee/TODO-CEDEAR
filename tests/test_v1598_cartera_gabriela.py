@@ -171,6 +171,20 @@ chk(all(C.emisor_on(t)[1] == s for t, s in (("RCCJC", "Consumo Básico"), ("LOC3
     "v1.5.107: emisores de ONs del informe de Inviu")
 chk(all(C.subtipo_rf(t) == "ar" for t in ("BPA7D", "BPY6D", "SF27D", "CH24D", "SA24D", "BA27", "GE30", "TO26", "D16E6", "PMM29")),
     "v1.5.107: BOPREAL, provincias, Globales en euros, Bonte y letras dólar linked = Renta Fija Argentina (no ONs)")
+# v1.5.108 (Guille): Capex = Energía, Cresud = Industria (conglomerado); aviso de ONs largas (70% o más vence en más de 7 años)
+chk(C.emisor_on("CAC5C")[1] == "Energía" and C.emisor_on("CS38D")[1] == "Industria", "v1.5.108: Capex = Energía y Cresud = Industria")
+import datetime as _dt
+# v1.5.108 (regla de Guille): Renta Fija con vencimiento en más de 5 años (solo la que tiene fecha) por encima del 50% de la Renta Fija
+_rfs = [P("YM34O", 400, "Obligaciones negociables", vence="2034-01-17"), P("GD38", 200, "Bonos", vence="2038-01-09"),
+        P("PN42O", 300, "Obligaciones negociables", vence="2027-04-17"), P("TTCAO", 100, "Obligaciones negociables"), P("SPY", 1000, "Cedears")]
+_rl = C.analizar(_rfs, 45, "Moderado", emp, etfs); _rl["hoy"] = _dt.date(2026, 12, 5)
+_dl = dict(C.devolucion(_rl, 45, "Moderado", "X"))
+chk(round(C.rf_largo(_rl)["pct"]) == 60 and C.RF_LARGO_TXT in " ".join(_dl["Estructura de tu cartera"]) and "plazos largos" not in " ".join(_dl["Conclusiones finales"]),
+    "v1.5.108: observación de Renta Fija larga (60%, gobierno + corporativa), solo en Estructura")
+_rfs[0] = P("YM34O", 300, "Obligaciones negociables", vence="2034-01-17"); _rfs[3] = P("TTCAO", 200, "Obligaciones negociables")
+_rl = C.analizar(_rfs, 45, "Moderado", emp, etfs); _rl["hoy"] = _dt.date(2026, 12, 5)
+chk(round(C.rf_largo(_rl)["pct"]) == 50 and "plazos largos" not in str(C.devolucion(_rl, 45, "Moderado", "X")),
+    "v1.5.108: con 50% justo (y la ON sin fecha no cuenta como larga) no hay observación")
 # v1.5.104 (Guille): las partes de la liquidez suman el total que se muestra
 rl = C.analizar([P("Fondo MM", 1740, "Money Market"), P("Efectivo en pesos", 1620, "Efectivo"), P("SPY", 4000, "Cedears"), P("AO27", 2640, "Bonos")], 50, "Moderado", emp, etfs)
 tl = " ".join(dict(C.devolucion(rl, 50, "Moderado", "X"))["Liquidez"])

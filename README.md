@@ -577,6 +577,10 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.108 — Evalúa tu Portfolio: Renta Fija de plazo largo, Capex y Cresud (05/12/2026)
+- Observación de Renta Fija de plazo largo (regla de Guille): si los bonos de gobierno y las ONs con vencimiento en más de 5 años (solo los que tienen la fecha registrada en el resumen del broker) superan el 50% de la Renta Fija, en Estructura va `RF_LARGO_TXT`, sin porcentajes y sin ajuste en las conclusiones.
+- Emisores: Capex (CA) = Energía; Cresud (CS) = Industria (conglomerado). La acción CRES también pasa a Industria.
+
 ### v1.5.107 — Evalúa tu Portfolio: atomización, SCHD y renta fija argentina (05/12/2026)
 - Atomización (decisión de Guille): con más de 40 posiciones de Renta Variable (empresas + ETFs) se avisa en «Diversificación sectorial (detalle GICS)» y se suma el ajuste «Considerar agrupar las posiciones más chicas en menos instrumentos». Reemplaza el ajuste viejo de más de 45 empresas. «Invertís en ETFs» queda como estaba.
 - SCHD (Schwab U.S. Dividend Equity ETF) se reconoce como ETF de USA solo en la evaluación (`ETFS_EVALUACION`); no entra en la tabla de ETFs.

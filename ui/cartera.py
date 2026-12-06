@@ -50,10 +50,12 @@ EMISOR_ON = {"YM": ("YPF", "Energía"), "YC": ("YPF", "Energía"), "VS": ("Vista
              "RC": ("Arcor", "Consumo Básico"), "MT": ("Mastellone Hermanos", "Consumo Básico"), "SN": ("San Miguel", "Consumo Básico"),
              "LO": ("Loma Negra", "Materiales Básicos"), "LM": ("Aluar", "Materiales Básicos"), "NP": ("Central Puerto", "Servicios Públicos"),
              "TB": ("Central Térmica Barragán", "Servicios Públicos"), "HB": ("Banco Hipotecario", "Finanzas"), "BA": ("Banco Macro", "Finanzas"),
-             "AR": ("Aeropuertos Argentina 2000", "Industria"), "CL": ("CLISA", "Industria")}
+             "AR": ("Aeropuertos Argentina 2000", "Industria"), "CL": ("CLISA", "Industria"),
+             "CA": ("Capex", "Energía"), "CS": ("Cresud", "Industria")}      # v1.5.108 (Guille): Capex = Energía; Cresud = conglomerado (Industria)
 SECTOR_MIN_UBICADO = 25.0     # v1.5.99 (Guille): con menos de este % de la Renta Variable ubicado por sector, no hay conclusiones de sectores
 ON_CONCENTRADA = 50.0         # % de lo que hay en ONs a partir del cual se avisa que están concentradas en un sector
 VENCE_PRONTO_DIAS = 30        # bonos u ONs que vencen dentro de estos días: esa plata vuelve pronto como liquidez
+RF_LARGO_ANIOS, RF_LARGO_PCT = 5, 50.0   # v1.5.108 (Guille): observación si la Renta Fija con vencimiento en más de 5 años (solo la que tiene fecha) supera el 50% de la Renta Fija
 NOMBRE_SUPER = {"ciclico": "cíclico", "sensible": "sensible", "defensivo": "defensivo"}
 _USA = {"united states", "estados unidos", "usa", "ee uu", "eeuu", "us"}
 _EMERGENTES = {"brazil", "brasil", "china", "india", "taiwan", "taiwán", "mexico", "méxico", "south korea", "corea del sur", "south africa", "sudafrica", "sudáfrica",
@@ -998,7 +1000,7 @@ _RF_AR = (
 ACCIONES_AR = {"GGAL": "Bancos y seguros", "BMA": "Bancos y seguros", "BBAR": "Bancos y seguros", "SUPV": "Bancos y seguros", "BYMA": "Bancos y seguros",
                "YPFD": "Energía", "TGSU2": "Energía", "TGNO4": "Energía", "PAMP": "Utilities", "CEPU": "Utilities", "EDN": "Utilities", "TRAN": "Utilities",
                "ALUA": "Materiales Básicos", "TXAR": "Materiales Básicos", "LOMA": "Materiales Básicos", "TECO2": "Telecomunicaciones", "IRSA": "REITs", "ECOG": "Utilities",
-               "CRES": None, "COME": None, "VALO": None, "MIRG": None, "AGRO": None, "CVH": None, "HARG": None, "METR": None, "BHIP": None}
+               "CRES": "Industria", "COME": None, "VALO": None, "MIRG": None, "AGRO": None, "CVH": None, "HARG": None, "METR": None, "BHIP": None}
 
 
 def _es_rf_ar(tk):
@@ -1393,6 +1395,30 @@ def emisor_on(ticker):
     return None
 
 
+RF_LARGO_TXT = ("La mayoría de los componentes de la porción de Renta Fija de tu cartera tiene plazos largos, lo cual hace que su precio suba y baje más "
+                "cuando cambian las tasas de interés o la confianza en el país. Si cobrás los bonos al vencimiento, los cambios en el precio no te afectan; "
+                "pero si necesitás vender antes, podrías tener que hacerlo a un precio más bajo o más alto del que pagaste.")      # redacción final de Guille (05/12/2026)
+
+
+def rf_largo(res):
+    """v1.5.108 (regla de Guille): % de la Renta Fija (bonos de gobierno y corporativos) que vence dentro de más de RF_LARGO_ANIOS años, sobre toda
+    la Renta Fija. Solo cuentan como largos los que tienen la fecha de vencimiento registrada (la del resumen del broker); los demás, no."""
+    tot = res.get("rf_tot") or 0.0
+    if not tot:
+        return None
+    hoy = res.get("hoy") or datetime.date.today()
+    m, tks = 0.0, []
+    for tk, vto, monto in res.get("rf_venc") or []:
+        try:
+            d = datetime.date.fromisoformat(str(vto))
+        except ValueError:
+            continue
+        if (d - hoy).days > RF_LARGO_ANIOS * 365.25:
+            m += monto
+            tks.append(tk)
+    return {"pct": m / tot * 100, "tk": tks}
+
+
 def vencimiento_de(texto):
     """v1.5.98: fecha de vencimiento (date) que figura en la descripción del broker («15/12/26», «VTO. 31/01/2028», «V30/06/27»); None si no hay una fecha completa."""
     import datetime as _dt
@@ -1491,6 +1517,7 @@ def analizar(posiciones, edad, perfil, empresas, etfs):
     beta = {"valor": num_b / den_b, "cubierto_pct": den_b / rv_total * 100} if den_b and rv_total and den_b / rv_total >= 0.5 else None
     # v1.5.98: ONs por sector del emisor y bonos/ONs con fecha de vencimiento (la lee el resumen del broker)
     on_sec, on_tot = {}, 0.0
+    rf_venc = []      # v1.5.108
     venc = []
     for p in rf_pos:
         if subtipo_rf(p["ticker"], p.get("tipo")) == "on":
@@ -1501,10 +1528,11 @@ def analizar(posiciones, edad, perfil, empresas, etfs):
                 d["monto"] += p["monto"]
                 d["tk"].append(str(p["ticker"]))
         if p.get("vence"):
+            rf_venc.append((str(p["ticker"]), p["vence"], p["monto"]))      # v1.5.108: para la observación de Renta Fija de plazo largo
             venc.append((str(p["ticker"]), p["vence"], p["monto"] / total * 100 / base * 100))      # % de lo invertido (misma base que la Estructura)
     return {
         "on_sectores": {k: {"pct": v["monto"] / on_tot * 100, "tk": v["tk"]} for k, v in on_sec.items()} if on_tot else {}, "n_on": sum(1 for p in rf_pos if subtipo_rf(p["ticker"], p.get("tipo")) == "on"),
-        "vencimientos": venc, "n_etf_sector": len(etf_sec), "etf_amplios": [str(p["ticker"]) for p in rv if p["fuente"] == "etf" and not sector_de_etf(p["ticker"], etfs)],
+        "vencimientos": venc, "rf_venc": rf_venc, "rf_tot": sum(p["monto"] for p in rf_pos), "n_etf_sector": len(etf_sec), "etf_amplios": [str(p["ticker"]) for p in rv if p["fuente"] == "etf" and not sector_de_etf(p["ticker"], etfs)],
         "peso_inv": peso_inv, "etf_rv_pct": (etf_m / rv_total * 100) if rv_total else 0.0, "n_etfs": sum(1 for p in rv if p["fuente"] == "etf"), "rf_det": rf_det, "beta": beta,
         "rango": nombre_rango, "efectivo_propio": sep_efectivo, "liquidez": liq, "total": total, "peso": peso, "desvio": desvio, "rv_total": rv_total, "n_empresas": len(emp),
         "geo": ({k: v / geo_base * 100 for k, v in geo.items()} if geo_base and geo_tot else None), "geo_ubicado_pct": (geo_tot / geo_base * 100) if geo_base else 0.0,
@@ -1680,6 +1708,10 @@ def devolucion(res, edad, perfil, nombre=""):
             f.append(f"Tus Obligaciones Negociables se concentran en el sector **{top_on[0]}**: el =={pct_txt(top_on[1]['pct'])}== de lo que tenés en ONs ({_y(top_on[1]['tk'])}). "
                      "Si a ese sector le va mal, varias de tus ONs se ven afectadas al mismo tiempo.")
             ajustes.append(f"Considerar sumar Obligaciones Negociables de otros sectores además de {top_on[0]}. **Por qué:** así una mala racha de un solo sector no afecta a buena parte de tu Renta Fija.")
+    # v1.5.108 (regla de Guille, 05/12/2026): Renta Fija de plazo largo. Solo la observación, sin porcentajes y sin ajuste en las conclusiones.
+    _l = rf_largo(res)
+    if _l and _l["pct"] > RF_LARGO_PCT:
+        f.append(RF_LARGO_TXT)
     # v1.5.98 (decisión de Guille, 05/12/2026): bonos u ONs que vencen pronto vuelven como liquidez
     _hoy = res.get("hoy") or datetime.date.today()
     pronto = []
