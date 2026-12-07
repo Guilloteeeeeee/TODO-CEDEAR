@@ -1600,6 +1600,12 @@ def analizar(posiciones, edad, perfil, empresas, etfs):
         "vencimientos": venc, "rf_venc": rf_venc, "rf_tot": sum(p["monto"] for p in rf_pos), "n_etf_sector": len(etf_sec), "etf_amplios": [str(p["ticker"]) for p in rv if p["fuente"] == "etf" and not sector_de_etf(p["ticker"], etfs)],
         "etf_mercado": list(dict.fromkeys(str(p["ticker"]) for p in sorted(rv, key=lambda p: -p["monto"]) if p["fuente"] == "etf" and not sector_de_etf(p["ticker"], etfs)
                                           and norm((etfs.get(clave_tk(p["ticker"])) or {}).get("categoria")) in CATEGORIAS_MERCADO)),
+        "etf_apalancados": list(dict.fromkeys(str(p["ticker"]) for p in sorted(rv, key=lambda p: -p["monto"]) if p.get("fuente") == "etf"
+                                              and norm((etfs.get(clave_tk(p["ticker"])) or {}).get("categoria")) == "apalancados")),
+        "etf_inversos": list(dict.fromkeys(str(p["ticker"]) for p in sorted(rv, key=lambda p: -p["monto"]) if p.get("fuente") == "etf"
+                                           and norm((etfs.get(clave_tk(p["ticker"])) or {}).get("categoria")) == "inversos")),
+        "etf_volatilidad": list(dict.fromkeys(str(p["ticker"]) for p in sorted(rv, key=lambda p: -p["monto"]) if p.get("fuente") == "etf"
+                                              and norm((etfs.get(clave_tk(p["ticker"])) or {}).get("categoria")) == "volatilidad")),
         "etf_tematicos": [(t, sorted(sectores_de_etf(t, etfs))) for t in dict.fromkeys(str(p["ticker"]) for p in sorted(rv, key=lambda p: -p["monto"]) if p["fuente"] == "etf"
                           and not sector_de_etf(p["ticker"], etfs) and norm((etfs.get(clave_tk(p["ticker"])) or {}).get("categoria")) in CATEGORIAS_TEMATICAS)],
         "peso_inv": peso_inv, "etf_rv_pct": (etf_m / rv_total * 100) if rv_total else 0.0, "n_etfs": sum(1 for p in rv if p["fuente"] == "etf"), "rf_det": rf_det, "beta": beta,
@@ -1802,6 +1808,21 @@ def devolucion(res, edad, perfil, nombre=""):
     if res["sin_clasificar"]:
         n_ = ", ".join(dict.fromkeys(str(p["ticker"]) for p in res["sin_clasificar"]))
         f.append(f"No pudimos ubicar: {n_} ({pct_txt(res['pct_sin_clasificar'])} del total), así que quedaron afuera del análisis. Si son bonos, obligaciones negociables, fondos o efectivo, completá las columnas **Tipo** y **País** del Excel.")
+    # v1.5.113 (textos y regla de Guille, 07/12/2026): advertencia por ETFs apalancados e inversos, con cualquier monto, justo antes de la Nota de la cartera de referencia
+    _apal, _inv = res.get("etf_apalancados") or [], res.get("etf_inversos") or []
+    if _apal:
+        f.append(f"Tenés ETFs apalancados ({_y(_apal)}). Estos productos buscan multiplicar el resultado del día del índice en cuestión y se recalculan todos los días. "
+                 "Por eso, a lo largo de meses o años su resultado puede ser muy distinto del que da el índice multiplicado, sobre todo cuando el mercado sube y baja mucho. "
+                 "Están pensados para plazos cortos, no para mantener a largo plazo.")
+    if _inv:
+        f.append(f"Tenés ETFs inversos ({_y(_inv)}). Estos productos buscan dar el resultado opuesto al del día del índice en cuestión y se recalculan todos los días. "
+                 "Por eso, a lo largo de meses o años su resultado puede ser muy distinto del opuesto del índice, sobre todo cuando el mercado sube y baja mucho. "
+                 "Están pensados para plazos cortos, no para mantener a largo plazo.")
+    _vol = res.get("etf_volatilidad") or []      # (Guille, 07/12/2026: VXX también lleva advertencia; texto «corto»)
+    if _vol:
+        f.append(f"Tenés ETFs de volatilidad ({_y(_vol)}). Estos productos siguen contratos de futuros sobre el índice de volatilidad (VIX) que van renovando todo el tiempo. "
+                 "Por eso, a lo largo de meses o años pueden perder valor aunque el VIX no cambie. "
+                 "Están pensados para plazos cortos, no para mantener a largo plazo.")
     if ref:
         partes = [f"{CLASES[k]} {refk[k]:.0f}%" for k in ("rv", "rf", "oro", "cripto", "efectivo") if refk.get(k, 0) > 0]
         f.append(f"__Nota: La cartera teórica de referencia para una persona de {tu_edad} tiene: " + ", ".join(partes[:-1]) + (" y " if len(partes) > 1 else "") + partes[-1] + ".__")
@@ -2087,6 +2108,10 @@ def devolucion(res, edad, perfil, nombre=""):
         sec.append((TIT_BETA, fb))
     # ---------------- Conclusiones finales (orden de importancia: ponderaciones, sectores, empresas, geografía, liquidez)
     ajustes += aj_beta + aj_geo + aj_liq
+    _esp = (res.get("etf_apalancados") or []) + (res.get("etf_inversos") or []) + (res.get("etf_volatilidad") or [])
+    if _esp:      # v1.5.113 (Guille): primero en las Conclusiones; siempre nombra los tres tipos
+        ajustes.insert(0, f"Considerar si los ETFs apalancados, inversos o de volatilidad ({_y(_esp)}) siguen teniendo sentido "
+                          "en tu cartera de largo plazo. **Por qué:** se recalculan todos los días y están pensados para plazos cortos.")
     f = ["Armar una cartera lleva tiempo, estudio y decisiones, y detrás de cada posición hay un esfuerzo que se reconoce. "
          "Puede que tu cartera tenga este diseño intencionalmente y lo respetamos. Recordá que nuestro análisis es una guía educativa y no una recomendación de inversión."]
     # v1.5.93 (Guille): lo positivo y lo a mejorar en UNA sola lista (antes «Lo que no tocaríamos» quedaba suelto con un solo ítem)

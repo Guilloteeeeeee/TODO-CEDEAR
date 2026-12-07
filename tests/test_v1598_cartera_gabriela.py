@@ -223,6 +223,26 @@ chk("los ETFs amplios como SPY y VEA te exponen" in _frase((("SPY", 1430), ("VEA
 chk("Si bien no tenés exposición directa, ITA te expone en forma indirecta a Industria." in _frase((("ITA", 200),)), "v1.5.112: sin ETFs de mercado amplio, frase adaptada (Guille)")
 chk("TQQQ" not in _frase((("SPY", 1430), ("TQQQ", 200))), "v1.5.112: los apalancados no se nombran (Guille)")
 chk("Considerar sumar empresas o ETFs" in " ".join(_di["Conclusiones finales"]), "v1.5.111: el ajuste del sector que falta se queda")
+# v1.5.113 (textos y regla de Guille, 07/12/2026): advertencia por ETFs apalancados e inversos
+_ra = C.analizar([P("SPY", 5000, "Cedears"), P("TQQQ", 30, "Cedears"), P("SH", 20, "Cedears"), P("VXX", 10, "Cedears")], 45, "Moderado", emp, etfs)
+_da = dict(C.devolucion(_ra, 45, "Moderado", "X"))
+_ea, _ca = _da["Estructura de tu cartera"], _da["Conclusiones finales"]
+chk(_ea[-4].startswith("Tenés ETFs apalancados (TQQQ). Estos productos buscan multiplicar el resultado del día del índice en cuestión")
+    and _ea[-3].startswith("Tenés ETFs inversos (SH). Estos productos buscan dar el resultado opuesto")
+    and _ea[-2] == "Tenés ETFs de volatilidad (VXX). Estos productos siguen contratos de futuros sobre el índice de volatilidad (VIX) que van renovando todo el tiempo. Por eso, a lo largo de meses o años pueden perder valor aunque el VIX no cambie. Están pensados para plazos cortos, no para mantener a largo plazo."
+    and _ea[-1].startswith("__Nota: La cartera teórica"),
+    "v1.5.113: advertencias (apalancados, inversos, volatilidad) al final de Estructura, justo antes de la Nota (Guille)")
+_aj = [x for x in _ca if x[:1].isdigit()]
+_nb = sum(1 for x in _aj if "**" in x.split(". ", 1)[1][:3])
+chk(any("Considerar si los ETFs apalancados, inversos o de volatilidad (TQQQ, SH y VXX) siguen teniendo sentido en tu cartera de largo plazo." in x for x in _aj),
+    "v1.5.113: ajuste en las Conclusiones")
+_pos_aj = [i for i, x in enumerate(_aj) if "apalancados, inversos o de volatilidad" in x][0]
+chk(all("Considerar si los ETFs apalancados" not in x for x in _aj[:_pos_aj]) and not any(x.split(". ", 1)[1].startswith(("Considerar", "Llevar", "Sumar", "Darle", "Aumentar", "Para ", "Las empresas"))
+    for x in _aj[:_pos_aj]), "v1.5.113: es el primer ajuste (después de lo positivo)")
+chk("apalancados" not in str(C.devolucion(C.analizar([P("SPY", 5000, "Cedears")], 45, "Moderado", emp, etfs), 45, "Moderado", "X")), "v1.5.113: sin apalancados ni inversos, no aparece")
+_dv = C.devolucion(C.analizar([P("SPY", 5000, "Cedears"), P("VXX", 10, "Cedears")], 45, "Moderado", emp, etfs), 45, "Moderado", "X")
+chk("Considerar si los ETFs apalancados, inversos o de volatilidad (VXX)" in str(_dv) and "ETFs apalancados (" not in str(_dv),
+    "v1.5.113: solo VXX → su advertencia y el ajuste nombra siempre los tres tipos (Guille)")
 # v1.5.104 (Guille): las partes de la liquidez suman el total que se muestra
 rl = C.analizar([P("Fondo MM", 1740, "Money Market"), P("Efectivo en pesos", 1620, "Efectivo"), P("SPY", 4000, "Cedears"), P("AO27", 2640, "Bonos")], 50, "Moderado", emp, etfs)
 tl = " ".join(dict(C.devolucion(rl, 50, "Moderado", "X"))["Liquidez"])

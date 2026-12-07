@@ -577,6 +577,10 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.113 — Evalúa tu Portfolio: advertencia por ETFs apalancados, inversos y de volatilidad (07/12/2026)
+- Textos y regla de Guille: con cualquier monto, al final de «Estructura de tu cartera» va «Tenés ETFs apalancados (…). Estos productos buscan multiplicar el resultado del día del índice en cuestión…» y, si hay inversos, su frase aparte («…buscan dar el resultado opuesto al del día…»). Con VXX (categoría Volatilidad), texto «corto» elegido por Guille: «Tenés ETFs de volatilidad (VXX). Estos productos siguen contratos de futuros sobre el índice de volatilidad (VIX) que van renovando todo el tiempo…». Las advertencias van justo antes de la «Nota» de la cartera de referencia.
+- Primer ajuste de las Conclusiones: «Considerar si los ETFs apalancados, inversos o de volatilidad (…) siguen teniendo sentido (siempre los tres tipos, Guille) en tu cartera de largo plazo. Por qué: se recalculan todos los días y están pensados para plazos cortos.»
+
 ### v1.5.112 — Evalúa tu Portfolio: temáticos en la frase de exposición indirecta (07/12/2026)
 - Opción B de Guille: temáticos y de minería se nombran solo si su composición en Yahoo tiene el sector que falta, y la frase dice a cuál expone: «…los ETFs amplios como SPY, VEA y QQQ te exponen en forma indirecta a los dos, e ITA, a Industria.» (aprobada). Con un solo sector que falta, misma lista de mayor a menor peso. Dos temáticos de sectores distintos: «…a los dos, ITA, a Industria, y XOP, a Energía.» (aprobada). Los apalancados no se nombran.
 - Sin ETFs de mercado amplio, frase adaptada: «Si bien no tenés exposición directa, ITA te expone en forma indirecta a Industria.»
