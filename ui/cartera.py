@@ -1134,6 +1134,8 @@ BETA_TXT_PERFIL = {      # v1.5.93: textos de Guille (beta mayor a 1), aprobados
     "moder": "Según tu perfil de riesgo, tu cartera debería buscar equilibrio entre crecimiento y estabilidad. Por eso sumar algunas empresas o ETFs más estables con Beta menor a 1 puede ayudar.",
     "agres": "Si bien la naturaleza de tu perfil de riesgo permite más volatilidad, no deberías perder de vista la estabilidad. Por eso tener en cuenta empresas o ETFs con Beta menor a 1 puede ayudar.",
 }
+ARG_RF_MAX = 20.0     # 07/12/2026 (Guille): % de la Renta Fija en Argentina a partir del cual sale el ajuste de bonos con grado de inversión
+ARG_RV_MAX = 20.0     # 07/12/2026 (Guille): % de la Renta Variable en acciones argentinas a partir del cual sale el ajuste de Argentina
 UMBRAL = 5.0          # puntos de diferencia a partir de los cuales se avisa (la devolución es una orientación, no un cálculo fino)
 TARJETA = "[[tarjeta:"            # v1.5.95: prefijo de un párrafo que se muestra como tarjeta («[[tarjeta:oro]]**Oro 3% (GLD).** …»)
 TIT_BETA = "Sensibilidad del Portfolio (Beta)"      # v1.5.96 (Guille; antes «Sensibilidad al mercado (beta)»)
@@ -1473,10 +1475,10 @@ RF_LARGO_TXT = ("La mayoría de los componentes de la porción de Renta Fija de 
                 "pero si necesitás vender antes, podrías tener que hacerlo a un precio más bajo o más alto del que pagaste.")      # redacción final de Guille (05/12/2026)
 
 
-RF_LARGO_CONCL = ("**La mayor parte de tu Renta Fija es de plazo largo** (vencimientos a más de 5 años). Si pensás cobrarla al vencimiento, no te afecta; "
-                  "si podrías necesitar ese dinero antes, es un punto a tener en cuenta.")
+# 07/12/2026 (Guille, «M2»): un solo punto en las Conclusiones (antes eran dos seguidos: la observación y el ajuste)
 RF_LARGO_AJUSTE = ("Considerar sumar bonos u ONs de plazos más cortos si podrías necesitar parte de ese dinero antes de los vencimientos. "
-                   "**Por qué:** los plazos cortos se mueven menos cuando cambian las tasas o la confianza en el país.")
+                   "**Por qué:** la mayor parte de tu Renta Fija es de plazo largo (vencimientos a más de 5 años); si la cobrás al vencimiento no te afecta, "
+                   "pero los plazos cortos se mueven menos cuando cambian las tasas o la confianza en el país.")
 
 
 def rf_largo(res):
@@ -1538,6 +1540,8 @@ def analizar(posiciones, edad, perfil, empresas, etfs):
     rv_total = sum(p["monto"] for p in rv)
     emp = [p for p in rv if p["fuente"] == "empresa"]
     geo = {k: 0.0 for k in GEO_CLAVES}
+    arg_rf = 0.0      # 07/12/2026 (Guille): Renta Fija argentina, para el ajuste de bonos con grado de inversión
+    arg_rv = 0.0      # 07/12/2026 (Guille): acciones argentinas (Renta Variable en la región Argentina), para el ajuste de Argentina
     rf_pos = [p for p in ok if p["clase"] == "rf"]
     rf_total = sum(p["monto"] for p in rf_pos)
     for p in rv + rf_pos:                     # v1.4.6: la geografía contempla renta variable Y renta fija
@@ -1553,6 +1557,10 @@ def analizar(posiciones, edad, perfil, empresas, etfs):
                 continue
         if g:
             geo[g] += p["monto"]
+            if g == "argentina" and p["clase"] == "rv":
+                arg_rv += p["monto"]
+            elif g == "argentina" and p["clase"] == "rf":
+                arg_rf += p["monto"]
     geo_tot = sum(geo.values())
     geo_base = rv_total + rf_total
     sup = {"ciclico": 0.0, "sensible": 0.0, "defensivo": 0.0}
@@ -1632,6 +1640,8 @@ def analizar(posiciones, edad, perfil, empresas, etfs):
                           and not sector_de_etf(p["ticker"], etfs) and norm((etfs.get(clave_tk(p["ticker"])) or {}).get("categoria")) in CATEGORIAS_TEMATICAS)],
         "peso_inv": peso_inv, "etf_rv_pct": (etf_m / rv_total * 100) if rv_total else 0.0, "n_etfs": sum(1 for p in rv if p["fuente"] == "etf"), "rf_det": rf_det, "beta": beta,
         "rango": nombre_rango, "efectivo_propio": sep_efectivo, "liquidez": liq, "total": total, "peso": peso, "desvio": desvio, "rv_total": rv_total, "n_empresas": len(emp),
+        "arg_rv_pct": (arg_rv / rv_total * 100) if rv_total else 0.0,
+        "arg_rf_pct": (arg_rf / rf_total * 100) if rf_total else 0.0,
         "geo": ({k: v / geo_base * 100 for k, v in geo.items()} if geo_base and geo_tot else None), "geo_ubicado_pct": (geo_tot / geo_base * 100) if geo_base else 0.0,
         "sectores_gics": sorted(((k, v / st_ * 100) for k, v in gics.items()), key=lambda kv: -kv[1]) if st_ else [],
         "super": {k: v / st_ * 100 for k, v in sup.items()} if st_ else None, "sector_ubicado_pct": (st_ / rv_total * 100) if rv_total else 0.0,
@@ -1816,8 +1826,7 @@ def devolucion(res, edad, perfil, nombre=""):
     _l = rf_largo(res)
     if _l and _l["pct"] > RF_LARGO_PCT:
         f.append(RF_LARGO_TXT)
-        # (Guille, 07/12/2026: «D2 + D3», dos puntos seguidos en las Conclusiones, en el lugar de la Renta Fija)
-        aj_rf.append(RF_LARGO_CONCL)
+        # (Guille, 07/12/2026: en las Conclusiones, en el lugar de la Renta Fija; «M2»: un solo punto)
         aj_rf.append(RF_LARGO_AJUSTE)
     # v1.5.98 (decisión de Guille, 05/12/2026): bonos u ONs que vencen pronto vuelven como liquidez
     _hoy = res.get("hoy") or datetime.date.today()
@@ -1873,6 +1882,11 @@ def devolucion(res, edad, perfil, nombre=""):
     if pasa:      # 07/12/2026 (Guille, «P2»): también cuando falta otra clase (antes solo salía si no faltaba nada)
         k = pasa[0]
         ajustes.append(f"Ir acercando de a poco la ponderación de {nombres[k]} a la de la cartera de referencia. **Por qué:** {_POR_QUE_ACERCAR[k]}")
+    # 07/12/2026 (Guille): con más del 20% de la Renta Fija en Argentina, primer ajuste de la Renta Fija: bonos con grado de inversión
+    if res.get("arg_rf_pct", 0) > ARG_RF_MAX:
+        aj_rf.insert(0, "Si tenés la opción, considerar derivar parte de tu Renta Fija argentina hacia bonos soberanos y corporativos con grado de inversión "
+                        "(por ejemplo, del Tesoro de Estados Unidos o de empresas grandes de países desarrollados). "
+                        "**Por qué:** son los de menor riesgo de default y tu Renta Fija deja de depender de un solo país.")
     ajustes += aj_rf
     # ---------------- Diversificación geográfica
     g = res.get("geo")
@@ -1911,8 +1925,10 @@ def devolucion(res, edad, perfil, nombre=""):
                 aj_geo.append("Sumar otros países desarrollados (Europa, Japón, Canadá) y, en menor medida, emergentes. **Por qué:** hoy todo depende de una sola economía y de una sola moneda; repartir en otros países reduce ese riesgo.")
             elif usa < GU - 15:
                 aj_geo.append("Darle más lugar a Estados Unidos, sin dejar de lado otros países desarrollados y emergentes. **Por qué:** es la economía más importante del mundo y donde están las empresas más grandes y líquidas.")
-            if arg > 15 and intl > GD + 10 and not usa < GU - 15:
-                aj_geo.append("Ir llevando parte de lo invertido en Argentina hacia otros países desarrollados (Europa, Japón, Canadá). **Por qué:** los desarrollados aportan más estabilidad a la cartera.")
+            # 07/12/2026 (Guille): el ajuste de Argentina sale solo si la desproporción viene de la Renta Variable (acciones argentinas > 20% de la
+            # Renta Variable), también junto al de Estados Unidos; con Argentina alta por bonos y ONs, no se avisa
+            if res.get("arg_rv_pct", 0) > ARG_RV_MAX:
+                aj_geo.append("Ir llevando parte de lo invertido en Argentina hacia otros países desarrollados (Estados Unidos, Europa, Japón, Canadá). **Por qué:** los desarrollados aportan más estabilidad a la cartera.")
             if emer > GE + 10:
                 aj_geo.append("Ir dándole más lugar a países desarrollados frente a los emergentes. **Por qué:** los desarrollados aportan más estabilidad a la cartera.")
             if not obs_g:

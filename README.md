@@ -577,6 +577,11 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.116 — Evalúa tu Portfolio: Renta Fija y Argentina en las Conclusiones (07/12/2026)
+- Plazo largo de la Renta Fija en un solo punto (M2): «Considerar sumar bonos u ONs de plazos más cortos… **Por qué:** la mayor parte de tu Renta Fija es de plazo largo (vencimientos a más de 5 años)…».
+- Ajuste de Argentina solo si las acciones argentinas superan el 20% de la Renta Variable (también junto al de Estados Unidos): «Ir llevando parte de lo invertido en Argentina hacia otros países desarrollados (Estados Unidos, Europa, Japón, Canadá)…». Con Argentina alta por bonos y ONs no sale; la observación de Diversificación Geográfica queda como estaba.
+- Renta Fija argentina de más del 20% de la Renta Fija: primer ajuste de la Renta Fija, «Si tenés la opción, considerar derivar parte de tu Renta Fija argentina hacia bonos soberanos y corporativos con grado de inversión (por ejemplo, del Tesoro de Estados Unidos o de empresas grandes de países desarrollados)…».
+
 ### v1.5.115 — Evalúa tu Portfolio: auditorías de Silvana, Federico y Griselda (07/12/2026)
 - Diversificación sectorial: nota debajo de la de Morningstar con los ETFs amplios de la cartera: «Los ETFs amplios (como IEUR, VEA…) no se consideran para el cálculo de la diversificación sectorial.» Sin tortas de sectores, versión corta «…como especificamos anteriormente…».
 - Notas numeradas de corrido en todo el informe (Nota 1, Nota 2…), en pantalla y en el PDF.

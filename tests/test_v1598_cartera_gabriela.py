@@ -254,8 +254,9 @@ _im = [i for i, x in enumerate(_ss) if x.startswith("__Nota 3: Morningstar")][0]
 chk(_ss[_im + 1] == "__Nota 4: Los ETFs amplios (como IEUR, VEA e IVV) no se consideran para el cálculo de la diversificación sectorial.__", "nota de los ETFs amplios de la cartera, debajo de Morningstar")
 _ac = [x.split(". ", 1)[1] for x in _ds["Conclusiones finales"] if x[:1].isdigit()]
 _i1 = [i for i, x in enumerate(_ac) if x.startswith("Considerar sumar Obligaciones Negociables")][0]
-chk(_ac[_i1 - 1].startswith(("Aumentar progresivamente", "Ir acercando")) and _ac[_i1 + 1] == C.RF_LARGO_CONCL and _ac[_i1 + 2] == C.RF_LARGO_AJUSTE,
-    "Conclusiones: ponderación, ONs y los dos puntos del plazo largo seguidos (orden de la devolución)")
+chk(_ac[_i1 - 1].startswith(("Aumentar progresivamente", "Ir acercando", "Si tenés la opción")) and _ac[_i1 + 1] == C.RF_LARGO_AJUSTE and "La mayor parte de tu Renta Fija es de plazo largo**" not in str(_ac),
+    "Conclusiones: ponderación, ONs y el plazo largo en un solo punto («M2», orden de la devolución)")
+chk("**Por qué:** la mayor parte de tu Renta Fija es de plazo largo (vencimientos a más de 5 años); si la cobrás al vencimiento no te afecta" in C.RF_LARGO_AJUSTE, "M2: texto aprobado")
 chk(any(x.startswith("##Comparada") and x.endswith("esto es lo que vemos:") for x in _ds["Conclusiones finales"]), "frase sin «en orden de importancia»")
 chk("no se consideran para el cálculo" not in str(C.devolucion(C.analizar([P("XLP", 300, "Cedears"), P("XLV", 300, "Cedears")], 45, "Moderado", emp, etfs), 45, "Moderado", "X")),
     "sin ETFs amplios, sin la nota")
@@ -291,6 +292,21 @@ _p2 = [x.split(". ", 1)[1] for x in dict(C.devolucion(C.analizar([P("SPY", 5200,
 _ip = [i for i, x in enumerate(_p2) if x.startswith("Aumentar progresivamente la ponderación de Oro")]
 chk(_ip and _p2[_ip[0] + 1] == "Ir acercando de a poco la ponderación de Renta Fija a la de la cartera de referencia. **Por qué:** acercarla a la de referencia le da más lugar al crecimiento del capital, algo acorde a tu momento como inversor.",
     "P2: «Aumentar Oro» y «Ir acercando Renta Fija»")
+# 07/12/2026 (Guille): ajuste de Argentina solo si viene de la Renta Variable (acciones argentinas > 20% de la RV), también con Estados Unidos bajo
+_ga = [x.split(". ", 1)[1] for x in dict(C.devolucion(C.analizar([P("GGAL", 3000, "Acciones"), P("YPFD", 1000, "Acciones"), P("SPY", 4000, "Cedears"), P("AO27", 3000, "Bonos")],
+                                                                    40, "Moderado", emp, etfs), 40, "Moderado", "X"))["Conclusiones finales"] if x[:1].isdigit()]
+chk(any(x.startswith("Ir llevando parte de lo invertido en Argentina hacia otros países desarrollados (Estados Unidos, Europa, Japón, Canadá).") for x in _ga),
+    "Argentina: con acciones argentinas > 20% de la RV sale el ajuste")
+_gb = str(C.devolucion(C.analizar([P("SPY", 3000, "Cedears"), P("AO27", 3000, "Bonos"), P("AL30", 3000, "Bonos"), P("YM34O", 2000, "Obligación negociable")], 40, "Moderado", emp, etfs), 40, "Moderado", "X"))
+chk("Ir llevando parte de lo invertido en Argentina" not in _gb and "Darle más lugar a Estados Unidos" in _gb, "Argentina alta por Renta Fija: sin ajuste de Argentina")
+# 07/12/2026 (Guille): Renta Fija argentina > 20% de la RF → primer ajuste de la Renta Fija, bonos con grado de inversión
+_gf = [x.split(". ", 1)[1] for x in dict(C.devolucion(C.analizar([P("SPY", 3000, "Cedears"), P("AO27", 1000, "Bonos"), P("YM34O", 600, "Obligación negociable"),
+                                                                   P("YMCXO", 500, "Obligación negociable")], 40, "Moderado", emp, etfs), 40, "Moderado", "X"))["Conclusiones finales"] if x[:1].isdigit()]
+_ig = [i for i, x in enumerate(_gf) if x.startswith("Si tenés la opción, considerar derivar parte de tu Renta Fija argentina hacia bonos soberanos y corporativos con grado de inversión (por ejemplo")]
+_io = [i for i, x in enumerate(_gf) if "Obligaciones Negociables de otros" in x]
+chk(_ig and _io and _ig[0] < min(_io), "RF argentina: ajuste de grado de inversión, primero de la Renta Fija")
+chk("considerar derivar parte de tu Renta Fija argentina" not in str(C.devolucion(C.analizar([P("SPY", 3000, "Cedears"), P("BND", 2000, "Cedears")], 40, "Moderado", emp, etfs), 40, "Moderado", "X")),
+    "sin Renta Fija argentina, sin el ajuste")
 # v1.5.104 (Guille): las partes de la liquidez suman el total que se muestra
 rl = C.analizar([P("Fondo MM", 1740, "Money Market"), P("Efectivo en pesos", 1620, "Efectivo"), P("SPY", 4000, "Cedears"), P("AO27", 2640, "Bonos")], 50, "Moderado", emp, etfs)
 tl = " ".join(dict(C.devolucion(rl, 50, "Moderado", "X"))["Liquidez"])
