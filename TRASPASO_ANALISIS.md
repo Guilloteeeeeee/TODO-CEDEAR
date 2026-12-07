@@ -21,6 +21,7 @@ Correr `generar_cache.bat`, `bajar_fichas.bat` y `bajar_etfs_yahoo.bat DBB DBA W
 3. **21 empresas nuevas y 10 renovaciones** (AMGN, ANET, SHOP, PFE, QCOM, MCD, NVO, COP, SONY, PBR). — 07/11/2026: renovadas las 9 primeras (v1.5.42); PBR después de sus resultados del 10/11.
 
 ## Reglas de Guille que valen acá
+- **Prohibido decidir sin consultar (Guille, 06/12/2026).** Claude no toma ninguna decisión por su cuenta en ninguna parte de la app: metodología, datos, casos de empresas, textos en pantalla o en informes, diseño, estructura del código, nombres, versiones ni publicación. Ante cualquier alternativa presenta el problema, las opciones con números y fuentes, y espera la decisión expresa de Guille. Si el criterio que dio Guille no alcanza (por ejemplo, un empate), vuelve a consultar. Lo no decidido queda pendiente y no se aplica. Una decisión tomada sin consulta se anula. Corregir errores evidentes (un typo, un dato mal copiado de la fuente) no es decidir, pero se informa.
 - Castellano rioplatense con voseo, simple, sin jerga; cruda verdad; no inventar datos; cerrar con "Conclusión resumen".
 - Información educativa, nunca recomendaciones.
 - En el texto de los informes no nombrar a Damodaran ni a Nelissen (en la línea de fuentes sí puede ir Damodaran).

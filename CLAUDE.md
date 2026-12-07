@@ -5,6 +5,7 @@ Este archivo existe para no tener que releer toda la app en cada sesión: buscá
 (con `grep -n "def nombre"` + Read con offset/limit). Actualizalo cuando cambie la estructura.
 
 ## Reglas de Guille (no negociables)
+- **Prohibido decidir sin consultar (Guille, 06/12/2026).** Claude no toma ninguna decisión por su cuenta en ninguna parte de la app: metodología, datos, casos de empresas, textos en pantalla o en informes, diseño, estructura del código, nombres, versiones ni publicación. Ante cualquier alternativa presenta el problema, las opciones con números y fuentes, y espera la decisión expresa de Guille. Si el criterio que dio Guille no alcanza (por ejemplo, un empate), vuelve a consultar. Lo no decidido queda pendiente y no se aplica. Una decisión tomada sin consulta se anula. Corregir errores evidentes (un typo, un dato mal copiado de la fuente) no es decidir, pero se informa.
 - Castellano rioplatense con voseo, simple, sin jerga. Respuestas con "Conclusión resumen" al final. Cruda verdad y sin inventar datos.
 - Información educativa, **nunca recomendaciones**. No mostrar en pantalla el método ni los pesos del score.
 - **No cambiar metodología** (score, categorías, Fair Value, carteras modelo) sin su decisión explícita. (Fair Value: el 05/11/2026 dijo «queda así, contra la mediana; ya veremos más adelante».)
