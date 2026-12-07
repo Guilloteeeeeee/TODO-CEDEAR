@@ -1257,6 +1257,22 @@ def etfs_con_yahoo(etfs, ruta=None):
 # v1.5.111 (Guille, 07/12/2026): ETFs de mercado amplio que se nombran en la frase de exposición indirecta a los sectores que faltan
 # (como SPY, IEUR, VEA, QQQ, RSP, SPHQ, DIA y EEM). Temáticos, minería, apalancados, etc.: pendiente de decisión de Guille, no se nombran.
 CATEGORIAS_MERCADO = {"usa", "internacionales no usa", "internacionales con usa"}
+# v1.5.112 (Guille, 07/12/2026, opción B): temáticos y de minería se nombran solo si su composición (Yahoo) tiene el sector que falta, diciendo a cuál expone.
+# Los apalancados no van (Guille, 07/12/2026).
+CATEGORIAS_TEMATICAS = {"tematicos", "mineria"}
+
+
+def sectores_de_etf(tk, etfs):
+    """v1.5.112: sectores GICS (de la app) con peso mayor a 0 en la composición del ETF según Yahoo (etfs_yahoo.json)."""
+    out = set()
+    for x in (etfs.get(clave_tk(tk)) or {}).get("sectores") or []:
+        g = _SECTOR_YAHOO.get(str(x.get("nombre") or ""))
+        try:
+            if g and float(x.get("pct") or 0) > 0:
+                out.add(g)
+        except (TypeError, ValueError):
+            pass
+    return out
 
 
 # v1.5.110 (Guille, 07/12/2026): cómo figuran en la tabla del paso 3 los ETFs de países desarrollados (todos cuentan como Desarrollados No USA)
@@ -1584,6 +1600,8 @@ def analizar(posiciones, edad, perfil, empresas, etfs):
         "vencimientos": venc, "rf_venc": rf_venc, "rf_tot": sum(p["monto"] for p in rf_pos), "n_etf_sector": len(etf_sec), "etf_amplios": [str(p["ticker"]) for p in rv if p["fuente"] == "etf" and not sector_de_etf(p["ticker"], etfs)],
         "etf_mercado": list(dict.fromkeys(str(p["ticker"]) for p in sorted(rv, key=lambda p: -p["monto"]) if p["fuente"] == "etf" and not sector_de_etf(p["ticker"], etfs)
                                           and norm((etfs.get(clave_tk(p["ticker"])) or {}).get("categoria")) in CATEGORIAS_MERCADO)),
+        "etf_tematicos": [(t, sorted(sectores_de_etf(t, etfs))) for t in dict.fromkeys(str(p["ticker"]) for p in sorted(rv, key=lambda p: -p["monto"]) if p["fuente"] == "etf"
+                          and not sector_de_etf(p["ticker"], etfs) and norm((etfs.get(clave_tk(p["ticker"])) or {}).get("categoria")) in CATEGORIAS_TEMATICAS)],
         "peso_inv": peso_inv, "etf_rv_pct": (etf_m / rv_total * 100) if rv_total else 0.0, "n_etfs": sum(1 for p in rv if p["fuente"] == "etf"), "rf_det": rf_det, "beta": beta,
         "rango": nombre_rango, "efectivo_propio": sep_efectivo, "liquidez": liq, "total": total, "peso": peso, "desvio": desvio, "rv_total": rv_total, "n_empresas": len(emp),
         "geo": ({k: v / geo_base * 100 for k, v in geo.items()} if geo_base and geo_tot else None), "geo_ubicado_pct": (geo_tot / geo_base * 100) if geo_base else 0.0,
@@ -1909,8 +1927,34 @@ def devolucion(res, edad, perfil, nombre=""):
         faltan_s = [g for g in SECTORES_GICS if g not in dict(res.get("sectores_gics") or [])]
         if res.get("n_etf_sector", 0) >= SECTOR_FALTA_MIN_ETF and 1 <= len(faltan_s) <= SECTOR_FALTA_MAX:
             # v1.5.111 (texto de Guille, 07/12/2026): exposición indirecta por los ETFs de mercado amplio, todos y de mayor a menor peso; el ajuste se queda
-            _em = res.get("etf_mercado") or []
-            _indirecta = f" Si bien no tenés exposición directa, los ETFs amplios como {_y(_em)} te exponen en forma indirecta." if _em else ""
+            _em = list(res.get("etf_mercado") or [])
+            _tem = [(t, [g for g in faltan_s if g in secs]) for t, secs in (res.get("etf_tematicos") or [])]
+            _tem = [(t, gs) for t, gs in _tem if gs]      # v1.5.112: solo los temáticos que tienen alguno de los sectores que faltan
+            _indirecta = ""
+            if not _em and _tem:
+                # v1.5.112 (Guille: «va adaptada»): sin ETFs de mercado amplio, «ITA te expone en forma indirecta a Industria», y cada grupo con su sector
+                _grupos = ([([t for t, gs in _tem if len(gs) == len(faltan_s) > 1], "los dos")] if len(faltan_s) > 1 else []) + \
+                          [([t for t, gs in _tem if gs == [g]], g) for g in faltan_s]
+                _grupos = [(ts, g) for ts, g in _grupos if ts]
+                _ts0, _g0 = _grupos[0]
+                _indirecta = f" Si bien no tenés exposición directa, {_y(_ts0)} te {'exponen' if len(_ts0) > 1 else 'expone'} en forma indirecta a {_g0}"
+                for i, (ts, g) in enumerate(_grupos[1:]):
+                    e = f"{_y(ts)}, a {g}"
+                    _indirecta += ", " + ((("e " if re.match(r"(?:[IiÍí]|[Hh][IiÍí])", e) else "y ") + e) if i == len(_grupos) - 2 else e)
+                _indirecta += "."
+            elif _em:
+                if len(faltan_s) == 1:
+                    _orden = [t for t in dict.fromkeys(str(p["ticker"]) for p in sorted(ps, key=lambda p: -p.get("pct", 0)))]
+                    _lista = sorted(_em + [t for t, _ in _tem], key=lambda t: _orden.index(t) if t in _orden else 999)
+                    _indirecta = f" Si bien no tenés exposición directa, los ETFs amplios como {_y(_lista)} te exponen en forma indirecta."
+                else:
+                    _dos = _em + [t for t, gs in _tem if len(gs) == len(faltan_s)]
+                    _extras = [f"{_y([t for t, gs in _tem if gs == [g]])}, a {g}" for g in faltan_s if any(gs == [g] for _, gs in _tem)]
+                    _indirecta = f" Si bien no tenés exposición directa, los ETFs amplios como {_y(_dos)} te exponen en forma indirecta a los dos"
+                    for i, e in enumerate(_extras):
+                        _ult = i == len(_extras) - 1
+                        _indirecta += ", " + ((("e " if re.match(r"(?:[IiÍí]|[Hh][IiÍí])", e) else "y ") + e) if _ult else e)
+                    _indirecta += "."
             if len(faltan_s) == 1:
                 f.append(f"De los 11 sectores, el único que no tenés es **{faltan_s[0]}**." + _indirecta)
                 ajustes.append(f"Considerar sumar empresas o ETFs del sector {faltan_s[0]}. **Por qué:** así tu Renta Variable abarca todos los sectores de la economía.")

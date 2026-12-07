@@ -577,6 +577,10 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.112 — Evalúa tu Portfolio: temáticos en la frase de exposición indirecta (07/12/2026)
+- Opción B de Guille: temáticos y de minería se nombran solo si su composición en Yahoo tiene el sector que falta, y la frase dice a cuál expone: «…los ETFs amplios como SPY, VEA y QQQ te exponen en forma indirecta a los dos, e ITA, a Industria.» (aprobada). Con un solo sector que falta, misma lista de mayor a menor peso. Dos temáticos de sectores distintos: «…a los dos, ITA, a Industria, y XOP, a Energía.» (aprobada). Los apalancados no se nombran.
+- Sin ETFs de mercado amplio, frase adaptada: «Si bien no tenés exposición directa, ITA te expone en forma indirecta a Industria.»
+
 ### v1.5.111 — Evalúa tu Portfolio: exposición indirecta a los sectores que faltan (07/12/2026)
 - Texto de Guille, después de «De los 11 sectores, los únicos que no tenés son…»: «Si bien no tenés exposición directa, los ETFs amplios como SPY, VEA… te exponen en forma indirecta.» Se nombran todos los ETFs de mercado amplio de la cartera (categorías USA, Internacionales no USA e Internacionales con USA), de mayor a menor peso. El ajuste «Considerar sumar empresas o ETFs del sector…» se queda. Temáticos, minería y apalancados no se nombran (pendiente de Guille).
 

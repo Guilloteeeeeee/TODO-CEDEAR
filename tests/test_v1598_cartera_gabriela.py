@@ -211,8 +211,17 @@ _rv += [P(k, m, "Cedears") for k, m in (("SPY", 1430), ("IEUR", 460), ("VEA", 30
 _ri = C.analizar(_rv, 45, "Moderado", emp, etfs)
 _di = dict(C.devolucion(_ri, 45, "Moderado", "X"))
 _ti = " ".join(_di["Diversificación sectorial"])
-chk("Industria" in _ti and "Si bien no tenés exposición directa, los ETFs amplios como SPY, IEUR, VEA, RSP y QQQ te exponen en forma indirecta." in _ti,
-    "v1.5.111: frase de exposición indirecta con los ETFs de mercado amplio de mayor a menor peso (sin el temático ARKK)")
+chk("Si bien no tenés exposición directa, los ETFs amplios como SPY, IEUR, VEA, RSP y QQQ te exponen en forma indirecta a los dos, y ARKK, a Industria." in _ti,
+    "v1.5.111/112: amplios de mayor a menor peso «a los dos» y el temático ARKK (tiene Industria, no Energía) aparte")
+def _frase(extra):
+    rv = [P(k, 300, "Cedears") for k in _por_g.values()] + [P(k, 300, "Cedears") for k in ("XLB", "XLRE", "XLU")] + [P(k, m, "Cedears") for k, m in extra]
+    r = C.analizar(rv, 45, "Moderado", emp, etfs)
+    return " ".join(dict(C.devolucion(r, 45, "Moderado", "X"))["Diversificación sectorial"])
+chk("los ETFs amplios como SPY, VEA y QQQ te exponen en forma indirecta a los dos, e ITA, a Industria." in _frase((("SPY", 1430), ("VEA", 300), ("QQQ", 150), ("ITA", 200))),
+    "v1.5.112: ejemplo aprobado por Guille (ITA aparte, «e ITA, a Industria»)")
+chk("los ETFs amplios como SPY y VEA te exponen" in _frase((("SPY", 1430), ("VEA", 300), ("GDX", 200))), "v1.5.112: GDX no tiene Industria ni Energía: no se nombra")
+chk("Si bien no tenés exposición directa, ITA te expone en forma indirecta a Industria." in _frase((("ITA", 200),)), "v1.5.112: sin ETFs de mercado amplio, frase adaptada (Guille)")
+chk("TQQQ" not in _frase((("SPY", 1430), ("TQQQ", 200))), "v1.5.112: los apalancados no se nombran (Guille)")
 chk("Considerar sumar empresas o ETFs" in " ".join(_di["Conclusiones finales"]), "v1.5.111: el ajuste del sector que falta se queda")
 # v1.5.104 (Guille): las partes de la liquidez suman el total que se muestra
 rl = C.analizar([P("Fondo MM", 1740, "Money Market"), P("Efectivo en pesos", 1620, "Efectivo"), P("SPY", 4000, "Cedears"), P("AO27", 2640, "Bonos")], 50, "Moderado", emp, etfs)
