@@ -230,19 +230,67 @@ _ea, _ca = _da["Estructura de tu cartera"], _da["Conclusiones finales"]
 chk(_ea[-4].startswith("Tenés ETFs apalancados (TQQQ). Estos productos buscan multiplicar el resultado del día del índice en cuestión")
     and _ea[-3].startswith("Tenés ETFs inversos (SH). Estos productos buscan dar el resultado opuesto")
     and _ea[-2] == "Tenés ETFs de volatilidad (VXX). Estos productos siguen contratos de futuros sobre el índice de volatilidad (VIX) que van renovando todo el tiempo. Por eso, a lo largo de meses o años pueden perder valor aunque el VIX no cambie. Están pensados para plazos cortos, no para mantener a largo plazo."
-    and _ea[-1].startswith("__Nota: La cartera teórica"),
+    and _ea[-1].startswith("__Nota 1: La cartera teórica"),
     "v1.5.113: advertencias (apalancados, inversos, volatilidad) al final de Estructura, justo antes de la Nota (Guille)")
 _aj = [x for x in _ca if x[:1].isdigit()]
 _nb = sum(1 for x in _aj if "**" in x.split(". ", 1)[1][:3])
 chk(any("Considerar si los ETFs apalancados, inversos o de volatilidad (TQQQ, SH y VXX) siguen teniendo sentido en tu cartera de largo plazo." in x for x in _aj),
     "v1.5.113: ajuste en las Conclusiones")
-_pos_aj = [i for i, x in enumerate(_aj) if "apalancados, inversos o de volatilidad" in x][0]
-chk(all("Considerar si los ETFs apalancados" not in x for x in _aj[:_pos_aj]) and not any(x.split(". ", 1)[1].startswith(("Considerar", "Llevar", "Sumar", "Darle", "Aumentar", "Para ", "Las empresas"))
-    for x in _aj[:_pos_aj]), "v1.5.113: es el primer ajuste (después de lo positivo)")
+chk("apalancados, inversos o de volatilidad" in _aj[-1], "07/12 (Guille): el ajuste de apalancados, inversos o de volatilidad va al final")
 chk("apalancados" not in str(C.devolucion(C.analizar([P("SPY", 5000, "Cedears")], 45, "Moderado", emp, etfs), 45, "Moderado", "X")), "v1.5.113: sin apalancados ni inversos, no aparece")
 _dv = C.devolucion(C.analizar([P("SPY", 5000, "Cedears"), P("VXX", 10, "Cedears")], 45, "Moderado", emp, etfs), 45, "Moderado", "X")
 chk("Considerar si los ETFs apalancados, inversos o de volatilidad (VXX)" in str(_dv) and "ETFs apalancados (" not in str(_dv),
     "v1.5.113: solo VXX → su advertencia y el ajuste nombra siempre los tres tipos (Guille)")
+# 07/12/2026 (Guille): nota de los ETFs amplios debajo de la de Morningstar, plazo largo en las Conclusiones (D2 + D3) y orden de la devolución
+_rs = C.analizar([P("XLP", 340, "Cedears"), P("XLV", 340, "Cedears"), P("XLU", 165, "Cedears"), P("XLK", 131, "Cedears"), P("XLY", 151, "Cedears"), P("XLC", 138, "Cedears"),
+                  P("XLF", 90, "Cedears"), P("XLB", 70, "Cedears"), P("XLRE", 67, "Cedears"), P("XLE", 66, "Cedears"), P("XLI", 63, "Cedears"),
+                  P("IEUR", 230, "Cedears"), P("VEA", 228, "Cedears"), P("IVV", 182, "Cedears"),
+                  P("YM34O", 1040, "Obligación negociable"), P("TSC4O", 990, "Obligación negociable"), P("VSCXO", 964, "Obligación negociable"), P("IRCPO", 995, "Obligación negociable"),
+                  P("AO27", 1036, "Bonos"), P("GLD", 99, "Cedears")], 58, "Moderado", emp, etfs)
+_rs["hoy"] = datetime.date(2026, 12, 7)
+_ds = dict(C.devolucion(_rs, 58, "Moderado", "X"))
+_ss = _ds["Diversificación sectorial"]
+_im = [i for i, x in enumerate(_ss) if x.startswith("__Nota 3: Morningstar")][0]
+chk(_ss[_im + 1] == "__Nota 4: Los ETFs amplios (como IEUR, VEA e IVV) no se consideran para el cálculo de la diversificación sectorial.__", "nota de los ETFs amplios de la cartera, debajo de Morningstar")
+_ac = [x.split(". ", 1)[1] for x in _ds["Conclusiones finales"] if x[:1].isdigit()]
+_i1 = [i for i, x in enumerate(_ac) if x.startswith("Considerar sumar Obligaciones Negociables")][0]
+chk(_ac[_i1 - 1].startswith(("Aumentar progresivamente", "Ir acercando")) and _ac[_i1 + 1] == C.RF_LARGO_CONCL and _ac[_i1 + 2] == C.RF_LARGO_AJUSTE,
+    "Conclusiones: ponderación, ONs y los dos puntos del plazo largo seguidos (orden de la devolución)")
+chk(any(x.startswith("##Comparada") and x.endswith("esto es lo que vemos:") for x in _ds["Conclusiones finales"]), "frase sin «en orden de importancia»")
+chk("no se consideran para el cálculo" not in str(C.devolucion(C.analizar([P("XLP", 300, "Cedears"), P("XLV", 300, "Cedears")], 45, "Moderado", emp, etfs), 45, "Moderado", "X")),
+    "sin ETFs amplios, sin la nota")
+# 07/12/2026 (Guille): notas numeradas de corrido en todo el informe
+_todas = [x for _, ps in C.devolucion(_rs, 58, "Moderado", "X") for x in ps if x.startswith("__Nota")]
+chk([x.split(":")[0] for x in _todas] == [f"__Nota {i}" for i in range(1, len(_todas) + 1)] and len(_todas) >= 4, f"notas numeradas 1..{len(_todas)}")
+# nota corta «como especificamos anteriormente» cuando no salen las tortas de sectores (pocas posiciones ubicadas)
+_dc = dict(C.devolucion(C.analizar([P("SPY", 5000, "Cedears"), P("XLV", 100, "Cedears")], 45, "Moderado", emp, etfs), 45, "Moderado", "X"))
+chk(any(x.endswith(": Los ETFs amplios, como especificamos anteriormente, no se consideran para el cálculo de la diversificación sectorial.__") for x in _dc["Diversificación sectorial"]),
+    "nota corta sin tortas de sectores")
+# «L1»: 0,1% a 0,4% de liquidez → «Tenés apenas X»; 0,0% → «No tenés liquidez cargada»
+_l1 = " ".join(dict(C.devolucion(C.analizar([P("SPY", 6000, "Cedears"), P("Efectivo en dólares", 5, "Efectivo")], 45, "Moderado", emp, etfs), 45, "Moderado", "X"))["Liquidez"])
+chk("Tenés apenas ==0,1%== de liquidez. Es una decisión completamente tuya" in _l1 and "No tenés liquidez cargada" not in _l1, "L1: 0,1% de liquidez")
+_l0 = " ".join(dict(C.devolucion(C.analizar([P("SPY", 6000, "Cedears")], 45, "Moderado", emp, etfs), 45, "Moderado", "X"))["Liquidez"])
+chk("No tenés liquidez cargada." in _l0, "L1: sin liquidez")
+# «C1»: con 0% de cripto y referencia con cripto, entra en el ajuste de ponderación
+_c1 = str(C.devolucion(C.analizar([P("SPY", 6000, "Cedears"), P("AO27", 800, "Bonos")], 55, "Agresivo", emp, etfs), 55, "Agresivo", "X"))
+chk("Aumentar progresivamente la ponderación de Renta Fija, Oro y Criptoactivos." in _c1 and "En una posición pequeña, los criptoactivos pueden sumar crecimiento" in _c1, "C1: cripto en el ajuste")
+# «R2»: ONs por emisor (también con una sola ON)
+_r2 = C.devolucion(C.analizar([P("SPY", 3000, "Cedears"), P("YM34O", 600, "Obligación negociable"), P("YMCXO", 500, "Obligación negociable"), P("TLCQO", 300, "Obligación negociable")],
+                              45, "Moderado", emp, etfs), 45, "Moderado", "X")
+_r2e = " ".join(dict(_r2)["Estructura de tu cartera"])
+chk("Tus Obligaciones Negociables se concentran en un solo emisor: el ==78,6%== de lo que tenés en ONs es de YPF (YM34O y YMCXO)." in _r2e
+    and "se concentran en el sector **Energía**" in _r2e, "R2: emisor y sector, los dos")
+_r2c = [x for x in dict(_r2)["Conclusiones finales"] if x[:1].isdigit()]
+_ion = [i for i, x in enumerate(_r2c) if "de otros sectores además de Energía" in x][0]
+chk("Considerar sumar Obligaciones Negociables de otros emisores." in _r2c[_ion + 1], "R2: ajuste del emisor después del de sector")
+_r21 = " ".join(dict(C.devolucion(C.analizar([P("SPY", 3000, "Cedears"), P("TSC4O", 900, "Obligación negociable")], 45, "Moderado", emp, etfs), 45, "Moderado", "X"))["Estructura de tu cartera"])
+chk("el ==100,0%== de lo que tenés en ONs es de TGS (TSC4O)" in _r21, "R2: también con una sola ON")
+# «P2» (Guille, 07/12/2026): con Oro de menos y Renta Fija de más salen los dos ajustes de ponderación
+_p2 = [x.split(". ", 1)[1] for x in dict(C.devolucion(C.analizar([P("SPY", 5200, "Cedears"), P("AO27", 4200, "Bonos"), P("GLD", 240, "Cedears"), P("IBIT", 320, "Cedears")],
+                                                                    55, "Agresivo", emp, etfs), 55, "Agresivo", "X"))["Conclusiones finales"] if x[:1].isdigit()]
+_ip = [i for i, x in enumerate(_p2) if x.startswith("Aumentar progresivamente la ponderación de Oro")]
+chk(_ip and _p2[_ip[0] + 1] == "Ir acercando de a poco la ponderación de Renta Fija a la de la cartera de referencia. **Por qué:** acercarla a la de referencia le da más lugar al crecimiento del capital, algo acorde a tu momento como inversor.",
+    "P2: «Aumentar Oro» y «Ir acercando Renta Fija»")
 # v1.5.104 (Guille): las partes de la liquidez suman el total que se muestra
 rl = C.analizar([P("Fondo MM", 1740, "Money Market"), P("Efectivo en pesos", 1620, "Efectivo"), P("SPY", 4000, "Cedears"), P("AO27", 2640, "Bonos")], 50, "Moderado", emp, etfs)
 tl = " ".join(dict(C.devolucion(rl, 50, "Moderado", "X"))["Liquidez"])

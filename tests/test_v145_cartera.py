@@ -55,7 +55,7 @@ h = CV.visual_html(res, 48, "Agresivo", "Andrés", "02/11/2026")
 txt = re.sub(r"\*\*|==|__", "", " ".join(" ".join(f) for _, f in C.devolucion(res, 48, "Agresivo", "Andrés")))
 chk("Hola Andrés" in h and "Hola Andrés." not in h and "48 años" not in h and "Perfil Agresivo" not in h, "saludo sin edad ni perfil")
 chk("Objetivo:" in txt and "generalmente un inversor" in txt and "Esta premisa es la base de nuestra devolución." in txt, "objetivo")
-chk("No tenés oro" not in txt and "cv-hl" not in h and "cv-pq" not in h and "Tu cartera</div>" not in h and "<i>Por qué:" in h and "<i>Nota:" in h, "formato nuevo")
+chk("No tenés oro" not in txt and "cv-hl" not in h and "cv-pq" not in h and "Tu cartera</div>" not in h and "<i>Por qué:" in h and re.search(r"<i>Nota \d+:", h) is not None, "formato nuevo")
 chk(h.count("conic-gradient") >= 4, "tortas (clases, geografía, supersectores y GICS)")
 chk("Renta Variable" in txt and not re.search(r"renta (variable|fija)", txt), "Renta Variable con mayúscula: " + " / ".join(m.group(0) for m in re.finditer(r".{25}renta (?:variable|fija).{20}", txt)))
 fr = dict(C.devolucion(res, 48, "Agresivo", "Andrés"))["Conclusiones finales"]

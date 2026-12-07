@@ -417,7 +417,7 @@ def pdf_informe(res, edad, perfil, aviso="", hoy=None, nombre="", previa=None):
 
     def nota(x, w):
         t = re.sub(r"^__(.*)__$", r"\1", x.strip())
-        t = _md(t).replace("Nota:", "<b>Nota:</b>", 1)
+        t = re.sub(r"^(Nota(?: \d+)?:)", r"<b>\1</b>", _md(t), count=1)
         return _caja(Paragraph(t, st["nota"]), w, fondo=FONDO_SUAVE, pad=7)
 
     def tarjetas(lst, w):
@@ -448,7 +448,7 @@ def pdf_informe(res, edad, perfil, aviso="", hoy=None, nombre="", previa=None):
                 out += [tarjetas(frases[i:j], w)]
                 i = j
                 continue
-            if x.strip().startswith("__Nota:"):
+            if re.match(r"__Nota(?: \d+)?:", x.strip()):
                 out += [nota(x, w), esp(10)]
             elif x.startswith("- "):
                 out += [Paragraph(f"•&nbsp;&nbsp;{_md(x[2:])}", st[estilo]), esp(4, .5)]

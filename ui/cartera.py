@@ -1448,6 +1448,15 @@ def sector_de_etf(ticker, etfs=None):
     return None
 
 
+def emisor_de_on(tk):
+    """07/12/2026 («R2»): nombre del emisor de una ON (aunque no tenga sector): primero la lista de Guille, después el código de 2 letras de BYMA. None si no se conoce."""
+    t = _de_tabla(tk)
+    if t and t.get("tipo") == "on" and t.get("emisor"):
+        return t["emisor"]
+    em = emisor_on(tk)
+    return em[0] if em else None
+
+
 def emisor_on(ticker):
     """v1.5.98: (emisor, sector GICS) de una ON por las 2 primeras letras del ticker de BYMA; None si el código no está verificado."""
     t = clave_tk(re.sub(r"\.BA$", "", str(ticker or "").strip(), flags=re.I))
@@ -1462,6 +1471,12 @@ def emisor_on(ticker):
 RF_LARGO_TXT = ("La mayoría de los componentes de la porción de Renta Fija de tu cartera tiene plazos largos, lo cual hace que su precio suba y baje más "
                 "cuando cambian las tasas de interés o la confianza en el país. Si cobrás los bonos al vencimiento, los cambios en el precio no te afectan; "
                 "pero si necesitás vender antes, podrías tener que hacerlo a un precio más bajo o más alto del que pagaste.")      # redacción final de Guille (05/12/2026)
+
+
+RF_LARGO_CONCL = ("**La mayor parte de tu Renta Fija es de plazo largo** (vencimientos a más de 5 años). Si pensás cobrarla al vencimiento, no te afecta; "
+                  "si podrías necesitar ese dinero antes, es un punto a tener en cuenta.")
+RF_LARGO_AJUSTE = ("Considerar sumar bonos u ONs de plazos más cortos si podrías necesitar parte de ese dinero antes de los vencimientos. "
+                   "**Por qué:** los plazos cortos se mueven menos cuando cambian las tasas o la confianza en el país.")
 
 
 def rf_largo(res):
@@ -1581,6 +1596,7 @@ def analizar(posiciones, edad, perfil, empresas, etfs):
     beta = {"valor": num_b / den_b, "cubierto_pct": den_b / rv_total * 100} if den_b and rv_total and den_b / rv_total >= 0.5 else None
     # v1.5.98: ONs por sector del emisor y bonos/ONs con fecha de vencimiento (la lee el resumen del broker)
     on_sec, on_tot = {}, 0.0
+    on_em = {}      # 07/12/2026 (Guille, «R2»): ONs por emisor
     rf_venc = []      # v1.5.108
     venc = []
     for p in rf_pos:
@@ -1591,12 +1607,18 @@ def analizar(posiciones, edad, perfil, empresas, etfs):
                 d = on_sec.setdefault(em[1], {"monto": 0.0, "tk": []})
                 d["monto"] += p["monto"]
                 d["tk"].append(str(p["ticker"]))
+            _en = emisor_de_on(p["ticker"])
+            if _en:
+                d = on_em.setdefault(_en, {"monto": 0.0, "tk": []})
+                d["monto"] += p["monto"]
+                d["tk"].append(str(p["ticker"]))
         _vto = p.get("vence") or vence_tabla(p["ticker"])      # v1.5.109: si el resumen del broker no trae la fecha, la de la lista de Guille
         if _vto:
             rf_venc.append((str(p["ticker"]), _vto, p["monto"]))      # v1.5.108: para la observación de Renta Fija de plazo largo
             venc.append((str(p["ticker"]), _vto, p["monto"] / total * 100 / base * 100))      # % de lo invertido (misma base que la Estructura)
     return {
-        "on_sectores": {k: {"pct": v["monto"] / on_tot * 100, "tk": v["tk"]} for k, v in on_sec.items()} if on_tot else {}, "n_on": sum(1 for p in rf_pos if subtipo_rf(p["ticker"], p.get("tipo")) == "on"),
+        "on_sectores": {k: {"pct": v["monto"] / on_tot * 100, "tk": v["tk"]} for k, v in on_sec.items()} if on_tot else {},
+        "on_emisores": {k: {"pct": v["monto"] / on_tot * 100, "tk": list(dict.fromkeys(v["tk"]))} for k, v in on_em.items()} if on_tot else {}, "n_on": sum(1 for p in rf_pos if subtipo_rf(p["ticker"], p.get("tipo")) == "on"),
         "vencimientos": venc, "rf_venc": rf_venc, "rf_tot": sum(p["monto"] for p in rf_pos), "n_etf_sector": len(etf_sec), "etf_amplios": [str(p["ticker"]) for p in rv if p["fuente"] == "etf" and not sector_de_etf(p["ticker"], etfs)],
         "etf_mercado": list(dict.fromkeys(str(p["ticker"]) for p in sorted(rv, key=lambda p: -p["monto"]) if p["fuente"] == "etf" and not sector_de_etf(p["ticker"], etfs)
                                           and norm((etfs.get(clave_tk(p["ticker"])) or {}).get("categoria")) in CATEGORIAS_MERCADO)),
@@ -1714,7 +1736,7 @@ def devolucion(res, edad, perfil, nombre=""):
     """[(titulo, [párrafos])] (v1.5.0, con el tono y la estructura del modelo escrito por Guille, 02/11/2026): Objetivo como inversor, Estructura de tu cartera,
     Diversificación geográfica, Diversificación sectorial, Liquidez, (beta si hay dato) y Conclusiones finales. En cada apartado primero lo que NOTAMOS en la cartera
     (observación, sin dar malas noticias ni castigar) y después la base teórica, que va SIEMPRE. Los ajustes se proponen en positivo (sumar, aumentar, considerar),
-    en orden de importancia y con su porqué. Sin recomendar activos puntuales, sin opinar sobre emisores y sin autores."""
+    en el orden de la devolución y con su porqué. Sin recomendar activos puntuales, sin opinar sobre emisores y sin autores."""
     sec = []
     if not res or not res.get("total"):
         return sec
@@ -1729,6 +1751,7 @@ def devolucion(res, edad, perfil, nombre=""):
     claves = ("rv", "rf", "efectivo", "oro", "cripto") if ef else ("rv", "rf", "oro", "cripto")
     nombres = dict(_NOMBRE_CLASE, rf="Renta Fija")
     ajustes, bien = [], []
+    aj_rf = []      # (Guille, 07/12/2026): las Conclusiones siguen el orden de la devolución; lo de Renta Fija va después de la ponderación
     tor = tortas(res)                       # v1.5.92: los mismos números que muestran los gráficos
     dc = dict((k, v) for k, _, v in tor["clases"])
     P = lambda k: pct_txt(dc.get(k, 0.0))   # noqa: E731
@@ -1782,11 +1805,20 @@ def devolucion(res, edad, perfil, nombre=""):
         if top_on and res.get("n_on", 0) >= 2 and len(top_on[1]["tk"]) >= 2 and top_on[1]["pct"] >= ON_CONCENTRADA:
             f.append(f"Tus Obligaciones Negociables se concentran en el sector **{top_on[0]}**: el =={pct_txt(top_on[1]['pct'])}== de lo que tenés en ONs ({_y(top_on[1]['tk'])}). "
                      "Si a ese sector le va mal, varias de tus ONs se ven afectadas al mismo tiempo.")
-            ajustes.append(f"Considerar sumar Obligaciones Negociables de otros sectores además de {top_on[0]}. **Por qué:** así una mala racha de un solo sector no afecta a buena parte de tu Renta Fija.")
-    # v1.5.108 (regla de Guille, 05/12/2026): Renta Fija de plazo largo. Solo la observación, sin porcentajes y sin ajuste en las conclusiones.
+            aj_rf.append(f"Considerar sumar Obligaciones Negociables de otros sectores además de {top_on[0]}. **Por qué:** así una mala racha de un solo sector no afecta a buena parte de tu Renta Fija.")
+        # 07/12/2026 (Guille, «R2»): un solo emisor con el 50% o más de las ONs, también con una sola ON; va junto con el de sector si saltan los dos
+        top_em = max((res.get("on_emisores") or {}).items(), key=lambda kv: kv[1]["pct"], default=None)
+        if top_em and top_em[1]["pct"] >= ON_CONCENTRADA:
+            f.append(f"Tus Obligaciones Negociables se concentran en un solo emisor: el =={pct_txt(top_em[1]['pct'])}== de lo que tenés en ONs es de {top_em[0]} ({_y(top_em[1]['tk'])}). "
+                     "Si a esa empresa le va mal, buena parte de tus ONs se ve afectada.")
+            aj_rf.append("Considerar sumar Obligaciones Negociables de otros emisores. **Por qué:** así un problema de una sola empresa no afecta a buena parte de tu Renta Fija.")
+    # v1.5.108 (regla de Guille, 05/12/2026): Renta Fija de plazo largo, sin porcentajes; desde el 07/12 también dos puntos en las Conclusiones (D2 + D3)
     _l = rf_largo(res)
     if _l and _l["pct"] > RF_LARGO_PCT:
         f.append(RF_LARGO_TXT)
+        # (Guille, 07/12/2026: «D2 + D3», dos puntos seguidos en las Conclusiones, en el lugar de la Renta Fija)
+        aj_rf.append(RF_LARGO_CONCL)
+        aj_rf.append(RF_LARGO_AJUSTE)
     # v1.5.98 (decisión de Guille, 05/12/2026): bonos u ONs que vencen pronto vuelven como liquidez
     _hoy = res.get("hoy") or datetime.date.today()
     pronto = []
@@ -1827,18 +1859,21 @@ def devolucion(res, edad, perfil, nombre=""):
         partes = [f"{CLASES[k]} {refk[k]:.0f}%" for k in ("rv", "rf", "oro", "cripto", "efectivo") if refk.get(k, 0) > 0]
         f.append(f"__Nota: La cartera teórica de referencia para una persona de {tu_edad} tiene: " + ", ".join(partes[:-1]) + (" y " if len(partes) > 1 else "") + partes[-1] + ".__")
     sec.append(("Estructura de tu cartera", f))
-    falta = [k for k in ("rf", "rv", "oro", "efectivo") if k in claves and (d[k] < -UMBRAL or (k == "oro" and pi.get("oro", 0) < 0.5 and refk.get("oro", 0) >= 5))]
+    # 07/12/2026 (Guille, «C1»): los Criptoactivos entran igual que el Oro: con 0% y la referencia los incluye
+    falta = [k for k in ("rf", "rv", "oro", "cripto", "efectivo") if k in claves and (d[k] < -UMBRAL or (k == "oro" and pi.get("oro", 0) < 0.5 and refk.get("oro", 0) >= 5)
+                                                                   or (k == "cripto" and pi.get("cripto", 0) < 0.5 and refk.get("cripto", 0) > 0))]
     pasa = sorted((k for k in claves if d[k] > UMBRAL), key=lambda k: -d[k])
     aj_geo, aj_liq, aj_beta = [], [], []
     if falta:
-        nom_f = [{"rf": "Renta Fija", "rv": "Renta Variable", "oro": "Oro", "efectivo": "Liquidez"}[k] for k in falta]
+        nom_f = [{"rf": "Renta Fija", "rv": "Renta Variable", "oro": "Oro", "cripto": "Criptoactivos", "efectivo": "Liquidez"}[k] for k in falta]
         pq = [_POR_QUE_SUMAR[k] for k in falta]
         pq_txt = pq[0] + "".join(" " + x[0].upper() + x[1:] for x in pq[1:])
         pq_txt = pq_txt.replace(" El Oro le da", " El Oro, por su parte, le da")
         ajustes.append(f"Aumentar progresivamente la ponderación de {_y(nom_f)}. **Por qué:** {pq_txt}")
-    elif pasa:
+    if pasa:      # 07/12/2026 (Guille, «P2»): también cuando falta otra clase (antes solo salía si no faltaba nada)
         k = pasa[0]
         ajustes.append(f"Ir acercando de a poco la ponderación de {nombres[k]} a la de la cartera de referencia. **Por qué:** {_POR_QUE_ACERCAR[k]}")
+    ajustes += aj_rf
     # ---------------- Diversificación geográfica
     g = res.get("geo")
     f = []
@@ -1889,6 +1924,7 @@ def devolucion(res, edad, perfil, nombre=""):
                      "Si nos indicás el país en el paso 3 («Esto es lo que leímos»), lo afinamos.")      # v1.5.101: texto aprobado por Guille
     f.append(f"__Nota: La diversificación geográfica es clave. Nuestro enfoque teórico pone a Estados Unidos como el país con más asignación ({GU}%), sin dejar de lado otros países desarrollados y Argentina ({GD}%) y mercados emergentes ({GE}%).__")
     sec.append(("Diversificación geográfica", f))
+    ajustes += aj_geo
     # ---------------- Diversificación sectorial: primero los supersectores y después el detalle por sector GICS (+ empresas individuales)
     f, f2 = [], []
     s = res.get("super")
@@ -1897,18 +1933,23 @@ def devolucion(res, edad, perfil, nombre=""):
                 f"Cíclico ({_SUPERS_TXT['ciclico']}), Sensible ({_SUPERS_TXT['sensible']}) y Defensivo ({_SUPERS_TXT['defensivo']}). "
                 f"Una estructura de cartera que permite soportar los diferentes momentos de los ciclos del mercado con la menor volatilidad posible debería ponderar "
                 f"Defensivo {SD}%, Cíclico {SC}% y Sensible {SS}%.__")
+    # (texto de Guille, 07/12/2026): los ETFs amplios de la cartera no entran en el cálculo de sectores; va debajo de la Nota de Morningstar
+    _amp = list(res.get("etf_mercado") or [])
+    # «Nota 2» (Guille): donde el texto de arriba ya habla de los ETFs amplios (sin tortas de sectores), la versión corta «como especificamos anteriormente»
+    notas_sec = [nota_sup] + ([f"__Nota: Los ETFs amplios (como {_y(_amp)}) no se consideran para el cálculo de la diversificación sectorial.__"] if _amp else [])
+    notas_sec_corta = [nota_sup] + (["__Nota: Los ETFs amplios, como especificamos anteriormente, no se consideran para el cálculo de la diversificación sectorial.__"] if _amp else [])
     if pi.get("rv", 0) < 1:      # v1.5.4: se mira lo invertido (la misma base del texto de arriba), no el total con liquidez
         f.append("Como no tenés Renta Variable, no hay sectores para analizar.")
     elif not s:
         f.append("No pudimos ubicar por sector tus posiciones de Renta Variable (los ETFs amplios no se abren por dentro), así que este punto queda sin analizar.")
-        f.append(nota_sup)
+        f.extend(notas_sec_corta)
     elif res.get("sector_ubicado_pct", 0) < SECTOR_MIN_UBICADO:
         # v1.5.99 (Guille, 05/12/2026): si lo que se puede ubicar por sector es menos del 25% de la Renta Variable, no se sacan conclusiones de sectores
         # v1.5.103: texto aprobado por Guille (05/12/2026)
         f.append("La mayor parte de tu Renta Variable está en ETFs amplios, que ya vienen diversificados entre sectores. El resto de tus posiciones (acciones sueltas y "
                  f"ETFs de un solo sector) son apenas el =={pct_txt(res.get('sector_ubicado_pct', 0))}== de tu Renta Variable: sacar conclusiones de sectores con una "
                  "parte tan chica daría una idea equivocada de cómo está ponderada tu cartera.")
-        f.append(nota_sup)
+        f.extend(notas_sec_corta)
     else:
         dif = {k: s[k] - CM.SUPERSECTOR[k] for k in s}
         dsu = dict((k, v) for k, _, v in tor["super"])
@@ -1982,7 +2023,7 @@ def devolucion(res, edad, perfil, nombre=""):
             else:
                 f.append(f"De los 11 sectores, los únicos que no tenés son **{faltan_s[0]}** y **{faltan_s[1]}**." + _indirecta)
                 ajustes.append(f"Considerar sumar empresas o ETFs de los sectores {faltan_s[0]} y {faltan_s[1]}. **Por qué:** así tu Renta Variable abarca todos los sectores de la economía.")
-        f.append(nota_sup)
+        f.extend(notas_sec)
         if gtop and gtop[1] > 35:
             # v1.5.93: todas las empresas del sector, de mayor a menor peso (antes iban agrupadas por industria), y la oración va justo arriba del gráfico de sectores
             _peso_tk = {str(p["ticker"]): p.get("pct", 0) for p in ps}
@@ -2042,8 +2083,9 @@ def devolucion(res, edad, perfil, nombre=""):
     else:
         f.append(f"La liquidez (efectivo, cuentas remuneradas, cauciones) es optativa, pero en general habría que contemplar entre un {LIQ_MIN:.0f} y {LIQ_MAX:.0f}% para aprovechar oportunidades del mercado.")
         if liq < 0.5:
-            # v1.5.92: redacción de Guille
-            f.append("No tenés liquidez cargada. Es una decisión completamente tuya, por supuesto. "
+            # v1.5.92: redacción de Guille. 07/12/2026 (Guille, «L1»): si se muestra algo (0,1% a 0,4%), «Tenés apenas X de liquidez»
+            f.append(("No tenés liquidez cargada." if pct_txt(liq) == "0,0%" else f"Tenés apenas =={pct_txt(liq)}== de liquidez.") +
+                     " Es una decisión completamente tuya, por supuesto. "
                      "Tené en cuenta que un colchón de liquidez te posiciona en el lugar en el que queremos estar cuando surgen las oportunidades.")
             aj_liq.append(f"Considerar armar un colchón de liquidez de {LIQ_MIN:.0f} a {LIQ_MAX:.0f}%. **Por qué:** te da margen para imprevistos y para aprovechar oportunidades del mercado sin vender inversiones a destiempo.")
         elif liq > LIQ_MAX:
@@ -2106,22 +2148,30 @@ def devolucion(res, edad, perfil, nombre=""):
         fb.append("__Nota: El beta mide cuánto se movieron tus acciones cuando se movió el mercado (el S&P 500). Un beta de 1 se mueve igual que el mercado; "
                   "más de 1, más que el mercado (sube más y cae más); menos de 1, menos que el mercado.__")
         sec.append((TIT_BETA, fb))
-    # ---------------- Conclusiones finales (orden de importancia: ponderaciones, sectores, empresas, geografía, liquidez)
-    ajustes += aj_beta + aj_geo + aj_liq
+    # ---------------- Conclusiones finales (Guille, 07/12/2026): lo positivo primero y los ajustes en el orden de la devolución
+    # (Estructura con su Renta Fija, Geografía, Sectores, Posiciones, Liquidez, Beta) y al final el de los ETFs apalancados, inversos o de volatilidad
+    ajustes += aj_liq + aj_beta
     _esp = (res.get("etf_apalancados") or []) + (res.get("etf_inversos") or []) + (res.get("etf_volatilidad") or [])
-    if _esp:      # v1.5.113 (Guille): primero en las Conclusiones; siempre nombra los tres tipos
-        ajustes.insert(0, f"Considerar si los ETFs apalancados, inversos o de volatilidad ({_y(_esp)}) siguen teniendo sentido "
+    if _esp:      # v1.5.113 (Guille): siempre nombra los tres tipos; desde el 07/12 va al final
+        ajustes.append(f"Considerar si los ETFs apalancados, inversos o de volatilidad ({_y(_esp)}) siguen teniendo sentido "
                           "en tu cartera de largo plazo. **Por qué:** se recalculan todos los días y están pensados para plazos cortos.")
     f = ["Armar una cartera lleva tiempo, estudio y decisiones, y detrás de cada posición hay un esfuerzo que se reconoce. "
          "Puede que tu cartera tenga este diseño intencionalmente y lo respetamos. Recordá que nuestro análisis es una guía educativa y no una recomendación de inversión."]
     # v1.5.93 (Guille): lo positivo y lo a mejorar en UNA sola lista (antes «Lo que no tocaríamos» quedaba suelto con un solo ítem)
     items = list(dict.fromkeys(bien)) + ajustes      # v1.5.96 (Guille): lo positivo sin rótulo, con su idea en negrita (antes «Punto a favor:» / «Lo que no tocaríamos:»)
     if items:
-        f.append("##Comparada con la cartera de referencia para tu edad y perfil de riesgo, esto es lo que vemos" + (" en orden de importancia:" if ajustes else ":"))      # v1.5.96: texto de Guille, sin negrita
+        f.append("##Comparada con la cartera de referencia para tu edad y perfil de riesgo, esto es lo que vemos:")      # v1.5.96: texto de Guille, sin negrita; 07/12/2026: sin «en orden de importancia»
         f += [f"{n}. {a}" for n, a in enumerate(items, 1)]
     if not ajustes:
         f.append("En tu caso no vemos ajustes importantes para proponerte. Te sugerimos revisarla una o dos veces al año para que las ponderaciones no se vayan corriendo.")
     sec.append(("Conclusiones finales", f))
+    # 07/12/2026 (Guille): las notas van numeradas de corrido en todo el informe: «Nota 1:», «Nota 2:»…
+    _n = 0
+    for _t, _ps in sec:
+        for _i, _x in enumerate(_ps):
+            if isinstance(_x, str) and _x.startswith("__Nota:"):
+                _n += 1
+                _ps[_i] = f"__Nota {_n}:" + _x[len("__Nota:"):]
     return sec
 
 

@@ -1,6 +1,7 @@
 """v1.5.95: diseño nuevo del PDF de la evaluación (maqueta de Guille del 01/12/2026): encabezado con «Evaluación de tu Portfolio» y solo la fecha, «Hola X» sin
 punto, Renta Variable / Renta Fija / Oro / Cripto en tarjetas sin «en un», «Desarrollados No USA», «Estados Unidos (USA)», «Sensibilidad de la cartera (Beta)»,
 v1.5.96: «Sensibilidad del Portfolio (Beta)», lo positivo sin rótulo, tarjetas del mismo alto, encabezado espejado. «Punto a favor:» en vez de «Lo que no tocaríamos», pie con solo «Finanzas para Médicos Argentina» y ningún marcador crudo a la vista."""
+import re  # noqa: E401
 import io
 import json
 import os
@@ -46,7 +47,7 @@ chk(C.TIT_BETA == "Sensibilidad del Portfolio (Beta)" and C.TIT_BETA in sec, "t�
 chk("Desarrollados No USA" in C.NOM_GEO.values() and "Estados Unidos (USA)" in C.NOM_GEO.values(), "nombres de regiones")
 concl = " ".join(sec["Conclusiones finales"])
 chk("**Invertís en ETFs**, lo cual resuelve buena parte de la diversificación." in concl and "Punto a favor" not in concl and "Lo que no tocaríamos" not in concl, "lo positivo sin rótulo, redacción de Guille")
-chk(any(x == "##Comparada con la cartera de referencia para tu edad y perfil de riesgo, esto es lo que vemos en orden de importancia:" for x in sec["Conclusiones finales"]), "frase de Guille antes de la lista")
+chk(any(x == "##Comparada con la cartera de referencia para tu edad y perfil de riesgo, esto es lo que vemos:" for x in sec["Conclusiones finales"]), "frase de Guille antes de la lista")
 chk(C.saludo("Jorge", 65, "Conservador")[0] == "Hola Jorge", "saludo sin punto")
 
 pdf = CI.pdf_informe(res, 65, "Conservador", nombre="Jorge")
@@ -79,7 +80,7 @@ try:
         ys = []
         pg.extract_text(visitor_text=lambda t, cm, tm, fd, fs: ys.append(tm[5]) if t.strip() and tm[5] > 40 else None)
         chk(ys and min(ys) < 125, f"la hoja {k + 1} llega hasta abajo (último texto a {min(ys or [0]):.0f} pt del borde)")
-    chk("Nota:" in tx, "hay notas")
+    chk(re.search(r"Nota \d+:", tx) is not None, "hay notas (numeradas, 07/12)")
     chk("Aviso Legal:" not in pags[-1] or "Abrazo grande." in pags[-1], "el aviso legal no queda solo")
 except ImportError:
     pass

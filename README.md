@@ -577,6 +577,16 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.115 — Evalúa tu Portfolio: auditorías de Silvana, Federico y Griselda (07/12/2026)
+- Diversificación sectorial: nota debajo de la de Morningstar con los ETFs amplios de la cartera: «Los ETFs amplios (como IEUR, VEA…) no se consideran para el cálculo de la diversificación sectorial.» Sin tortas de sectores, versión corta «…como especificamos anteriormente…».
+- Notas numeradas de corrido en todo el informe (Nota 1, Nota 2…), en pantalla y en el PDF.
+- Renta Fija de plazo largo también en las Conclusiones, dos puntos seguidos (textos aprobados): «**La mayor parte de tu Renta Fija es de plazo largo**…» y «Considerar sumar bonos u ONs de plazos más cortos…».
+- Conclusiones: lo positivo primero y los ajustes en el orden de la devolución (Estructura y Renta Fija, Geografía, Sectores, Posiciones, Liquidez, Beta); el de ETFs apalancados, inversos o de volatilidad al final; la frase queda «…esto es lo que vemos:».
+- Liquidez (L1): de 0,1% a 0,4%, «Tenés apenas X de liquidez…»; «No tenés liquidez cargada» solo con 0,0%.
+- Criptoactivos (C1): con 0% y la referencia los incluye, entran en «Aumentar progresivamente la ponderación de…», igual que el Oro.
+- ONs por emisor (R2): con el 50% o más de las ONs en un mismo emisor (también con una sola ON), observación en Estructura y ajuste «Considerar sumar Obligaciones Negociables de otros emisores…»; va junto con el de sector si saltan los dos.
+- Ponderación (P2): «Ir acercando de a poco la ponderación de…» sale también cuando falta otra clase (antes solo si no faltaba nada).
+
 ### v1.5.114 — Noticias: separación entre la rayita de color y el título (07/12/2026)
 - En pantallas de poca altura (760 píxeles o menos), las notas del panel de Noticias tenían el título pegado a la rayita de color: ahora hay 8 píxeles de separación (opción «separación chica» elegida por Guille). En pantallas más altas sigue en 12 píxeles, como antes.
 

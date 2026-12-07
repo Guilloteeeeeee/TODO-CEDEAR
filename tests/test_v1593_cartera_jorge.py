@@ -56,7 +56,7 @@ chk("(Consumo Básico, Salud y Servicios Públicos)" in todo and "consumo básic
 chk("La intención no es que cambies tus tenencias si tenés motivos para tenerlas" in C.AVISO_INICIO, "leyenda de intención al principio")
 # beta: se comenta según el caso y según el perfil
 bt = " ".join(sec[C.TIT_BETA]).replace("**", "")
-chk(res["beta"]["valor"] > C.BETA_ALTO and "es más volátil que el mercado de referencia. Esto quiere decir que en las subas suele ganar más" in bt and "movediza" not in bt and "__Nota: El beta mide" in bt, f"beta alto comentado: {bt[:200]}")
+chk(res["beta"]["valor"] > C.BETA_ALTO and "es más volátil que el mercado de referencia. Esto quiere decir que en las subas suele ganar más" in bt and "movediza" not in bt and re.search(r"__Nota \d+: El beta mide", bt) is not None, f"beta alto comentado: {bt[:200]}")
 chk("Por definición, tu perfil de riesgo busca menos sobresaltos. Por eso sería prudente darle más lugar a empresas o ETFs más estables para que el Beta de tu cartera sea menor a 1." in bt, "texto de Guille para Conservador")
 for _perf, _frase in (("Agresivo", "Si bien la naturaleza de tu perfil de riesgo permite más volatilidad"), ("Moderado", "Según tu perfil de riesgo, tu cartera debería buscar equilibrio entre crecimiento y estabilidad")):
     _r = C.analizar(pos, 45, _perf, emp, etfs)
