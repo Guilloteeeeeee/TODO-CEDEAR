@@ -188,7 +188,7 @@ body:has(#bn-noticias:checked) .st-key-fly_noticias .nt-g{display:grid;grid-temp
 /* v1.5.35: Locales (que trae menos notas) más angosta; Estados Unidos y Resto del mundo con más ancho para que entren todas las notas */
 body:has(#bn-noticias:checked) .st-key-fly_noticias .nt-col{min-width:0}
 @media (max-height:760px){
-body:has(#bn-noticias:checked) .st-key-fly_noticias .nt li{padding:5px 0;font-size:.84rem;line-height:1.27}
+body:has(#bn-noticias:checked) .st-key-fly_noticias .nt li{padding:5px 0 5px 8px;font-size:.84rem;line-height:1.27}   /* v1.5.114 (Guille, 07/12): separación chica entre la rayita de color y el título (antes 0) */
 body:has(#bn-noticias:checked) .st-key-fly_noticias .nt-m{font-size:.72rem}
 }
 body:has(#bn-noticias:checked) .st-key-fly_noticias .nt-b{margin-top:6px!important}

@@ -577,6 +577,9 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.114 — Noticias: separación entre la rayita de color y el título (07/12/2026)
+- En pantallas de poca altura (760 píxeles o menos), las notas del panel de Noticias tenían el título pegado a la rayita de color: ahora hay 8 píxeles de separación (opción «separación chica» elegida por Guille). En pantallas más altas sigue en 12 píxeles, como antes.
+
 ### v1.5.113 — Evalúa tu Portfolio: advertencia por ETFs apalancados, inversos y de volatilidad (07/12/2026)
 - Textos y regla de Guille: con cualquier monto, al final de «Estructura de tu cartera» va «Tenés ETFs apalancados (…). Estos productos buscan multiplicar el resultado del día del índice en cuestión…» y, si hay inversos, su frase aparte («…buscan dar el resultado opuesto al del día…»). Con VXX (categoría Volatilidad), texto «corto» elegido por Guille: «Tenés ETFs de volatilidad (VXX). Estos productos siguen contratos de futuros sobre el índice de volatilidad (VIX) que van renovando todo el tiempo…». Las advertencias van justo antes de la «Nota» de la cartera de referencia.
 - Primer ajuste de las Conclusiones: «Considerar si los ETFs apalancados, inversos o de volatilidad (…) siguen teniendo sentido (siempre los tres tipos, Guille) en tu cartera de largo plazo. Por qué: se recalculan todos los días y están pensados para plazos cortos.»

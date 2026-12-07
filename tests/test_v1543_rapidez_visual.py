@@ -27,6 +27,7 @@ chk('render_nav_tablas("ambos")' not in app, "ya no van Empresas · ETFs en Eval
 from ui import marca as MA, noticias as N, mapa_calor as MC
 chk(".mc-lk.mc-eval.mc-on{box-shadow:none}" in MA.CSS and "#00e05a" not in MA.css_nav("cartera"), "sin raya verde en Evalúa tu Portfolio")
 chk("st-key-cal_tk" in MA.CSS, "buscador del calendario chico")
+chk(".st-key-fly_noticias .nt li{padding:5px 0 5px 8px;" in MA.CSS_BUSCADOR, "noticias en pantallas bajas: 8 px entre la rayita y el título (Guille, 07/12)")
 h = N._fila({"titulo": "Hola", "link": "#", "fuente": "CNBC", "menciona": ["MSFT"]}, "CNBC")
 chk('<div class="nt-pi">' in h and h.index("</a>") < h.index("nt-pi"), "noticias: medio y etiqueta debajo del título")
 izq, der = MC.cabecera_html("Mapa de Calor de empresas", "empresas")
