@@ -61,11 +61,11 @@ chk("19 ETFs de Renta Variable" in todo, "los ETFs se cuentan como de Renta Vari
 
 # 2) ONs concentradas en Energía (8 de 10, 83%)
 chk(C.emisor_on("YMCXO") == ("YPF", "Energía") and C.emisor_on("ZZ12O") is None and C.emisor_on("AAPL") is None, "emisor por código de BYMA, sin adivinar")
-chk("se concentran en el sector **Energía**: el ==83%==" in todo and "TTCAO" in todo, "aviso de ONs concentradas en Energía")
+chk("se concentran en el sector **Energía**: el ==82,9%==" in todo and "TTCAO" in todo, "aviso de ONs concentradas en Energía")
 chk("sumar Obligaciones Negociables de otros sectores además de Energía" in concl, "ajuste de ONs en las conclusiones")
 
 # 3) bonos que vencen pronto
-chk("**TTD26 vence el 15/12/2026** (dentro de 11 días)" in todo and "==5%== de lo invertido" in todo, "aviso de TTD26 que vence pronto")
+chk("**TTD26 vence el 15/12/2026** (dentro de 11 días)" in todo and "==5,2%== de lo invertido" in todo, "aviso de TTD26 que vence pronto")
 res2 = dict(res, hoy=datetime.date(2026, 10, 1))
 chk("vence el" not in " ".join(" ".join(v) for v in dict(C.devolucion(res2, 65, "Conservador", "Gabriela")).values()), "sin aviso si falta más de un mes")
 chk(C.vencimiento_de("BONO NACION TASA DUAL 15/12/26 $ CG") == datetime.date(2026, 12, 15) and C.vencimiento_de("VTO. 31/01/2028") == datetime.date(2028, 1, 31)
@@ -200,12 +200,26 @@ chk(_c["clase"] == "rf" and C.vence_tabla("TTCAO") == "2033-01-22", "v1.5.109: O
 _rl = C.analizar([P("TTCAO", 600, "Obligaciones negociables"), P("PN42O", 400, "Obligaciones negociables"), P("SPY", 1000, "Cedears")], 45, "Moderado", emp, etfs)
 _rl["hoy"] = _dt.date(2026, 12, 6)
 chk(round(C.rf_largo(_rl)["pct"]) == 60, "v1.5.109: la fecha de la lista cuenta para la Renta Fija larga cuando el broker no la trae")
+# v1.5.111 (texto de Guille, 07/12/2026): sectores que faltan con exposición indirecta por ETFs de mercado amplio
+_sin = [k for k, v in emp.items() if C.GICS_DE.get(v.get("sector")) not in (None, "Industria", "Energía")
+        and str(v.get("pais") or "").lower() in ("united states", "estados unidos")]
+_por_g = {}
+for k in _sin:
+    _por_g.setdefault(C.GICS_DE.get(emp[k]["sector"]), k)
+_rv = [P(k, 300, "Cedears") for k in _por_g.values()] + [P(k, 300, "Cedears") for k in ("XLB", "XLRE", "XLU")]
+_rv += [P(k, m, "Cedears") for k, m in (("SPY", 1430), ("IEUR", 460), ("VEA", 300), ("RSP", 190), ("QQQ", 150), ("ARKK", 120))]
+_ri = C.analizar(_rv, 45, "Moderado", emp, etfs)
+_di = dict(C.devolucion(_ri, 45, "Moderado", "X"))
+_ti = " ".join(_di["Diversificación sectorial"])
+chk("Industria" in _ti and "Si bien no tenés exposición directa, los ETFs amplios como SPY, IEUR, VEA, RSP y QQQ te exponen en forma indirecta." in _ti,
+    "v1.5.111: frase de exposición indirecta con los ETFs de mercado amplio de mayor a menor peso (sin el temático ARKK)")
+chk("Considerar sumar empresas o ETFs" in " ".join(_di["Conclusiones finales"]), "v1.5.111: el ajuste del sector que falta se queda")
 # v1.5.104 (Guille): las partes de la liquidez suman el total que se muestra
 rl = C.analizar([P("Fondo MM", 1740, "Money Market"), P("Efectivo en pesos", 1620, "Efectivo"), P("SPY", 4000, "Cedears"), P("AO27", 2640, "Bonos")], 50, "Moderado", emp, etfs)
 tl = " ".join(dict(C.devolucion(rl, 50, "Moderado", "X"))["Liquidez"])
 import re as _re
-_tot = int(_re.search(r"Tenés ==(\d+)%== de liquidez", tl).group(1))
-_partes = [int(x) for x in _re.findall(r"\((\d+)%\)", tl.split("Esa liquidez está en")[1].split(".")[0])]
-chk(_tot == sum(_partes), f"liquidez: {_tot}% = suma de las partes {_partes}")
+_tot = round(float(_re.search(r"Tenés ==([\d,]+)%== de liquidez", tl).group(1).replace(",", ".")) * 10)
+_partes = [round(float(x.replace(",", ".")) * 10) for x in _re.findall(r"\(([\d,]+)%\)", tl.split("Esa liquidez está en")[1].split(". ")[0])]
+chk(_tot == sum(_partes), f"liquidez: {_tot / 10}% = suma de las partes {_partes}")
 print(f"OK {ok} MAL {bad}")
 sys.exit(1 if bad else 0)

@@ -6,7 +6,7 @@ y técnicas de Stock Analysis y Yahoo Finance (caché que se actualiza una vez p
 Ejecutar: streamlit run app.py
 """
 
-APP_VERSION = "1.5.109"
+APP_VERSION = "1.5.111"
 
 import re
 import contextlib
@@ -1798,6 +1798,8 @@ def _pais_sugerido(c, C, etfs=None):
         g = C._geo_rf(c)
         return {"argentina": "Argentina", "emergentes": "Argentina", "usa": "Estados Unidos", "desarrollados": "Europa"}.get(g, "") if g else ""
     if c.get("fuente") == "etf":      # v1.5.62: también los ETFs muestran su país o región en la tabla
+        if C.clave_tk(c["ticker"]) in C.ZONA_ETF:      # v1.5.110: nombres de Guille para los ETFs de países desarrollados
+            return C.ZONA_ETF[C.clave_tk(c["ticker"])]
         e = (etfs or {}).get(C.clave_tk(c["ticker"])) or {}
         if e.get("pais"):
             return _PAIS_ES.get(str(e["pais"]), str(e["pais"]))
@@ -1916,6 +1918,12 @@ _CSS_PASOS = """<style>
 </style>"""
 
 
+def _css_paso_apagado(key):
+    """v1.5.110 (Guille, 07/12/2026): el paso queda gris y bloqueado hasta que el anterior esté completo."""
+    return (f"<style>.st-key-{key}{{filter:grayscale(1);opacity:.45;pointer-events:none;user-select:none}}"
+            f".st-key-{key} .cr-num{{background:#94a3b8;box-shadow:none}}.st-key-{key} .cr-tit{{color:#64748b}}</style>")
+
+
 def _paso_html(n, titulo):
     return f'<div class="cr-paso"><span class="cr-num">{n}</span><span class="cr-tit">{titulo}</span></div>'
 
@@ -1939,6 +1947,9 @@ def _evaluar_cartera(df, C, CV):
                 perfil = st.segmented_control("Perfil de Inversor (obligatorio)", perfiles, default=None, key="cr_perfil")
             except Exception:  # noqa: BLE001
                 perfil = st.radio("Perfil de Inversor (obligatorio)", perfiles, index=None, horizontal=True, key="cr_perfil")
+    ok1 = edad is not None and bool(perfil)      # v1.5.110: cada paso se habilita cuando el anterior está completo
+    if not ok1:
+        st.markdown(_css_paso_apagado("cr_p2"), unsafe_allow_html=True)
     with st.container(key="cr_p2"):
         st.markdown(_paso_html(2, "Subí tus posiciones"), unsafe_allow_html=True)
         st.markdown('<div class="cv-ayuda">Subí el Excel o el PDF que descargaste de tu broker. Si tenés instrumentos que no son CEDEARs, indicá la categoría a la que pertenecen en una columna «Tipo» '
@@ -1952,25 +1963,31 @@ def _evaluar_cartera(df, C, CV):
         tipos = ["xlsx", "xlsm", "xls", "csv", "tsv", "txt", "pdf"] + (["png", "jpg", "jpeg", "webp"] if hay_ocr else [])
         u1, u2 = st.columns([3, 1], gap="medium")
         with u1:
-            archivos = st.file_uploader("Tu cartera (Excel o PDF; podés subir más de un archivo)", type=tipos, accept_multiple_files=True, key="cr_archivo", label_visibility="collapsed")
+            archivos = st.file_uploader("Tu cartera (Excel o PDF; podés subir más de un archivo)", type=tipos, accept_multiple_files=True, key="cr_archivo", label_visibility="collapsed",
+                                        disabled=not ok1)
         with u2:
             try:
                 st.download_button("⬇ Excel de ejemplo", C.plantilla_excel(), file_name="cartera_ejemplo.xlsx",
-                                   mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", key="cr_plantilla", use_container_width=True)
+                                   mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", key="cr_plantilla", use_container_width=True, disabled=not ok1)
             except Exception:  # noqa: BLE001
                 pass
-        moneda_sel = st.radio("¿En qué moneda están los montos de tu archivo? (obligatorio)", _OPC_MONEDA, index=None, horizontal=True, key="cr_moneda",
+        moneda_sel = st.radio("¿En qué moneda están los montos de tu archivo? (obligatorio)", _OPC_MONEDA, index=None, horizontal=True, key="cr_moneda", disabled=not ok1,
                               help="Algunos brokers (por ejemplo IOL) marcan «Dólares» en un bono pero informan el valor en pesos. Por eso necesitamos que nos digas en qué moneda está el importe.")
         with st.expander("¿Ya te evaluaste antes? Subí tu evaluación anterior para compararla", expanded=False):
-            previa_arch = st.file_uploader("Evaluación anterior (el PDF que descargaste la última vez)", type=["pdf"], key="cr_previa")
+            previa_arch = st.file_uploader("Evaluación anterior (el PDF que descargaste la última vez)", type=["pdf"], key="cr_previa", disabled=not ok1)
     _firma_arch = tuple((a.name, a.size) for a in archivos or ()) + (moneda_sel,)
     _firma = (nombre or "", edad, perfil, _firma_arch)
     # --- paso 3: lo que leímos del archivo (tabla para chequear y corregir)
     pos_ok, faltan_tabla, huella, pos, tc_resumen, hay_img, err = None, [], None, [], None, False, ""
     empresas, etfs = {}, {}
+    ok2 = ok1 and bool(archivos) and bool(moneda_sel)
+    if not ok2:
+        st.markdown(_css_paso_apagado("cr_p3"), unsafe_allow_html=True)
     with st.container(key="cr_p3"):
         st.markdown(_paso_html(3, "Chequeá tus posiciones"), unsafe_allow_html=True)
-        if not archivos:
+        if not ok1:
+            st.markdown('<div class="cv-ayuda">Completá primero tus datos (paso 1) y subí tu archivo (paso 2); después te mostramos lo que leímos.</div>', unsafe_allow_html=True)
+        elif not archivos:
             st.markdown('<div class="cv-ayuda">Cuando subas tu archivo, acá te mostramos lo que leímos para que lo revises y, si hace falta, lo corrijas.</div>', unsafe_allow_html=True)
         else:
             pos, notas, tc_resumen, hay_img, err = _leer_archivos(archivos, C)
@@ -1998,9 +2015,12 @@ def _evaluar_cartera(df, C, CV):
                 pos_ok, faltan_tabla, huella = _confirmar_lectura(pos, _firma_arch, empresas, etfs, C)
         lugar_tc = st.container()
     # --- paso 4: descargo + botón
+    ok3 = ok2 and not err and bool(pos) and pos_ok is not None and not faltan_tabla
+    if not ok3:
+        st.markdown(_css_paso_apagado("cr_p4"), unsafe_allow_html=True)
     with st.container(key="cr_p4"):
         st.markdown(_paso_html(4, "Descargo de responsabilidad"), unsafe_allow_html=True)
-        acepto = st.checkbox("Acepto que esta evaluación es una orientación educativa y automática que puede cometer errores. No constituye una recomendación ni asesoría personalizada de inversión. "
+        acepto = st.checkbox(disabled=not ok3, label="Acepto que esta evaluación es una orientación educativa y automática que puede cometer errores. No constituye una recomendación ni asesoría personalizada de inversión. "
                              "Finanzas para Médicos se deslinda de cualquier responsabilidad y acciones que puedan derivar de la mala interpretación del análisis, siendo el inversor el único responsable de sus propias decisiones financieras.", key="cr_acepto")
         falta = []
         if edad is None:

@@ -27,7 +27,10 @@ etfs0 = {C.clave_tk(e["ticker"]): e for e in DE.cargar()}
 etfs = C.etfs_con_yahoo(etfs0)
 
 # --- formato y redondeo
-chk(C.pct_txt(0.2) == "0,2%" and C.pct_txt(34.4) == "34%" and C.pct_txt(0) == "0%", "pct_txt")
+chk(C.pct_txt(0.2) == "0,2%" and C.pct_txt(34.4) == "34,4%" and C.pct_txt(0) == "0,0%", "pct_txt (v1.5.110: un decimal en todo)")
+_r = C.repartir({"rv": 99.34, "oro": 0.26, "cripto": 0.40})
+chk(_r == {"rv": 99.3, "oro": 0.3, "cripto": 0.4} and round(sum(_r.values()), 1) == 100.0, "v1.5.110: 99,3 + 0,3 + 0,4 = 100,0 (caso de la auditoría)")
+chk(C.repartir({"a": 99.97, "b": 0.03})["b"] == 0.1, "v1.5.110: lo que existe no figura 0,0%")
 r = C.repartir({"a": 19.4, "b": 4.4, "c": 76.4, "d": 1.6 - 1.8 + 1.6})      # sin repartir daría 101
 chk(abs(sum(r.values()) - 100) < 0.01, f"repartir suma 100: {r}")
 r = C.repartir({"rv": 34.2, "rf": 63.6, "oro": 0.2, "cripto": 2.0})

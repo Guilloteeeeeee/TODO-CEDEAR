@@ -577,6 +577,14 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.111 — Evalúa tu Portfolio: exposición indirecta a los sectores que faltan (07/12/2026)
+- Texto de Guille, después de «De los 11 sectores, los únicos que no tenés son…»: «Si bien no tenés exposición directa, los ETFs amplios como SPY, VEA… te exponen en forma indirecta.» Se nombran todos los ETFs de mercado amplio de la cartera (categorías USA, Internacionales no USA e Internacionales con USA), de mayor a menor peso. El ajuste «Considerar sumar empresas o ETFs del sector…» se queda. Temáticos, minería y apalancados no se nombran (pendiente de Guille).
+
+### v1.5.110 — Evalúa tu Portfolio: pasos que se habilitan, un decimal y ETFs de desarrollados (07/12/2026)
+- Pasos 2, 3 y 4: grises y bloqueados hasta que el paso anterior está completo (1: edad y perfil; 2: archivo y moneda; 3: tabla sin el recuadro rojo). Decisión de Guille.
+- Porcentajes de la cartera con un decimal en todo (tarjetas, tortas, textos y liquidez); las partes suman 100,0% (mayor resto en décimas; lo que existe nunca figura 0,0%). Decisión de Guille. Las reglas fijas (2 a 5%, 10 a 20%…) y la cartera de referencia siguen en enteros.
+- Tabla del paso 3: VEA y EFA «Desarrollados No USA» (EFA «… No Canadá»), IEUR y EZU «Europa», BBAX «Desarrollados Asia Pacífico No Japón» (`ZONA_ETF`). El análisis no cambia.
+
 ### v1.5.109 — Evalúa tu Portfolio: lista de ONs y bonos argentinos de Guille (06/12/2026)
 - `data/rf_argentina.json`: 645 tickers (577 de ONs, 30 soberanos, 26 de provincias y ciudades, 12 BOPREAL) copiados por Guille de Club FCI, con vencimiento y, en las ONs, emisor y sector GICS. Se arma con `data/referencias/armar_rf_argentina.py` desde los textos de `data/referencias/rf_argentina_2026-12-06/`.
 - La lista manda sobre las reglas por letras: AES Argentina (AEC2O, AEC3O) ya no se toma como Aeropuertos; ONs de Supervielle (BPC…) y Promedon (PBS…) son ONs; 22 tickers de soberanos, provincias y BOPREAL que no se reconocían ahora sí.

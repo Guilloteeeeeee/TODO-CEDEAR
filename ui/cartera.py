@@ -1254,31 +1254,39 @@ def etfs_con_yahoo(etfs, ruta=None):
 
 # --- porcentajes para mostrar (v1.5.92): el mismo número en el gráfico, en la lista y en el texto ---------------------------------------------
 
+# v1.5.111 (Guille, 07/12/2026): ETFs de mercado amplio que se nombran en la frase de exposición indirecta a los sectores que faltan
+# (como SPY, IEUR, VEA, QQQ, RSP, SPHQ, DIA y EEM). Temáticos, minería, apalancados, etc.: pendiente de decisión de Guille, no se nombran.
+CATEGORIAS_MERCADO = {"usa", "internacionales no usa", "internacionales con usa"}
+
+
+# v1.5.110 (Guille, 07/12/2026): cómo figuran en la tabla del paso 3 los ETFs de países desarrollados (todos cuentan como Desarrollados No USA)
+ZONA_ETF = {"VEA": "Desarrollados No USA", "IEUR": "Europa", "EFA": "Desarrollados No USA No Canadá", "EZU": "Europa",
+            "BBAX": "Desarrollados Asia Pacífico No Japón"}
+
+
 def pct_txt(v):
-    """«34%»; entre 0 y 1, con un decimal y coma: «0,2%» (así el Oro de 0,2% no figura como 0% en un lado y 0,2% en otro)."""
+    """v1.5.110 (Guille, 07/12/2026: «un decimal en todo»): siempre con un decimal y coma, «34,2%», «0,3%»; así las partes de una tarjeta o torta suman 100,0%."""
     v = float(v or 0)
-    if 0 < v < 0.95:
-        return f"{v:.1f}".replace(".", ",") + "%"
-    return f"{v:.0f}%"
+    return f"{v:.1f}".replace(".", ",") + "%"
 
 
 def repartir(valores):
-    """{clave: %} -> {clave: % para mostrar} que suman exactamente 100 (método del mayor resto), así la lista no da 101%. Los menores de 1% quedan con un decimal."""
+    """{clave: %} -> {clave: % para mostrar} con un decimal que suman exactamente 100,0 (método del mayor resto en décimas), así la lista no da 99,7% ni 100,1%.
+    v1.5.110 (Guille: «un decimal en todo»): lo que existe nunca figura 0,0% (mínimo 0,1%, que se descuenta de la parte más grande)."""
     vals = {k: max(float(v or 0), 0.0) for k, v in valores.items()}
     tot = sum(vals.values())
     if tot <= 0:
         return {k: 0.0 for k in vals}
-    vals = {k: v / tot * 100 for k, v in vals.items()}
-    chicos = {k: round(v, 1) for k, v in vals.items() if 0 < v < 0.95}
-    grandes = {k: v for k, v in vals.items() if k not in chicos}
-    meta = round(100 - sum(chicos.values()))
-    base = {k: int(v) for k, v in grandes.items()}
-    falta = meta - sum(base.values())
-    for k in sorted(grandes, key=lambda k: -(grandes[k] - int(grandes[k])))[:max(falta, 0)]:
+    dec = {k: v / tot * 1000 for k, v in vals.items()}          # en décimas de punto
+    base = {k: int(v) for k, v in dec.items()}
+    falta = 1000 - sum(base.values())
+    for k in sorted(dec, key=lambda k: -(dec[k] - int(dec[k])))[:max(falta, 0)]:
         base[k] += 1
-    out = {k: float(v) for k, v in base.items()}
-    out.update(chicos)
-    return out
+    for k in dec:
+        if dec[k] > 0 and base[k] == 0:
+            base[k] = 1
+            base[max(base, key=base.get)] -= 1
+    return {k: v / 10 for k, v in base.items()}
 
 
 # Aviso legal de la devolución de cartera (texto de Guille, 01/11/2026). Va en pantalla y en el PDF, y NO se agrega el aviso largo del sitio.
@@ -1382,7 +1390,7 @@ def comparar(previa, res):
     for k in ("rv", "rf", "oro", "cripto", "efectivo", "otros"):
         a, b = _flt(previa["peso"].get(k)) or 0.0, ahora.get(k, 0.0)
         if abs(b - a) >= 2:
-            cambios.append(f"{nom[k]} pasó de {a:.0f}% a {b:.0f}%")
+            cambios.append(f"{nom[k]} pasó de {pct_txt(a)} a {pct_txt(b)}")
     fp = str(previa.get("fecha", ""))
     m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", fp)
     fp = f"{m.group(3)}/{m.group(2)}/{m.group(1)}" if m else (fp or "una fecha que no figura")
@@ -1406,7 +1414,7 @@ def comparar(previa, res):
         f.append(f"Cantidad de empresas individuales: antes {ne_p}, ahora {ne}.")
     lp = _flt(previa.get("liquidez"))
     if lp is not None and abs(lp - res.get("liquidez", 0.0)) >= 2:
-        f.append(f"Liquidez: antes {lp:.0f}%, ahora {res.get('liquidez', 0.0):.0f}%.")
+        f.append(f"Liquidez: antes {pct_txt(lp)}, ahora {pct_txt(res.get('liquidez', 0.0))}.")
     return f
 
 
@@ -1574,6 +1582,8 @@ def analizar(posiciones, edad, perfil, empresas, etfs):
     return {
         "on_sectores": {k: {"pct": v["monto"] / on_tot * 100, "tk": v["tk"]} for k, v in on_sec.items()} if on_tot else {}, "n_on": sum(1 for p in rf_pos if subtipo_rf(p["ticker"], p.get("tipo")) == "on"),
         "vencimientos": venc, "rf_venc": rf_venc, "rf_tot": sum(p["monto"] for p in rf_pos), "n_etf_sector": len(etf_sec), "etf_amplios": [str(p["ticker"]) for p in rv if p["fuente"] == "etf" and not sector_de_etf(p["ticker"], etfs)],
+        "etf_mercado": list(dict.fromkeys(str(p["ticker"]) for p in sorted(rv, key=lambda p: -p["monto"]) if p["fuente"] == "etf" and not sector_de_etf(p["ticker"], etfs)
+                                          and norm((etfs.get(clave_tk(p["ticker"])) or {}).get("categoria")) in CATEGORIAS_MERCADO)),
         "peso_inv": peso_inv, "etf_rv_pct": (etf_m / rv_total * 100) if rv_total else 0.0, "n_etfs": sum(1 for p in rv if p["fuente"] == "etf"), "rf_det": rf_det, "beta": beta,
         "rango": nombre_rango, "efectivo_propio": sep_efectivo, "liquidez": liq, "total": total, "peso": peso, "desvio": desvio, "rv_total": rv_total, "n_empresas": len(emp),
         "geo": ({k: v / geo_base * 100 for k, v in geo.items()} if geo_base and geo_tot else None), "geo_ubicado_pct": (geo_tot / geo_base * 100) if geo_base else 0.0,
@@ -1770,7 +1780,7 @@ def devolucion(res, edad, perfil, nombre=""):
     if det.get("ext") and not det.get("ar") and not det.get("on"):
         bien.append("**Tu Renta Fija está en bonos de Estados Unidos o Europa**, que suelen ser de los de menor riesgo.")
     if pe["otros"] >= 5:
-        f.append(f"Tenés {pe['otros']:.0f}% en otras materias primas (metales, granos, energía): no las comparamos con la cartera de referencia.")
+        f.append(f"Tenés {pct_txt(pe['otros'])} en otras materias primas (metales, granos, energía): no las comparamos con la cartera de referencia.")
     if res["sin_clasificar"]:
         n_ = ", ".join(dict.fromkeys(str(p["ticker"]) for p in res["sin_clasificar"]))
         f.append(f"No pudimos ubicar: {n_} ({pct_txt(res['pct_sin_clasificar'])} del total), así que quedaron afuera del análisis. Si son bonos, obligaciones negociables, fondos o efectivo, completá las columnas **Tipo** y **País** del Excel.")
@@ -1898,11 +1908,14 @@ def devolucion(res, edad, perfil, nombre=""):
         # v1.5.101 (aprobado por Guille, 05/12/2026): el o los sectores que faltan
         faltan_s = [g for g in SECTORES_GICS if g not in dict(res.get("sectores_gics") or [])]
         if res.get("n_etf_sector", 0) >= SECTOR_FALTA_MIN_ETF and 1 <= len(faltan_s) <= SECTOR_FALTA_MAX:
+            # v1.5.111 (texto de Guille, 07/12/2026): exposición indirecta por los ETFs de mercado amplio, todos y de mayor a menor peso; el ajuste se queda
+            _em = res.get("etf_mercado") or []
+            _indirecta = f" Si bien no tenés exposición directa, los ETFs amplios como {_y(_em)} te exponen en forma indirecta." if _em else ""
             if len(faltan_s) == 1:
-                f.append(f"De los 11 sectores, el único que no tenés es **{faltan_s[0]}**.")
+                f.append(f"De los 11 sectores, el único que no tenés es **{faltan_s[0]}**." + _indirecta)
                 ajustes.append(f"Considerar sumar empresas o ETFs del sector {faltan_s[0]}. **Por qué:** así tu Renta Variable abarca todos los sectores de la economía.")
             else:
-                f.append(f"De los 11 sectores, los únicos que no tenés son **{faltan_s[0]}** y **{faltan_s[1]}**.")
+                f.append(f"De los 11 sectores, los únicos que no tenés son **{faltan_s[0]}** y **{faltan_s[1]}**." + _indirecta)
                 ajustes.append(f"Considerar sumar empresas o ETFs de los sectores {faltan_s[0]} y {faltan_s[1]}. **Por qué:** así tu Renta Variable abarca todos los sectores de la economía.")
         f.append(nota_sup)
         if gtop and gtop[1] > 35:
@@ -1960,7 +1973,7 @@ def devolucion(res, edad, perfil, nombre=""):
     _est = sum(v for n, v in (res.get("liq_det") or []) if "estimad" in norm(n))
     liq_estimada = liq > 0 and _est >= 0.5 * liq          # v1.5.70: la mayor parte de la liquidez es la que estimamos con los % del archivo
     if ef:
-        f.append(f"Para tu edad, la cartera de referencia incluye la liquidez (cuentas remuneradas y cauciones) como parte central de la cartera: hoy tenés {liq:.0f}%.")
+        f.append(f"Para tu edad, la cartera de referencia incluye la liquidez (cuentas remuneradas y cauciones) como parte central de la cartera: hoy tenés {pct_txt(liq)}.")
     else:
         f.append(f"La liquidez (efectivo, cuentas remuneradas, cauciones) es optativa, pero en general habría que contemplar entre un {LIQ_MIN:.0f} y {LIQ_MAX:.0f}% para aprovechar oportunidades del mercado.")
         if liq < 0.5:
@@ -1970,31 +1983,32 @@ def devolucion(res, edad, perfil, nombre=""):
             aj_liq.append(f"Considerar armar un colchón de liquidez de {LIQ_MIN:.0f} a {LIQ_MAX:.0f}%. **Por qué:** te da margen para imprevistos y para aprovechar oportunidades del mercado sin vender inversiones a destiempo.")
         elif liq > LIQ_MAX:
             if rinde_frac >= 0.5:
-                f.append(f"Tenés =={liq:.0f}%== de liquidez, unos {liq - LIQ_MAX:.0f} puntos por encima del rango sugerido. Como buena parte está en instrumentos que pagan un rendimiento, no es plata quieta; aun así, ese rendimiento suele ser menor al que puede dar la inversión a largo plazo, y conviene mirar si alcanza para sostener su poder de compra frente a la inflación. "
+                f.append(f"Tenés =={pct_txt(liq)}== de liquidez, unos {liq - LIQ_MAX:.0f} puntos por encima del rango sugerido. Como buena parte está en instrumentos que pagan un rendimiento, no es plata quieta; aun así, ese rendimiento suele ser menor al que puede dar la inversión a largo plazo, y conviene mirar si alcanza para sostener su poder de compra frente a la inflación. "
                          "Si tu decisión de tener más liquidez disponible es deliberada y consciente está perfecto, respetá tu plan.")
             else:
-                f.append(f"Tenés =={liq:.0f}%== de liquidez, unos {liq - LIQ_MAX:.0f} puntos por encima del rango sugerido. Es seguridad, pero sin rendimiento propio y con la inflación en contra puede ser un lastre para tu cartera. "
+                f.append(f"Tenés =={pct_txt(liq)}== de liquidez, unos {liq - LIQ_MAX:.0f} puntos por encima del rango sugerido. Es seguridad, pero sin rendimiento propio y con la inflación en contra puede ser un lastre para tu cartera. "
                          "Si tu decisión de tener más liquidez disponible es deliberada y consciente está perfecto, respetá tu plan.")
             aj_liq.append(f"Llevar la liquidez de a poco hacia el rango de {LIQ_MIN:.0f} a {LIQ_MAX:.0f}% a no ser que intencionalmente hayas decidido tener liquidez alta. **Por qué:** la liquidez rinde poco y puede perder poder de compra frente a la inflación.")
         elif liq >= LIQ_MIN and liq_estimada:
             # v1.5.70 (redacción de Guille): la liquidez la estimó la app con los % del archivo; no se elogia como un dato leído
-            f.append(f"Según el archivo proporcionado, cerca del =={liq:.0f}%== de tu cartera estaría en efectivo; si es así, **está dentro del rango sugerido.**")
+            f.append(f"Según el archivo proporcionado, cerca del =={pct_txt(liq)}== de tu cartera estaría en efectivo; si es así, **está dentro del rango sugerido.**")
         elif liq >= LIQ_MIN:
-            f.append(f"Tenés =={liq:.0f}%== de liquidez, **dentro del rango sugerido: está perfecto.**")
-            bien.append(f"**Tu liquidez ({liq:.0f}%)** está en un muy buen nivel.")
+            f.append(f"Tenés =={pct_txt(liq)}== de liquidez, **dentro del rango sugerido: está perfecto.**")
+            bien.append(f"**Tu liquidez ({pct_txt(liq)})** está en un muy buen nivel.")
         else:
-            f.append(f"Tenés =={liq:.0f}%== de liquidez, un poco por debajo del rango sugerido.")
+            f.append(f"Tenés =={pct_txt(liq)}== de liquidez, un poco por debajo del rango sugerido.")
     # v1.5.11: aclarar DÓNDE está la liquidez (a veces es un fondo Money Market y la persona no lo reconoce como liquidez)
     todas = [(n, v) for n, v in (res.get("liq_det") or []) if "estimad" not in norm(n)]      # v1.5.70: la estimada ya se explicó arriba
     det = [(n, v) for n, v in todas if v >= 0.5]
     if det and liq >= 0.5:
         # v1.5.104 (Guille): las partes suman exactamente el total que se muestra (mismo método que las tortas: mayor resto)
         grupos = [(n, v) for n, v in todas[:4]] + ([("otras posiciones menores", sum(v for _, v in todas[4:]))] if len(todas) > 4 else [])
-        meta = int(f"{liq:.0f}") if len(todas) == len(res.get("liq_det") or []) else int(f"{sum(v for _, v in todas):.0f}")
-        ent = {i: int(v) for i, (_, v) in enumerate(grupos)}
-        for i in sorted(range(len(grupos)), key=lambda i: -(grupos[i][1] - int(grupos[i][1])))[:max(meta - sum(ent.values()), 0)]:
+        # v1.5.110 (Guille: «un decimal en todo»): en décimas, así las partes suman el total con un decimal
+        meta = round((liq if len(todas) == len(res.get("liq_det") or []) else sum(v for _, v in todas)) * 10)
+        ent = {i: int(v * 10) for i, (_, v) in enumerate(grupos)}
+        for i in sorted(range(len(grupos)), key=lambda i: -(grupos[i][1] * 10 - int(grupos[i][1] * 10)))[:max(meta - sum(ent.values()), 0)]:
             ent[i] += 1
-        partes = [f"{n} ({ent[i]}%)" for i, (n, _) in enumerate(grupos) if ent[i] >= 1]
+        partes = [f"{n} ({pct_txt(ent[i] / 10)})" for i, (n, _) in enumerate(grupos) if ent[i] >= 1]
         f.append(f"Esa liquidez está en {_y(partes, 5)}. Los fondos Money Market, las cauciones y las cuentas remuneradas cuentan como liquidez porque se pueden rescatar rápido y casi no varían de precio.")
     sec.append(("Liquidez", f))
     # ---------------- Beta (solo si hay datos)
