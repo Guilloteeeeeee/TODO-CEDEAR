@@ -50,13 +50,13 @@ chk(V1.congelamientos({"tasa": t2, "ultimo_completo": 2025}) == [], "2 años sin
 
 # --- 2) errático: techo 80 y sin premio, sin restar como un recorte ----------------------------------------------------------------
 def erratico(r):
-    return r["erratico"] and ("dividendo_variable", 80) in r["topes"] and not any(k.startswith(("recorte", "congelamiento")) for k in aj(r))
+    return r["erratico"] and ("dividendo_variable", 79) in r["topes"] and not any(k.startswith(("recorte", "congelamiento")) for k in aj(r))
 
 
 nvda = {2019: 0.9, **plano(2020, 2023), 2024: 1.1, 2025: 1.2}         # congelado hasta 2023
 r = V1.calcular(entrada(nvda, racha=2))
 chk(erratico(r) and r["congelado_hasta"] == 2023, f"terminó hace 2 años: errático ({r['ajustes']}, {r['topes']})")
-chk(r["score"] <= 80, f"queda en 80 o menos ({r['score']})")
+chk(r["score"] <= 79, f"queda en 79 o menos ({r['score']})")
 viejo = {2012: 0.9, **plano(2013, 2017), **{a: 1.0 + 0.1 * (a - 2017) for a in range(2018, 2026)}}
 r = V1.calcular(entrada(viejo, racha=8))
 chk(erratico(r), "terminó hace 8 años: errático")
@@ -68,7 +68,7 @@ chk(erratico(r), "sigue congelado: errático")
 
 # --- 3) recorte y congelamiento: v1.5.85, cuenta el que resta más (ver tests/test_v1585_recorte_erratico.py) -----------------------
 r = V1.calcular(entrada(nvda, recortes=[2019], racha=2))
-chk(r["erratico"] and r["score"] == 80 and "recorte_5_10" not in aj(r), f"recorte en 2019 (−10) y congelamiento hasta 2023: pesa más el techo de 80 ({r['ajustes']})")
+chk(r["erratico"] and r["score"] == 79 and "recorte_5_10" not in aj(r), f"recorte en 2019 (−10) y congelamiento hasta 2023: pesa más el techo de 79 ({r['ajustes']})")
 largo = {2009: 0.8, 2010: 0.9, **{a: 1.0 + 0.1 * (a - 2010) for a in range(2011, 2026)}}
 r = V1.calcular(entrada(largo, racha=15))
 chk(("aspirante", 5) in r["ajustes"] and not r["erratico"], "sin congelamiento: premio como siempre")

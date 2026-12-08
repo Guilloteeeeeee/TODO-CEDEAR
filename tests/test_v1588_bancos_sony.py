@@ -54,13 +54,13 @@ chk("re_ta" in claves(r), "una industrial sigue con la medida")
 
 # --- pérdida por operaciones discontinuadas -----------------------------------------------------------------------------------------
 r = V1.calcular(entrada(neto=-3e9, continuas=1e10))
-chk(("perdida", 20) not in r["topes"] and any("operaciones discontinuadas" in n for n in r["notas"]), f"pérdida por discontinuadas y las que siguen ganan: sin freno ({r['topes']})")
+chk(("perdida", 19) not in r["topes"] and any("operaciones discontinuadas" in n for n in r["notas"]), f"pérdida por discontinuadas y las que siguen ganan: sin freno ({r['topes']})")
 r = V1.calcular(entrada(neto=-3e9, continuas=-1e9))
-chk(("perdida", 20) in r["topes"], "las que siguen también pierden: freno")
+chk(("perdida", 19) in r["topes"], "las que siguen también pierden: freno")
 r = V1.calcular(entrada(neto=-3e9))
-chk(("perdida", 20) in r["topes"], "sin la fila de operaciones continuas: freno como siempre")
+chk(("perdida", 19) in r["topes"], "sin la fila de operaciones continuas: freno como siempre")
 r = V1.calcular(entrada(neto=4e9, continuas=4e9))
-chk(("perdida", 20) not in r["topes"], "sin pérdida: nada cambia")
+chk(("perdida", 19) not in r["topes"], "sin pérdida: nada cambia")
 
 # --- la fila se baja de Yahoo y no se muestra en la ficha ----------------------------------------------------------------------------
 filas = [f[0] for f in YE.ESTADOS["resultados"][1]]

@@ -26,7 +26,7 @@ from scoring import dividendo as V0
 
 AQUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-CATEGORIAS = [(20, "Muy inseguro"), (40, "Inseguro"), (60, "Límite"), (80, "Seguro"), (100, "Muy seguro")]
+CATEGORIAS = [(19, "Muy inseguro"), (39, "Inseguro"), (59, "Límite"), (79, "Seguro"), (100, "Muy seguro")]   # Guille 07/12/2026: 0-19, 20-39, 40-59, 60-79, 80-100
 
 ASSET_LIGHT = {"Hardware y servicios TI", "Semiconductores", "Software y nube", "Salud", "Pagos y datos"}
 STAPLES = {"Consumo Básico"}
@@ -40,6 +40,9 @@ VARIABLE_DECLARADA = {
 }
 CRECIMIENTO_SIMBOLICO = 1.5  # v1.5.78: % anual del dividendo regular por debajo del cual el premio de aristócrata/aspirante queda en la mitad
 CRECIMIENTO_ANIOS = 3        # v1.5.78: años completos para medirlo (a 5 años, Yahoo deforma los pagos viejos cuando la empresa separa un negocio)
+# Guille 07/12/2026: con las categorías 0-19 / 20-39 / 40-59 / 60-79 / 80-100, el techo pasa a 79 y los frenos a 19 y 39 para que cada tope
+# siga dejando a la empresa en la categoría de antes (máximo «Seguro», «Muy inseguro» e «Inseguro»). La versión 2 (Word del 16/11) queda con 80, 20 y 40.
+TECHO, FRENO, FRENO_TRAMPA = 79, 19, 39
 TOPE_SCORE = 99              # v1.5.78: el score no muestra 100 (Guille, por estética)
 VIGENCIA_FINANCIERA = 200  # v1.5.77: días desde el cierre del trimestre de las cifras de una financiera propia antes de avisar «renovar»
 RECOMPRAS_ANIOS = 10        # v1.5.74: recompras que se suman a las ganancias retenidas (Guille: aprobado)
@@ -546,15 +549,15 @@ def calcular(e, version=3):
     rec_aj = next(((k, x) for k, x in ajustes if k in ("recorte_menos_5", "recorte_5_10")), None)
     if variable and rec_aj and not v2:
         sin_recorte = base + sum(x for k, x in ajustes if k != rec_aj[0])
-        resta_techo = max(0.0, sin_recorte - 80)
+        resta_techo = max(0.0, sin_recorte - TECHO)
         cual = "errático" if erratico else "variable"
         rt = round(resta_techo, 1)
         rt_txt = f"-{rt:g}" if rt else "0"
         if resta_techo >= -rec_aj[1]:
             ajustes.remove(rec_aj)
-            notas.append(f"recorte ({rec_aj[1]:g}) y dividendo {cual}: cuenta el que resta más, el techo de 80 ({rt_txt})")
+            notas.append(f"recorte ({rec_aj[1]:g}) y dividendo {cual}: cuenta el que resta más, el techo de {TECHO} ({rt_txt})")
         else:
-            notas.append(f"recorte ({rec_aj[1]:g}) y dividendo {cual}: cuenta el que resta más, el recorte (el techo de 80 restaría {rt_txt})")
+            notas.append(f"recorte ({rec_aj[1]:g}) y dividendo {cual}: cuenta el que resta más, el recorte (el techo de {TECHO} restaría {rt_txt})")
 
     total = base + sum(x for _, x in ajustes)
     # --- frenos -------------------------------------------------------------------------------------------------------------------
@@ -568,13 +571,13 @@ def calcular(e, version=3):
         if cont is not None and cont > 0 and not v2:
             notas.append(f"pérdida de {u_n} por operaciones discontinuadas: las que siguen ganaron, sin freno por pérdida")
         else:
-            topes.append(("perdida", 20))
+            topes.append(("perdida", 20 if v2 else FRENO))
     if cob is not None and not banco and cob < 1.5:
-        topes.append(("cobertura_letal", 20))
+        topes.append(("cobertura_letal", 20 if v2 else FRENO))
     if trampa:
-        topes.append(("trampa_rendimiento", 40))
+        topes.append(("trampa_rendimiento", 40 if v2 else FRENO_TRAMPA))
     if variable:
-        topes.append(("dividendo_variable", 80))
+        topes.append(("dividendo_variable", 80 if v2 else TECHO))
     for _, t in topes:
         total = min(total, t)
     total = max(0, min(100 if v2 else TOPE_SCORE, int(round(round(total, 6)))))     # v1.5.78: tope 99 (Guille 17/11/2026, por estética)

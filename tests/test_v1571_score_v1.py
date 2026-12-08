@@ -68,11 +68,11 @@ chk(v(V1.calcular(e(grupo="Bancos y seguros", dividendo_anual=3.0)), "eps_payout
 
 # 3) frenos
 rp = V1.calcular(e(estados=est(neto=-10.0)))
-chk(rp["score"] <= 20 and ("perdida", 20) in rp["topes"], "pérdida en el último año completo: máximo 20")
+chk(rp["score"] <= 19 and ("perdida", 19) in rp["topes"], "pérdida en el último año completo: máximo 19 (Guille 07/12/2026)")
 rr = V1.calcular(e(grupo="REITs", estados=est(neto=-10.0), affo=3.0))
 chk(rr["score"] <= 20, "la pérdida también topa a los REIT")
 rc = V1.calcular(e(estados=est(ebit=70.0)))
-chk(rc["score"] <= 20 and ("cobertura_letal", 20) in rc["topes"], "cobertura menor a 1,5: máximo 20")
+chk(rc["score"] <= 19 and ("cobertura_letal", 19) in rc["topes"], "cobertura menor a 1,5: máximo 19 (Guille 07/12/2026)")
 rt = V1.calcular(e(rend=0.09, estados=est(divp=-480.0)))
 chk(("trampa_rendimiento", -30) in rt["ajustes"] and rt["score"] <= 40, f"trampa de rendimiento: {rt['score']}")
 chk(not any(a == "trampa_rendimiento" for a, _ in V1.calcular(e(rend=0.09))["ajustes"]), "rendimiento alto con caja que alcanza: no es trampa")
@@ -89,14 +89,14 @@ chk(not any(a.startswith("recorte") for a, _ in r11["ajustes"]), "recorte hace m
 ra = V1.calcular(e(historial=dict(HIST, racha_subas=30)))
 chk(("aristocrata", 10) in ra["ajustes"], "25 años o más de subas: +10")
 rg = V1.calcular(e(historial=dict(HIST, racha_subas=0, anios_sin_suba=4)))
-chk(("dividendo_variable", 80) in rg["topes"] and rg["erratico"] and not any(a in ("aristocrata", "aspirante") for a, _ in rg["ajustes"]),
-    "congelado 4 años (v1.5.83: errático): techo 80 y sin bono")
+chk(("dividendo_variable", 79) in rg["topes"] and rg["erratico"] and not any(a in ("aristocrata", "aspirante") for a, _ in rg["ajustes"]),
+    "congelado 4 años (v1.5.83: errático): techo 79 y sin bono")
 rx = V1.calcular(e(historial=dict(HIST, racha_subas=30), estados=est(divp=-350.0)))
 chk(not any(a == "aristocrata" for a, _ in rx["ajustes"]), "payout de flujo crítico: se anula el bono")
 rv = V1.calcular(e(ticker="GFI", historial=dict(HIST, racha_subas=30)))
-chk(rv["score"] <= 80 and not any(a == "aristocrata" for a, _ in rv["ajustes"]), "política variable declarada: máximo 80 y sin bono")
+chk(rv["score"] <= 79 and not any(a == "aristocrata" for a, _ in rv["ajustes"]), "política variable declarada: máximo 79 y sin bono")
 re_ = V1.calcular(e(historial=dict(HIST, recortes=[2017, 2020, 2023], racha_subas=2)))
-chk(re_["erratico"] and re_["score"] <= 80, "3 recortes en 10 años: pagos erráticos, máximo 80")
+chk(re_["erratico"] and re_["score"] <= 79, "3 recortes en 10 años: pagos erráticos, máximo 79")
 rs = V1.calcular(e(fuente_historial="variable", historial=dict(HIST, recortes=[2023], racha_subas=2)))
 chk(not any(a.startswith("recorte") for a, _ in rs["ajustes"]), "sin el dividendo en su moneda: ni castigo ni bono")
 

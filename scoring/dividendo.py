@@ -25,9 +25,12 @@ from statistics import median
 
 from data import damodaran as D
 
-CATEGORIAS = ((20, "Muy inseguro", "Alto riesgo de recorte"), (40, "Inseguro", "Riesgo elevado de recorte"),
-              (60, "Al límite", "Riesgo moderado de recorte"), (80, "Seguro", "Poco probable que se recorte"),
+# Categorías del score (Guille, 07/12/2026): 0-19, 20-39, 40-59, 60-79, 80-100 (antes 0-20, 21-40, 41-60, 61-80, 81-100).
+CATEGORIAS = ((19, "Muy inseguro", "Alto riesgo de recorte"), (39, "Inseguro", "Riesgo elevado de recorte"),
+              (59, "Al límite", "Riesgo moderado de recorte"), (79, "Seguro", "Poco probable que se recorte"),
               (100, "Muy seguro", "Muy poco probable que se recorte"))
+# Las de Simply Safe Dividends siguen con sus propios bordes: solo para comparar (calibrar_dividendo.py).
+CATEGORIAS_SSD = ((20, "Muy inseguro"), (40, "Inseguro"), (60, "Al límite"), (80, "Seguro"), (100, "Muy seguro"))
 COLORES = {"Muy inseguro": "#c62828", "Inseguro": "#e8a317", "Al límite": "#b5d35a", "Seguro": "#4e8a17", "Muy seguro": "#2d5a12"}
 
 MAX = {1: 35, 2: 25, 3: 20, 4: 15, 5: 5}
@@ -91,6 +94,16 @@ def menos_es_mejor(x, bandas):
         if x <= tope:
             return pts
     return 0
+
+
+def categoria_ssd(score):
+    """Categoría de un puntaje de Simply Safe Dividends, con los bordes de SSD (0-20, 21-40, 41-60, 61-80, 81-100)."""
+    if score is None:
+        return None
+    for tope, nombre in CATEGORIAS_SSD:
+        if score <= tope:
+            return nombre
+    return CATEGORIAS_SSD[-1][1]
 
 
 def categoria(score):

@@ -577,6 +577,11 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.117 — Score de Seguridad del Dividendo: categorías, techo y frenos nuevos (07/12/2026)
+- Categorías del score (Guille, 07/12/2026): 0-19, 20-39, 40-59, 60-79 y 80-100 (`CATEGORIAS` en `scoring/dividendo.py` y `scoring/dividendo_v1.py`). Las de Simply Safe Dividends (0-20, 21-40, 41-60, 61-80, 81-100) quedan solo para comparar (`CATEGORIAS_SSD`, `categoria_ssd`).
+- Versión 3 del score: techo de 79 (antes 80) y frenos de 19 (pérdida, cobertura letal; antes 20) y 39 (antes 40), para que cada tope siga dejando a la empresa en la misma categoría (`TECHO`, `FRENO`, `FRENO_TRAMPA`). Las versiones 1 y 2 quedan como estaban.
+- El score sigue sin pantalla. El resto de la versión 4.0 del método (cierre del 07/12/2026) no está programado: espera la autorización de Guille.
+
 ### v1.5.116 — Evalúa tu Portfolio: Renta Fija y Argentina en las Conclusiones (07/12/2026)
 - Plazo largo de la Renta Fija en un solo punto (M2): «Considerar sumar bonos u ONs de plazos más cortos… **Por qué:** la mayor parte de tu Renta Fija es de plazo largo (vencimientos a más de 5 años)…».
 - Ajuste de Argentina solo si las acciones argentinas superan el 20% de la Renta Variable (también junto al de Estados Unidos): «Ir llevando parte de lo invertido en Argentina hacia otros países desarrollados (Estados Unidos, Europa, Japón, Canadá)…». Con Argentina alta por bonos y ONs no sale; la observación de Diversificación Geográfica queda como estaba.

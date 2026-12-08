@@ -34,8 +34,11 @@ chk(D.rating_sintetico(-2)[0] == "D2/D", "cobertura negativa = D")
 chk(SD.menos_es_mejor(60, SD.ESC_FCF) == 17, "payout de 60% = 17 (no 14)")
 chk(SD.menos_es_mejor(60.004, SD.ESC_FCF) == 17 and SD.menos_es_mejor(60.006, SD.ESC_FCF) == 14, "dos decimales antes de ubicar la franja")
 chk(SD.menos_es_mejor(100.5, SD.ESC_FCF) == 0 and SD.menos_es_mejor(50, SD.ESC_EPS) == 15, "extremos de las escalas")
-chk(SD.categoria(80)[0] == "Seguro" and SD.categoria(81)[0] == "Muy seguro" and SD.categoria(20)[0] == "Muy inseguro" and SD.categoria(41)[0] == "Al límite",
-    "categorías 0-20 / 21-40 / 41-60 / 61-80 / 81-100")
+chk(SD.categoria(79)[0] == "Seguro" and SD.categoria(80)[0] == "Muy seguro" and SD.categoria(19)[0] == "Muy inseguro" and SD.categoria(20)[0] == "Inseguro"
+    and SD.categoria(39)[0] == "Inseguro" and SD.categoria(40)[0] == "Al límite" and SD.categoria(59)[0] == "Al límite" and SD.categoria(60)[0] == "Seguro",
+    "categorías 0-19 / 20-39 / 40-59 / 60-79 / 80-100 (Guille 07/12/2026)")
+chk(SD.categoria_ssd(80) == "Seguro" and SD.categoria_ssd(81) == "Muy seguro" and SD.categoria_ssd(60) == "Al límite" and SD.categoria_ssd(20) == "Muy inseguro",
+    "SSD conserva sus bordes 0-20 / 21-40 / 41-60 / 61-80 / 81-100")
 
 
 # --- historial de dividendos ---

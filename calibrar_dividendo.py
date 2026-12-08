@@ -115,6 +115,12 @@ def _spearman(xs, ys):
 
 
 def _cat_n(s):
+    """Categoría de nuestro score (Guille 07/12/2026): 0-19, 20-39, 40-59, 60-79, 80-100."""
+    return 0 if s <= 19 else 1 if s <= 39 else 2 if s <= 59 else 3 if s <= 79 else 4
+
+
+def _cat_ssd_n(s):
+    """Categoría de Simply Safe Dividends, con sus propios bordes (0-20, 21-40, 41-60, 61-80, 81-100)."""
     return 0 if s <= 20 else 1 if s <= 40 else 2 if s <= 60 else 3 if s <= 80 else 4
 
 
@@ -247,8 +253,8 @@ def main(args):
     if pares:
         n = len(pares)
         mae = sum(abs(a - b) for a, b in pares) / n
-        misma = sum(1 for a, b in pares if _cat_n(a) == _cat_n(b))
-        lejos = sum(1 for a, b in pares if abs(_cat_n(a) - _cat_n(b)) >= 2)
+        misma = sum(1 for a, b in pares if _cat_n(a) == _cat_ssd_n(b))
+        lejos = sum(1 for a, b in pares if abs(_cat_n(a) - _cat_ssd_n(b)) >= 2)
         sp = _spearman([a for a, _ in pares], [b for _, b in pares])
         lin += [f"Empresas comparadas: {n}", f"Diferencia media con SSD: {mae:.1f} puntos", f"Misma categoría que SSD: {misma} de {n}",
                 f"A dos categorías o más: {lejos}", f"Parecido en el orden (1 = el mismo orden, 0 = nada que ver): {sp:.2f}" if sp is not None else "", ""]
@@ -256,15 +262,15 @@ def main(args):
     if p1:
         n1 = len(p1)
         lin += ["SCORE NUEVO (v1, en paralelo, todavía no se muestra):", f"Diferencia media con SSD: {sum(abs(a - b) for a, b in p1) / n1:.1f} puntos",
-                f"Misma categoría que SSD: {sum(1 for a, b in p1 if _cat_n(a) == _cat_n(b))} de {n1}",
-                f"A dos categorías o más: {sum(1 for a, b in p1 if abs(_cat_n(a) - _cat_n(b)) >= 2)}", ""]
+                f"Misma categoría que SSD: {sum(1 for a, b in p1 if _cat_n(a) == _cat_ssd_n(b))} de {n1}",
+                f"A dos categorías o más: {sum(1 for a, b in p1 if abs(_cat_n(a) - _cat_ssd_n(b)) >= 2)}", ""]
     lin.append(f"{'Empresa':8}{'SSD':>5}{'Nuestro':>9}{'Dif':>5}  {'Categoría nuestra / SSD':28} P1   P2   P3   P4   P5   Años est.  Notas")
     for t in lista:
         r = res.get(t)
         if not r:
             continue
         ssd = SSD[t]
-        cat_s = SD.categoria(ssd)[0] if ssd is not None else "sin score"
+        cat_s = SD.categoria_ssd(ssd) if ssd is not None else "sin score"
         dif = (r["score"] - ssd) if (r["score"] is not None and ssd is not None) else None
         p = r["pilares"]
         pp = "  ".join(f"{p[k][0]:>4.1f}" if k in p else "  — " for k in (1, 2, 3, 4, 5))

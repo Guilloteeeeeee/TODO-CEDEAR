@@ -33,7 +33,7 @@ chk(r3["score"] == 99 and r2["score"] == 100, f"tope 99 solo en la versión 3: {
 h = {"recortes": [], "racha_subas": 0, "anios_sin_suba": 3, "ultimo_completo": 2025, "recorte_en_curso": False,
      "tasa": {2021: 1.0, 2022: 1.5, 2023: 1.5, 2024: 1.5, 2025: 1.5}}
 r3, r2 = V1.calcular(e(historial=h)), V1.calcular(e(historial=h), version=2)
-chk(("dividendo_variable", 80) in r3["topes"] and r3["score"] == 80, f"v3: congelado = techo 80 ({r3['score']}, {r3['topes']})")
+chk(("dividendo_variable", 79) in r3["topes"] and r3["score"] == 79, f"v3: congelado = techo 79 ({r3['score']}, {r3['topes']})")
 chk(("congelamiento", -5) in r2["ajustes"] and not r2["topes"] and r2["score"] == 95, f"v2: congelado = −5 ({r2['score']}, {r2['ajustes']})")
 
 # 3) recompras: v3 suma las de 10 años a las ganancias retenidas; v2 solo las acciones en tesorería
@@ -60,10 +60,10 @@ chk(v(ra3, "solvencia") is not None and v(ra2, "solvencia") is None and v(ra2, "
 
 # 7) errático + recorte: v3 «cuenta el que resta más», v2 aplica los dos. Da siempre el mismo número (si el techo resta más que el
 #    recorte, el puntaje menos el recorte igual queda arriba de 80): la regla de la v1.5.85 solo cambia la explicación
-for recs, base_esp in (([2016, 2019, 2023], 75), ([2016, 2018, 2020], 80)):
+for recs, base_esp, v2_esp in (([2016, 2019, 2023], 75, 75), ([2016, 2018, 2020], 79, 80)):   # v3: techo 79 (Guille 07/12/2026); v2: 80
     h = {"recortes": recs, "racha_subas": 2, "anios_sin_suba": 0, "ultimo_completo": 2025, "recorte_en_curso": False}
     r3, r2 = V1.calcular(e(historial=h)), V1.calcular(e(historial=h), version=2)
-    chk(r3["score"] == r2["score"] == base_esp and any("cuenta el que resta más" in n for n in r3["notas"]),
+    chk(r3["score"] == base_esp and r2["score"] == v2_esp and any("cuenta el que resta más" in n for n in r3["notas"]),
         f"errático + recorte {recs}: v3 {r3['score']} v2 {r2['score']}")
 
 # 8) pérdida por operaciones discontinuadas: v3 sin freno, v2 con freno
