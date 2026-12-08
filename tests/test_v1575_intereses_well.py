@@ -57,7 +57,7 @@ def reit(dpa=3.40, affo=6.19):
     return {"grupo": "REITs", "estados": est, "dividendo_anual": dpa, "affo": affo, "affo_nombre": "AFFO", "hist": None}
 
 
-r = V1.calcular(reit())
+r = V1.calcular_v3(reit())
 a = next(v for v in r["variables"] if v["clave"] == "affo")
 chk(a["pts"] == 20 and abs(a["valor"] - 3.40 / 6.19 * 100) < 0.01, f"payout con el FFO de 6,19: 54,9 % → 20 puntos ({a})")
 chk(a.get("nombre") == "AFFO", "sin aclaración: la métrica se llama AFFO")

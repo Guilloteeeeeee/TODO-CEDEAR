@@ -56,38 +56,38 @@ def v(r, clave):
 
 
 # --- 1. ganancias retenidas + recompras -----------------------------------------------------------------------------------
-r = V1.calcular(e())
+r = V1.calcular_v3(e())
 chk(v(r, "re_ta")["pts"] == 0 and abs(v(r, "re_ta")["valor"] - 13.7 / 404.5 * 100) < 1e-6, "sin recompras ni tesorería: 3,4 % → crítica (como Apple antes)")
 rec = [-80e9] * 12                                        # 2025 … 2014: 12 años de recompras
-r = V1.calcular(e(estados=est(recompras=rec)))
+r = V1.calcular_v3(e(estados=est(recompras=rec)))
 x = v(r, "re_ta")
 chk(abs(x["recompras"] - 800e9) < 1 and x["anios_recompras"] == 10, "se suman solo los últimos 10 años fiscales (2016–2025), no los 12")
 chk(x["pts"] == 10 and abs(x["valor"] - (13.7e9 + 800e9) / 404.5e9 * 100) < 1e-6, "caníbal: (ganancias retenidas + recompras) ÷ activos → segura")
-r = V1.calcular(e(estados=est(rr=50e9, tes=-300e9, recompras=[-10e9] * 12)))
+r = V1.calcular_v3(e(estados=est(rr=50e9, tes=-300e9, recompras=[-10e9] * 12)))
 chk(abs(v(r, "re_ta")["valor"] - (50e9 + 300e9) / 404.5e9 * 100) < 1e-6, "tesorería mayor que las recompras: se usa la tesorería (no se suman las dos)")
-r = V1.calcular(e(estados=est(rr=50e9, tes=-20e9, recompras=[-10e9] * 12)))
+r = V1.calcular_v3(e(estados=est(rr=50e9, tes=-20e9, recompras=[-10e9] * 12)))
 chk(abs(v(r, "re_ta")["valor"] - (50e9 + 100e9) / 404.5e9 * 100) < 1e-6, "recompras mayores que la tesorería: se usan las recompras")
 rec_huecos = [-80e9, None, -80e9] + [None] * 9
-r = V1.calcular(e(estados=est(recompras=rec_huecos)))
+r = V1.calcular_v3(e(estados=est(recompras=rec_huecos)))
 chk(abs(v(r, "re_ta")["recompras"] - 160e9) < 1, "años sin dato de recompras no suman")
 
 # --- 2. sin deuda financiera = cobertura máxima ---------------------------------------------------------------------------
-r = V1.calcular(e(estados=est(deuda=0.17e9, arrend=0.17e9, inte=None)))
+r = V1.calcular_v3(e(estados=est(deuda=0.17e9, arrend=0.17e9, inte=None)))
 chk(v(r, "cobertura")["valor"] == 99.0 and any("alquileres" in n for n in r["notas"]), "deuda = alquileres y sin intereses: cobertura máxima")
-r = V1.calcular(e(estados=est(deuda=1.0e9, arrend=0.17e9, inte=None)))
+r = V1.calcular_v3(e(estados=est(deuda=1.0e9, arrend=0.17e9, inte=None)))
 chk(r["score"] is None, "con deuda financiera y sin intereses: no hay score (falta el dato)")
-r = V1.calcular(e(estados=est(deuda=0.17e9, inte=None)))
+r = V1.calcular_v3(e(estados=est(deuda=0.17e9, inte=None)))
 chk(r["score"] is None, "sin el dato de alquileres no se supone nada")
 
 # --- 3. índice de solvencia de las aseguradoras --------------------------------------------------------------------------
 A = dict(grupo="Bancos y seguros", dividendo_anual=1.0)
-chk(v(V1.calcular(e(**A, solvencia=169, solvencia_requisito=100)), "solvencia")["pts"] == 25, "169 %: segura (más de 150 %)")
-chk(v(V1.calcular(e(**A, solvencia=150, solvencia_requisito=100)), "solvencia")["pts"] == 10, "150 % justo: gris")
-chk(v(V1.calcular(e(**A, solvencia=105)), "solvencia")["pts"] == 10, "105 % (requisito 100 % por defecto): gris")
-rs = V1.calcular(e(**A, solvencia=95, solvencia_requisito=100))
+chk(v(V1.calcular_v3(e(**A, solvencia=169, solvencia_requisito=100)), "solvencia")["pts"] == 25, "169 %: segura (más de 150 %)")
+chk(v(V1.calcular_v3(e(**A, solvencia=150, solvencia_requisito=100)), "solvencia")["pts"] == 10, "150 % justo: gris")
+chk(v(V1.calcular_v3(e(**A, solvencia=105)), "solvencia")["pts"] == 10, "105 % (requisito 100 % por defecto): gris")
+rs = V1.calcular_v3(e(**A, solvencia=95, solvencia_requisito=100))
 chk(v(rs, "solvencia")["pts"] == 0 and not any(a in ("aristocrata", "aspirante") for a, _ in rs["ajustes"]), "debajo del requisito: crítica y sin bono")
-chk(v(V1.calcular(e(**A, solvencia=169)), "cet1") is None, "aseguradora con solvencia: no usa CET1")
-chk(v(V1.calcular(e(**A, cet1=13.0)), "cet1")["pts"] == 25, "banco: sigue con CET1")
+chk(v(V1.calcular_v3(e(**A, solvencia=169)), "cet1") is None, "aseguradora con solvencia: no usa CET1")
+chk(v(V1.calcular_v3(e(**A, cet1=13.0)), "cet1")["pts"] == 25, "banco: sigue con CET1")
 sol = json.load(open(os.path.join(RAIZ, "data", "solvencia_aseguradoras.json"), encoding="utf-8"))["datos"]
 for tk, d in sol.items():
     chk((d.get("solvencia") and d.get("requisito") and d.get("hasta") and d.get("fuentes") and d.get("medida")) or d.get("no_publica"),

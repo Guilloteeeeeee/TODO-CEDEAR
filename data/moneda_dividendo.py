@@ -160,14 +160,17 @@ def historial(ticker, moneda_estados, pagos, pais=None, hoy=None, sigue_pagando=
     """-> (historial de analizar_dividendos, fuente). fuente: "dolares" | "local" | "convertido" | "variable" (la regla de antes).
     El score usa la regla de EE.UU. (años sin recortar) salvo con fuente "variable"."""
     from scoring import dividendo as SD
-    pagos = sin_consolidacion(ticker, pagos)
+    from data import registro_dividendos as RD
+    # v1.5.118: pagos mal copiados por Yahoo, corregidos con fuente (data/registro_dividendos.json; Método final 4.0, sección 6.2)
+    pagos = RD.corregir_pagos(ticker, sin_consolidacion(ticker, pagos), "dolares")
     mon = moneda(ticker, moneda_estados, pais)
     base = SD.analizar_dividendos(pagos, hoy=hoy, sigue_pagando=sigue_pagando) if pagos else None
     if mon == "USD":
         return base, "dolares"
     loc = (locales or {}).get(ticker) or {}
     if loc.get("ok") and loc.get("pagos"):
-        h = SD.analizar_dividendos(sin_consolidacion(ticker, loc["pagos"]), hoy=hoy, sigue_pagando=sigue_pagando)
+        h = SD.analizar_dividendos(RD.corregir_pagos(ticker, sin_consolidacion(ticker, loc["pagos"]), "local"), hoy=hoy,
+                                   sigue_pagando=sigue_pagando)
         if h:
             return _completar(h, base), "local"
     conv, _ = convertir(pagos, mon, monedas, precios)

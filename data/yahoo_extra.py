@@ -372,7 +372,8 @@ ESTADOS = {
         ("Flujo de efectivo de financiamiento", ["Financing Cash Flow"], "m"),
         ("Recompra de acciones", ["Repurchase Of Capital Stock"], "m"),
         ("Dividendos pagados", ["Cash Dividends Paid", "Common Stock Dividend Paid"], "m"),
-        ("Intereses pagados", ["Interest Paid Supplemental Data"], "m")]),
+        ("Intereses pagados", ["Interest Paid Supplemental Data"], "m"),
+        ("Depreciación y amortización", ["Depreciation And Amortization", "Depreciation Amortization Depletion"], "m")]),   # v1.5.118: EBITDA = resultado operativo + amortizaciones (score de dividendos 4.0)
 }
 
 

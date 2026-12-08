@@ -68,33 +68,33 @@ def var(r, clave):
     return next((v for v in r["variables"] if v["clave"] == clave), None)
 
 
-r = V1.calcular(entrada())
+r = V1.calcular_v3(entrada())
 chk(abs(var(r, "cobertura")["valor"] - 3.0e9 / 783e6) < 0.01 and var(r, "cobertura")["pts"] == 10, "sin la regla: 3,8 veces → zona gris")
-r = V1.calcular(entrada(financiera_propia={"anio": 2025, "intereses": 0, "deuda": 0, "caja": 9.25e9}))
+r = V1.calcular_v3(entrada(financiera_propia={"anio": 2025, "intereses": 0, "deuda": 0, "caja": 9.25e9}))
 chk(var(r, "cobertura")["valor"] == 99.0 and var(r, "cobertura")["pts"] == 25, "PACCAR: negocio de camiones sin intereses → cobertura máxima")
 chk(var(r, "deuda")["valor"] == -1.0 and var(r, "deuda")["pts"] == 15, "PACCAR: le sobra caja → deuda segura")
 chk(any("sin su financiera" in n for n in r["notas"]), "lo anota")
-r = V1.calcular(entrada(financiera_propia={"anio": 2025, "intereses": 372e6, "ebit": 5.517e9, "deuda": 9.17e9, "caja": 6.557e9, "ebitda": 6.797e9}))
+r = V1.calcular_v3(entrada(financiera_propia={"anio": 2025, "intereses": 372e6, "ebit": 5.517e9, "deuda": 9.17e9, "caja": 6.557e9, "ebitda": 6.797e9}))
 chk(abs(var(r, "cobertura")["valor"] - 5.517e9 / 372e6) < 0.01, "Deere: resultado operativo industrial ÷ intereses industriales")
 chk(abs(var(r, "deuda")["valor"] - (9.17e9 - 6.557e9) / 6.797e9) < 0.01 and var(r, "deuda")["pts"] == 15, "Deere: deuda neta industrial ÷ EBITDA industrial")
-r = V1.calcular(entrada(financiera_propia={"anio": 2025, "deuda": 46.2e9, "caja": 14.5e9}))
+r = V1.calcular_v3(entrada(financiera_propia={"anio": 2025, "deuda": 46.2e9, "caja": 14.5e9}))
 chk(abs(var(r, "cobertura")["valor"] - 3.0e9 / 783e6) < 0.01, "sin intereses cargados: cobertura normal (Yahoo ya los trae sin la financiera)")
 chk(abs(var(r, "deuda")["valor"] - 31.7e9 / 3.8e9) < 0.01, "sin EBITDA industrial: EBITDA consolidado del año")
-r = V1.calcular(entrada(financiera_propia={"anio": 2025, "deuda_neta": -3.3e12}))
+r = V1.calcular_v3(entrada(financiera_propia={"anio": 2025, "deuda_neta": -3.3e12}))
 chk(var(r, "deuda")["valor"] == -1.0, "deuda neta directa (Honda: caja neta)")
-r = V1.calcular(entrada(financiera_propia={"anio": 2025, "pendiente": "falta la deuda"}))
+r = V1.calcular_v3(entrada(financiera_propia={"anio": 2025, "pendiente": "falta la deuda"}))
 chk(abs(var(r, "deuda")["valor"] - (15.6e9 - 9.3e9) / 3.8e9) < 0.01, "pendiente: sigue la deuda consolidada")
-r = V1.calcular(entrada(financiera_propia={"anio": 2024, "intereses": 0, "deuda": 0, "caja": 1e9}))
+r = V1.calcular_v3(entrada(financiera_propia={"anio": 2024, "intereses": 0, "deuda": 0, "caja": 1e9}))
 chk(any("renovar" in n for n in r["notas"]), "cifras de un año viejo: avisa que hay que renovar")
 
 # --- 3) NextEra: intereses pagados en lugar del gasto -----------------------------------------------------------------------------
 man = {"anio": 2025, "monto": 3.5e9, "solo_pagados": True, "medida": "pagados"}
-r = V1.calcular(entrada(gasto=[564e6, 4.572e9, 2.235e9, 3.324e9, 585e6], ebit=[8.35e9, 8.02e9, 7.1e9, 10e9, 4e9], intereses_manual=man))
+r = V1.calcular_v3(entrada(gasto=[564e6, 4.572e9, 2.235e9, 3.324e9, 585e6], ebit=[8.35e9, 8.02e9, 7.1e9, 10e9, 4e9], intereses_manual=man))
 chk(abs(var(r, "cobertura")["valor"] - 8.02e9 / 3.5e9) < 0.01 and var(r, "cobertura")["pts"] == 10, "NextEra sin la fila de Yahoo: pagados cargados (2,3 veces)")
-r = V1.calcular(entrada(gasto=[564e6, 4.572e9, 2.235e9, 3.324e9, 585e6], pagados=[4.0e9, 3.5e9, 2.74e9, 2.46e9, 1.38e9],
+r = V1.calcular_v3(entrada(gasto=[564e6, 4.572e9, 2.235e9, 3.324e9, 585e6], pagados=[4.0e9, 3.5e9, 2.74e9, 2.46e9, 1.38e9],
                         ebit=[8.35e9, 8.02e9, 7.1e9, 10e9, 4e9], intereses_manual=man))
 chk(abs(var(r, "cobertura")["valor"] - 8.35e9 / 4.0e9) < 0.01, "NextEra con la fila de Yahoo: pagados de los 12 meses, nunca el gasto de 564 millones")
-r = V1.calcular(entrada(gasto=[564e6, 4.572e9, 2.235e9, 3.324e9, 585e6], ebit=[8.35e9, 8.02e9, 7.1e9, 10e9, 4e9]))
+r = V1.calcular_v3(entrada(gasto=[564e6, 4.572e9, 2.235e9, 3.324e9, 585e6], ebit=[8.35e9, 8.02e9, 7.1e9, 10e9, 4e9]))
 chk(var(r, "cobertura")["valor"] > 14, "sin la regla, la línea deformada daría 14,8 veces (por eso la regla)")
 im = json.load(open(os.path.join(RAIZ, "data", "intereses_manuales.json"), encoding="utf-8"))["datos"]
 chk(im["NEE"].get("solo_pagados") is True and im["NEE"]["monto"] == 3.5e9 and im["NEE"]["fuentes"], "NEE cargada con solo_pagados y fuente")

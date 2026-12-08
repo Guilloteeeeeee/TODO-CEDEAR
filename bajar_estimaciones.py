@@ -46,6 +46,34 @@ def archivar(nuevas, archivo):
     return n
 
 
+def guardar_base(tickers):
+    """v1.5.118 (Guille 07/12/2026: «se reconoce y se guarda»): Yahoo no informa bien en qué moneda y por qué acción viene la estimación
+    (Unilever viene rotulada en dólares y está en euros). Se reconoce comparando con la última ganancia por acción (scoring/dividendo_v4,
+    reconocer_estimacion) y se guarda en el campo «base» de data/estimaciones_analistas.json. Sin lectura clara queda sin base y el score
+    avisa. -> (cuántas se guardaron, [las que no])."""
+    if not tickers:
+        return 0, []
+    import calibrar_dividendo as C
+    from data import paquetes_yahoo as PY
+    ruta = os.path.join(AQUI, "data", "estimaciones_analistas.json")
+    todo = json.load(open(ruta, encoding="utf-8"))
+    cache = {r["ticker"]: r for r in json.load(open(os.path.join(AQUI, "data", "cache_datos.json"), encoding="utf-8"))["data"]}
+    res = C.calcular_todo([t for t in tickers if t in cache], cache, PY.cargar()[0], H.leer("estados.json", {}), H.leer("splits.json", {}),
+                          H.leer("dividendos.json", {}), H.leer("precios_mensuales.json", {}), todo.get("datos", {}))
+    ok, sin = 0, []
+    for t in tickers:
+        v = next((x for x in ((res.get(t) or {}).get("v4") or {}).get("variables", []) if x["clave"] == "payout_futuro"), None)
+        b = (v or {}).get("base_estimacion")
+        if b and t in todo.get("datos", {}):
+            todo["datos"][t]["base"] = b
+            ok += 1
+        elif t in todo.get("datos", {}):
+            todo["datos"][t].pop("base", None)
+            sin.append(t)
+    json.dump(todo, open(ruta, "w", encoding="utf-8"), ensure_ascii=False)
+    return ok, sin
+
+
 def main(tickers=None):
     from calibrar_dividendo import _estimaciones
     tickers = [t.upper() for t in (tickers or _empresas())]
@@ -53,13 +81,15 @@ def main(tickers=None):
     out, fallas = _estimaciones(tickers)
     hoy = dt.date.today().isoformat()
     nuevas = {t: r for t, r in out.items() if r.get("fecha") == hoy}
+    reconocidas, sin_lectura = guardar_base(list(nuevas))
     hist = H.leer("estimaciones.json", {})
     sumadas = archivar(nuevas, hist)
     H.escribir("estimaciones.json", dict(sorted(hist.items())))
     texto = [f"ESTIMACIONES DE ANALISTAS ({dt.datetime.now():%d/%m/%Y %H:%M})", "",
              f"■ Bajadas hoy: {len(nuevas)} de {len(tickers)}",
              f"■ Sin estimación nueva (queda la anterior, si había): {len(fallas)}" + (f" ({', '.join(fallas)})" if fallas else ""),
-             f"■ Sumadas al archivo histórico: {sumadas}"]
+             f"■ Sumadas al archivo histórico: {sumadas}",
+             f"■ Moneda reconocida y guardada: {reconocidas}; sin lectura clara (alerta): {len(sin_lectura)}" + (f" ({', '.join(sin_lectura)})" if sin_lectura else "")]
     with open(os.path.join(AQUI, "resultados_estimaciones.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(texto) + "\n")
     print("\n" + "\n".join(texto))

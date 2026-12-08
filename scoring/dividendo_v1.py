@@ -132,15 +132,20 @@ def ntm(est, mes_cierre=None, hoy=None):
     return w * est["actual"] + (1 - w) * prox
 
 
-def calcular(e, version=3):
+def calcular(e, version=4):
     """e: la entrada del score v0.2 (scoring.dividendo.entrada) más: "hist" ya en la moneda del dividendo, "mes_cierre", "cet1",
     "affo" (por acción), "rend" (rendimiento del dividendo, 0,05 = 5%). Devuelve {"score", "categoria", "variables", "ajustes", "topes"}.
+    v1.5.118: version=4 (por defecto) = Versión 4.0 del Método final (scoring/dividendo_v4.py); version=3 = la de antes, guardada para comparar.
     v1.5.91 (Guille 24/11/2026, numeración para la auditoría): version=3 = el Word del 16/11 con las decisiones posteriores de Guille (lo de
     siempre); version=2 = el Word puro con lo definido el 16/11 (como se programó en la v1.5.71), con los mismos arreglos de datos. En la
     versión 2 se apagan: recompras en ganancias retenidas, solvencia de aseguradoras, FFO de Welltower como AFFO, financieras propias,
     medio premio simbólico, tope 99, pago futuro propio de utilities y bancos, utilities 7,5 + 7,5 (vuelve a deuda 15 + FFO ÷ Deuda 10 sobre
     110), congelamiento = errático (vuelve a −5 y sin premio, solo si sigue congelado), ventas comparables, «cuenta el castigo que resta más»,
     bancos sin ganancias retenidas y el freno por pérdida de operaciones discontinuadas."""
+    if version == 4:
+        # v1.5.118 (Guille 07/12/2026: «4.0 principal, 3 guardada»): la versión 4.0 del Método final está en scoring/dividendo_v4.py
+        from scoring import dividendo_v4
+        return dividendo_v4.calcular(e)
     v2 = version == 2
     if v2:
         e = dict(e, solvencia=None, financiera_propia=None, ventas_comparables=None)
@@ -643,3 +648,8 @@ def ffo_deuda_sp(ticker, ruta=None):
             _FFO_DEUDA[ruta] = {}
     d = _FFO_DEUDA[ruta].get(ticker)
     return d if d and d.get("ffo_deuda") is not None else None
+
+
+def calcular_v3(e, version=3):
+    """v1.5.118: la versión 3 (y la 2) guardadas para comparar; las pruebas de la v1.5.71 a la v1.5.91 las usan."""
+    return calcular(e, version=version)

@@ -24,14 +24,15 @@
       "requisito": 10.0
     },
     "WFC": {
-      "cet1": 10.0,
+      "cet1": 10.03,
       "hasta": "2026-09-30",
-      "medida": "Standardized, Basilea III de EE.UU. (preliminar)",
+      "medida": "Standardized, Basilea III de EE.UU. (10-Q del 3.er trimestre de 2026; el comunicado preliminar lo redondeaba en 10,0)",
       "fuentes": [
+        "https://www.wellsfargo.com/assets/pdf/about/investor-relations/sec-filings/2026/third-quarter-10q.pdf",
         "https://www.sec.gov/Archives/edgar/data/72971/000007297126000318/wfc3qer10-13x26ex992xsuppl.htm",
         "https://www.federalreserve.gov/publications/files/large-bank-capital-requirements-20260624.pdf"
       ],
-      "cargado": "2026-11-28",
+      "cargado": "2026-12-07",
       "requisito": 8.5
     },
     "C": {
@@ -116,18 +117,24 @@
       "hasta": "2026-09-30",
       "medida": "CET1 regulatorio (Reino Unido)",
       "fuentes": [
-        "https://www.hsbc.com/investors/results-and-announcements/all-reporting/3q-2026-quick-read"
+        "https://www.hsbc.com/investors/results-and-announcements/all-reporting/3q-2026-quick-read",
+        "https://vpr.hkma.gov.hk/statics/assets/doc/100002/lac_qtrhc/lac_qtrhc_0626_pt01_eng.pdf"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-17",
+      "requisito": 11.2,
+      "requisito_cargado": "2026-12-08"
     },
     "BCS": {
       "cet1": 14.2,
       "hasta": "2026-09-30",
       "medida": "CET1 regulatorio (Reino Unido)",
       "fuentes": [
-        "https://www.sec.gov/Archives/edgar/data/0000312069/000165495426009079/a9532z.htm"
+        "https://www.sec.gov/Archives/edgar/data/0000312069/000165495426009079/a9532z.htm",
+        "https://www.directorstalkinterviews.com/barclays-reports-12-profit-growth-announces-500m-share-buyback/4121267325"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-17",
+      "requisito": 12.2,
+      "requisito_cargado": "2026-12-08"
     },
     "LYG": {
       "cet1": 13.3,
@@ -136,25 +143,33 @@
       "fuentes": [
         "https://www.lloydsbankinggroup.com/assets/pdfs/investors/financial-performance/lloyds-banking-group-plc/2026/q3/2026-lbg-q3-ims.pdf"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-17",
+      "requisito": 12.0,
+      "requisito_cargado": "2026-12-08"
     },
     "SAN": {
       "cet1": 12.7,
       "hasta": "2026-09-30",
       "medida": "CET1 (BCE)",
       "fuentes": [
-        "https://www.santander.com/en/press-room/press-releases/2026/10/q3-2026-santander-bank-results"
+        "https://www.santander.com/en/press-room/press-releases/2026/10/q3-2026-santander-bank-results",
+        "https://www.santander.com/content/dam/santander-com/en/documentos/otra-informacion-relevante/2026/10/hr-2026-10-28-banco-santander-informs-of-the-minimum-prudential-capital-requirements-determined-by-the-european-central-bank-after-the-supervisory-review-and-evaluation-process--srep--en.pdf"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-17",
+      "requisito": 9.85,
+      "requisito_cargado": "2026-12-08"
     },
     "BBVA": {
       "cet1": 12.21,
       "hasta": "2026-09-30",
       "medida": "CET1 (BCE)",
       "fuentes": [
-        "https://www.bbva.com/en/economy-and-finance/earnings-3q2026/"
+        "https://www.bbva.com/en/economy-and-finance/earnings-3q2026/",
+        "https://shareholdersandinvestors.bbva.com/informes/3q26-report-group-capital-shareholders/"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-17",
+      "requisito": 8.97,
+      "requisito_cargado": "2026-12-08"
     },
     "ING": {
       "cet1": 13.3,
@@ -174,43 +189,57 @@
         "https://www.mufg.jp/dam/ir/report/basel3/2027-2q/pdf/mufg2609_09_en.pdf"
       ],
       "cargado": "2026-11-17",
-      "nota": "Su medida de gestión (Basilea III final, sin ganancias no realizadas) es más baja: 9,2 % a marzo de 2026."
+      "nota": "Su medida de gestión (Basilea III final, sin ganancias no realizadas) es más baja: 9,2 % a marzo de 2026.",
+      "requisito": 8.7,
+      "requisito_cargado": "2026-12-08"
     },
     "MFG": {
       "cet1": 12.74,
       "hasta": "2026-09-30",
       "medida": "CET1 regulatorio (Japón, preliminar)",
       "fuentes": [
-        "https://www.sec.gov/Archives/edgar/data/1335730/000119312526459284/d147189d6k.htm"
+        "https://www.sec.gov/Archives/edgar/data/1335730/000119312526459284/d147189d6k.htm",
+        "https://library.mizuhogroup.com/asset/786f7c5d-92fb-4214-a54c-410cf28466fa/data2603-fg_fy01.pdf"
       ],
-      "cargado": "2026-11-28"
+      "cargado": "2026-11-28",
+      "requisito": 8.13,
+      "requisito_cargado": "2026-12-08"
     },
     "NMR": {
       "cet1": 12.6,
       "hasta": "2026-09-30",
       "medida": "CET1 Basilea III (Japón, preliminar)",
       "fuentes": [
-        "https://www.sec.gov/Archives/edgar/data/0001163653/000119312526442521/d522871d6k.htm"
+        "https://www.sec.gov/Archives/edgar/data/0001163653/000119312526442521/d522871d6k.htm",
+        "https://www.sec.gov/Archives/edgar/data/0001163653/000119312526277134/d116282d20f.htm"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-17",
+      "requisito": 7.69,
+      "requisito_cargado": "2026-12-08"
     },
     "KB": {
       "cet1": 13.8,
       "hasta": "2026-09-30",
       "medida": "CET1 (Corea, preliminar)",
       "fuentes": [
-        "https://www.mt.co.kr/en/finance/2026/10/29/2026102915320248850"
+        "https://www.mt.co.kr/en/finance/2026/10/29/2026102915320248850",
+        "https://fsc.go.kr/po010106/87451"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-17",
+      "requisito": 9.0,
+      "requisito_cargado": "2026-12-08"
     },
     "HDB": {
       "cet1": 17.1,
       "hasta": "2026-09-30",
       "medida": "CET1 (India, individual)",
       "fuentes": [
-        "https://www.sec.gov/Archives/edgar/data/0001144967/000119312526424680/d166042dex99.htm"
+        "https://www.sec.gov/Archives/edgar/data/0001144967/000119312526424680/d166042dex99.htm",
+        "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/regulatory-disclosures/2025/Basel-III-Pillar-3-Disclosures-As-At-December-31-2025.pdf"
       ],
-      "cargado": "2026-11-28"
+      "cargado": "2026-11-28",
+      "requisito": 8.4,
+      "requisito_cargado": "2026-12-08"
     },
     "IBN": {
       "cet1": 16.01,
@@ -227,28 +256,36 @@
       "hasta": "2026-09-30",
       "medida": "Capital principal (Brasil)",
       "fuentes": [
-        "https://www.sec.gov/Archives/edgar/data/0001132597/000113259726000275/call_3q26xeng.htm"
+        "https://www.sec.gov/Archives/edgar/data/0001132597/000113259726000275/call_3q26xeng.htm",
+        "https://visnoinvest.com.br/news/16055/itau-itub4-atinge-indice-de-basileia-de-154-no-3t26"
       ],
-      "cargado": "2026-11-17"
+      "cargado": "2026-11-17",
+      "requisito": 8.1,
+      "requisito_cargado": "2026-12-08"
     },
     "BBD": {
       "cet1": 12.1,
       "hasta": "2026-09-30",
       "medida": "Capital principal (Brasil)",
       "fuentes": [
-        "https://filemanager-cdn.mziq.com/published/80f2e993-0a30-421a-9470-a4d5c8ad5e9f/2fc2aa4b-bbd1-4cdb-8289-25e73efb11c8"
+        "https://filemanager-cdn.mziq.com/published/80f2e993-0a30-421a-9470-a4d5c8ad5e9f/2fc2aa4b-bbd1-4cdb-8289-25e73efb11c8",
+        "https://api.mziq.com/mzfilemanager/v2/d/80f2e993-0a30-421a-9470-a4d5c8ad5e9f/2f3c4629-390a-9938-c1aa-5caa389d35f6?origin=2"
       ],
-      "cargado": "2026-11-28"
+      "cargado": "2026-11-28",
+      "requisito": 8.0,
+      "requisito_cargado": "2026-12-08"
     },
     "BSBR": {
       "cet1": 10.9,
       "hasta": "2026-09-30",
       "medida": "Capital principal (Brasil)",
       "fuentes": [
-        "https://filemanager-cdn.mziq.com/published/a2595886-9fbb-4339-8a38-71d6ce7c7d36/aded46c5-a172-483a-99ed-203137939fac"
+        "https://filemanager-cdn.mziq.com/published/a2595886-9fbb-4339-8a38-71d6ce7c7d36/aded46c5-a172-483a-99ed-203137939fac",
+        "https://api.mziq.com/mzfilemanager/v2/d/a2595886-9fbb-4339-8a38-71d6ce7c7d36/14108866-f46c-5b9d-b423-ae1007af9c94?origin=2"
       ],
       "cargado": "2026-11-28",
-      "nota": "Requisito regulatorio no encontrado en un documento de la empresa: se usa 9,5 % (piso de la zona gris)."
+      "requisito": 8.0,
+      "requisito_cargado": "2026-12-08"
     },
     "BRK-B": {
       "no_aplica": true,
@@ -301,7 +338,8 @@
       "fuentes": [
         "https://www.earningswhispers.com/article/XP/2611166253"
       ],
-      "cargado": "2026-11-23"
+      "cargado": "2026-11-23",
+      "sin_requisito": "XP no publica el requisito regulatorio de su CET1 de grupo (medida de gestión): queda No clasificable (Guille 08/12/2026)."
     }
   }
 }

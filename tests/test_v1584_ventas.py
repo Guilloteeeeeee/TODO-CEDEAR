@@ -44,14 +44,14 @@ def ventas(r):
 
 # Ejemplo A de Guille: 2022 con el negocio separado (100), 2023 a 2025 sin él (80, 82, 84)
 serie = (85e9, 84e9, 82e9, 80e9, 100e9)
-r = V1.calcular(entrada(serie))
+r = V1.calcular_v3(entrada(serie))
 chk(ventas(r)["valor"] < -5 and ventas(r)["pts"] == 0, f"como lo trae Yahoo: cae ({ventas(r)})")
-r = V1.calcular(entrada(serie, {"desde": 2023}))
+r = V1.calcular_v3(entrada(serie, {"desde": 2023}))
 chk(abs(ventas(r)["valor"] - ((84 / 80) ** 0.5 - 1) * 100) < 1e-6 and ventas(r)["pts"] == 5, f"desde 2023: +2,5 % por año, zona gris ({ventas(r)})")
 chk(any("ventas desde 2023" in n for n in r["notas"]), "lo anota")
-r = V1.calcular(entrada(serie, {"desde": 2024}))
+r = V1.calcular_v3(entrada(serie, {"desde": 2024}))
 chk(ventas(r)["valor"] is None, "con menos de 2 años comparables no se mide")
-r = V1.calcular(entrada(serie, {"desde": 2020}))
+r = V1.calcular_v3(entrada(serie, {"desde": 2020}))
 chk(ventas(r)["valor"] < -5 and not any("ventas desde" in n for n in r["notas"]), "un «desde» anterior a la ventana no cambia nada")
 
 # el archivo: cada empresa con desde, motivo, fuente y fecha de revisión

@@ -183,13 +183,67 @@ def calcular_todo(tickers, cache, paquetes, archivo, splits, divs, precios, esti
                 # v1.5.75 (Guille 17/11/2026: «WELL con FFO, pero no aclares»): la empresa no publica AFFO; se usa su FFO normalizado de 12 meses
                 # en el lugar del AFFO, sin aclaración en lo que se muestre
                 e1["affo"], e1["affo_nombre"], e1["affo_es_ffo"] = f["ffo_12m"], "AFFO", True
-            r["v1"] = V1.calcular(e1)
+            r["v1"] = V1.calcular(e1, version=3)        # versión 3 (guardada para comparar; v1.5.118)
             # v1.5.91: versión 2 (el Word puro con lo definido el 16/11), con la misma entrada, para la auditoría de Guille
             r["v2"] = V1.calcular(e1, version=2)
+            # v1.5.118: versión 4.0 del Método final (Guille 07/12/2026), el cálculo principal
+            r["v4"] = V1.calcular(dict(e1, **extras_v4(t, row, divs, precios, monedas, hist)))
         except Exception as ex:  # noqa: BLE001
             r["v1"] = {"score": None, "error": f"{type(ex).__name__}: {ex}"}
         res[t] = r
     return res
+
+
+def extras_v4(t, row, divs, precios, monedas, hist):
+    """v1.5.118: lo que la versión 4.0 suma a la entrada de la versión 3: industria (bloque de ciclo), registro de correcciones, tipos de
+    cambio actuales, moneda del dividendo y la mediana de 5 años del rendimiento (aviso de trampa: 60 fines de mes, Guille 07/12/2026)."""
+    from data import moneda_dividendo as MD, registro_dividendos as RD
+    from data.damodaran_mapa import MAPA
+    usd_por = {}
+    for m, x in ((monedas or {}).get("monedas") or {}).items():
+        ser = x.get("usd_por_unidad") or {}
+        if ser:
+            usd_por[m] = float(ser[max(ser)])
+    return {"industria": MAPA.get(t), "registro": RD.cargar(), "usd_por": usd_por,
+            "moneda_dividendo": MD.moneda(t, row.get("moneda_estados"), row.get("pais")),
+            "rend_mediana_5a": rend_mediana_5a(RD.corregir_pagos(t, divs.get(t), "dolares"), (precios.get(t) or {}).get("m"),
+                                               (hist or {}).get("frecuencia"))}
+
+
+def rend_mediana_5a(pagos, meses, frec):
+    """Mediana de los últimos 60 fines de mes del rendimiento = dividendo regular de 12 meses ÷ precio de ese mes (en dólares, la serie
+    del ADR o de la acción en EE.UU.; los extraordinarios afuera con la misma regla del historial). None con menos de 60 meses."""
+    from statistics import median
+    if not pagos or not meses or not frec:
+        return None
+    ks = sorted(k for k, v in meses.items() if v)[-61:-1] if len(meses) > 60 else []
+    if len(ks) < 60:
+        return None
+    out = []
+    for k in ks:
+        y, m = int(k[:4]), int(k[5:7])
+        fin = dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)
+        ult = [(str(f)[:10], float(v)) for f, v in pagos if v and 0 <= (fin - dt.date.fromisoformat(str(f)[:10])).days < 365]
+        for p in SD._sobrantes(ult, frec):
+            ult.remove(p)
+        out.append(sum(v for _, v in ult) / meses[k])
+    return median(out)
+
+
+def alertas_v4(res, ruta=None):
+    """v1.5.118 (Método final 4.0, sección 6.2; Guille 07/12/2026: «archivo de alertas ahora»): junta las alertas privadas de la versión 4.0
+    en data/alertas_dividendo.json (primero las que pueden cambiar la categoría) y devuelve el resumen para el informe."""
+    todas = [a for t in sorted(res) for a in ((res[t].get("v4") or {}).get("alertas") or [])]
+    graves = [a for a in todas if a.get("puede_cambiar_categoria")]
+    resto = [a for a in todas if not a.get("puede_cambiar_categoria")]
+    ruta = ruta or os.path.join(AQUI, "data", "alertas_dividendo.json")
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump({"fecha": dt.date.today().isoformat(), "pueden_cambiar_la_categoria": graves, "resto": resto}, f, ensure_ascii=False, indent=1)
+    from collections import Counter
+    lin = [f"ALERTAS PRIVADAS DE LA VERSIÓN 4.0 ({len(todas)}; detalle en data/alertas_dividendo.json)", "Pueden cambiar la categoría:"]
+    lin += [f"  {a['ticker']:7} {a['detalle']}" for a in graves] or ["  ninguna"]
+    lin += ["Menores (agrupadas):"] + [f"  {c}: {n}" for c, n in Counter(a["codigo"] for a in resto).most_common()] + [""]
+    return lin
 
 
 DIF_INTERESES = 0.30      # v1.5.76: diferencia entre gasto e intereses pagados que se lista para revisar
@@ -277,6 +331,14 @@ def main(args):
         lin.append(f"{t:8}{str(ssd if ssd is not None else '—'):>5}{str(r['score'] if r['score'] is not None else '—'):>9}{str(dif if dif is not None else ''):>5}  "
                    f"{(r['categoria'] or '—') + ' / ' + cat_s:28} {pp}  {r.get('anios_estados', ''):10} {', '.join(r['notas'] + [c for c, _ in r['topes']])}"
                    f"  | v1: {(r.get('v1') or {}).get('score')}")
+    p4 = [((res[t].get("v4") or {}).get("score"), SSD[t]) for t in lista if res.get(t) and SSD.get(t) is not None and (res[t].get("v4") or {}).get("score") is not None]
+    if p4:
+        n4 = len(p4)
+        lin += ["VERSIÓN 4.0 (Método final del 07/12/2026, el cálculo principal desde la v1.5.118; todavía no se muestra):",
+                f"Diferencia media con SSD: {sum(abs(a - b) for a, b in p4) / n4:.1f} puntos",
+                f"Misma categoría que SSD: {sum(1 for a, b in p4 if _cat_n(a) == _cat_ssd_n(b))} de {n4}",
+                f"A una categoría o menos: {sum(1 for a, b in p4 if abs(_cat_n(a) - _cat_ssd_n(b)) <= 1)} de {n4}", ""]
+    lin += alertas_v4(res)
     lin += listado_intereses(res)
     lin += ["", "DETALLE (conclusión que vería el usuario e historial del dividendo)", ""]
     for t in lista:

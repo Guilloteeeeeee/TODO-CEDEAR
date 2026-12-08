@@ -1,0 +1,498 @@
+{
+ "nota": "Registro de datos cargados a mano y correcciones con fuente del Score de Seguridad del Dividendo (Método final, versión 4.0, secciones 6.2 a 6.5). La bajada original no se pisa: estas correcciones se aplican al calcular. Campos: ticker, valor original, valor corregido, moneda y unidad, fuente, motivo, fecha de carga y vencimiento (los pagos históricos no vencen; las calificaciones, 200 días). Armado con el registro del 07/12/2026 (decisiones de Guille del 06/12 y 07/12).",
+ "pagos": [
+  {
+   "ticker": "AVGO",
+   "serie": "dolares",
+   "fecha": "2018-03-21",
+   "valor_original": 0.35,
+   "valor_corregido": 0.175,
+   "motivo": "Yahoo los duplica y fabrica un recorte en 2019",
+   "fuentes": [
+    "Broadcom 8-K y 10-Q 2018: dividendo trimestral de US$ 1,75 (pagos 30/03 y 29/06/2018), 0,175 después del split 10:1 de 2024"
+   ],
+   "cargado": "2026-12-07"
+  },
+  {
+   "ticker": "AVGO",
+   "serie": "dolares",
+   "fecha": "2018-06-19",
+   "valor_original": 0.35,
+   "valor_corregido": 0.175,
+   "motivo": "Yahoo los duplica y fabrica un recorte en 2019",
+   "fuentes": [
+    "Broadcom 8-K y 10-Q 2018: dividendo trimestral de US$ 1,75 (pagos 30/03 y 29/06/2018), 0,175 después del split 10:1 de 2024"
+   ],
+   "cargado": "2026-12-07"
+  },
+  {
+   "ticker": "TTE",
+   "serie": "local",
+   "fecha": "2006-05-18",
+   "valor_original": 3.48,
+   "valor_corregido": 0.87,
+   "motivo": "Pago el mismo día del split, sin ajustar",
+   "fuentes": [
+    "Pago del saldo 2005 de € 3,48 por acción anterior al split 4:1 del 18/05/2006 = € 0,87 por acción de hoy"
+   ],
+   "cargado": "2026-12-07"
+  },
+  {
+   "ticker": "RIO",
+   "serie": "dolares",
+   "fecha": "2009-07-08",
+   "valor_original": 5.708,
+   "valor_corregido": null,
+   "motivo": "Es el derecho de suscripción de la ampliación de capital de julio de 2009, no un dividendo: se borra. 2009 queda como recorte (124,3 → 55,6 centavos reexpresados)",
+   "fuentes": [
+    "Rio Tinto 20-F 2009: el interino de 2009 se canceló al anunciar la ampliación de capital del 05/06/2009; pagos de 2009 = final 2008 de 55,6 centavos (reexpresado) e interino nil; final 2009 de 45 centavos pagado en 2010"
+   ],
+   "cargado": "2026-12-07"
+  },
+  {
+   "ticker": "SONY",
+   "serie": "local",
+   "fecha": "2008-09-25",
+   "valor_original": 6.0,
+   "valor_corregido": 4.0,
+   "motivo": "Sin el especial de ¥10 (2,0 ajustado por el split 5:1 de 2024); recorte real en 2009 (decisión de Guille 06/12) (Yahoo lo anota con fecha 25/09/2008)",
+   "fuentes": [
+    "Sony 6-K del 14/05/2008: dividendo regular ¥40 anual y especial de ¥10 en el interino de diciembre de 2008"
+   ],
+   "cargado": "2026-12-07"
+  }
+ ],
+ "anios": {
+  "VST": {
+   "valores": {
+    "2016": null,
+    "2017": null,
+    "2018": null
+   },
+   "motivo": "Pago especial suelto al salir de la quiebra; el regular arranca en 2019 (0,50 → 0,54 → 0,60 → 0,72 → 0,82 → 0,87 → 0,90)",
+   "fuentes": [
+    "Historial de Simply Safe Dividends que pasó Guille (07/12): el dividendo regular empieza en 2019"
+   ],
+   "decision": "Guille 07/12/2026",
+   "cargado": "2026-12-07"
+  },
+  "TJX": {
+   "valores": {
+    "2020": 0.0
+   },
+   "motivo": "Pagó en febrero de 2020 y suspendió hasta 2021; la lectura anual (mediana × 4) no lo veía",
+   "fuentes": [
+    "Decisión de Guille 07/12: «no pagaron»"
+   ],
+   "decision": "Guille 07/12/2026: 2020 = suspensión",
+   "cargado": "2026-12-07"
+  },
+  "ROST": {
+   "valores": {
+    "2020": 0.0
+   },
+   "motivo": "Pagó en marzo de 2020 y suspendió hasta 2021",
+   "fuentes": [
+    "Decisión de Guille 07/12: «no pagaron»"
+   ],
+   "decision": "Guille 07/12/2026: 2020 = suspensión",
+   "cargado": "2026-12-07"
+  }
+ },
+ "series": {
+  "KOF": {
+   "moneda": "MXN",
+   "unidad": "por unidad (8 acciones; = acción vieja antes del split 8:1 de 2019)",
+   "valores": {
+    "2015": 3.09,
+    "2016": 3.35,
+    "2017": 3.35,
+    "2018": 3.35,
+    "2019": 3.54,
+    "2020": 4.86,
+    "2021": 5.04,
+    "2022": 5.43,
+    "2023": 5.8,
+    "2024": 6.08,
+    "2025": 7.36,
+    "2026": 7.74
+   },
+   "extraordinarios": {},
+   "motivo": "Año = año de pago. 2015: 1,54 + 1,55; 2016-2018: 1,67-1,68 × 2; 2019: 1,77 × 2; 2020: 2,43 × 2; 2021: 2,52 × 2; 2022: 2,715 × 2; 2023: 2,90 × 2; 2024: 1,52 × 4; 2025: 1,84 × 4; 2026: 1,935 × 4 (el de diciembre, programado). Con este dato 2024 NO es recorte (6,08 contra 5,80); Yahoo juntaba y perdía pagos.",
+   "fuentes": [
+    "20-F 2018 (SEC, 12/04/2019): pagos 2015-2019 por acción",
+    "20-F 2019 (SEC): pagos 2016-2020",
+    "20-F 2023 y 2025 de la empresa: pagos 2021-2026 por unidad"
+   ],
+   "cargado": "2026-12-07"
+  },
+  "FMX": {
+   "moneda": "MXN",
+   "unidad": "por unidad BD (1 serie B + 4 serie D; D cobra 125 % de B)",
+   "valores": {
+    "2015": 2.198,
+    "2016": 2.501,
+    "2017": 2.583,
+    "2018": 2.76,
+    "2019": 2.899,
+    "2020": 3.101,
+    "2021": 2.299,
+    "2022": 3.402,
+    "2023": 3.663,
+    "2024": 4.397,
+    "2025": 4.584,
+    "2026": 4.752
+   },
+   "extraordinarios": {
+    "2026": 8.0597
+   },
+   "motivo": "Ordinario por unidad BD = B + 4 × D. Desde 2024 FEMSA paga además extraordinarios grandes (2024-2026), que no van al dividendo regular. 2021: recorte de 25,9 % (3,101 → 2,299).",
+   "fuentes": [
+    "Resumen financiero de los informes anuales de FEMSA 2016, 2020 y 2025 («Dividends paid» por acción serie B y serie D)",
+    "Resoluciones de asamblea 2026 (6-K): ordinario Ps. 4,7520 por unidad BD + extraordinario Ps. 8,0597"
+   ],
+   "cargado": "2026-12-07"
+  },
+  "AMX": {
+   "moneda": "MXN",
+   "unidad": "por acción",
+   "valores": {
+    "2015": 0.26,
+    "2016": 0.28,
+    "2017": 0.3,
+    "2018": 0.32,
+    "2019": 0.35,
+    "2020": 0.38,
+    "2021": 0.4,
+    "2022": 0.44,
+    "2023": 0.46,
+    "2024": 0.48,
+    "2025": 0.52,
+    "2026": 0.54
+   },
+   "extraordinarios": {
+    "2015": 0.3
+   },
+   "motivo": "El pago de noviembre de 2016 fue un dividendo en acciones u efectivo a elección (scrip), se cuenta como dividendo.",
+   "fuentes": [
+    "20-F 2015 y 2016 (SEC): pagos 2013-2016",
+    "20-F 2021, 2023 y 2024 (SEC): pagos 2017-2024 y dividendo aprobado 2025",
+    "Aviso BMV del 23/04/2026: Ps. 0,54 en dos pagos de 0,27 (15/07 y 11/11/2026)"
+   ],
+   "cargado": "2026-12-07"
+  },
+  "PAC": {
+   "moneda": "MXN",
+   "unidad": "por acción",
+   "valores": {
+    "2015": 3.32,
+    "2016": 4.07,
+    "2017": 5.72,
+    "2018": 7.62,
+    "2019": 8.42,
+    "2020": 0.0,
+    "2021": 0.0,
+    "2022": 14.4,
+    "2023": 14.84,
+    "2024": 0.0,
+    "2025": 16.84,
+    "2026": 20.8
+   },
+   "extraordinarios": {},
+   "motivo": "Solo dividendos; las reducciones de capital (2017 Ps. 3,33; 2019 Ps. 3,03; 2021; 2024) no cuentan (decisión de Guille del 06/12 para 2024; la empresa las informa aparte). 2020, 2021 y 2024 = años sin dividendo.",
+   "fuentes": [
+    "20-F 2017 y 2018 (SEC): dividendos 2015-2018 y reducciones de capital aparte",
+    "20-F 2023 (selected data): 2019-2023",
+    "Avisos BMV 2025 (Ps. 16,84 en dos pagos de 8,42) y 2026 (Ps. 20,80 el 06/11/2026)"
+   ],
+   "cargado": "2026-12-07"
+  },
+  "HDB": {
+   "moneda": "INR",
+   "unidad": "por acción de hoy (ajustado por el split 2→1 de 2019 y la bonificación 1:1 de 2025)",
+   "valores": {
+    "2015": 2.0,
+    "2016": 2.375,
+    "2017": 2.75,
+    "2018": 3.25,
+    "2019": 3.75,
+    "2020": 0.0,
+    "2021": 3.25,
+    "2022": 7.75,
+    "2023": 9.5,
+    "2024": 9.75,
+    "2025": 11.0,
+    "2026": 13.0
+   },
+   "extraordinarios": {
+    "2019": 1.25,
+    "2025": 2.5
+   },
+   "motivo": "Un pago final por año. 2020 sin dividendo (orden del banco central de India). Especiales fuera del regular: 2019 ₹5 (25 años del banco) y 2025 ₹5.",
+   "fuentes": [
+    "HDFC Bank, «Dividend history» (últimos 5 años, post-split)",
+    "goodreturns.in y 5paisa (avisos de dividendo con fecha 2015-2026)"
+   ],
+   "cargado": "2026-12-07"
+  },
+  "ITUB": {
+   "moneda": "BRL",
+   "unidad": "por acción (Yahoo, ajustado por bonificaciones; saltos de unidad en 2015-2016)",
+   "valores": {
+    "2015": 0.7986,
+    "2016": 0.9387,
+    "2017": 0.882,
+    "2018": 1.8803,
+    "2019": 2.4753,
+    "2020": 1.1505,
+    "2021": 0.8003,
+    "2022": 0.8986,
+    "2023": 1.1091,
+    "2024": 2.13,
+    "2025": 4.4493
+   },
+   "motivo": "Opción C (Guille 07/12/2026): todo lo pagado en el año. Los números del mensual por año salen de la mediana × cantidad de pagos; las cifras finales se cargan cuando decidas la opción.",
+   "fuentes": [
+    "Yahoo ITUB4.SA (dividendos_locales.json)",
+    "Itaú RI: JCP mensual R$ 0,01765 bruto (R$ 0,015 neto) y calendario 2026"
+   ],
+   "decision": "Guille 07/12/2026",
+   "cargado": "2026-12-07"
+  },
+  "BBD": {
+   "moneda": "BRL",
+   "unidad": "por acción (Yahoo, ajustado por bonificaciones)",
+   "valores": {
+    "2015": 0.6518,
+    "2016": 0.6825,
+    "2017": 0.7048,
+    "2018": 0.5955,
+    "2019": 1.504,
+    "2020": 0.5728,
+    "2021": 0.9234,
+    "2022": 0.4167,
+    "2023": 1.694,
+    "2024": 0.8189,
+    "2025": 1.7271
+   },
+   "motivo": "Opción C (Guille 07/12/2026): todo lo pagado en el año. Mensual congelado desde 2022 (R$ 0,018942): con la opción A serían 4 años quietos = congelamiento (techo 79).",
+   "fuentes": [
+    "Yahoo BBDC4.SA (dividendos_locales.json)"
+   ],
+   "decision": "Guille 07/12/2026",
+   "cargado": "2026-12-07"
+  },
+  "HMC": {
+   "moneda": "JPY",
+   "unidad": "yenes por acción de hoy (split 3:1 de 2023); año = ejercicio que termina en marzo de ese año",
+   "valores": {
+    "2015": 29.33,
+    "2016": 29.33,
+    "2017": 30.67,
+    "2018": 33.33,
+    "2019": 37.0,
+    "2020": 37.33,
+    "2021": 36.67,
+    "2022": 40.0,
+    "2023": 40.0,
+    "2024": 68.0,
+    "2025": 68.0,
+    "2026": 70.0
+   },
+   "motivo": "Medido por ejercicio: FY2021 baja de ¥112 a ¥110 (−1,8 %) = recorte por la regla de más de 1 %; el «recorte de 2022» de Yahoo era por el cambio de 4 a 2 pagos",
+   "fuentes": [
+    "Honda Report 2024 (dividendos por ejercicio ¥82, 88, 88, 92, 100, 111, 112, 110, 120, 120)",
+    "Honda 6-K 2021: FY2021 = ¥110 (11 + 19 + 26 + 54)",
+    "Historial de Simply Safe Dividends que pasó Guille (07/12)"
+   ],
+   "cargado": "2026-12-07"
+  },
+  "EQNR": {
+   "moneda": "USD",
+   "unidad": "dólares por acción (ordinario, sin extraordinarios)",
+   "valores": {
+    "2016": 0.88,
+    "2017": 0.88,
+    "2018": 0.92,
+    "2019": 1.04,
+    "2020": 0.7,
+    "2021": 0.54,
+    "2022": 0.8,
+    "2023": 1.2,
+    "2024": 1.4,
+    "2025": 1.48,
+    "2026": 1.56
+   },
+   "motivo": "Ordinario = mediana de los pagos ordinarios × 4. Extraordinarios 2022-2025 fuera (0,20 a 0,70 por trimestre). Recortes reales en 2020 y 2021. Yahoo pierde el extraordinario de febrero de 2025 La serie empieza en 2016: hasta 2015 Statoil fijaba el dividendo en coronas.",
+   "fuentes": [
+    "Comunicados de Equinor (ordinario y extraordinario por trimestre, 2022-2025)",
+    "Hargreaves Lansdown y GuruFocus (pagos por trimestre)"
+   ],
+   "cargado": "2026-12-07"
+  },
+  "DEO": {
+   "moneda": {
+    "2015": "GBp",
+    "2016": "GBp",
+    "2017": "GBp",
+    "2018": "GBp",
+    "2019": "GBp",
+    "2020": "GBp",
+    "2021": "GBp",
+    "2022": "GBp",
+    "2023": "GBp",
+    "2024": "USc",
+    "2025": "USc",
+    "2026": "USc"
+   },
+   "unidad": "por acción ordinaria (el ADR son 4)",
+   "valores": {
+    "2015": 56.4,
+    "2016": 59.2,
+    "2017": 62.2,
+    "2018": 65.3,
+    "2019": 68.57,
+    "2020": 69.88,
+    "2021": 72.55,
+    "2022": 76.18,
+    "2023": 80.0,
+    "2024": 103.48,
+    "2025": 103.48,
+    "2026": 50.0
+   },
+   "estados_forzados": {
+    "2024": "suba"
+   },
+   "motivo": "Hasta 2023 en peniques (lo que la empresa fijaba), desde 2024 en centavos de dólar. El paso de 2023 (80,0 p) a 2024 (103,48 ¢) la empresa lo informó como suba de 5 % (interino 40,50 ¢ contra 38,57 ¢ reexpresado); 2025 año quieto; 2026 recorte (−52 %)",
+   "fuentes": [
+    "Diageo, «Ordinary dividends» (pence hasta el ejercicio 2023, centavos de dólar desde 2024)",
+    "ADR Diageo: pagos de 2026 de US$ 0,80 y 1,20 por ADR (4 acciones)"
+   ],
+   "cargado": "2026-12-07"
+  }
+ },
+ "recorte_en_curso": {
+  "HON": {
+   "motivo": "Se mide lo que cobra el accionista sumando HON y HONA (contrasplit 1 por 2): 0,55 contra 1,19 (−53,8 %)",
+   "decision": "Guille 06/12/2026",
+   "cargado": "2026-12-07"
+  }
+ },
+ "variable_declarada": {
+  "GFI": {
+   "motivo": "paga 35 % del flujo libre antes de inversiones discrecionales (resultados 1S2026)",
+   "fuentes": [
+    "Gold Fields, resultados del 1.er semestre de 2026"
+   ]
+  },
+  "BX": {
+   "motivo": "dividendo variable por política (administradora de fondos)",
+   "fuentes": [
+    "Método final v4.0, sección 2.2"
+   ]
+  },
+  "ITUB": {
+   "motivo": "Opción C: el dividendo regular es todo lo pagado en el año (mensual fijo más complementarios), tratado como variable declarado",
+   "decision": "Guille 07/12/2026",
+   "cargado": "2026-12-07"
+  },
+  "BBD": {
+   "motivo": "Opción C: el dividendo regular es todo lo pagado en el año (mensual fijo más complementarios), tratado como variable declarado",
+   "decision": "Guille 07/12/2026",
+   "cargado": "2026-12-07"
+  }
+ },
+ "tipos": {
+  "BX": "administradora",
+  "IBKR": "broker",
+  "TRV": "aseguradora",
+  "AIG": "aseguradora"
+ },
+ "calificaciones": {
+  "TRV": {
+   "entidad": "Travelers Reinsurance Pool",
+   "agencia": "S&P",
+   "calificacion": "AA",
+   "fecha": "2026-02-12",
+   "fuente": "Travelers 10-K 2025 (AM Best A++)",
+   "cargado": "2026-12-07"
+  },
+  "AIG": {
+   "entidad": "aseguradoras principales de AIG (National Union y otras)",
+   "agencia": "S&P",
+   "calificacion": "AA-",
+   "fecha": "2026-06-30",
+   "fuente": "AIG 10-Q del 2.º trimestre de 2026 (suba de A+ a AA− en mayo de 2025); AM Best A+ desde el 04/12/2026 como referencia",
+   "decision": "Guille 06/12/2026: manda S&P",
+   "cargado": "2026-12-07"
+  },
+  "IBKR": {
+   "entidad": "Interactive Brokers LLC",
+   "agencia": "S&P",
+   "calificacion": "A-",
+   "fecha": "2026-11",
+   "fuente": "página de S&P en el sitio de Interactive Brokers (informe de noviembre de 2026); perspectiva estable",
+   "cargado": "2026-12-07"
+  }
+ },
+ "ganancias_retenidas": {
+  "JNJ": {
+   "fecha": "2026-09-27",
+   "ganancias_retenidas": 168358000000.0,
+   "tesoreria": 76184000000.0,
+   "activo_total": 197425000000.0,
+   "renglon": "Retained earnings and additional paid-in capital (renglón combinado)",
+   "fuente": "Johnson & Johnson 10-Q del 3.er trimestre de 2026",
+   "decision": "Guille 06/12/2026",
+   "cargado": "2026-12-07"
+  },
+  "TTE": {
+   "fecha": "2026-09-30",
+   "ganancias_retenidas": 146280000000.0,
+   "tesoreria": 6680000000.0,
+   "activo_total": 341928000000.0,
+   "renglon": "Paid-in surplus and retained earnings (renglón combinado)",
+   "fuente": "TotalEnergies, estados del 3.er trimestre de 2026",
+   "decision": "Guille 06/12/2026",
+   "cargado": "2026-12-07"
+  }
+ },
+ "dividendos_pagados": {
+  "_nota": "Dividendos pagados en los últimos 12 meses (flujo de efectivo) que Yahoo no trae; se usan solo si Yahoo no tiene el dato de ese período, para el payout sobre el flujo libre. Vigencia 200 días (al vencer abre una alerta); renovar cada trimestre. Decisión de Guille 08/12/2026: cargarlos con su fuente.",
+  "CCL": {
+   "periodo": "TTM",
+   "hasta": "2026-08-31",
+   "valor": 618000000.0,
+   "moneda": "USD",
+   "cuenta": "Volvió a pagar en febrero de 2026; en el ejercicio 2025 (dic-24 a nov-25) no pagó. 12 meses a ago-26 = acumulado del ejercicio 2026: US$ 208 M (1.er trim.) + 206 M (2.º) + 204 M (3.º) = 618 M.",
+   "fuentes": [
+    "https://www.earningswhispers.com/article/CCL/2609298690",
+    "https://www.sec.gov/Archives/edgar/data/815097/000081509726000007/ccl-20251130.htm"
+   ],
+   "cargado": "2026-12-08"
+  },
+  "CDE": {
+   "periodo": "TTM",
+   "hasta": "2026-09-30",
+   "valor": 21000000.0,
+   "moneda": "USD",
+   "cuenta": "Primer dividendo de su historia, pagado el 10/06/2026 (US$ 21 M); no hubo otros pagos en los 12 meses a sep-26.",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/0000215466/000021546626000053/cde-20260930.htm"
+   ],
+   "cargado": "2026-12-08"
+  },
+  "GFI": {
+   "periodo": "TTM",
+   "hasta": "2026-06-30",
+   "valor": 1595100000.0,
+   "moneda": "USD",
+   "cuenta": "Solo lo pagado a sus accionistas (sin los minoritarios de las filiales): 1.er semestre 2026 US$ 1.234,1 M + año 2025 707,1 M − 1.er semestre 2025 346,1 M = 1.595,1 M (incluye el especial de US$ 253 M de feb-26, que el score saca como extraordinario). Con minoritarios serían 1.660,0 M.",
+   "fuentes": [
+    "https://senspdf.jse.co.za/documents/2026/JSE/ISSE/GFIE/HY26Result.pdf",
+    "https://senspdf.jse.co.za/documents/2026/jse/isse/GFIE/FY25Result.pdf"
+   ],
+   "cargado": "2026-12-08"
+  }
+ }
+}

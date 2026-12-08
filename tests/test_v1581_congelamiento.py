@@ -54,33 +54,33 @@ def erratico(r):
 
 
 nvda = {2019: 0.9, **plano(2020, 2023), 2024: 1.1, 2025: 1.2}         # congelado hasta 2023
-r = V1.calcular(entrada(nvda, racha=2))
+r = V1.calcular_v3(entrada(nvda, racha=2))
 chk(erratico(r) and r["congelado_hasta"] == 2023, f"terminó hace 2 años: errático ({r['ajustes']}, {r['topes']})")
 chk(r["score"] <= 79, f"queda en 79 o menos ({r['score']})")
 viejo = {2012: 0.9, **plano(2013, 2017), **{a: 1.0 + 0.1 * (a - 2017) for a in range(2018, 2026)}}
-r = V1.calcular(entrada(viejo, racha=8))
+r = V1.calcular_v3(entrada(viejo, racha=8))
 chk(erratico(r), "terminó hace 8 años: errático")
 muy_viejo = {2008: 0.9, **plano(2009, 2013), **{a: 1.0 + 0.1 * (a - 2013) for a in range(2014, 2026)}}
-r = V1.calcular(entrada(muy_viejo, racha=12))
+r = V1.calcular_v3(entrada(muy_viejo, racha=12))
 chk(not r["erratico"] and not r["topes"], "terminó hace 12 años: sin efecto")
-r = V1.calcular(entrada({2021: 0.9, **plano(2022, 2025)}, sin_suba=3))
+r = V1.calcular_v3(entrada({2021: 0.9, **plano(2022, 2025)}, sin_suba=3))
 chk(erratico(r), "sigue congelado: errático")
 
 # --- 3) recorte y congelamiento: v1.5.85, cuenta el que resta más (ver tests/test_v1585_recorte_erratico.py) -----------------------
-r = V1.calcular(entrada(nvda, recortes=[2019], racha=2))
+r = V1.calcular_v3(entrada(nvda, recortes=[2019], racha=2))
 chk(r["erratico"] and r["score"] == 79 and "recorte_5_10" not in aj(r), f"recorte en 2019 (−10) y congelamiento hasta 2023: pesa más el techo de 79 ({r['ajustes']})")
 largo = {2009: 0.8, 2010: 0.9, **{a: 1.0 + 0.1 * (a - 2010) for a in range(2011, 2026)}}
-r = V1.calcular(entrada(largo, racha=15))
+r = V1.calcular_v3(entrada(largo, racha=15))
 chk(("aspirante", 5) in r["ajustes"] and not r["erratico"], "sin congelamiento: premio como siempre")
 
 # --- 4) con la serie convertida no se mide -----------------------------------------------------------------------------------------
-r = V1.calcular(entrada(nvda, fuente="convertido", racha=2))
+r = V1.calcular_v3(entrada(nvda, fuente="convertido", racha=2))
 chk(not r["erratico"] and any("congelamiento sin medir" in n for n in r["notas"]), "serie convertida: sin medir y lo anota")
-r = V1.calcular(entrada(nvda, fuente="local", racha=2))
+r = V1.calcular_v3(entrada(nvda, fuente="local", racha=2))
 chk(r["erratico"], "con los pagos de la bolsa de origen sí se mide")
 
 # --- 5) sin dividendo no hay score ---------------------------------------------------------------------------------------------------
-r = V1.calcular(entrada(nvda, dpa=None))
+r = V1.calcular_v3(entrada(nvda, dpa=None))
 chk(r["score"] is None and "no paga dividendo" in r["notas"], "sin dividendo: sin score")
 
 print(f"OK {ok} MAL {mal}")

@@ -359,11 +359,53 @@ def analizar_dividendos(pagos, hoy=None, sigue_pagando=False, tolerancia=0.01, _
             sin_suba += 1
         else:
             break
+    # v1.5.118 (Método final 4.0): lo pagado y los extraordinarios de cada año y de los últimos 12 meses (para sacar los extraordinarios del
+    # payout de flujo libre, decisión de Guille 07/12/2026: proporción por acción) y el dividendo anual actual (último pago regular × frecuencia;
+    # en las que pagan 2 veces por año, los 2 últimos pagos regulares; Guille 07/12/2026). Son extraordinarios los pagos que sobran sobre la
+    # frecuencia habitual, empezando por los que más se alejan de la mediana del período.
+    # ventana de un año recortada en medio período (así un pago corrido de un año al otro no se cuenta dos veces ni como extraordinario)
+    def ventana(fin, f):
+        lado = 365 - 182.5 / max(1, f)
+        return [p for p in todos if 0 <= (fin - _dt.date.fromisoformat(p[0])).days < lado]
+    pagado, extra = {}, {}
+    for a in anios:
+        va = ventana(_dt.date(a, 12, 31), f_anio[a])
+        pagado[a] = round(sum(m for _, m in va), 6)
+        extra[a] = round(sum(m for _, m in _sobrantes(va, f_anio[a])), 6)
+    d_ult = _dt.date.fromisoformat(todos[-1][0])
+    ult12 = ventana(d_ult, f_ult)
+    sob12 = _sobrantes(ult12, f_ult)
+    reg12 = list(ult12)
+    for p in sob12:
+        reg12.remove(p)
+    reg12.sort()
+    anual_actual = (sum(m for _, m in reg12[-2:]) if f_ult == 2 and len(reg12) >= 2 else reg12[-1][1] * f_ult) if reg12 else None
     return {"anios_sin_recorte": sin_recorte, "anios_pagando": pagando, "aumentos_12": aumentos, "frecuencia": frec,
             "recortes": recortes, "racha_subas": racha, "anios_sin_suba": sin_suba,
             "crisis_0809": crisis((2008, 2009), 2007), "crisis_2020": crisis((2020, 2021), 2019), "recorte_en_curso": en_curso,
             "ultimo_completo": ultimo_c, "historial_incompleto": incompleto, "ultimo_pago": todos[-1][0], "datos_faltantes": faltan,
-            "solo_calendario": calendario, "tasa": {a: round(t, 4) for a, t in tasa.items()}}
+            "solo_calendario": calendario, "tasa": {a: round(t, 4) for a, t in tasa.items()},
+            "pagado": pagado, "extra": extra, "pagado_12m": round(sum(m for _, m in ult12), 6),
+            "extra_12m": round(sum(m for _, m in sob12), 6), "anual_actual": round(anual_actual, 6) if anual_actual else None,
+            "ultimo_regular": reg12[-1][0] if reg12 else None}
+
+
+EXTRA_DESVIO = 1.5      # v1.5.118: un pago que sobra es extraordinario solo si es 1,5 veces la mediana o más (o 1,5 veces menos)
+
+
+def _sobrantes(pagos, f):
+    """Pagos [(fecha, monto)] que sobran sobre la frecuencia habitual `f` y se alejan de la mediana del período (EXTRA_DESVIO): los
+    extraordinarios. Un pago parecido a los demás que sobra es un regular corrido de fecha o una empresa que recién empieza a pagar."""
+    ps = list(pagos)
+    sob = []
+    while len(ps) > max(1, f):
+        med = median(m for _, m in ps)
+        p = max(ps, key=lambda q: abs(math.log(q[1] / med)) if med > 0 and q[1] > 0 else 0)
+        if med <= 0 or p[1] <= 0 or abs(math.log(p[1] / med)) < math.log(EXTRA_DESVIO):
+            break
+        ps.remove(p)
+        sob.append(p)
+    return sob
 
 
 def _num_nota(nota, patron):

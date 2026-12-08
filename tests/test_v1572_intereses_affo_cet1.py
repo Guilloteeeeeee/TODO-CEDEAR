@@ -51,29 +51,29 @@ def v(r, clave):
 
 
 # --- 1. intereses: nada de años viejos ------------------------------------------------------------------------------------
-r = V1.calcular(e(estados=est(inte=(None, None, 80.0, 80.0, 80.0))))
+r = V1.calcular_v3(e(estados=est(inte=(None, None, 80.0, 80.0, 80.0))))
 chk(r["score"] is None and any("gasto por intereses" in n for n in r["notas"]), "sin intereses en 12 meses ni último año: no usa 2024, no hay score")
-r = V1.calcular(e(estados=est(ebit=(900.0, 500.0, 400.0, 400.0, 400.0), inte=(None, 50.0, 300.0, 300.0, 300.0))))
+r = V1.calcular_v3(e(estados=est(ebit=(900.0, 500.0, 400.0, 400.0, 400.0), inte=(None, 50.0, 300.0, 300.0, 300.0))))
 chk(abs(v(r, "cobertura")["valor"] - 10.0) < 1e-9, "sin intereses de 12 meses: resultado e intereses del último año (mismo período, 500/50)")
-r = V1.calcular(e(estados=est(ebit=(900.0, 500.0, 400.0, 400.0, 400.0), inte=(90.0, 50.0, 50.0, 50.0, 50.0))))
+r = V1.calcular_v3(e(estados=est(ebit=(900.0, 500.0, 400.0, 400.0, 400.0), inte=(90.0, 50.0, 50.0, 50.0, 50.0))))
 chk(abs(v(r, "cobertura")["valor"] - 10.0) < 1e-9, "con los dos de 12 meses: 900/90")
-r = V1.calcular(e(estados=est(inte=(None,) * 5, pag=(None, 125.0, 10.0, 10.0, 10.0))))
+r = V1.calcular_v3(e(estados=est(inte=(None,) * 5, pag=(None, 125.0, 10.0, 10.0, 10.0))))
 chk(abs(v(r, "cobertura")["valor"] - 4.0) < 1e-9 and any("pagados" in n for n in r["notas"]), "respaldo: intereses pagados del mismo período")
 man = {"anio": 2025, "monto": 25.0, "medida": "intereses de sus bonos a pagar", "fuentes": ["x"]}
-r = V1.calcular(e(estados=est(inte=(None,) * 5), intereses_manual=man))
+r = V1.calcular_v3(e(estados=est(inte=(None,) * 5), intereses_manual=man))
 chk(abs(v(r, "cobertura")["valor"] - 20.0) < 1e-9 and v(r, "cobertura")["pts"] == 25 and any("a mano" in n for n in r["notas"]),
     "carga manual con fuente: resultado de su año ÷ monto")
-r = V1.calcular(e(estados=est(inte=(None,) * 5), intereses_manual=dict(man, monto=0)))
+r = V1.calcular_v3(e(estados=est(inte=(None,) * 5), intereses_manual=dict(man, monto=0)))
 chk(v(r, "cobertura")["valor"] == 99.0, "carga manual 0 (sin deuda financiera): cobertura segura")
-r = V1.calcular(e(estados=est(inte=(None,) * 5), intereses_manual=dict(man, anio=2019)))
+r = V1.calcular_v3(e(estados=est(inte=(None,) * 5), intereses_manual=dict(man, anio=2019)))
 chk(r["score"] is None, "carga manual de un año que no está en los estados: no se usa")
-r = V1.calcular(e(estados=est(inte=(None,) * 5, deuda=0.0)))
+r = V1.calcular_v3(e(estados=est(inte=(None,) * 5, deuda=0.0)))
 chk(v(r, "cobertura")["valor"] == 99.0 and r["score"] is not None, "sin deuda: cobertura segura")
 chk(V1.intereses_manual("AAPL")["monto"] > 0 and V1.intereses_manual("GRMN")["monto"] == 0 and V1.intereses_manual("KO") is None,
     "archivo data/intereses_manuales.json")
 for tk, d in V1._MANUALES[next(iter(V1._MANUALES))].items():
     chk(d.get("fuentes") and d.get("medida") and d.get("anio") and d.get("cargado"), f"{tk}: carga manual con fuente, medida, año y fecha")
-rb = V1.calcular(e(grupo="Bancos y seguros", estados=est(inte=(None,) * 5), cet1=12.0))
+rb = V1.calcular_v3(e(grupo="Bancos y seguros", estados=est(inte=(None,) * 5), cet1=12.0))
 chk(rb["score"] is not None and v(rb, "cobertura") is None, "bancos: sin cobertura de intereses, el score sigue")
 
 # --- 2. SEC: completar los huecos de Yahoo ----------------------------------------------------------------------------------
@@ -141,16 +141,16 @@ chk(any(x.startswith("KO") for x in falt) and not any(x.startswith("PEP") for x 
 
 # --- 3. CET1 con el requisito de cada banco ---------------------------------------------------------------------------------
 B_ = dict(grupo="Bancos y seguros", dividendo_anual=1.0)
-chk(v(V1.calcular(e(**B_, cet1=11.5)), "cet1")["pts"] == 25, "CET1 > 11 %: seguro")
-chk(v(V1.calcular(e(**B_, cet1=10.0, cet1_requisito=8.0)), "cet1")["pts"] == 10, "CET1 10 % con requisito 8 %: gris")
-chk(v(V1.calcular(e(**B_, cet1=9.0, cet1_requisito=8.0)), "cet1")["pts"] == 10, "CET1 9 % con requisito 8 %: gris (llega hasta el requisito)")
-chk(v(V1.calcular(e(**B_, cet1=10.0, cet1_requisito=10.5)), "cet1")["pts"] == 0, "CET1 por debajo de su requisito: crítico")
-rq = V1.calcular(e(**B_, cet1=9.0))
+chk(v(V1.calcular_v3(e(**B_, cet1=11.5)), "cet1")["pts"] == 25, "CET1 > 11 %: seguro")
+chk(v(V1.calcular_v3(e(**B_, cet1=10.0, cet1_requisito=8.0)), "cet1")["pts"] == 10, "CET1 10 % con requisito 8 %: gris")
+chk(v(V1.calcular_v3(e(**B_, cet1=9.0, cet1_requisito=8.0)), "cet1")["pts"] == 10, "CET1 9 % con requisito 8 %: gris (llega hasta el requisito)")
+chk(v(V1.calcular_v3(e(**B_, cet1=10.0, cet1_requisito=10.5)), "cet1")["pts"] == 0, "CET1 por debajo de su requisito: crítico")
+rq = V1.calcular_v3(e(**B_, cet1=9.0))
 chk(v(rq, "cet1")["pts"] == 0 and any("requisito" in n for n in rq["notas"]), "sin requisito cargado: 9,5 % y nota")
-chk(v(V1.calcular(e(**B_)), "cet1")["pts"] is None, "sin CET1: no cuenta")
+chk(v(V1.calcular_v3(e(**B_)), "cet1")["pts"] is None, "sin CET1: no cuenta")
 
 # --- 4. REITs: solo AFFO --------------------------------------------------------------------------------------------------
-rr = V1.calcular(e(grupo="REITs"))
+rr = V1.calcular_v3(e(grupo="REITs"))
 chk(v(rr, "affo")["pts"] is None, "REIT sin AFFO cargado: la métrica no cuenta (nada de FFO provisorio)")
 import json  # noqa: E402
 ffo = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "ffo_reit.json"), encoding="utf-8"))["datos"]
@@ -158,9 +158,9 @@ for tk in ("O", "PLD"):
     d = ffo.get(tk) or {}
     chk(d.get("affo_payout_12m") and d.get("affo_medida") and d.get("affo_detalle") and d.get("affo_fuentes"), f"{tk}: AFFO de 12 meses cargado con medida, detalle y fuente")
 chk(ffo["WELL"].get("affo_no_informa") and not ffo["WELL"].get("affo_payout_12m"), "WELL: no informa AFFO, queda anotado y sin número")
-rp = V1.calcular(e(grupo="REITs", affo_payout=78.9))
+rp = V1.calcular_v3(e(grupo="REITs", affo_payout=78.9))
 chk(v(rp, "affo")["pts"] == 20 and abs(v(rp, "affo")["valor"] - 78.9) < 1e-9, "REIT: payout de AFFO de la empresa (dividendos ÷ AFFO, 12 meses) 78,9 %: seguro")
-rp = V1.calcular(e(grupo="REITs", affo_payout=85.0, affo=1.0))
+rp = V1.calcular_v3(e(grupo="REITs", affo_payout=85.0, affo=1.0))
 chk(v(rp, "affo")["pts"] == 10, "REIT: el payout informado manda sobre dividendo anual ÷ AFFO por acción")
 import calibrar_dividendo as C  # noqa: E402
 src = open(C.__file__, encoding="utf-8").read()

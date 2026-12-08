@@ -47,40 +47,40 @@ def var(r, clave):
 
 
 # --- 1) aumentos simbólicos: medio premio --------------------------------------------------------------------------------------
-r = V1.calcular(entrada())                                               # 6,60 → 6,72 en 3 años = 0,6 % por año (IBM)
+r = V1.calcular_v3(entrada())                                               # 6,60 → 6,72 en 3 años = 0,6 % por año (IBM)
 chk(("aristocrata", 5) in r["ajustes"], f"aristócrata con aumentos de un centavo: +5 ({r['ajustes']})")
 chk(any("aumentos simbólicos" in n for n in r["notas"]), "lo anota")
-r = V1.calcular(entrada(tasas={2022: 2.00, 2023: 2.10, 2024: 2.20, 2025: 2.31}))   # 4,9 % por año
+r = V1.calcular_v3(entrada(tasas={2022: 2.00, 2023: 2.10, 2024: 2.20, 2025: 2.31}))   # 4,9 % por año
 chk(("aristocrata", 10) in r["ajustes"] and not any("simbólicos" in n for n in r["notas"]), "aumentos normales: premio entero")
-r = V1.calcular(entrada(racha=15))
+r = V1.calcular_v3(entrada(racha=15))
 chk(("aspirante", 2.5) in r["ajustes"], f"aspirante con aumentos simbólicos: +2,5 ({r['ajustes']})")
-r = V1.calcular(entrada(racha=15, tasas={2022: 2.00, 2023: 2.03, 2024: 2.06, 2025: 2.0918}))   # 1,5 % justo: no es simbólico
+r = V1.calcular_v3(entrada(racha=15, tasas={2022: 2.00, 2023: 2.03, 2024: 2.06, 2025: 2.0918}))   # 1,5 % justo: no es simbólico
 chk(("aspirante", 5) in r["ajustes"], f"1,5 % justo: premio entero ({r['ajustes']})")
-r = V1.calcular(entrada(tasas={2024: 6.68, 2025: 6.72}))                 # sin 3 años de historia: no se puede medir, premio entero
+r = V1.calcular_v3(entrada(tasas={2024: 6.68, 2025: 6.72}))                 # sin 3 años de historia: no se puede medir, premio entero
 chk(("aristocrata", 10) in r["ajustes"], "sin la serie de 3 años no se castiga")
 chk(V1.CRECIMIENTO_SIMBOLICO == 1.5 and V1.CRECIMIENTO_ANIOS == 3, "constantes 1,5 % y 3 años")
 
 # --- 2) tope 99 -----------------------------------------------------------------------------------------------------------------
-r = V1.calcular(entrada(tasas={2022: 2.00, 2023: 2.10, 2024: 2.20, 2025: 2.31}))
+r = V1.calcular_v3(entrada(tasas={2022: 2.00, 2023: 2.10, 2024: 2.20, 2025: 2.31}))
 chk(r["score"] <= 99 and V1.TOPE_SCORE == 99, f"tope 99 ({r['score']})")
 
 # --- 3) utilities: pago futuro con corte 70 / 80 ----------------------------------------------------------------------------------
 g = {"actual": 3.6, "proximo": 3.6}                                       # 2,40 ÷ 3,60 = 66,7 %
 for gr, esperado in (("Utilities", 15), ("Industrial", 7)):
-    r = V1.calcular(entrada(grupo=gr, est_g=g))
+    r = V1.calcular_v3(entrada(grupo=gr, est_g=g))
     pf = var(r, "payout_futuro")
     chk(pf is not None and abs(pf["valor"] - 66.67) < 0.1 and pf["pts"] == esperado, f"{gr}: pago futuro de 66,7 % → {esperado} ({pf})")
 g = {"actual": 2.9, "proximo": 2.9}                                       # 82,8 %: crítica en los dos
-r = V1.calcular(entrada(grupo="Utilities", est_g=g))
+r = V1.calcular_v3(entrada(grupo="Utilities", est_g=g))
 chk(var(r, "payout_futuro")["pts"] == 0, "utilities: más de 80 % → crítica")
 src = open(os.path.join(RAIZ, "scoring", "dividendo_v1.py"), encoding="utf-8").read()
 chk('var("payout_futuro", _zona(fp, (70, False), (80, False), (15, 7, 0), True), 15, fp)' in src, "corte 70 / 80 para utilities en el código")
 
 # --- 4) FFO ÷ Deuda publicado por la empresa -------------------------------------------------------------------------------------
-r = V1.calcular(entrada(grupo="Utilities", ffo_sp={"ffo_deuda": 19.4, "anio": 2025}))
+r = V1.calcular_v3(entrada(grupo="Utilities", ffo_sp={"ffo_deuda": 19.4, "anio": 2025}))
 f = var(r, "ffo_deuda")
 chk(f["valor"] == 19.4 and f["pts"] == 7.5 and f.get("fuente") == "empresa", f"usa el de la empresa ({f})")
-r = V1.calcular(entrada(grupo="Utilities"))
+r = V1.calcular_v3(entrada(grupo="Utilities"))
 f = var(r, "ffo_deuda")
 chk(abs(f["valor"] - 3e9 / 15.6e9 * 100) < 0.01 and f.get("fuente") == "app", f"sin dato de la empresa, la cuenta de la app ({f})")
 fd = json.load(open(os.path.join(RAIZ, "data", "ffo_deuda_utilities.json"), encoding="utf-8"))["datos"]

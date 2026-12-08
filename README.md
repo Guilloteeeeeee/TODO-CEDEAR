@@ -577,6 +577,19 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.118 — Score de Seguridad del Dividendo: Versión 4.0 del Método final (07/12/2026)
+- La versión 4.0 (cierre metodológico del 07/12/2026) pasa a ser el cálculo principal del score (scoring/dividendo_v4.py); la versión 3 queda guardada para comparar. Programación autorizada por Guille el 07/12/2026.
+- Registro de correcciones y datos cargados a mano con fuente (data/registro_dividendos.json): historiales de Coca-Cola FEMSA, FEMSA, América Móvil, Aeropuerto del Pacífico, HDFC, Itaú y Bradesco (opción C), Honda por ejercicio, Equinor y Diageo; pagos de Broadcom, TotalEnergies, Rio Tinto y Sony; Vistra, TJX y Ross; recorte en curso de Honeywell; calificaciones de Travelers, AIG e Interactive Brokers; ganancias retenidas de J&J y TotalEnergies.
+- Financieras propias con el resultado del negocio industrial con cargos especiales (GM, Ford, Caterpillar, IBM, Harley-Davidson, Honda y Toyota). Wells Fargo: CET1 10,03 % del 10-Q.
+- Alertas privadas en data/alertas_dividendo.json (las arma calibrar_dividendo.py). El score sigue sin pantalla.
+- Para el EBITDA = resultado operativo + amortizaciones hay que correr bajar_paquetes_yahoo.bat (fila nueva); para guardar la moneda de las estimaciones, bajar_estimaciones.bat.
+- 08/12/2026 (Guille): requisito de CET1 de HSBC, Barclays, Lloyds, Santander, BBVA, MUFG, Mizuho, Nomura, KB, HDFC, Itaú, Bradesco y Santander Brasil, con su fuente; XP queda No clasificable (no publica el requisito de su CET1 de grupo).
+- Dividendos pagados de 12 meses cargados a mano con fuente (Carnival, Coeur y Gold Fields, esta solo lo pagado a sus accionistas): se usan solo si Yahoo no trae el dato; vencen a los 200 días y los renueva la tarea trimestral.
+- Utilities sin FFO ÷ Deuda publicado (Constellation, KEPCO, Sabesp, Vistra): la cuenta de la app, flujo operativo ÷ deuda total del mismo período.
+- Empresas que volvieron a pagar después de más de 3 años sin pagos (Carnival, Coeur): historia nueva desde el año en curso, como dice el método.
+- Reglas confirmadas por Guille: extraordinario a 1,5 veces del pago habitual, 25 % de tolerancia en las acciones por ADR, estimaciones de analistas a no más de 3 veces (duda entre 1,2 y 1,25 veces) y alerta privada si la deuda total no cierra al 1 % con corto + largo plazo.
+- Con esto tienen puntaje 225 de las 227 que pagan dividendo (quedan XP, sin requisito, y CAAP, sin historial de pagos).
+
 ### v1.5.117 — Score de Seguridad del Dividendo: categorías, techo y frenos nuevos (07/12/2026)
 - Categorías del score (Guille, 07/12/2026): 0-19, 20-39, 40-59, 60-79 y 80-100 (`CATEGORIAS` en `scoring/dividendo.py` y `scoring/dividendo_v1.py`). Las de Simply Safe Dividends (0-20, 21-40, 41-60, 61-80, 81-100) quedan solo para comparar (`CATEGORIAS_SSD`, `categoria_ssd`).
 - Versión 3 del score: techo de 79 (antes 80) y frenos de 19 (pérdida, cobertura letal; antes 20) y 39 (antes 40), para que cada tope siga dejando a la empresa en la misma categoría (`TECHO`, `FRENO`, `FRENO_TRAMPA`). Las versiones 1 y 2 quedan como estaban.

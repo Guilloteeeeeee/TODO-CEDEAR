@@ -44,22 +44,22 @@ def entrada(grupo="Industrial", neto=4e9, continuas=None, cet1=None):
 claves = lambda r: {v["clave"] for v in r["variables"]}  # noqa: E731
 
 # --- bancos -------------------------------------------------------------------------------------------------------------------------
-r = V1.calcular(entrada("Bancos y seguros", cet1=13.5))
+r = V1.calcular_v3(entrada("Bancos y seguros", cet1=13.5))
 chk("re_ta" not in claves(r) and any("CET1 ya mide su capital" in n for n in r["notas"]), f"banco con CET1: sin ganancias retenidas ÷ activos ({claves(r)})")
 chk(any(v["clave"] == "cet1" and v["pts"] == 25 for v in r["variables"]), "el CET1 sigue contando")
-r = V1.calcular(entrada("Bancos y seguros", cet1=None))
+r = V1.calcular_v3(entrada("Bancos y seguros", cet1=None))
 chk("re_ta" in claves(r), "financiera sin CET1 (administradora, broker, aseguradora sin índice): sigue la medida")
-r = V1.calcular(entrada("Industrial"))
+r = V1.calcular_v3(entrada("Industrial"))
 chk("re_ta" in claves(r), "una industrial sigue con la medida")
 
 # --- pérdida por operaciones discontinuadas -----------------------------------------------------------------------------------------
-r = V1.calcular(entrada(neto=-3e9, continuas=1e10))
+r = V1.calcular_v3(entrada(neto=-3e9, continuas=1e10))
 chk(("perdida", 19) not in r["topes"] and any("operaciones discontinuadas" in n for n in r["notas"]), f"pérdida por discontinuadas y las que siguen ganan: sin freno ({r['topes']})")
-r = V1.calcular(entrada(neto=-3e9, continuas=-1e9))
+r = V1.calcular_v3(entrada(neto=-3e9, continuas=-1e9))
 chk(("perdida", 19) in r["topes"], "las que siguen también pierden: freno")
-r = V1.calcular(entrada(neto=-3e9))
+r = V1.calcular_v3(entrada(neto=-3e9))
 chk(("perdida", 19) in r["topes"], "sin la fila de operaciones continuas: freno como siempre")
-r = V1.calcular(entrada(neto=4e9, continuas=4e9))
+r = V1.calcular_v3(entrada(neto=4e9, continuas=4e9))
 chk(("perdida", 19) not in r["topes"], "sin pérdida: nada cambia")
 
 # --- la fila se baja de Yahoo y no se muestra en la ficha ----------------------------------------------------------------------------

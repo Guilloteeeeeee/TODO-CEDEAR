@@ -41,18 +41,18 @@ def var(r, clave):
 
 
 # trimestral: intereses de 12 meses contra el resultado operativo de 12 meses de Yahoo; deuda contra el EBITDA de 12 meses
-r = V1.calcular(entrada(financiera_propia={"hasta": "2026-09-30", "intereses": 400e6, "deuda": 9e9, "caja": 6e9}))
+r = V1.calcular_v3(entrada(financiera_propia={"hasta": "2026-09-30", "intereses": 400e6, "deuda": 9e9, "caja": 6e9}))
 chk(abs(var(r, "cobertura")["valor"] - 4.0e9 / 400e6) < 0.01, "trimestral: resultado de 12 meses ÷ intereses de 12 meses")
 chk(abs(var(r, "deuda")["valor"] - 3e9 / 5.0e9) < 0.01, "trimestral: deuda neta ÷ EBITDA de 12 meses")
 chk(any("2026-09-30" in n for n in r["notas"]) and not any("renovar" in n for n in r["notas"]), "anota la fecha y no pide renovar")
 # con ebit y ebitda propios del negocio industrial, mandan esos
-r = V1.calcular(entrada(financiera_propia={"hasta": "2026-09-30", "intereses": 400e6, "ebit": 3.2e9, "deuda": 9e9, "caja": 6e9, "ebitda": 4e9}))
+r = V1.calcular_v3(entrada(financiera_propia={"hasta": "2026-09-30", "intereses": 400e6, "ebit": 3.2e9, "deuda": 9e9, "caja": 6e9, "ebitda": 4e9}))
 chk(abs(var(r, "cobertura")["valor"] - 3.2e9 / 400e6) < 0.01 and abs(var(r, "deuda")["valor"] - 3e9 / 4e9) < 0.01, "ebit/ebitda industriales cargados")
 # viejo: más de 200 días
-r = V1.calcular(entrada(financiera_propia={"hasta": "2026-03-31", "intereses": 400e6, "deuda": 9e9, "caja": 6e9}))
+r = V1.calcular_v3(entrada(financiera_propia={"hasta": "2026-03-31", "intereses": 400e6, "deuda": 9e9, "caja": 6e9}))
 chk(any("renovar" in n for n in r["notas"]), "más de 200 días: avisa renovar")
 # anual sigue igual que en la v1.5.76
-r = V1.calcular(entrada(financiera_propia={"anio": 2025, "intereses": 300e6, "deuda": 9e9, "caja": 6e9}))
+r = V1.calcular_v3(entrada(financiera_propia={"anio": 2025, "intereses": 300e6, "deuda": 9e9, "caja": 6e9}))
 chk(abs(var(r, "cobertura")["valor"] - 3.0e9 / 300e6) < 0.01 and abs(var(r, "deuda")["valor"] - 3e9 / 3.8e9) < 0.01, "anual: todo del año fiscal")
 chk(V1.VIGENCIA_FINANCIERA == 200, "vigencia 200 días")
 

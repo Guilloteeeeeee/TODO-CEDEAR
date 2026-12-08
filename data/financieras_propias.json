@@ -1,103 +1,143 @@
 {
-  "nota": "v1.5.76 — Empresas con financiera propia (Guille 17/11/2026: «sí, hagámoslo como hace SSD»). La financiera pide prestado para prestarles a quienes compran los productos de la empresa; sus intereses son el costo de ese negocio de préstamos y los pagan los intereses de sus clientes (igual que en un banco). Por eso, en el score de dividendos v1, la cobertura de intereses y la deuda neta ÷ EBITDA se miden SOLO del negocio industrial, como SSD y las calificadoras. v1.5.77 (Guille 17/11/2026: renovar cada trimestre en la misma tarea que el FFO, el CET1 y la solvencia): en lugar de anio puede ir hasta (AAAA-MM-DD, cierre del último trimestre): deuda y caja a esa fecha, intereses y ebit/ebitda de los 12 meses que terminan ahí (si falta ebit o ebitda se usa la columna de 12 meses de Yahoo); con más de 200 días avisa «renovar». Campos (montos en la moneda de los estados de la empresa, en unidades, no millones): anio = año fiscal de las cifras; intereses = intereses del negocio industrial (si falta, se usa la cobertura normal porque Yahoo ya trae los intereses sin la financiera); ebit = resultado operativo del negocio industrial (si falta, el consolidado de ese año, que en estas empresas ya tiene restados los intereses de la financiera); deuda y caja del negocio industrial (caja = efectivo y equivalentes más inversiones de corto plazo), o deuda_neta directa (negativa = le sobra caja); ebitda = del negocio industrial (si falta, el consolidado de ese año); medida, fuentes, cargado. pendiente = falta la cifra de deuda (se sigue usando la consolidada) y por qué no cambia el puntaje. Renovar cada año cuando sale el informe anual.",
-  "datos": {
-    "PCAR": {
-      "hasta": "2026-09-30",
-      "intereses": 0,
-      "deuda": 0,
-      "caja": 9238200000,
-      "medida": "El negocio de camiones y repuestos (Truck, Parts and Other) sigue sin deuda financiera al 30/09/2026: sus pasivos son solo «Accounts payable, accrued expenses and other» (5.407,2) y «Other liabilities» (2.241,9); su única línea de intereses, «Interest and other (income) expenses, net», es la parte de PACCAR en la pérdida de un joint venture, no intereses de deuda. Toda la deuda es de PACCAR Financial Services. Caja = «Cash and marketable securities» de camiones y repuestos: efectivo 5.990,2 + títulos negociables 3.248,0 = 9.238,2 millones de dólares.",
-      "fuentes": [
-        "https://www.sec.gov/Archives/edgar/data/75362/000119312526436124/pcar-20260930.htm"
-      ],
-      "cargado": "2026-11-28"
-    },
-    "DE": {
-      "hasta": "2026-11-01",
-      "intereses": 388000000,
-      "ebit": 5678000000,
-      "deuda": 9315000000,
-      "caja": 5333000000,
-      "ebitda": 7043000000,
-      "medida": "Equipment Operations (Deere sin John Deere Financial), año fiscal 2026 completo cerrado el 1/11/2026 (los 12 meses que terminan en «hasta»), datos complementarios de consolidación del comunicado del 4.º trimestre: gasto por intereses 388; resultado antes de impuestos 5.290 (+ intereses 388 = resultado operativo 5.678); amortizaciones 1.365 (EBITDA 7.043); préstamos de corto plazo 475 + de largo plazo 8.840 = deuda 9.315; efectivo 5.180 + inversiones 153 = caja 5.333. En millones de dólares.",
-      "fuentes": [
-        "https://www.sec.gov/Archives/edgar/data/0000315189/000110465926131741/de-ex99d1.htm"
-      ],
-      "cargado": "2026-11-28"
-    },
-    "GM": {
-      "hasta": "2026-09-30",
-      "deuda": 16148000000,
-      "caja": 23116000000,
-      "medida": "Negocio automotor (sin GM Financial) al 30/09/2026, columna Automotive de «Combining Balance Sheet Information» (misma base que la del 31/12/2025): deuda de corto plazo y porción corriente 878 + de largo plazo 15.270 = 16.148; efectivo 18.765 + títulos de deuda negociables 4.351 = 23.116 (millones de dólares). Intereses: Yahoo ya trae los del negocio automotor («Automotive interest expense»).",
-      "fuentes": [
-        "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000056/gmq32026pressreleaseandfin.htm",
-        "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000059/gm-20260930.htm"
-      ],
-      "cargado": "2026-11-28"
-    },
-    "F": {
-      "hasta": "2026-09-30",
-      "deuda": 23689000000,
-      "caja": 25300000000,
-      "medida": "Ford sin Ford Credit («Company excluding Ford Credit») al 30/09/2026: deuda a pagar dentro del año 4.154 + de largo plazo 19.535 = 23.689 millones (balance suplementario del comunicado); caja = «Company Cash Balance» 25.300 millones (25,3 mil millones en la presentación; efectivo, equivalentes, títulos negociables y efectivo restringido). Intereses: Yahoo ya trae los de la compañía sin Ford Credit. Hoy Ford tiene pérdida operativa, así que su puntaje lo deciden los topes de pérdida.",
-      "fuentes": [
-        "https://www.sec.gov/Archives/edgar/data/37996/000003799626000190/exhibit99tooctober282026.htm",
-        "https://s205.q4cdn.com/882619693/files/content_files/Ford-Motor-Company-Q3-2026-Earnings-Presentation.pdf"
-      ],
-      "cargado": "2026-11-28"
-    },
-    "IBM": {
-      "hasta": "2026-09-30",
-      "deuda": 51166000000,
-      "caja": 11106000000,
-      "medida": "IBM sin IBM Financing al 30/09/2026 (10-Q del 3T2026): deuda total 63.817 menos «Financing segment debt» 12.652 = «Non-Financing debt» 51.166 (así lo informa IBM, con su redondeo); efectivo, efectivo restringido y títulos negociables 11.106 (9.233 + 48 + 1.825). En millones de dólares. EBITDA: el consolidado de 12 meses (la parte de IBM Financing es chica). Intereses: Yahoo ya trae los que van a resultados fuera del costo de la financiera.",
-      "fuentes": [
-        "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm",
-        "https://www.sec.gov/Archives/edgar/data/51143/000005114326000093/ibm-20261021xex991.htm"
-      ],
-      "cargado": "2026-11-28"
-    },
-    "TM": {
-      "anio": 2026,
-      "intereses": 90538000000,
-      "deuda": 2800078000000,
-      "caja": 9885097000000,
-      "medida": "Toyota sin servicios financieros («Non-Financial Services Businesses»), año fiscal cerrado el 31/03/2026, en yenes: intereses pagados 90.538 millones (el estado de resultados de ese negocio no separa el gasto); deuda de corto plazo y porción corriente 976.235 + de largo plazo 1.823.843 = 2.800.078 millones; caja = solo efectivo y equivalentes, 9.885.097 millones (sus activos líquidos totales, con depósitos y bonos, son 16,7 billones). El resultado operativo consolidado ya tiene restados los intereses de la financiera.",
-      "fuentes": [
-        "https://global.toyota/pages/global_toyota/ir/financial-results/2026_4q_summary_en.pdf",
-        "https://global.toyota/pages/global_toyota/ir/financial-results/2026_4q_presentation_2_en.pdf"
-      ],
-      "cargado": "2026-11-17"
-    },
-    "HMC": {
-      "hasta": "2026-09-30",
-      "deuda_neta": -3403500000000,
-      "medida": "Honda sin servicios financieros, al 30/09/2026: caja neta de 3,4035 billones de yenes («Net cash at end of period», cuadro «Cash Flows of Non-Financial Services Businesses»; efectivo 5.028,1 − pasivos financieros 1.624,5 mil millones). Intereses: Yahoo ya trae los del negocio no financiero. Hoy Honda tiene pérdida operativa, así que su puntaje lo deciden los topes de pérdida.",
-      "fuentes": [
-        "https://global.honda/en/investors/library/financialresult/main/010/teaserItems3/016/linkList/00/link/FYE202703_2Q_financial_presentation_e.pdf"
-      ],
-      "cargado": "2026-11-28"
-    },
-    "CAT": {
-      "hasta": "2026-09-30",
-      "deuda": 10949000000,
-      "caja": 7102000000,
-      "medida": "Caterpillar sin Cat Financial: columna «Machinery, Power & Energy» (antes ME&T) de los datos complementarios de consolidación al 30/09/2026: préstamos de corto plazo 0 + deuda de largo plazo que vence en el año 36 + de largo plazo 10.913 = 10.949 (antes de eliminar 1.299 de deuda entre MP&E y Financial Products, como presenta la empresa esa columna); efectivo 7.102. En millones de dólares. Intereses: Yahoo ya trae los de Caterpillar sin Cat Financial («Interest expense excluding Financial Products»).",
-      "fuentes": [
-        "https://www.sec.gov/Archives/edgar/data/18230/000001823026000052/ex991toformcat3q2026earnin.htm"
-      ],
-      "cargado": "2026-11-28"
-    },
-    "HOG": {
-      "hasta": "2026-09-30",
-      "deuda": 297400000,
-      "caja": 1409500000,
-      "medida": "Harley-Davidson sin su financiera (columna de las entidades no financieras, HDMC con LiveWire, nota 17 «Supplemental Consolidating Data» del 10-Q del 3T2026): deuda de corto plazo 0 + porción corriente 0 + «Long-term debt, net» 297,4 = 297,4; efectivo y equivalentes 1.409,5 (no hay línea de títulos negociables). En millones de dólares. Intereses: Yahoo ya trae los de la parte industrial. Hoy tiene pérdida operativa en los últimos 12 meses, así que su puntaje lo deciden los topes.",
-      "fuentes": [
-        "https://www.sec.gov/Archives/edgar/data/793952/000079395226000070/hog-20260930.htm"
-      ],
-      "cargado": "2026-11-28"
-    }
+ "nota": "v1.5.76 — Empresas con financiera propia (Guille 17/11/2026: «sí, hagámoslo como hace SSD»). La financiera pide prestado para prestarles a quienes compran los productos de la empresa; sus intereses son el costo de ese negocio de préstamos y los pagan los intereses de sus clientes (igual que en un banco). Por eso, en el score de dividendos v1, la cobertura de intereses y la deuda neta ÷ EBITDA se miden SOLO del negocio industrial, como SSD y las calificadoras. v1.5.77 (Guille 17/11/2026: renovar cada trimestre en la misma tarea que el FFO, el CET1 y la solvencia): en lugar de anio puede ir hasta (AAAA-MM-DD, cierre del último trimestre): deuda y caja a esa fecha, intereses y ebit/ebitda de los 12 meses que terminan ahí (si falta ebit o ebitda se usa la columna de 12 meses de Yahoo); con más de 200 días avisa «renovar». Campos (montos en la moneda de los estados de la empresa, en unidades, no millones): anio = año fiscal de las cifras; intereses = intereses del negocio industrial (si falta, se usa la cobertura normal porque Yahoo ya trae los intereses sin la financiera); ebit = resultado operativo del negocio industrial (si falta, el consolidado de ese año, que en estas empresas ya tiene restados los intereses de la financiera); deuda y caja del negocio industrial (caja = efectivo y equivalentes más inversiones de corto plazo), o deuda_neta directa (negativa = le sobra caja); ebitda = del negocio industrial (si falta, el consolidado de ese año); medida, fuentes, cargado. pendiente = falta la cifra de deuda (se sigue usando la consolidada) y por qué no cambia el puntaje. Renovar cada año cuando sale el informe anual.",
+ "datos": {
+  "PCAR": {
+   "hasta": "2026-09-30",
+   "intereses": 0,
+   "deuda": 0,
+   "caja": 9238200000,
+   "medida": "El negocio de camiones y repuestos (Truck, Parts and Other) sigue sin deuda financiera al 30/09/2026: sus pasivos son solo «Accounts payable, accrued expenses and other» (5.407,2) y «Other liabilities» (2.241,9); su única línea de intereses, «Interest and other (income) expenses, net», es la parte de PACCAR en la pérdida de un joint venture, no intereses de deuda. Toda la deuda es de PACCAR Financial Services. Caja = «Cash and marketable securities» de camiones y repuestos: efectivo 5.990,2 + títulos negociables 3.248,0 = 9.238,2 millones de dólares.",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/75362/000119312526436124/pcar-20260930.htm"
+   ],
+   "cargado": "2026-11-28"
+  },
+  "DE": {
+   "hasta": "2026-11-01",
+   "intereses": 388000000,
+   "ebit": 5678000000,
+   "deuda": 9315000000,
+   "caja": 5333000000,
+   "ebitda": 7043000000,
+   "medida": "Equipment Operations (Deere sin John Deere Financial), año fiscal 2026 completo cerrado el 1/11/2026 (los 12 meses que terminan en «hasta»), datos complementarios de consolidación del comunicado del 4.º trimestre: gasto por intereses 388; resultado antes de impuestos 5.290 (+ intereses 388 = resultado operativo 5.678); amortizaciones 1.365 (EBITDA 7.043); préstamos de corto plazo 475 + de largo plazo 8.840 = deuda 9.315; efectivo 5.180 + inversiones 153 = caja 5.333. En millones de dólares.",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/0000315189/000110465926131741/de-ex99d1.htm"
+   ],
+   "cargado": "2026-11-28"
+  },
+  "GM": {
+   "hasta": "2026-09-30",
+   "deuda": 16148000000,
+   "caja": 23116000000,
+   "medida": "Negocio automotor (sin GM Financial) al 30/09/2026, columna Automotive de «Combining Balance Sheet Information» (misma base que la del 31/12/2025): deuda de corto plazo y porción corriente 878 + de largo plazo 15.270 = 16.148; efectivo 18.765 + títulos de deuda negociables 4.351 = 23.116 (millones de dólares). Intereses: Yahoo ya trae los del negocio automotor («Automotive interest expense»).",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000056/gmq32026pressreleaseandfin.htm",
+    "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000059/gm-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/0001467858/000146785826000059/gm-20260930.htm",
+    "https://finviz.com/news/404350/gm-releases-2026-third-quarter-results-and-updates-full-year-2026-guidance-board-approves-new-20-billion-share-repurchase-authorization-declares-quarterly-dividend",
+    "https://last10k.com/sec-filings/gm/0001467858-26-000011.htm"
+   ],
+   "cargado": "2026-11-28",
+   "intereses": 639000000.0,
+   "ebit": 1666000000.0,
+   "medida_resultado": "Resultado del negocio industrial CON cargos especiales (decisión de Guille 07/12/2026), 12 meses al 30/09/2026 = año fiscal 2025 − 9 meses 2025 + 9 meses 2026. EBIT ajustado automotriz 12.576 (2025: 12.747 − 2.802 de GM Financial = 9.945; 9 meses 2025: 9.903 − 2.193 = 7.710; 9 meses 2026: 12.303 − 1.962 = 10.341) menos los ajustes de GM, todos del negocio automotor (autos eléctricos, China, juicios, reestructuración): 2025 9.839 − 2.622 + 3.693 = 10.910 → 1.666. Intereses automotrices 727 − 560 + 472 = 639. Millones de dólares.",
+   "cargado_resultado": "2026-12-07"
+  },
+  "F": {
+   "hasta": "2026-09-30",
+   "deuda": 23689000000,
+   "caja": 25300000000,
+   "medida": "Ford sin Ford Credit («Company excluding Ford Credit») al 30/09/2026: deuda a pagar dentro del año 4.154 + de largo plazo 19.535 = 23.689 millones (balance suplementario del comunicado); caja = «Company Cash Balance» 25.300 millones (25,3 mil millones en la presentación; efectivo, equivalentes, títulos negociables y efectivo restringido). Intereses: Yahoo ya trae los de la compañía sin Ford Credit. Hoy Ford tiene pérdida operativa, así que su puntaje lo deciden los topes de pérdida.",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/37996/000003799626000190/exhibit99tooctober282026.htm",
+    "https://s205.q4cdn.com/882619693/files/content_files/Ford-Motor-Company-Q3-2026-Earnings-Presentation.pdf",
+    "https://www.sec.gov/Archives/edgar/data/0000038009/000003800926000093/exhibit99tooctober282026.htm",
+    "https://fortune.com/company-assets/1521/quartr/earnings-release-8-k-63380-2026-02-10-09-25-10.pdf"
+   ],
+   "cargado": "2026-11-28",
+   "intereses": 1440000000.0,
+   "ebit": -13389000000.0,
+   "medida_resultado": "Resultado del negocio industrial CON cargos especiales (decisión de Guille 07/12/2026), 12 meses al 30/09/2026 = año fiscal 2025 − 9 meses 2025 + 9 meses 2026. EBIT de Ford (ganancia antes de impuestos + intereses de la deuda sin Ford Credit): 2025 −11.830 + 1.254 = −10.576; 9 meses 2025 2.980 + 906 = 3.886; 9 meses 2026 3.025 + 1.092 = 4.117 → −10.345; menos Ford Credit (2.557 − 1.856 + 2.343 = 3.044) = −13.389. Intereses sin Ford Credit 1.254 − 906 + 1.092 = 1.440. Millones de dólares.",
+   "cargado_resultado": "2026-12-07"
+  },
+  "IBM": {
+   "hasta": "2026-09-30",
+   "deuda": 51166000000,
+   "caja": 11106000000,
+   "medida": "IBM sin IBM Financing al 30/09/2026 (10-Q del 3T2026): deuda total 63.817 menos «Financing segment debt» 12.652 = «Non-Financing debt» 51.166 (así lo informa IBM, con su redondeo); efectivo, efectivo restringido y títulos negociables 11.106 (9.233 + 48 + 1.825). En millones de dólares. EBITDA: el consolidado de 12 meses (la parte de IBM Financing es chica). Intereses: Yahoo ya trae los que van a resultados fuera del costo de la financiera.",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/51143/000005114326000093/ibm-20261021xex991.htm",
+    "https://finviz.com/news/405858/ibm-releases-third-quarter-results",
+    "https://finviz.com/news/290735/ibm-releases-fourth-quarter-results"
+   ],
+   "cargado": "2026-11-28",
+   "intereses": 1929000000.0,
+   "ebit": 11951000000.0,
+   "medida_resultado": "Resultado del negocio industrial CON cargos especiales (decisión de Guille 07/12/2026), 12 meses al 30/09/2026 = año fiscal 2025 − 9 meses 2025 + 9 meses 2026. Ganancia antes de impuestos 10.328 − 6.185 + 6.363 = 10.506 + intereses 1.935 − 1.457 + 1.451 = 1.929 − ganancia de IBM Financing 521 − 371 + 334 = 484 → 11.951 (IBM no publica un resultado operativo; incluye otros ingresos y gastos). Millones de dólares.",
+   "cargado_resultado": "2026-12-07"
+  },
+  "TM": {
+   "anio": 2026,
+   "intereses": 90538000000,
+   "deuda": 2800078000000,
+   "caja": 9885097000000,
+   "medida": "Toyota sin servicios financieros («Non-Financial Services Businesses»), año fiscal cerrado el 31/03/2026, en yenes: intereses pagados 90.538 millones (el estado de resultados de ese negocio no separa el gasto); deuda de corto plazo y porción corriente 976.235 + de largo plazo 1.823.843 = 2.800.078 millones; caja = solo efectivo y equivalentes, 9.885.097 millones (sus activos líquidos totales, con depósitos y bonos, son 16,7 billones). El resultado operativo consolidado ya tiene restados los intereses de la financiera.",
+   "fuentes": [
+    "https://global.toyota/pages/global_toyota/ir/financial-results/2026_4q_summary_en.pdf",
+    "https://global.toyota/pages/global_toyota/ir/financial-results/2026_4q_presentation_2_en.pdf"
+   ],
+   "cargado": "2026-11-17",
+   "ebit": 2914494000000.0,
+   "medida_resultado": "Año fiscal a marzo 2026: resultado operativo 3.766.216 − Servicios Financieros 851.722 = 2.914.494 millones de yenes; intereses = los pagados del negocio no financiero (90.538), como estaba cargado.",
+   "cargado_resultado": "2026-12-07"
+  },
+  "HMC": {
+   "hasta": "2026-09-30",
+   "deuda_neta": -3403500000000,
+   "medida": "Honda sin servicios financieros, al 30/09/2026: caja neta de 3,4035 billones de yenes («Net cash at end of period», cuadro «Cash Flows of Non-Financial Services Businesses»; efectivo 5.028,1 − pasivos financieros 1.624,5 mil millones). Intereses: Yahoo ya trae los del negocio no financiero. Hoy Honda tiene pérdida operativa, así que su puntaje lo deciden los topes de pérdida.",
+   "fuentes": [
+    "https://global.honda/en/investors/library/financialresult/main/010/teaserItems3/016/linkList/00/link/FYE202703_2Q_financial_presentation_e.pdf",
+    "https://www.sec.gov/Archives/edgar/data/0000715153/000119312526456637/d178380d6k.htm",
+    "https://www.nasdaq.com/articles/honda-motor-q4-earnings-call-highlights"
+   ],
+   "cargado": "2026-11-28",
+   "ebit": -547000000000.0,
+   "medida_resultado": "Resultado del negocio industrial CON cargos especiales (decisión de Guille 07/12/2026), 12 meses al 30/09/2026 = año fiscal 2025 − 9 meses 2025 + 9 meses 2026. Resultado operativo sin Servicios Financieros, en yenes: año a marzo 2026 −414,3 − 275,5 = −689,8; abril-septiembre 2025 438,1 − 143,2 = 294,9; abril-septiembre 2026 648,7 − 211,0 = 437,7 → −547,0 mil millones (pérdidas de autos eléctricos). Intereses de 12 meses: falta el del año completo; con resultado negativo la cobertura es crítica igual.",
+   "cargado_resultado": "2026-12-07"
+  },
+  "CAT": {
+   "hasta": "2026-09-30",
+   "deuda": 10949000000,
+   "caja": 7102000000,
+   "medida": "Caterpillar sin Cat Financial: columna «Machinery, Power & Energy» (antes ME&T) de los datos complementarios de consolidación al 30/09/2026: préstamos de corto plazo 0 + deuda de largo plazo que vence en el año 36 + de largo plazo 10.913 = 10.949 (antes de eliminar 1.299 de deuda entre MP&E y Financial Products, como presenta la empresa esa columna); efectivo 7.102. En millones de dólares. Intereses: Yahoo ya trae los de Caterpillar sin Cat Financial («Interest expense excluding Financial Products»).",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/18230/000001823026000052/ex991toformcat3q2026earnin.htm",
+    "https://finviz.com/news/411167/caterpillar-reports-third-quarter-2026-results",
+    "https://finviz.com/news/291287/caterpillar-reports-fourth-quarter-and-full-year-2025-results"
+   ],
+   "cargado": "2026-11-28",
+   "intereses": 547000000.0,
+   "ebit": 13929000000.0,
+   "ebitda": 15555000000.0,
+   "medida_resultado": "Resultado del negocio industrial CON cargos especiales (decisión de Guille 07/12/2026), 12 meses al 30/09/2026 = año fiscal 2025 − 9 meses 2025 + 9 meses 2026. Machinery, Power & Energy (sin Cat Financial): resultado operativo 10.884 − 8.312 + 11.357 = 13.929; intereses 516 − 385 + 416 = 547; amortizaciones 1.497 − 1.096 + 1.225 = 1.626 (EBITDA 15.555). Millones de dólares.",
+   "cargado_resultado": "2026-12-07"
+  },
+  "HOG": {
+   "hasta": "2026-09-30",
+   "deuda": 297400000,
+   "caja": 1409500000,
+   "medida": "Harley-Davidson sin su financiera (columna de las entidades no financieras, HDMC con LiveWire, nota 17 «Supplemental Consolidating Data» del 10-Q del 3T2026): deuda de corto plazo 0 + porción corriente 0 + «Long-term debt, net» 297,4 = 297,4; efectivo y equivalentes 1.409,5 (no hay línea de títulos negociables). En millones de dólares. Intereses: Yahoo ya trae los de la parte industrial. Hoy tiene pérdida operativa en los últimos 12 meses, así que su puntaje lo deciden los topes.",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/793952/000079395226000070/hog-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/0000793952/000079395226000070/hog-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/793952/000079395226000004/a8kq42025exhibit991.htm"
+   ],
+   "cargado": "2026-11-28",
+   "intereses": 18700000.0,
+   "ebit": -196600000.0,
+   "medida_resultado": "Resultado del negocio industrial CON cargos especiales (decisión de Guille 07/12/2026), 12 meses al 30/09/2026 = año fiscal 2025 − 9 meses 2025 + 9 meses 2026. Motos (HDMC) + LiveWire: 2025 −28,7 − 75,0 = −103,7; 9 meses 2025 231,7 − 56,6 = 175,1; 9 meses 2026 135,6 − 53,4 = 82,2 → −196,6. Intereses 33,4 − 25,6 + 10,8 = 18,7. Millones de dólares.",
+   "cargado_resultado": "2026-12-07"
   }
+ }
 }
