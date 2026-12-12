@@ -26,6 +26,7 @@ sys.path.insert(0, AQUI)
 
 from data import historico as H  # noqa: E402
 from data import paquetes_yahoo as PY  # noqa: E402
+from data import score_dividendo as SDV  # noqa: E402
 from scoring import dividendo as SD  # noqa: E402
 
 # Scores de Simply Safe Dividends que pasó Guille el 10/11/2026 (VALE: sin score en SSD).
@@ -281,6 +282,24 @@ def listado_intereses(res):
              f"{DIF_INTERESES * 100:.0f} % (revisar si es una línea deformada, como NextEra):"] + (filas or ["  ninguna"]) + [""])
 
 
+def score_para_la_app(cache, paquetes, archivo, splits, divs, precios, ruta=None):
+    """v1.5.119 (Guille, 08/12/2026): el score que ve la app. Versión 4.0 de TODAS las empresas que pagan dividendo, con las estimaciones de
+    analistas guardadas por bajar_estimaciones.bat (data/estimaciones_analistas.json, con su moneda reconocida), en data/score_dividendo.json."""
+    pagan = [t for t, x in cache.items() if (x.get("annual_dividend") or 0) > 0]
+    try:
+        estim = json.load(open(os.path.join(AQUI, "data", "estimaciones_analistas.json"), encoding="utf-8")).get("datos", {})
+    except (OSError, ValueError):
+        estim = {}
+    res = calcular_todo(pagan, cache, paquetes, archivo, splits, divs, precios, estim)
+    c = SDV.escribir(res, dt.datetime.now().strftime("%d/%m/%Y"), ruta)
+    d = c["datos"]
+    con = sum(1 for x in d.values() if x["clasificable"])
+    por_cat = {n: sum(1 for x in d.values() if x["categoria"] == n) for n in SDV.NOMBRES}
+    return ["", f"SCORE PARA LA APP (data/score_dividendo.json, {c['fecha']}): {con} de {len(d)} empresas que pagan dividendo con puntaje",
+            "  " + " · ".join(f"{n}: {k}" for n, k in por_cat.items()),
+            "  No clasificables: " + (", ".join(t for t, x in d.items() if not x["clasificable"]) or "ninguna"), ""]
+
+
 def main(args):
     todas = "--todas" in args
     cache = {r["ticker"]: r for r in json.load(open(os.path.join(AQUI, "data", "cache_datos.json"), encoding="utf-8"))["data"]}
@@ -339,6 +358,7 @@ def main(args):
                 f"Misma categoría que SSD: {sum(1 for a, b in p4 if _cat_n(a) == _cat_ssd_n(b))} de {n4}",
                 f"A una categoría o menos: {sum(1 for a, b in p4 if abs(_cat_n(a) - _cat_ssd_n(b)) <= 1)} de {n4}", ""]
     lin += alertas_v4(res)
+    lin += score_para_la_app(cache, paquetes, archivo, splits, divs, precios)
     lin += listado_intereses(res)
     lin += ["", "DETALLE (conclusión que vería el usuario e historial del dividendo)", ""]
     for t in lista:

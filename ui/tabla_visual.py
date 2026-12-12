@@ -106,6 +106,8 @@ AYUDA_COLUMNAS = {
                                 "desde “Variables a ver en la tabla”, en el Filtro de empresas."),
     "score_total": ("Puntaje de calidad", "De 0 (más cara) a 100 (más barata). Por ahora es el puntaje de precio del screener; más adelante sumará la "
                                           "calidad del negocio. Abajo, cuántas métricas se pudieron usar para calcularlo."),
+    # v1.5.119: frase de la maqueta aprobada el 10/11/2026
+    "seg_div": ("Seguridad del Dividendo", "Estima el riesgo de que la empresa recorte su dividendo, con un puntaje de 0 a 100."),
 }
 
 
@@ -176,6 +178,7 @@ def css_ayuda_solapas(clave, textos):
 COLUMNAS_BASE = [
     ("nombre", "Empresa", 3.2), ("sector_txt", "Sector e Industria", 2.5), ("precio_actual", "Precio", 1.1),
     ("market_cap", "Capitalización bursátil", 1.5), ("fv_upside", "Valoración", 2.4), ("score_total", "Puntaje de calidad", 1.2),
+    ("seg_div", "Seguridad del Dividendo", 1.3),       # v1.5.119 (Guille 08/12/2026): al final, después del Puntaje de calidad
 ]
 ANCHO_EXTRA = 1.7
 # v1.2.48: se puede sacar cualquier columna menos Empresa (v1.2.49: desde "Variables a ver en la tabla"). (clave, titulo) de las que se pueden sacar:
@@ -201,7 +204,7 @@ def css_movil(visibles=None):
     """Tarjeta del celular (v1.2.48): si se saco el Puntaje, el nombre de la empresa ocupa todo el ancho de la tarjeta."""
     if visibles is None or "score_total" in visibles:
         return ""
-    return ('@media (max-width:900px){.tv2 .tv2-r,.tv2 .tv2-r:first-child{grid-template-areas:"emp emp emp" "sec sec sec" "val val val" "pre cap ."}}')
+    return ('@media (max-width:900px){.tv2 .tv2-r,.tv2 .tv2-r:first-child{grid-template-areas:"emp emp emp" "sec sec sec" "val val val" "pre cap sdv"}}')
 
 
 CSS = """
@@ -256,6 +259,10 @@ a.tv2-tkc{text-decoration:none!important;color:inherit!important}
 .tv-fl{position:absolute;top:46px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:600;color:#1f4e79;white-space:nowrap}
 .tv-lbls{display:flex;justify-content:space-between;font-size:11.5px;color:#4b5563;margin-top:5px}
 .tv-sub{font-size:12px;color:#4b5563;margin-top:4px}
+.sdv-box{margin:0 auto;width:64px;height:64px;box-sizing:border-box;border:2px solid #d1d5db;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.sdv-n{flex-grow:1;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;color:#111827;line-height:1}
+.sdv-c{padding:2px 0;text-align:center;font-size:10px;font-weight:700;white-space:nowrap;line-height:1.25}
+.sdv-no{font-size:16px;color:#9ca3af;text-align:center}
 .tv-score{margin:0 auto;width:56px;border-radius:7px;overflow:hidden;border:2px solid #d1d5db;text-align:center;background:#fff}
 .tv-num{font-size:17px;font-weight:700;line-height:26px;color:#111827}
 .tv-met{font-size:10px;font-weight:400;color:#fff;line-height:15px}
@@ -439,7 +446,7 @@ div[data-testid="stHorizontalBlock"]:has(.st-key-tvh_nombre){display:none!import
 .st-key-orden_movil_caja{display:block}
 div[data-testid="stElementContainer"]:has(.tv2){margin-top:0!important}
 .tv2{border:0;background:transparent;border-radius:0;overflow:visible;box-shadow:none}
-.tv2 .tv2-r,.tv2 .tv2-r:first-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"emp emp pts" "sec sec sec" "val val val" "pre cap .";
+.tv2 .tv2-r,.tv2 .tv2-r:first-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"emp emp pts" "sec sec sec" "val val val" "pre cap sdv";
  gap:0;border:0;border-radius:14px;background:#fff;margin:0 0 12px;padding:4px 2px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.08)}
 .tv2-r>div{padding:6px 10px}
 .tv2-r:hover>div,.tv2-r:hover>.tv2-v,.tv2-r>.tv2-v{background:transparent}
@@ -450,6 +457,8 @@ div[data-testid="stElementContainer"]:has(.tv2){margin-top:0!important}
 .tv2-r>.c-val{grid-area:val}
 .tv2-r>.c-pre{grid-area:pre}
 .tv2-r>.c-cap{grid-area:cap}
+.tv2-r>.c-sdv{grid-area:sdv;border-top:1px solid #f0f2f5;padding-top:8px}
+.tv2-r>.c-sdv .sdv-box{margin:0}
 .tv2-r>.c-x{grid-area:auto}
 .tv2-r>.c-sec,.tv2-r>.c-val,.tv2-r>.c-pre,.tv2-r>.c-cap,.tv2-r>.c-x{align-items:flex-start;justify-content:flex-start;text-align:left;border-top:1px solid #f0f2f5;padding-top:8px}
 .tv2-lbl{display:block;font-size:10.5px;font-weight:400;color:#4b5563;margin-bottom:2px;letter-spacing:.2px}
@@ -738,6 +747,19 @@ def _celda_puntaje(row):
             f'<div class="tv-num">{num}</div><div class="tv-met" style="background:#64748b">{met}</div></div>')
 
 
+def celda_seguridad(row):
+    """v1.5.119: Score de Seguridad del Dividendo en la tabla: la caja de la maqueta en chico (número arriba, categoría abajo, en su color).
+    Sin puntaje (no paga dividendo o no se puede clasificar): un guion (Guille, 08/12/2026)."""
+    from data import score_dividendo as SDV
+    s = _n(row.get("seg_div"))
+    cat = SDV.categoria(s) if s is not None else None
+    if not cat:
+        return '<div class="sdv-no">—</div>'
+    nombre, _frase, color, txt, _fc = cat
+    return (f'<div class="sdv-box" style="border-color:{color}"><div class="sdv-n">{s:.0f}</div>'
+            f'<div class="sdv-c" style="background:{color};color:{txt}">{html.escape(nombre)}</div></div>')
+
+
 def barra_52s_html(row, grande=False):
     """v1.2.52: rango de 52 semanas en una barrita gris. Arriba, el precio de hoy (sobre su marca); abajo, el minimo, el precio medio del rango
     (la raya del centro) y el maximo. `grande`: version de la pagina de la empresa (con los rotulos Minimo / Medio / Maximo). '' si no hay rango."""
@@ -917,6 +939,8 @@ def html_tabla_visual(df: pd.DataFrame, estado=None, extras=(), visibles=None) -
             celdas.append(f'<div class="tv2-c tv2-v c-val"><span class="tv2-lbl">Valoración</span>{_celda_valoracion_tabla(r)}</div>')
         if "score_total" in ver:
             celdas.append(f'<div class="tv2-c c-pts"><span class="tv2-lbl">Puntaje de calidad</span>{_celda_puntaje(r)}</div>')
+        if "seg_div" in ver:
+            celdas.append(f'<div class="tv2-c c-sdv"><span class="tv2-lbl">Seguridad del Dividendo</span>{celda_seguridad(r)}</div>')
         for c in extras:
             celdas.append(f'<div class="tv2-c c-x"><span class="tv2-lbl">{html.escape(c["nombre"])}</span>{K.celda(c, r)}</div>')
         filas.append('<div class="tv2-r">' + "".join(celdas) + '</div>')

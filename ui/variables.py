@@ -22,6 +22,7 @@ AYUDA_BASE = {
     "market_cap": "Lo que vale la empresa entera en la bolsa (precio × cantidad de acciones), en dólares (US$).",
     "fv_upside": "Una estimación (no una recomendación) de si la empresa cotiza barata, razonable o cara frente a sus propios múltiplos históricos.",
     "score_total": "De 0 (más cara) a 100 (más barata). Hoy mide el precio contra su historia; más adelante sumará la calidad del negocio.",
+    "seg_div": "Estima el riesgo de que la empresa recorte su dividendo, con un puntaje de 0 a 100.",      # v1.5.119 (frase de la maqueta del 10/11/2026)
 }
 
 # Lista completa, en el orden en que se muestran las pastillas: las de siempre y despues los criterios.

@@ -6,7 +6,7 @@ y técnicas de Stock Analysis y Yahoo Finance (caché que se actualiza una vez p
 Ejecutar: streamlit run app.py
 """
 
-APP_VERSION = "1.5.118"
+APP_VERSION = "1.5.119"
 
 import re
 import contextlib
@@ -56,6 +56,7 @@ from ui import ficha as _ficha
 from ui import tabla_visual as _tv
 from ui import tecnico as _tecnico
 from data import swr as _swr
+from data import score_dividendo as _sdv      # v1.5.119: Score de Seguridad del Dividendo en pantalla
 from data import cedears as _cedears, precios_vivos as _pv, fichas as _fichas, historial_precios as _hp, yahoo_extra as _yx, paquetes_yahoo as _py
 
 # ---------------------------------------------------------------------------
@@ -208,6 +209,22 @@ try:
 except ImportError:
     VALORACION_CON_PRECIO_DE_HOY = True
 from scoring.engine import rescorar_con_precios as _rescorar_con_precios
+
+
+def _con_seguridad_div(df):
+    """v1.5.119: Score de Seguridad del Dividendo (data/score_dividendo.json, lo escribe calibrar_dividendo.py) en las columnas seg_div (puntaje)
+    y seg_div_cat (categoría). Las que no pagan dividendo o no se pueden clasificar quedan sin puntaje (en la tabla, un guion)."""
+    if df is None or df.empty:
+        return df
+    try:
+        datos = (_sdv.cargar().get("datos") or {})
+        df = df.copy()
+        reg = df["ticker"].astype(str).str.upper().map(datos)
+        df["seg_div"] = reg.map(lambda r: r.get("score") if isinstance(r, dict) else None).astype(float)
+        df["seg_div_cat"] = reg.map(lambda r: r.get("categoria") if isinstance(r, dict) and r.get("score") is not None else "")
+    except Exception:  # noqa: BLE001
+        pass
+    return df
 
 
 def _con_precios_de_hoy(df_p):
@@ -689,7 +706,7 @@ def _num_valido(x) -> bool:
 # v1.2.45: al abrir la pagina la tabla va ordenada por capitalizacion bursatil, de mayor a menor (antes: por Valoracion)
 ORDEN_INICIAL = ("market_cap", False)
 MIN_METRICAS = 1       # v1.2.49: ya no hay slider "Métricas mínimas"; queda fijo en 1 (como venia por defecto)
-ORDENES_VALIDOS = ("nombre", "ticker", "sector_txt", "market_cap", "precio_actual", "fv_upside", "categoria", "score_total") + tuple(c["clave"] for c in _criterios.CRITERIOS)
+ORDENES_VALIDOS = ("nombre", "ticker", "sector_txt", "market_cap", "precio_actual", "fv_upside", "categoria", "score_total", "seg_div") + tuple(c["clave"] for c in _criterios.CRITERIOS)
 MKTCAP_OPCIONES = {
     "Sin mínimo": 0,
     "≥ US$ 1B": 1e9,
@@ -789,6 +806,7 @@ def render_filtros_inline(universe: dict, df: pd.DataFrame = None) -> dict:
     sectores_sel, industrias_sel, paises_sel, cats_sel = [], [], [], []
     mktcap_label = "Sin mínimo"
     precio_lim, puntaje_lim = (None, None), (None, None)
+    segdiv_sel = []
     criterios = {}
     extras = _variables.extras_de(seleccion)
     pares = st.columns(4)      # v1.5.14: el filtro se despliega casi a todo el ancho: 4 columnas de recuadros (en pantallas más angostas se acomodan solas)
@@ -831,6 +849,10 @@ def render_filtros_inline(universe: dict, df: pd.DataFrame = None) -> dict:
     if "score_total" in elegidas:
         with caja("score_total", "Puntaje de calidad", "0 a 100"):
             puntaje_lim = minmax("flt_score", 5)
+    if "seg_div" in elegidas:
+        with caja("seg_div", "Seguridad del Dividendo"):
+            segdiv_sel = st.multiselect("Seguridad del Dividendo", _sdv.NOMBRES, placeholder="Todas las categorías", key="flt_segdiv",
+                                        label_visibility="collapsed")
     for c in extras:
         k = c["clave"]
         with caja(f"crit_{k}", c["nombre"], c["unidad"] if c["unidad"] == "%" else ("0 a 100" if c["unidad"] == "pts" else "veces")):
@@ -843,7 +865,7 @@ def render_filtros_inline(universe: dict, df: pd.DataFrame = None) -> dict:
     busqueda = st.session_state.get("flt_busqueda", "") or ""
     estado = estado_url.codificar(sectores_sel, todos_sectores, cats_nombres, cats_disponibles, paises_sel, mktcap_label,
                                   st.session_state.get("sort_col", ORDEN_INICIAL[0]), st.session_state.get("sort_asc", ORDEN_INICIAL[1]),
-                                  busqueda, industrias_sel, todas_industrias, criterios, seleccion, precio_lim, puntaje_lim)
+                                  busqueda, industrias_sel, todas_industrias, criterios, seleccion, precio_lim, puntaje_lim, segdiv_sel)
     return {
         "estado_url": estado,
         "sectores": list(sectores_sel) or todos_sectores,
@@ -854,6 +876,7 @@ def render_filtros_inline(universe: dict, df: pd.DataFrame = None) -> dict:
         "min_metricas": MIN_METRICAS,
         "precio": precio_lim,
         "puntaje": puntaje_lim,
+        "seg_div_cats": list(segdiv_sel),
         "criterios": criterios,
         "extras": extras,
         "columnas": visibles,
@@ -1272,6 +1295,7 @@ def ordenes_movil(extras=(), visibles=None):
         ("Empresa: de la A a la Z", "nombre", True), ("Empresa: de la Z a la A", "nombre", False),
         ("Sector e Industria: de la A a la Z", "sector_txt", True), ("Sector e Industria: de la Z a la A", "sector_txt", False),
         ("Precio: de mayor a menor", "precio_actual", False), ("Precio: de menor a mayor", "precio_actual", True),
+        ("Seguridad del Dividendo: de mayor a menor", "seg_div", False), ("Seguridad del Dividendo: de menor a mayor", "seg_div", True),
     ]
     o = [x for x in o if x[1] == "nombre" or visibles is None or x[1] in visibles]
     for c in extras:
@@ -1395,6 +1419,9 @@ def filtrar_ordenar(df: pd.DataFrame, filtros: dict, busqueda: str = "") -> pd.D
                 if mx is not None:
                     m &= v <= mx
                 df_show = df_show[m]
+        # v1.5.119: categorías del Score de Seguridad del Dividendo (con alguna elegida, las que no tienen puntaje quedan afuera)
+        if filtros.get("seg_div_cats") and "seg_div_cat" in df_show.columns:
+            df_show = df_show[df_show["seg_div_cat"].isin(filtros["seg_div_cats"])]
         # Criterios agregados (minimo / maximo)
         df_show = _criterios.filtrar(df_show, filtros.get("criterios"))
 
@@ -1436,7 +1463,7 @@ def filtrar_ordenar(df: pd.DataFrame, filtros: dict, busqueda: str = "") -> pd.D
         df_show["_up"] = df_show["fv_upside"]
         df_show = df_show.sort_values(["_cat", "_up"], ascending=[not sort_asc, sort_asc], na_position="last",
                                       kind="mergesort").drop(columns=["_cat", "_up"])
-    elif sort_col in _criterios.POR_CLAVE or sort_col in ("market_cap", "precio_actual", "posicion_52s", "dividend_yield_actual"):
+    elif sort_col in _criterios.POR_CLAVE or sort_col in ("market_cap", "precio_actual", "posicion_52s", "dividend_yield_actual", "seg_div"):
         # Numericos: las empresas sin dato van siempre al final, sin importar el sentido del orden
         col = _criterios.POR_CLAVE[sort_col]["col"] if sort_col in _criterios.POR_CLAVE else sort_col
         df_show["_sort_v"] = pd.to_numeric(df_show[col], errors="coerce")
@@ -2438,6 +2465,7 @@ def _main(ctx):
         df["pais"] = df["pais"].map(traducir_pais)
     if df is not None and not df.empty and "sector" in df.columns:
         df = agregar_columnas_info(df)       # v1.2.47: sector, industria y "sector · industria" (solo informacion)
+        df = _con_seguridad_div(df)          # v1.5.119: Score de Seguridad del Dividendo
 
     # v1.2.46: precios de hoy (Yahoo) en lugar de los del cache. Si Yahoo no responde, queda el precio del cache y el pie lo dice.
     texto_precios = None

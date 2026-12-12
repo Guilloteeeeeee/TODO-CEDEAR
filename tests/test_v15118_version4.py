@@ -220,7 +220,9 @@ try:
     chk(all(s4[t] is not None and s4[t] <= 19 for t in ("HMC", "F", "HOG")), f"Honda, Ford y Harley con resultado industrial negativo: 19 o menos ({s4})")
     chk(res["TJX"]["v4"]["historial"]["ultimo_corte"] == 2020, "TJX: suspensión de 2020")
     chk(any(n.startswith("sin extraordinarios") for n in res["PCAR"]["v4"]["notas"]), "PACCAR: sin el extraordinario de diciembre")
-    chk(any(a["codigo"] == "dos_lecturas_payout futuro" for a in res["KOF"]["v4"]["alertas"]), "Coca-Cola FEMSA: alerta de dos lecturas")
+    # 08/12/2026: con las estimaciones nuevas las dos lecturas caen en la misma zona y la alerta ya no salta (depende de los datos)
+    pf = v(res["KOF"]["v4"], "payout_futuro")
+    chk(pf and pf.get("base_estimacion") == "dólares por ADR" and 45 < pf["valor"] < 65, f"Coca-Cola FEMSA: payout futuro en su moneda ({pf})")
     chk(all(v(res[t]["v4"], "fcf_payout") and v(res[t]["v4"], "fcf_payout")["valor"] is not None for t in ("CCL", "CDE", "GFI")),
         "Carnival, Coeur y Gold Fields con los dividendos pagados del registro")
     chk(s4["CCL"] == 56 and s4["CDE"] == 69, f"Carnival y Coeur con historia nueva desde 2026: 56 y 69 ({s4['CCL']}, {s4['CDE']})")

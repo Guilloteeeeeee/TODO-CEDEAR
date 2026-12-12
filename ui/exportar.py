@@ -17,9 +17,10 @@ COLUMNAS = [
     ("Empresa", 34, None), ("Ticker", 9, None), ("País", 16, None), ("Sector", 22, None), ("Industria", 30, None),
     ("Precio (USD)", 14, "#,##0.00"), ("Capitalización bursátil (USD)", 26, "#,##0"), ("Valoración", 34, None), ("Puntaje de calidad (0 a 100)", 14, "0.0"),
     ("Métricas usadas", 11, "0"), ("Métricas totales", 11, "0"),
+    ("Seguridad del Dividendo (0 a 100)", 16, "0"), ("Seguridad del Dividendo (categoría)", 20, None),        # v1.5.119
 ]
 # A que columna de la tabla pertenece cada columna del Excel (v1.2.48: si en el Filtro se saca una columna de la tabla, tampoco va al Excel)
-CLAVES_COLUMNA = ["nombre", "nombre", "nombre", "sector_txt", "sector_txt", "precio_actual", "market_cap", "fv_upside", "score_total", "score_total", "score_total"]
+CLAVES_COLUMNA = ["nombre", "nombre", "nombre", "sector_txt", "sector_txt", "precio_actual", "market_cap", "fv_upside", "score_total", "score_total", "score_total", "seg_div", "seg_div"]
 # clave del criterio -> lista de (titulo, ancho, formato) de las columnas que agrega al Excel
 COLUMNAS_CRITERIO = {
     "dividend_yield_actual": [("Dividend Yield (%)", 14, "0.00"), ("Mediana histórica Dividend Yield (%)", 20, "0.00")],
@@ -89,6 +90,7 @@ def filas(df, extras=(), visibles=None):
             nombre if isinstance(nombre, str) and nombre.strip() else str(r.get("ticker", "")),
             str(r.get("ticker", "")), r.get("pais") if isinstance(r.get("pais"), str) else "", sector or "", industria or "",
             precio, _n(r.get("market_cap")), cat_txt, _n(r.get("score_total")), _n(r.get("metricas_usadas")), _n(r.get("metricas_total")),
+            _n(r.get("seg_div")), (r.get("seg_div_cat") if isinstance(r.get("seg_div_cat"), str) else ""),
         ]
         fila = [fila[i] for i in _indices(visibles)]
         for c in extras or ():

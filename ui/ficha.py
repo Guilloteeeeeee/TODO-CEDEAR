@@ -265,7 +265,29 @@ CSS = """
 .nlist{list-style:none;margin:0 0 6px;padding:0}.nlist li{padding:9px 0;border-bottom:1px solid #eef1f4}
 .nlist a{color:#111827;text-decoration:none;font-weight:600;font-size:15px}.nlist a:hover{color:#1d4ed8;text-decoration:underline}
 .nlist .nf{display:block;font-size:12px;color:#6b7280;margin-top:2px}
+/* v1.5.119: Score de Seguridad del Dividendo (maqueta aprobada el 10/11/2026: caja cuadrada, frase de riesgo y barra de 5 tramos con flechita) */
+.sdv-card{padding:22px 26px 16px}
+.sdv-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sdv-tit{margin:0;font-size:24px;line-height:1.2;font-weight:800;color:#111827;letter-spacing:-.2px}
+.sdv-emp{font-size:15px;color:#4b5563}
+.sdv-fila{display:flex;gap:36px;align-items:center}
+.sdv-caja{width:156px;height:156px;box-sizing:border-box;flex-shrink:0;border:3px solid #9ca3af;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.sdv-num{flex-grow:1;display:flex;align-items:center;justify-content:center;font-size:64px;line-height:1;font-weight:800;color:#111827}
+.sdv-cat{padding:7px 0;text-align:center;font-size:17px;font-weight:700}
+.sdv-der{flex-grow:1;display:flex;flex-direction:column;gap:14px;min-width:0}
+.sdv-frase{font-size:24px;font-weight:700}
+.sdv-barra{position:relative;padding-top:18px}
+.sdv-flecha{position:absolute;top:0;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid #111827;transform:translateX(-8px)}
+.sdv-tramos,.sdv-nombres{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.sdv-tramos{height:14px}
+.sdv-tramos div:first-child{border-radius:7px 0 0 7px}.sdv-tramos div:last-child{border-radius:0 7px 7px 0}
+.sdv-nombres{margin-top:6px;font-size:13px;color:#4b5563;text-align:center}
+.sdv-pie{margin-top:18px;border-top:1px solid #e5e7eb;padding-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#4b5563}
 @media (max-width:900px){
+.sdv-fila{flex-direction:column;align-items:stretch;gap:18px}
+.sdv-caja{margin:0 auto}
+.sdv-frase{font-size:20px;text-align:center}
+.sdv-nombres{font-size:11px}
 .fch-2c{grid-template-columns:1fr}
 .fch-res{grid-template-columns:1fr}
 .cambios,.cambios8{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1357,12 +1379,45 @@ def _tile_recesion(rec):
     return _tile("s12", "Comportamiento en la recesión 2007-09", '<div class="stats">' + bl + "</div>", ac="#16a34a")
 
 
+def seguridad_html(row, nombre=None):
+    """v1.5.119 (Guille, 08/12/2026): recuadro del Score de Seguridad del Dividendo arriba de la solapa Dividendos, con la estética de la maqueta del
+    10/11/2026. Si la empresa no paga dividendo (no figura en data/score_dividendo.json) no va nada; si paga y no se puede clasificar, la caja va en gris
+    con un guion y «No clasificable». Sin método ni pesos en pantalla. La conclusión de abajo espera la aprobación de Guille."""
+    from data import score_dividendo as SDV
+    tk = str(row.get("ticker") or "").upper()
+    reg = SDV.de(tk)
+    if not reg:
+        return ""
+    fecha = SDV.cargar().get("fecha") or ""
+    s = reg.get("score")
+    cat = SDV.categoria(s) if s is not None else None
+    if cat:
+        nom, frase, color, txt, frase_color = cat
+        num, flecha = f"{int(s)}", f'<div class="sdv-flecha" style="left:{max(0, min(100, int(s)))}%"></div>'
+        frase_html = f'<div class="sdv-frase" style="color:{frase_color}">{html.escape(frase)}</div>'
+    else:
+        nom, color, txt, num, flecha, frase_html = SDV.NO_CLASIFICABLE, SDV.GRIS, "#ffffff", "—", "", ""
+    tramos = "".join(f'<div style="background:{c[3]}"></div>' for c in SDV.CATEGORIAS)
+    nombres = "".join(f"<div>{html.escape(c[1])}</div>" for c in SDV.CATEGORIAS)
+    emp = html.escape(f"{nombre or row.get('nombre') or tk} • {tk}")
+    return (f'<div class="fch-t s12 sdv-card" style="--ac:{color}"><div class="sdv-top"><div class="sdv-tit">Score de Seguridad del Dividendo</div>'
+            f'<span class="sdv-emp">{emp}</span></div><div class="sdv-fila">'
+            f'<div class="sdv-caja" style="border-color:{color}"><div class="sdv-num">{num}</div>'
+            f'<div class="sdv-cat" style="background:{color};color:{txt}">{html.escape(nom)}</div></div>'
+            f'<div class="sdv-der">{frase_html}<div class="sdv-barra">{flecha}<div class="sdv-tramos">{tramos}</div>'
+            f'<div class="sdv-nombres">{nombres}</div></div></div></div>'
+            f'<div class="sdv-pie"><span>Puntaje de 0 a 100{" · Actualizado al " + html.escape(fecha) if fecha else ""}</span>'
+            '<span>Herramienta de filtrado inicial, no es una recomendación de inversión.</span></div></div>')
+
+
 def tab_dividendos(row, div, rec=None):
-    """Dividend Yield contra su mediana (dibujito) y, de Yahoo: ultima fecha ex-dividendo, fecha de pago, monto, anios pagando, anios de aumentos seguidos y
+    """v1.5.119: arriba de todo, el recuadro del Score de Seguridad del Dividendo (seguridad_html).
+    Dividend Yield contra su mediana (dibujito) y, de Yahoo: ultima fecha ex-dividendo, fecha de pago, monto, anios pagando, anios de aumentos seguidos y
     crecimiento anual compuesto (CAGR) del dividendo. v1.2.53: mas compacto (dos mosaicos lado a lado)."""
     dy = _tile("s4", "Dividend Yield contra su mediana", f'<div class="fch-dy">{_celda_dy(row, grande=True)}</div>', ac="#16a34a")
+    sdv = seguridad_html(row)
     if not div:
-        return _env(dy, _tile("s12", "Fechas y montos", '<div class="fch-sub" style="margin:0">Datos de dividendos no disponibles por ahora (la empresa no paga, o no hubo respuesta).</div>', ac="#16a34a"), _tile_recesion(rec))
+        return _env(sdv, dy, _tile("s12", "Fechas y montos", '<div class="fch-sub" style="margin:0">Datos de dividendos no disponibles por ahora (la empresa no paga, o no hubo respuesta).</div>', ac="#16a34a"), _tile_recesion(rec))
     filas = [_fila_kv("Última fecha ex-dividendo", _fmt_fecha(div.get("ex_fecha")),
                       "Si comprás la acción antes de esta fecha, cobrás ese dividendo; si comprás desde esa fecha, no."),
              _fila_kv("Fecha de pago", _fmt_fecha(div.get("pago_fecha")), "Día en que la empresa deposita el dividendo."),
@@ -1390,7 +1445,7 @@ def tab_dividendos(row, div, rec=None):
     if not fil2:
         fil2 = [_fila_kv("Historial", "sin datos suficientes")]
     der = _tile("s4", "Crecimiento del dividendo", '<div class="fch-kv" style="margin-top:0">' + "".join(fil2) + "</div>", ac="#16a34a")
-    tiles = [dy, izq, der]
+    tiles = [sdv, dy, izq, der]
     m = div.get("metricas") or {}
     def _pc(v):
         return f"{v * 100:.0f}%" if v is not None else "—"

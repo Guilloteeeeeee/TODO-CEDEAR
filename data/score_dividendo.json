@@ -1,0 +1,1141 @@
+{
+ "fecha": "08/12/2026",
+ "metodo": "4.0",
+ "datos": {
+  "AAP": {
+   "score": 23,
+   "categoria": "Inseguro",
+   "clasificable": true
+  },
+  "AAPL": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "ABBV": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "ABEV": {
+   "score": 55,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "ABT": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "ACN": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "ADI": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "ADP": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "AEG": {
+   "score": 63,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "AEM": {
+   "score": 75,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "AGRO": {
+   "score": 19,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "AIG": {
+   "score": 76,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "AKO-B": {
+   "score": 64,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "AMAT": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "AMGN": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "AMX": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "ARCO": {
+   "score": 49,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "ASML": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "ASR": {
+   "score": 59,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "AVGO": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "AVY": {
+   "score": 69,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "AXP": {
+   "score": 90,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "AZN": {
+   "score": 69,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "B": {
+   "score": 49,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "BABA": {
+   "score": 49,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "BAC": {
+   "score": 74,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "BBD": {
+   "score": 59,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "BBVA": {
+   "score": 60,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "BCS": {
+   "score": 75,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "BG": {
+   "score": 27,
+   "categoria": "Inseguro",
+   "clasificable": true
+  },
+  "BHP": {
+   "score": 46,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "BKNG": {
+   "score": 80,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "BKR": {
+   "score": 61,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "BMNR": {
+   "score": 19,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "BMY": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "BNY": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "BP": {
+   "score": 44,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "BSBR": {
+   "score": 39,
+   "categoria": "Inseguro",
+   "clasificable": true
+  },
+  "BX": {
+   "score": 50,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "C": {
+   "score": 59,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "CAAP": {
+   "score": null,
+   "categoria": "No clasificable",
+   "clasificable": false
+  },
+  "CAH": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "CAT": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "CCJ": {
+   "score": 59,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "CCL": {
+   "score": 56,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "CDE": {
+   "score": 69,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "CEG": {
+   "score": 74,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "CL": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "COP": {
+   "score": 74,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "COST": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "CRM": {
+   "score": 90,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "CSCO": {
+   "score": 95,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "CVS": {
+   "score": 74,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "CVX": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "CX": {
+   "score": 39,
+   "categoria": "Inseguro",
+   "clasificable": true
+  },
+  "DAL": {
+   "score": 55,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "DD": {
+   "score": 13,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "DE": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "DELL": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "DEO": {
+   "score": 30,
+   "categoria": "Inseguro",
+   "clasificable": true
+  },
+  "DHR": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "DIS": {
+   "score": 70,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "DOW": {
+   "score": 17,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "E": {
+   "score": 19,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "EBAY": {
+   "score": 90,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "ECL": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "EFX": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "EMBJ": {
+   "score": 59,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "EQNR": {
+   "score": 49,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "ERIC": {
+   "score": 59,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "F": {
+   "score": 19,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "FCX": {
+   "score": 70,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "FDX": {
+   "score": 75,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "FMX": {
+   "score": 17,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "GE": {
+   "score": 85,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "GEV": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "GFI": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "GGB": {
+   "score": 44,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "GILD": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "GLNG": {
+   "score": 0,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "GLW": {
+   "score": 90,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "GM": {
+   "score": 18,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "GOOGL": {
+   "score": 90,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "GPRK": {
+   "score": 8,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "GRMN": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "GS": {
+   "score": 69,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "GSK": {
+   "score": 65,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "HAL": {
+   "score": 75,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "HD": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "HDB": {
+   "score": 75,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "HL": {
+   "score": 49,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "HMC": {
+   "score": 7,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "HMY": {
+   "score": 55,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "HOG": {
+   "score": 19,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "HON": {
+   "score": 38,
+   "categoria": "Inseguro",
+   "clasificable": true
+  },
+  "HPQ": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "HSBC": {
+   "score": 60,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "HSY": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "HWM": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "IBKR": {
+   "score": 59,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "IBM": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "IBN": {
+   "score": 75,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "IFF": {
+   "score": 14,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "INFY": {
+   "score": 62,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "ING": {
+   "score": 46,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "IP": {
+   "score": 0,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "ITUB": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "JCI": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "JD": {
+   "score": 28,
+   "categoria": "Inseguro",
+   "clasificable": true
+  },
+  "JNJ": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "JOYY": {
+   "score": 23,
+   "categoria": "Inseguro",
+   "clasificable": true
+  },
+  "JPM": {
+   "score": 80,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "KB": {
+   "score": 60,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "KEP": {
+   "score": 25,
+   "categoria": "Inseguro",
+   "clasificable": true
+  },
+  "KGC": {
+   "score": 69,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "KLAC": {
+   "score": 90,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "KMB": {
+   "score": 60,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "KO": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "KOF": {
+   "score": 71,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "LIN": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "LLY": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "LMT": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "LND": {
+   "score": 0,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "LRCX": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "LVS": {
+   "score": 36,
+   "categoria": "Inseguro",
+   "clasificable": true
+  },
+  "LYG": {
+   "score": 54,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "MA": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "MCD": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "MDLZ": {
+   "score": 78,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "MDT": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "META": {
+   "score": 90,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "MFG": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "MMM": {
+   "score": 59,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "MO": {
+   "score": 68,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "MOS": {
+   "score": 0,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "MRK": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "MRSH": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "MRVL": {
+   "score": 69,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "MS": {
+   "score": 95,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "MSFT": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "MSI": {
+   "score": 95,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "MU": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "MUFG": {
+   "score": 90,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "NEE": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "NEM": {
+   "score": 55,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "NGG": {
+   "score": 35,
+   "categoria": "Inseguro",
+   "clasificable": true
+  },
+  "NKE": {
+   "score": 53,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "NMR": {
+   "score": 60,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "NOK": {
+   "score": 2,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "NTES": {
+   "score": 70,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "NUE": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "NVDA": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "NVO": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "NVS": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "O": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "ORCL": {
+   "score": 53,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "OXY": {
+   "score": 74,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "PAAS": {
+   "score": 49,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "PAC": {
+   "score": 18,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "PAGS": {
+   "score": 50,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "PBI": {
+   "score": 50,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "PBR": {
+   "score": 48,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "PCAR": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "PEP": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "PFE": {
+   "score": 76,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "PG": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "PHG": {
+   "score": 49,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "PKX": {
+   "score": 13,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "PLD": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "PM": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "PSX": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "PYPL": {
+   "score": 90,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "QCOM": {
+   "score": 90,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "RACE": {
+   "score": 60,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "RIO": {
+   "score": 25,
+   "categoria": "Inseguro",
+   "clasificable": true
+  },
+  "ROST": {
+   "score": 75,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "RTX": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "SAN": {
+   "score": 75,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "SAP": {
+   "score": 70,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "SBS": {
+   "score": 52,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "SBUX": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "SCCO": {
+   "score": 52,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "SCHW": {
+   "score": 80,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "SHEL": {
+   "score": 64,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "SHW": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "SIEGY": {
+   "score": 70,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "SLB": {
+   "score": 75,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "SNA": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "SONY": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "SPGI": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "SUZ": {
+   "score": 19,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "SWKS": {
+   "score": 68,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "SYY": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "T": {
+   "score": 30,
+   "categoria": "Inseguro",
+   "clasificable": true
+  },
+  "TGT": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "TIMB": {
+   "score": 35,
+   "categoria": "Inseguro",
+   "clasificable": true
+  },
+  "TJX": {
+   "score": 75,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "TM": {
+   "score": 59,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "TMO": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "TMUS": {
+   "score": 74,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "TRV": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "TS": {
+   "score": 70,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "TSM": {
+   "score": 90,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "TTE": {
+   "score": 49,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "TV": {
+   "score": 19,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "TX": {
+   "score": 28,
+   "categoria": "Inseguro",
+   "clasificable": true
+  },
+  "TXN": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "UGP": {
+   "score": 56,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "UL": {
+   "score": 69,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "UNH": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "UNP": {
+   "score": 75,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "USB": {
+   "score": 95,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "V": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "VALE": {
+   "score": 2,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "VIV": {
+   "score": 52,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "VOD": {
+   "score": 19,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  },
+  "VRSN": {
+   "score": 79,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "VST": {
+   "score": 69,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "VZ": {
+   "score": 60,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "WB": {
+   "score": 51,
+   "categoria": "Límite",
+   "clasificable": true
+  },
+  "WDC": {
+   "score": 85,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "WELL": {
+   "score": 85,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "WFC": {
+   "score": 60,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "WMT": {
+   "score": 99,
+   "categoria": "Muy seguro",
+   "clasificable": true
+  },
+  "XOM": {
+   "score": 69,
+   "categoria": "Seguro",
+   "clasificable": true
+  },
+  "XP": {
+   "score": null,
+   "categoria": "No clasificable",
+   "clasificable": false
+  },
+  "XRX": {
+   "score": 0,
+   "categoria": "Muy inseguro",
+   "clasificable": true
+  }
+ }
+}

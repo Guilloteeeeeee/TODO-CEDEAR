@@ -14,7 +14,8 @@ DEFECTO = {"mc": "Sin mínimo", "ord": "market_cap", "asc": False}   # v1.2.45: 
 
 
 def codificar(sectores_sel=(), sectores_todos=(), cats_sel=(), cats_todas=(), paises=(), mc="Sin mínimo",
-              ord_="market_cap", asc=False, q="", industrias_sel=(), industrias_todas=(), criterios=None, variables=None, precio=None, puntaje=None) -> str:
+              ord_="market_cap", asc=False, q="", industrias_sel=(), industrias_todas=(), criterios=None, variables=None, precio=None, puntaje=None,
+              seg_div=None) -> str:
     """Texto corto (base64 de un JSON chico) con los filtros y el orden. Sin nada elegido devuelve ''.
     Sectores, industrias y categorias se guardan por su posicion en la lista completa (mas corto que el nombre).
     `criterios`: {clave: (minimo, maximo)} de los criterios agregados (v1.2.47); un criterio sin limites tambien se guarda (suma la columna).
@@ -38,6 +39,9 @@ def codificar(sectores_sel=(), sectores_todos=(), cats_sel=(), cats_todas=(), pa
         e["c"] = {k: [mn, mx] for k, (mn, mx) in criterios.items()}
     if variables is not None and set(variables) != set(_defecto()):
         e["x"] = [str(x) for x in variables]
+    if seg_div:                                          # v1.5.119: categorías del Score de Seguridad del Dividendo
+        from data.score_dividendo import NOMBRES
+        e["d"] = [i for i, x in enumerate(NOMBRES) if x in set(seg_div)]
     for clave, lim in (("pr", precio), ("sc", puntaje)):
         if lim and any(x is not None for x in lim):
             e[clave] = [lim[0], lim[1]]
@@ -108,6 +112,10 @@ def valores(e, sectores_todos, cats_todas, paises_ok, mc_ok, ordenes_ok, industr
                         out[f"crit_{clave}_min"], out[f"crit_{clave}_max"] = _num(lim[0]), _num(lim[1])
         if elegidas is not None:
             out["flt_vars"] = [v for v in (variables_ok or []) if v in elegidas or v == "nombre"]
+        from data.score_dividendo import NOMBRES
+        d = [NOMBRES[i] for i in e.get("d", []) if isinstance(i, int) and 0 <= i < len(NOMBRES)]
+        if d:
+            out["flt_segdiv"] = d
         for clave, base in (("pr", "flt_precio"), ("sc", "flt_score")):
             lim = e.get(clave)
             if isinstance(lim, (list, tuple)) and len(lim) == 2:

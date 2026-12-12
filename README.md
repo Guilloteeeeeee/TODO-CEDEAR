@@ -577,6 +577,13 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.119 — Score de Seguridad del Dividendo en pantalla (Guille, 08/12/2026)
+- Tabla principal: columna «Seguridad del Dividendo» al final, después del Puntaje de calidad, con la caja de la maqueta del 10/11/2026 en chico (número arriba y categoría abajo, en su color). Las que no pagan dividendo o no se pueden clasificar llevan un guion. Se ordena tocando el título y se filtra por categoría en el Filtro. También va al Excel.
+- Ficha, solapa Dividendos: recuadro «Score de Seguridad del Dividendo» con la caja grande, la frase de riesgo y la barra de 5 tramos con la flechita. Si no paga dividendo no va nada; si paga y no se puede clasificar, caja gris con un guion y «No clasificable». La conclusión de abajo espera que Guille apruebe las frases.
+- Categorías: 0-19 Muy inseguro · 20-39 Inseguro · 40-59 Límite · 60-79 Seguro · 80-100 Muy seguro.
+- Los puntajes salen de `data/score_dividendo.json`, que escribe `calibrar_dividendo.bat` (versión 4.0 de todas las empresas que pagan dividendo, con las estimaciones guardadas por `bajar_estimaciones.bat`). Orden en la PC: los .bat de datos → `bajar_estimaciones.bat` (trimestral) → `calibrar_dividendo.bat`.
+- Datos del 08/12/2026: Yahoo dejó de traer la ganancia por acción diluida y las acciones promedio; por decisión de Guille se combinó el paquete nuevo con esas dos filas del 24/11 (YELP, que vino sin estados, queda con el paquete del 24/11). `diagnostico_eps.bat` muestra qué filas trae hoy Yahoo, para arreglar la bajada.
+
 ### v1.5.118 — Score de Seguridad del Dividendo: Versión 4.0 del Método final (07/12/2026)
 - La versión 4.0 (cierre metodológico del 07/12/2026) pasa a ser el cálculo principal del score (scoring/dividendo_v4.py); la versión 3 queda guardada para comparar. Programación autorizada por Guille el 07/12/2026.
 - Registro de correcciones y datos cargados a mano con fuente (data/registro_dividendos.json): historiales de Coca-Cola FEMSA, FEMSA, América Móvil, Aeropuerto del Pacífico, HDFC, Itaú y Bradesco (opción C), Honda por ejercicio, Equinor y Diageo; pagos de Broadcom, TotalEnergies, Rio Tinto y Sony; Vistra, TJX y Ross; recorte en curso de Honeywell; calificaciones de Travelers, AIG e Interactive Brokers; ganancias retenidas de J&J y TotalEnergies.
