@@ -43,7 +43,8 @@ res = {"AAA": {"v4": {"score": 85}}, "BBB": {"v4": {"score": None, "motivo": "fa
        "DDD": {"v4": {"error": "x"}}}
 c = SDV.armar(res, "08/12/2026")
 chk(set(c["datos"]) == {"AAA", "BBB"}, f"solo las que pagan ({list(c['datos'])})")
-chk(c["datos"]["AAA"] == {"score": 85, "categoria": "Muy seguro", "clasificable": True}, "registro con puntaje")
+chk({k: c["datos"]["AAA"][k] for k in ("score", "categoria", "clasificable")} == {"score": 85, "categoria": "Muy seguro", "clasificable": True},
+    "registro con puntaje (v1.5.120: más la leyenda)")
 chk(c["datos"]["BBB"] == {"score": None, "categoria": "No clasificable", "clasificable": False}, "registro no clasificable")
 with tempfile.TemporaryDirectory() as d:
     ruta = os.path.join(d, "s.json")
@@ -56,7 +57,8 @@ chk(real.get("metodo") == "4.0" and real.get("fecha"), "archivo real con método
 d = real.get("datos") or {}
 chk(len(d) >= 220 and sum(1 for x in d.values() if x["clasificable"]) >= 220, f"empresas con puntaje ({len(d)})")
 chk(d.get("XP", {}).get("clasificable") is False, "XP no clasificable")
-chk(all(set(x) == {"score", "categoria", "clasificable"} for x in d.values()), "solo puntaje, categoría y si se clasifica (sin método ni pesos)")
+chk(all(set(x) <= {"score", "categoria", "clasificable", "protege", "riesgo"} for x in d.values()),
+    "solo puntaje, categoría, si se clasifica y la leyenda (v1.5.120; sin método ni pesos)")
 
 # tabla
 chk([c[0] for c in TV.COLUMNAS_BASE][-2:] == ["score_total", "seg_div"], "columna al final, después del Puntaje de calidad")

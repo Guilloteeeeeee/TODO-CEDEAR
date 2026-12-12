@@ -282,6 +282,10 @@ CSS = """
 .sdv-tramos{height:14px}
 .sdv-tramos div:first-child{border-radius:7px 0 0 7px}.sdv-tramos div:last-child{border-radius:0 7px 7px 0}
 .sdv-nombres{margin-top:6px;font-size:13px;color:#4b5563;text-align:center}
+.sdv-ley{margin-top:18px;border-top:1px solid #e5e7eb;padding-top:14px}
+.sdv-ley p{margin:0 0 8px;font-size:15px;line-height:1.5;color:#1f2937;text-align:justify}
+.sdv-ley p:last-child{margin-bottom:0}
+.sdv-ley b{color:#111827}
 .sdv-pie{margin-top:18px;border-top:1px solid #e5e7eb;padding-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#4b5563}
 @media (max-width:900px){
 .sdv-fila{flex-direction:column;align-items:stretch;gap:18px}
@@ -1382,7 +1386,9 @@ def _tile_recesion(rec):
 def seguridad_html(row, nombre=None):
     """v1.5.119 (Guille, 08/12/2026): recuadro del Score de Seguridad del Dividendo arriba de la solapa Dividendos, con la estética de la maqueta del
     10/11/2026. Si la empresa no paga dividendo (no figura en data/score_dividendo.json) no va nada; si paga y no se puede clasificar, la caja va en gris
-    con un guion y «No clasificable». Sin método ni pesos en pantalla. La conclusión de abajo espera la aprobación de Guille."""
+    con un guion y «No clasificable». Sin método ni pesos en pantalla.
+    v1.5.120 (Guille, 12/12/2026): leyenda debajo de la barra: «Lo que lo protege» (no en Inseguro ni Muy inseguro) y «Lo que lo pone en riesgo»,
+    los textos que arma data/score_dividendo.leyenda y guarda calibrar_dividendo en el archivo."""
     from data import score_dividendo as SDV
     tk = str(row.get("ticker") or "").upper()
     reg = SDV.de(tk)
@@ -1400,12 +1406,15 @@ def seguridad_html(row, nombre=None):
     tramos = "".join(f'<div style="background:{c[3]}"></div>' for c in SDV.CATEGORIAS)
     nombres = "".join(f"<div>{html.escape(c[1])}</div>" for c in SDV.CATEGORIAS)
     emp = html.escape(f"{nombre or row.get('nombre') or tk} • {tk}")
+    ley = "".join(f"<p><b>{r}:</b> {html.escape(reg[k])}</p>" for k, r in (("protege", "Lo que lo protege"), ("riesgo", "Lo que lo pone en riesgo"))
+                  if cat and reg.get(k))
+    ley = f'<div class="sdv-ley">{ley}</div>' if ley else ""
     return (f'<div class="fch-t s12 sdv-card" style="--ac:{color}"><div class="sdv-top"><div class="sdv-tit">Score de Seguridad del Dividendo</div>'
             f'<span class="sdv-emp">{emp}</span></div><div class="sdv-fila">'
             f'<div class="sdv-caja" style="border-color:{color}"><div class="sdv-num">{num}</div>'
             f'<div class="sdv-cat" style="background:{color};color:{txt}">{html.escape(nom)}</div></div>'
             f'<div class="sdv-der">{frase_html}<div class="sdv-barra">{flecha}<div class="sdv-tramos">{tramos}</div>'
-            f'<div class="sdv-nombres">{nombres}</div></div></div></div>'
+            f'<div class="sdv-nombres">{nombres}</div></div></div></div>{ley}'
             f'<div class="sdv-pie"><span>Puntaje de 0 a 100{" · Actualizado al " + html.escape(fecha) if fecha else ""}</span>'
             '<span>Herramienta de filtrado inicial, no es una recomendación de inversión.</span></div></div>')
 

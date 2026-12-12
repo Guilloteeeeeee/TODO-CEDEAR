@@ -5,202 +5,282 @@
   "AAP": {
    "score": 23,
    "categoria": "Inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Su ganancia operativa cubre solo 1,7 veces los intereses de su deuda. Recortó el dividendo en 2023."
   },
   "AAPL": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 60,8 veces los intereses de su deuda. El dividendo usa solo el 12 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "ABBV": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8 veces los intereses de su deuda. Con la ganancia que esperan los analistas, el dividendo usaría el 43 %.",
+   "riesgo": "El dividendo se lleva el 64 % del efectivo libre que genera. Acumuló pocas ganancias en su historia: equivalen al 8,1 % de sus activos."
   },
   "ABEV": {
    "score": 55,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,8 veces los intereses de su deuda. El dividendo usa solo el 50 % del efectivo libre que genera.",
+   "riesgo": "Está recortando el dividendo. Su dividendo sube y baja de un año a otro."
   },
   "ABT": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 6,7 veces los intereses de su deuda. Con la ganancia que esperan los analistas, el dividendo usaría el 43 %.",
+   "riesgo": "El dividendo se lleva el 64 % del efectivo libre que genera. Su deuda equivale a 2,5 años de lo que genera el negocio (EBITDA)."
   },
   "ACN": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 37,6 veces los intereses de su deuda. El dividendo usa solo el 34 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "ADI": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 14,1 veces los intereses de su deuda. El dividendo usa solo el 41 % del efectivo libre que genera.",
+   "riesgo": "Sus ventas caen 2,8 % por año (últimos 3 años)."
   },
   "ADP": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 12,5 veces los intereses de su deuda. El dividendo usa el 56 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "AEG": {
    "score": 63,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su capital es el 169 % de lo que le exige el regulador de seguros.",
+   "riesgo": "Recortó el dividendo en 2020. Reparte el 67 % de lo que gana."
   },
   "AEM": {
    "score": 75,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "No tiene deuda financiera. El dividendo usa solo el 19 % del efectivo libre que genera.",
+   "riesgo": "Estuvo 4 años sin subir el dividendo. No subió el dividendo el último año."
   },
   "AGRO": {
    "score": 19,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Su ganancia operativa cubre solo 1,1 veces los intereses de su deuda. Está recortando el dividendo."
   },
   "AIG": {
    "score": 76,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su deuda tiene una calificación alta (AA-, de S&P). Reparte el 33 % de lo que gana.",
+   "riesgo": "Estuvo 6 años sin subir el dividendo. Sus ventas caen 3,7 % por año (últimos 3 años)."
   },
   "AKO-B": {
    "score": 64,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 7,7 veces los intereses de su deuda. Con la ganancia que esperan los analistas, el dividendo usaría el 45 %.",
+   "riesgo": "El dividendo es más grande que el efectivo libre que genera (107 %). Estuvo 3 años sin subir el dividendo."
   },
   "AMAT": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 25,4 veces los intereses de su deuda. El dividendo usa solo el 27 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "AMGN": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "El dividendo usa el 56 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 40 %.",
+   "riesgo": "Su ganancia operativa cubre solo 4,8 veces los intereses de su deuda. Acumuló pocas ganancias en su historia: equivalen al 28 % de sus activos."
   },
   "AMX": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "El dividendo usa solo el 23 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 28 %.",
+   "riesgo": "Su ganancia operativa cubre solo 3,2 veces los intereses de su deuda."
   },
   "ARCO": {
    "score": 49,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "El dividendo usa el 54 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 32 %.",
+   "riesgo": "Recortó el dividendo en 2021. Su ganancia operativa cubre solo 4,6 veces los intereses de su deuda."
   },
   "ASML": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 95,5 veces los intereses de su deuda. El dividendo usa solo el 14 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "ASR": {
    "score": 59,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 5,6 veces los intereses de su deuda. Con la ganancia que esperan los analistas, el dividendo usaría el 29 %.",
+   "riesgo": "Recortó el dividendo en 2020. El dividendo se lleva el 81 % del efectivo libre que genera."
   },
   "AVGO": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 13,9 veces los intereses de su deuda. El dividendo usa solo el 31 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "AVY": {
    "score": 69,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,2 veces los intereses de su deuda. El dividendo usa solo el 29 % del efectivo libre que genera.",
+   "riesgo": "Sus ventas caen 0,7 % por año (últimos 3 años). Lleva solo 5 años seguidos subiendo el dividendo."
   },
   "AXP": {
    "score": 90,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 10,9 % contra el 7 % que le exige el regulador. Reparte el 21 % de lo que gana.",
+   "riesgo": "Lleva solo 4 años seguidos subiendo el dividendo."
   },
   "AZN": {
    "score": 69,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,3 veces los intereses de su deuda. Con la ganancia que esperan los analistas, el dividendo usaría el 29 %.",
+   "riesgo": "Estuvo 7 años sin subir el dividendo. El dividendo se lleva el 81 % del efectivo libre que genera."
   },
   "B": {
    "score": 49,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 80,2 veces los intereses de su deuda. El dividendo usa solo el 32 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2023. Acumuló pocas ganancias en su historia: equivalen al 7,4 % de sus activos."
   },
   "BABA": {
    "score": 49,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 6,9 veces los intereses de su deuda. Con la ganancia que esperan los analistas, el dividendo usaría el 12 %.",
+   "riesgo": "Está recortando el dividendo. No genera efectivo libre para pagar el dividendo."
   },
   "BAC": {
    "score": 74,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Reparte el 30 % de lo que gana. Con la ganancia que esperan los analistas, el dividendo usaría el 26 %.",
+   "riesgo": "Tiene poco margen de capital: 10,9 % contra el 10 % que le exige el regulador. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "BBD": {
    "score": 59,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 12,1 % contra el 8 % que le exige el regulador. Con la ganancia que esperan los analistas, el dividendo usaría el 47 %.",
+   "riesgo": "Paga un dividendo variable: cambia según lo que gana. Reparte el 54 % de lo que gana."
   },
   "BBVA": {
    "score": 60,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 12,2 % contra el 9 % que le exige el regulador. Reparte el 48 % de lo que gana.",
+   "riesgo": "Recortó el dividendo en 2021. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "BCS": {
    "score": 75,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 14,2 % contra el 12,2 % que le exige el regulador. Reparte el 22 % de lo que gana.",
+   "riesgo": "Recortó el dividendo en 2020. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "BG": {
    "score": 27,
    "categoria": "Inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "No genera efectivo libre para pagar el dividendo. Su ganancia operativa cubre solo 3 veces los intereses de su deuda."
   },
   "BHP": {
    "score": 46,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 12,1 veces los intereses de su deuda. El dividendo usa el 57 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2025. Su dividendo sube y baja de un año a otro."
   },
   "BKNG": {
    "score": 80,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,3 veces los intereses de su deuda. El dividendo usa solo el 14 % del efectivo libre que genera.",
+   "riesgo": "Lleva solo 1 año subiendo el dividendo. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "BKR": {
    "score": 61,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 9 veces los intereses de su deuda. El dividendo usa solo el 28 % del efectivo libre que genera.",
+   "riesgo": "Estuvo 6 años sin subir el dividendo. Acumuló pocas ganancias en su historia: equivalen al 3,4 % de sus activos."
   },
   "BMNR": {
    "score": 19,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Perdió plata en 2 de los últimos 3 años. No genera efectivo libre para pagar el dividendo."
   },
   "BMY": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,8 veces los intereses de su deuda. El dividendo usa el 55 % del efectivo libre que genera.",
+   "riesgo": "Sus ventas casi no crecen: 1,3 % por año (últimos 3 años)."
   },
   "BNY": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 10,9 % contra el 8,5 % que le exige el regulador. Reparte el 28 % de lo que gana.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "BP": {
    "score": 44,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 6,8 veces los intereses de su deuda. El dividendo usa solo el 22 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2021. Sus ventas caen 7,8 % por año (últimos 3 años)."
   },
   "BSBR": {
    "score": 39,
    "categoria": "Inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Recortó el dividendo en 2023. Su dividendo sube y baja de un año a otro."
   },
   "BX": {
    "score": 50,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 16 veces los intereses de su deuda. Sus ventas crecen 20 % por año (últimos 3 años).",
+   "riesgo": "Reparte el 100 % de lo que gana. Paga un dividendo variable: cambia según lo que gana."
   },
   "C": {
    "score": 59,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Reparte el 26 % de lo que gana. Con la ganancia que esperan los analistas, el dividendo usaría el 21 %.",
+   "riesgo": "Tiene poco margen de capital: 12,8 % contra el 11,6 % que le exige el regulador. Lleva solo 3 años seguidos subiendo el dividendo."
   },
   "CAAP": {
    "score": null,
@@ -210,922 +290,1290 @@
   "CAH": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 9,5 veces los intereses de su deuda. El dividendo usa solo el 10 % del efectivo libre que genera.",
+   "riesgo": "Acumuló pocas ganancias en su historia: equivalen al 18 % de sus activos."
   },
   "CAT": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 25,5 veces los intereses de su deuda. El dividendo usa solo el 30 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "CCJ": {
    "score": 59,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "El dividendo usa solo el 29 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 11 %.",
+   "riesgo": "Recortó el dividendo en 2018. Su ganancia operativa cubre solo 4,9 veces los intereses de su deuda."
   },
   "CCL": {
    "score": 56,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "El dividendo usa solo el 19 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 24 %.",
+   "riesgo": "Recortó el dividendo en 2020. Su ganancia operativa cubre solo 3,8 veces los intereses de su deuda."
   },
   "CDE": {
    "score": 69,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 36,3 veces los intereses de su deuda. El dividendo usa solo el 1,7 % del efectivo libre que genera.",
+   "riesgo": "Acumuló pocas ganancias en su historia: equivalen al -13,2 % de sus activos. No subió el dividendo el último año."
   },
   "CEG": {
    "score": 74,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,2 veces los intereses de su deuda. Reparte el 14 % de lo que gana.",
+   "riesgo": "Acumuló pocas ganancias en su historia: equivalen al 12 % de sus activos. Lleva solo 3 años seguidos subiendo el dividendo."
   },
   "CL": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 16,3 veces los intereses de su deuda. El dividendo usa solo el 48 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "COP": {
    "score": 74,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 15,1 veces los intereses de su deuda. El dividendo usa solo el 37 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2016. Sus ventas caen 9,1 % por año (últimos 3 años)."
   },
   "COST": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 80,6 veces los intereses de su deuda. El dividendo usa solo el 26 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "CRM": {
    "score": 90,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 23,6 veces los intereses de su deuda. El dividendo usa solo el 10 % del efectivo libre que genera.",
+   "riesgo": "Lleva solo 1 año subiendo el dividendo."
   },
   "CSCO": {
    "score": 95,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 12,2 veces los intereses de su deuda. El dividendo usa solo el 48 % del efectivo libre que genera.",
+   "riesgo": "Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "CVS": {
    "score": 74,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "El dividendo usa solo el 22 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 31 %.",
+   "riesgo": "Su ganancia operativa cubre solo 4,9 veces los intereses de su deuda. Estuvo 5 años sin subir el dividendo."
   },
   "CVX": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 24,2 veces los intereses de su deuda. El dividendo usa solo el 41 % del efectivo libre que genera.",
+   "riesgo": "Sus ventas caen 7,9 % por año (últimos 3 años). Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "CX": {
    "score": 39,
    "categoria": "Inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Recortó el dividendo en 2025. Su ganancia operativa cubre solo 4,5 veces los intereses de su deuda."
   },
   "DAL": {
    "score": 55,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,8 veces los intereses de su deuda. El dividendo usa solo el 17 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2022. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "DD": {
    "score": 13,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Su ganancia operativa cubre solo 0,8 veces los intereses de su deuda. El dividendo es más grande que el efectivo libre que genera (293 %)."
   },
   "DE": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 14,6 veces los intereses de su deuda. El dividendo usa el 54 % del efectivo libre que genera.",
+   "riesgo": "Estuvo 3 años sin subir el dividendo. Sus ventas caen 4,5 % por año (últimos 3 años)."
   },
   "DELL": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 5,4 veces los intereses de su deuda. El dividendo usa solo el 18 % del efectivo libre que genera.",
+   "riesgo": "Lleva solo 3 años seguidos subiendo el dividendo. Acumuló pocas ganancias en su historia: equivalen al 33 % de sus activos."
   },
   "DEO": {
    "score": 30,
    "categoria": "Inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Está recortando el dividendo. Su ganancia operativa cubre solo 2,9 veces los intereses de su deuda."
   },
   "DHR": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 14,5 veces los intereses de su deuda. El dividendo usa solo el 18 % del efectivo libre que genera.",
+   "riesgo": "Sus ventas caen 2,7 % por año (últimos 3 años). Su deuda equivale a 2,7 años de lo que genera el negocio (EBITDA)."
   },
   "DIS": {
    "score": 70,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,7 veces los intereses de su deuda. El dividendo usa solo el 25 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2022."
   },
   "DOW": {
    "score": 17,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Está recortando el dividendo. Su ganancia operativa cubre solo 2,5 veces los intereses de su deuda."
   },
   "E": {
    "score": 19,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Su ganancia operativa cubre solo 0,7 veces los intereses de su deuda. Recortó el dividendo en 2020."
   },
   "EBAY": {
    "score": 90,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 10 veces los intereses de su deuda. El dividendo usa solo el 23 % del efectivo libre que genera.",
+   "riesgo": "Lleva solo 6 años seguidos subiendo el dividendo."
   },
   "ECL": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,2 veces los intereses de su deuda. El dividendo usa solo el 46 % del efectivo libre que genera.",
+   "riesgo": "Su deuda equivale a 3 años de lo que genera el negocio (EBITDA)."
   },
   "EFX": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 5,4 veces los intereses de su deuda. El dividendo usa solo el 24 % del efectivo libre que genera.",
+   "riesgo": "Estuvo 7 años sin subir el dividendo. Lleva solo 1 año subiendo el dividendo."
   },
   "EMBJ": {
    "score": 59,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "El dividendo usa solo el 11 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 22 %.",
+   "riesgo": "Recortó el dividendo en 2018. Su ganancia operativa cubre solo 4,9 veces los intereses de su deuda."
   },
   "EQNR": {
    "score": 49,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 37,3 veces los intereses de su deuda. El dividendo usa solo el 33 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2021. Sus ventas caen 11 % por año (últimos 3 años)."
   },
   "ERIC": {
    "score": 59,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 7,2 veces los intereses de su deuda. El dividendo usa solo el 35 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2019. Su dividendo sube y baja de un año a otro."
   },
   "F": {
    "score": 19,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Su negocio no deja ganancia operativa para pagar los intereses de su deuda. Recortó el dividendo en 2021."
   },
   "FCX": {
    "score": 70,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 16,3 veces los intereses de su deuda. El dividendo usa solo el 44 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2020. Su dividendo sube y baja de un año a otro."
   },
   "FDX": {
    "score": 75,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 6,8 veces los intereses de su deuda. El dividendo usa solo el 27 % del efectivo libre que genera.",
+   "riesgo": "Lleva solo 5 años seguidos subiendo el dividendo. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "FMX": {
    "score": 17,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "El dividendo es más grande que el efectivo libre que genera (172 %). Recortó el dividendo en 2021."
   },
   "GE": {
    "score": 85,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,8 veces los intereses de su deuda. El dividendo usa solo el 22 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2019."
   },
   "GEV": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 26,2 veces los intereses de su deuda. El dividendo usa solo el 2,8 % del efectivo libre que genera.",
+   "riesgo": "Lleva solo 1 año subiendo el dividendo. Acumuló pocas ganancias en su historia: equivalen al 25 % de sus activos."
   },
   "GFI": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 32,2 veces los intereses de su deuda. El dividendo usa el 57 % del efectivo libre que genera.",
+   "riesgo": "Paga un dividendo variable: cambia según lo que gana. Lleva solo 6 años seguidos subiendo el dividendo."
   },
   "GGB": {
    "score": 44,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 5,5 veces los intereses de su deuda. El dividendo usa solo el 40 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2025. Su dividendo sube y baja de un año a otro."
   },
   "GILD": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 11,6 veces los intereses de su deuda. El dividendo usa solo el 30 % del efectivo libre que genera.",
+   "riesgo": "Sus ventas casi no crecen: 2,6 % por año (últimos 3 años)."
   },
   "GLNG": {
    "score": 0,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "No genera efectivo libre para pagar el dividendo. Recortó el dividendo en 2022."
   },
   "GLW": {
    "score": 90,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8 veces los intereses de su deuda. El dividendo usa solo el 41 % del efectivo libre que genera.",
+   "riesgo": "No subió el dividendo el último año."
   },
   "GM": {
    "score": 18,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "El dividendo es más grande que el efectivo libre que genera (193 %). Recortó el dividendo en 2021."
   },
   "GOOGL": {
    "score": 90,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 51 veces los intereses de su deuda. El dividendo usa el 54 % del efectivo libre que genera.",
+   "riesgo": "Lleva solo 1 año subiendo el dividendo."
   },
   "GPRK": {
    "score": 8,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Está recortando el dividendo. No genera efectivo libre para pagar el dividendo."
   },
   "GRMN": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "No tiene deuda financiera. El dividendo usa el 51 % del efectivo libre que genera.",
+   "riesgo": "Estuvo 3 años sin subir el dividendo. Lleva solo 2 años seguidos subiendo el dividendo."
   },
   "GS": {
    "score": 69,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Reparte el 29 % de lo que gana. Con la ganancia que esperan los analistas, el dividendo usaría el 27 %.",
+   "riesgo": "Tiene poco margen de capital: 12,4 % contra el 11,4 % que le exige el regulador. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "GSK": {
    "score": 65,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,6 veces los intereses de su deuda. El dividendo usa solo el 43 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2023. Acumuló pocas ganancias en su historia: equivalen al 19 % de sus activos."
   },
   "HAL": {
    "score": 75,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,9 veces los intereses de su deuda. El dividendo usa solo el 36 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2020. Su dividendo sube y baja de un año a otro."
   },
   "HD": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,9 veces los intereses de su deuda. Su deuda es baja: equivale a 2 años de lo que genera el negocio (EBITDA).",
+   "riesgo": "El dividendo se lleva el 61 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 60 %."
   },
   "HDB": {
    "score": 75,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 17,1 % contra el 8,4 % que le exige el regulador. Reparte el 29 % de lo que gana.",
+   "riesgo": "Recortó el dividendo en 2020. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "HL": {
    "score": 49,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 53,8 veces los intereses de su deuda. El dividendo usa solo el 1,9 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2025. Estuvo 5 años sin subir el dividendo."
   },
   "HMC": {
    "score": 7,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Su negocio no deja ganancia operativa para pagar los intereses de su deuda. No genera efectivo libre para pagar el dividendo."
   },
   "HMY": {
    "score": 55,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 21,6 veces los intereses de su deuda. El dividendo usa solo el 28 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2022. Su dividendo sube y baja de un año a otro."
   },
   "HOG": {
    "score": 19,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Su negocio no deja ganancia operativa para pagar los intereses de su deuda. Recortó el dividendo en 2020."
   },
   "HON": {
    "score": 38,
    "categoria": "Inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Está recortando el dividendo. El dividendo es más grande que el efectivo libre que genera (170 %)."
   },
   "HPQ": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,1 veces los intereses de su deuda. El dividendo usa solo el 28 % del efectivo libre que genera.",
+   "riesgo": "Sus ventas caen 4,2 % por año (últimos 3 años)."
   },
   "HSBC": {
    "score": 60,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 13,9 % contra el 11,2 % que le exige el regulador. Reparte el 26 % de lo que gana.",
+   "riesgo": "Recortó el dividendo en 2025. Su dividendo sube y baja de un año a otro."
   },
   "HSY": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 11,5 veces los intereses de su deuda. El dividendo usa el 53 % del efectivo libre que genera.",
+   "riesgo": "No subió el dividendo el último año. Con la ganancia que esperan los analistas, el dividendo usaría el 62 %."
   },
   "HWM": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 15,2 veces los intereses de su deuda. El dividendo usa solo el 11 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2020. Su dividendo sube y baja de un año a otro."
   },
   "IBKR": {
    "score": 59,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Reparte el 14 % de lo que gana. Con la ganancia que esperan los analistas, el dividendo usaría el 11 %.",
+   "riesgo": "Su deuda tiene una calificación buena pero no de las más altas (A-, de S&P). Estuvo 8 años sin subir el dividendo."
   },
   "IBM": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 6,2 veces los intereses de su deuda. El dividendo usa solo el 45 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "IBN": {
    "score": 75,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 16 % contra el 8,2 % que le exige el regulador. Reparte el 15 % de lo que gana.",
+   "riesgo": "Recortó el dividendo en 2020. Su dividendo sube y baja de un año a otro."
   },
   "IFF": {
    "score": 14,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Recortó el dividendo en 2024. Su ganancia operativa cubre solo 4 veces los intereses de su deuda."
   },
   "INFY": {
    "score": 62,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 86,3 veces los intereses de su deuda. El dividendo usa el 59 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2025. Con la ganancia que esperan los analistas, el dividendo usaría el 65 %."
   },
   "ING": {
    "score": 46,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 13,3 % contra el 11,1 % que le exige el regulador. Con la ganancia que esperan los analistas, el dividendo usaría el 39 %.",
+   "riesgo": "Recortó el dividendo en 2025. Reparte el 51 % de lo que gana."
   },
   "IP": {
    "score": 0,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Su ganancia operativa cubre solo 0,8 veces los intereses de su deuda. No genera efectivo libre para pagar el dividendo."
   },
   "ITUB": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 12,7 % contra el 8,1 % que le exige el regulador. Reparte el 24 % de lo que gana.",
+   "riesgo": "Paga un dividendo variable: cambia según lo que gana. Lleva solo 4 años seguidos subiendo el dividendo."
   },
   "JCI": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 18 veces los intereses de su deuda. El dividendo usa solo el 29 % del efectivo libre que genera.",
+   "riesgo": "Estuvo 4 años sin subir el dividendo. No subió el dividendo el último año."
   },
   "JD": {
    "score": 28,
    "categoria": "Inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "El dividendo es más grande que el efectivo libre que genera (216 %). Recortó el dividendo en 2023."
   },
   "JNJ": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 25,9 veces los intereses de su deuda. Con la ganancia que esperan los analistas, el dividendo usaría el 47 %.",
+   "riesgo": "El dividendo se lleva el 65 % del efectivo libre que genera."
   },
   "JOYY": {
    "score": 23,
    "categoria": "Inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "El dividendo se lleva el 98 % del efectivo libre que genera. Recortó el dividendo en 2024."
   },
   "JPM": {
    "score": 80,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 13,9 % contra el 11,5 % que le exige el regulador. Reparte el 28 % de lo que gana.",
+   "riesgo": "Lleva solo 2 años seguidos subiendo el dividendo. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "KB": {
    "score": 60,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 13,8 % contra el 9 % que le exige el regulador. Reparte el 27 % de lo que gana.",
+   "riesgo": "Recortó el dividendo en 2022. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "KEP": {
    "score": 25,
    "categoria": "Inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Su ganancia operativa cubre solo 2 veces los intereses de su deuda. Recortó el dividendo en 2023."
   },
   "KGC": {
    "score": 69,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "No tiene deuda financiera. El dividendo usa solo el 7 % del efectivo libre que genera.",
+   "riesgo": "Estuvo 4 años sin subir el dividendo. Acumuló pocas ganancias en su historia: equivalen al -20,2 % de sus activos."
   },
   "KLAC": {
    "score": 90,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 22 veces los intereses de su deuda. El dividendo usa solo el 27 % del efectivo libre que genera.",
+   "riesgo": "Lleva solo 6 años seguidos subiendo el dividendo."
   },
   "KMB": {
    "score": 60,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 11 veces los intereses de su deuda. Su deuda es baja: equivale a 1,5 años de lo que genera el negocio (EBITDA).",
+   "riesgo": "El dividendo se lleva el 87 % del efectivo libre que genera. Sus ventas caen 2,1 % por año (últimos 2 años)."
   },
   "KO": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 10,7 veces los intereses de su deuda. Su deuda es baja: equivale a 1,4 años de lo que genera el negocio (EBITDA).",
+   "riesgo": "El dividendo se lleva el 79 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 60 %."
   },
   "KOF": {
    "score": 71,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 7,1 veces los intereses de su deuda. Su deuda es baja: equivale a 0,8 años de lo que genera el negocio (EBITDA).",
+   "riesgo": "El dividendo es más grande que el efectivo libre que genera (225 %). Con la ganancia que esperan los analistas, el dividendo usaría el 58 %."
   },
   "LIN": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 21 veces los intereses de su deuda. El dividendo usa el 57 % del efectivo libre que genera.",
+   "riesgo": "Sus ventas casi no crecen: 0,6 % por año (últimos 3 años)."
   },
   "LLY": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 33,2 veces los intereses de su deuda. El dividendo usa el 51 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "LMT": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,6 veces los intereses de su deuda. El dividendo usa solo el 38 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "LND": {
    "score": 0,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Su ganancia operativa cubre solo 0,2 veces los intereses de su deuda. Está recortando el dividendo."
   },
   "LRCX": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 63,9 veces los intereses de su deuda. El dividendo usa solo el 20 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "LVS": {
    "score": 36,
    "categoria": "Inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Recortó el dividendo en 2022. Su ganancia operativa cubre solo 4 veces los intereses de su deuda."
   },
   "LYG": {
    "score": 54,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Reparte el 40 % de lo que gana. Con la ganancia que esperan los analistas, el dividendo usaría el 36 %.",
+   "riesgo": "Recortó el dividendo en 2020. Tiene poco margen de capital: 13,3 % contra el 12 % que le exige el regulador."
   },
   "MA": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 26,8 veces los intereses de su deuda. El dividendo usa solo el 19 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "MCD": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 7,9 veces los intereses de su deuda. Con la ganancia que esperan los analistas, el dividendo usaría el 55 %.",
+   "riesgo": "El dividendo se lleva el 70 % del efectivo libre que genera. Su deuda equivale a 2,6 años de lo que genera el negocio (EBITDA)."
   },
   "MDLZ": {
    "score": 78,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 9,6 veces los intereses de su deuda. Sus ventas crecen 7 % por año (últimos 3 años).",
+   "riesgo": "El dividendo se lleva el 70 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 63 %."
   },
   "MDT": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 9,9 veces los intereses de su deuda. El dividendo usa el 60 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "META": {
    "score": 90,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 28,6 veces los intereses de su deuda. El dividendo usa solo el 19 % del efectivo libre que genera.",
+   "riesgo": "Lleva solo 1 año subiendo el dividendo."
   },
   "MFG": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 12,7 % contra el 8,1 % que le exige el regulador. Reparte el 29 % de lo que gana.",
+   "riesgo": "Estuvo 4 años sin subir el dividendo. Lleva solo 5 años seguidos subiendo el dividendo."
   },
   "MMM": {
    "score": 59,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 5,9 veces los intereses de su deuda. El dividendo usa el 60 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2024. Sus ventas caen 1,6 % por año (últimos 3 años)."
   },
   "MO": {
    "score": 68,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 10,4 veces los intereses de su deuda. Su deuda es baja: equivale a 1,7 años de lo que genera el negocio (EBITDA).",
+   "riesgo": "Con la ganancia que esperan los analistas, el dividendo usaría el 75 %. El dividendo se lleva el 78 % del efectivo libre que genera."
   },
   "MOS": {
    "score": 0,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Su negocio no deja ganancia operativa para pagar los intereses de su deuda. No genera efectivo libre para pagar el dividendo."
   },
   "MRK": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "El dividendo usa el 57 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 42 %.",
+   "riesgo": "Su ganancia operativa cubre solo 3,2 veces los intereses de su deuda. Su deuda equivale a 3,3 años de lo que genera el negocio (EBITDA)."
   },
   "MRSH": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 6,3 veces los intereses de su deuda. El dividendo usa solo el 43 % del efectivo libre que genera.",
+   "riesgo": "Su deuda equivale a 2,7 años de lo que genera el negocio (EBITDA)."
   },
   "MRVL": {
    "score": 69,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "El dividendo usa solo el 12 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 3 %.",
+   "riesgo": "Su ganancia operativa cubre solo 3,6 veces los intereses de su deuda. Estuvo 10 años sin subir el dividendo."
   },
   "MS": {
    "score": 95,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 14,9 % contra el 11,8 % que le exige el regulador. Reparte el 37 % de lo que gana.",
+   "riesgo": "Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "MSFT": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 50,6 veces los intereses de su deuda. El dividendo usa solo el 45 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "MSI": {
    "score": 95,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 7,1 veces los intereses de su deuda. El dividendo usa solo el 31 % del efectivo libre que genera.",
+   "riesgo": "Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "MU": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "No tiene deuda financiera. El dividendo usa solo el 1 % del efectivo libre que genera.",
+   "riesgo": "Estuvo 3 años sin subir el dividendo. No subió el dividendo el último año."
   },
   "MUFG": {
    "score": 90,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 12,7 % contra el 8,7 % que le exige el regulador. Reparte el 40 % de lo que gana.",
+   "riesgo": "Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "NEE": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Reparte el 45 % de lo que gana. Con la ganancia que esperan los analistas, el dividendo usaría el 58 %.",
+   "riesgo": "Su ganancia operativa cubre solo 2,1 veces los intereses de su deuda. Su deuda es alta: equivale a 7,1 años de lo que genera el negocio (EBITDA)."
   },
   "NEM": {
    "score": 55,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "No tiene deuda financiera. El dividendo usa solo el 11 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2024. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "NGG": {
    "score": 35,
    "categoria": "Inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Recortó el dividendo en 2025. Su ganancia operativa cubre solo 4 veces los intereses de su deuda."
   },
   "NKE": {
    "score": 53,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 11,8 veces los intereses de su deuda. Tiene más caja que deuda.",
+   "riesgo": "El dividendo es más grande que el efectivo libre que genera (115 %). Con la ganancia que esperan los analistas, el dividendo sería más grande que lo que gane (123 %)."
   },
   "NMR": {
    "score": 60,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 12,6 % contra el 7,7 % que le exige el regulador. Reparte el 43 % de lo que gana.",
+   "riesgo": "Está recortando el dividendo. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "NOK": {
    "score": 2,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "No genera efectivo libre para pagar el dividendo. Recortó el dividendo en 2021."
   },
   "NTES": {
    "score": 70,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "No tiene deuda financiera. El dividendo usa solo el 27 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2024."
   },
   "NUE": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 37,1 veces los intereses de su deuda. El dividendo usa solo el 19 % del efectivo libre que genera.",
+   "riesgo": "Sus ventas caen 7,8 % por año (últimos 3 años). Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "NVDA": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "No tiene deuda financiera. El dividendo usa solo el 5,3 % del efectivo libre que genera.",
+   "riesgo": "Estuvo 5 años sin subir el dividendo. No subió el dividendo el último año."
   },
   "NVO": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 65,2 veces los intereses de su deuda. Con la ganancia que esperan los analistas, el dividendo usaría el 49 %.",
+   "riesgo": "El dividendo es más grande que el efectivo libre que genera (115 %). Rinde el doble o más que su promedio de 5 años: el mercado duda del dividendo."
   },
   "NVS": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 9,2 veces los intereses de su deuda. Con la ganancia que esperan los analistas, el dividendo usaría el 45 %.",
+   "riesgo": "El dividendo se lleva el 65 % del efectivo libre que genera."
   },
   "O": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Lo que generan sus propiedades cubre 4,5 veces los intereses de su deuda. Reparte el 73 % del efectivo que generan sus propiedades (AFFO).",
+   "riesgo": "Su deuda equivale a 5,8 años de lo que genera el negocio (EBITDA)."
   },
   "ORCL": {
    "score": 53,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Con la ganancia que esperan los analistas, el dividendo usaría el 19 %. Su deuda es baja: equivale a 2,5 años de lo que genera el negocio (EBITDA).",
+   "riesgo": "No genera efectivo libre para pagar el dividendo. Su ganancia operativa cubre solo 4,8 veces los intereses de su deuda."
   },
   "OXY": {
    "score": 74,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,2 veces los intereses de su deuda. El dividendo usa solo el 25 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2020. Sus ventas caen 16 % por año (últimos 3 años)."
   },
   "PAAS": {
    "score": 49,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 20 veces los intereses de su deuda. El dividendo usa solo el 22 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2023. Su dividendo sube y baja de un año a otro."
   },
   "PAC": {
    "score": 18,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Recortó el dividendo en 2024. Su ganancia operativa cubre solo 4 veces los intereses de su deuda."
   },
   "PAGS": {
    "score": 50,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "El dividendo usa solo el 29 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 33 %.",
+   "riesgo": "Su ganancia operativa cubre solo 1,9 veces los intereses de su deuda. No subió el dividendo el último año."
   },
   "PBI": {
    "score": 50,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "El dividendo usa solo el 11 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 24 %.",
+   "riesgo": "Recortó el dividendo en 2019. Su ganancia operativa cubre solo 4 veces los intereses de su deuda."
   },
   "PBR": {
    "score": 48,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 14,2 veces los intereses de su deuda. El dividendo usa solo el 36 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2025. Sus ventas caen 11 % por año (últimos 3 años)."
   },
   "PCAR": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "No tiene deuda financiera. El dividendo usa solo el 33 % del efectivo libre que genera.",
+   "riesgo": "Estuvo 3 años sin subir el dividendo. Sus ventas caen 0,4 % por año (últimos 3 años)."
   },
   "PEP": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 13,6 veces los intereses de su deuda. Su deuda es baja: equivale a 2,1 años de lo que genera el negocio (EBITDA).",
+   "riesgo": "El dividendo se lleva el 75 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 69 %."
   },
   "PFE": {
    "score": 76,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 6,1 veces los intereses de su deuda. Su deuda es baja: equivale a 2,1 años de lo que genera el negocio (EBITDA).",
+   "riesgo": "El dividendo se lleva el 83 % del efectivo libre que genera. Sus ventas caen 15 % por año (últimos 3 años)."
   },
   "PG": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 22 veces los intereses de su deuda. Su deuda es baja: equivale a 1 años de lo que genera el negocio (EBITDA).",
+   "riesgo": "El dividendo se lleva el 67 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 59 %."
   },
   "PHG": {
    "score": 49,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "El dividendo usa solo el 20 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 41 %.",
+   "riesgo": "Recortó el dividendo en 2024. Su ganancia operativa cubre solo 5 veces los intereses de su deuda."
   },
   "PKX": {
    "score": 13,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Está recortando el dividendo. No genera efectivo libre para pagar el dividendo."
   },
   "PLD": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Lo que generan sus propiedades cubre 6,1 veces los intereses de su deuda. Reparte el 79 % del efectivo que generan sus propiedades (AFFO).",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "PM": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 11 veces los intereses de su deuda. Su deuda es baja: equivale a 2,2 años de lo que genera el negocio (EBITDA).",
+   "riesgo": "El dividendo se lleva el 68 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 72 %."
   },
   "PSX": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 10,5 veces los intereses de su deuda. El dividendo usa solo el 16 % del efectivo libre que genera.",
+   "riesgo": "Sus ventas caen 8 % por año (últimos 3 años). Lleva solo 4 años seguidos subiendo el dividendo."
   },
   "PYPL": {
    "score": 90,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 13,1 veces los intereses de su deuda. El dividendo usa solo el 7,9 % del efectivo libre que genera.",
+   "riesgo": "No subió el dividendo el último año."
   },
   "QCOM": {
    "score": 90,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 12,6 veces los intereses de su deuda. El dividendo usa solo el 45 % del efectivo libre que genera.",
+   "riesgo": "Lleva solo 6 años seguidos subiendo el dividendo."
   },
   "RACE": {
    "score": 60,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 69,6 veces los intereses de su deuda. El dividendo usa solo el 38 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2021. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "RIO": {
    "score": 25,
    "categoria": "Inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "El dividendo es más grande que el efectivo libre que genera (119 %). Recortó el dividendo en 2025."
   },
   "ROST": {
    "score": 75,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "No tiene deuda financiera. El dividendo usa solo el 20 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2020. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "RTX": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 7 veces los intereses de su deuda. El dividendo usa solo el 42 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "SAN": {
    "score": 75,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 12,7 % contra el 9,8 % que le exige el regulador. Reparte el 23 % de lo que gana.",
+   "riesgo": "Recortó el dividendo en 2020. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "SAP": {
    "score": 70,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 19,9 veces los intereses de su deuda. El dividendo usa solo el 31 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2023."
   },
   "SBS": {
    "score": 52,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Reparte el 7,9 % de lo que gana. Con la ganancia que esperan los analistas, el dividendo usaría el 8,2 %.",
+   "riesgo": "Está recortando el dividendo. Su ganancia operativa cubre solo 2,4 veces los intereses de su deuda."
   },
   "SBUX": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 7,7 veces los intereses de su deuda. Su deuda es baja: equivale a 1,7 años de lo que genera el negocio (EBITDA).",
+   "riesgo": "El dividendo se lleva el 76 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 68 %."
   },
   "SCCO": {
    "score": 52,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 24,9 veces los intereses de su deuda. El dividendo usa el 59 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2024. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "SCHW": {
    "score": 80,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 24,5 % contra el 7 % que le exige el regulador. Reparte el 22 % de lo que gana.",
+   "riesgo": "Lleva solo 1 año subiendo el dividendo. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "SHEL": {
    "score": 64,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 9,2 veces los intereses de su deuda. El dividendo usa solo el 23 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2020. Sus ventas caen 11 % por año (últimos 3 años)."
   },
   "SHW": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 7,5 veces los intereses de su deuda. El dividendo usa solo el 25 % del efectivo libre que genera.",
+   "riesgo": "Sus ventas casi no crecen: 2,1 % por año (últimos 3 años). Acumuló pocas ganancias en su historia: equivalen al 31 % de sus activos."
   },
   "SIEGY": {
    "score": 70,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 7,1 veces los intereses de su deuda. El dividendo usa solo el 34 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2021."
   },
   "SLB": {
    "score": 75,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 9,9 veces los intereses de su deuda. El dividendo usa solo el 41 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2020. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "SNA": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 25,9 veces los intereses de su deuda. El dividendo usa solo el 47 % del efectivo libre que genera.",
+   "riesgo": "Sus ventas casi no crecen: 2,1 % por año (últimos 3 años)."
   },
   "SONY": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 43,3 veces los intereses de su deuda. El dividendo usa solo el 9,2 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "SPGI": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 21 veces los intereses de su deuda. El dividendo usa solo el 22 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "SUZ": {
    "score": 19,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Su ganancia operativa cubre solo 1,3 veces los intereses de su deuda. Está recortando el dividendo."
   },
   "SWKS": {
    "score": 68,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,3 veces los intereses de su deuda. Con la ganancia que esperan los analistas, el dividendo usaría el 39 %.",
+   "riesgo": "El dividendo es más grande que el efectivo libre que genera (161 %). Sus ventas caen 6 % por año (últimos 3 años)."
   },
   "SYY": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "El dividendo usa solo el 48 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 41 %.",
+   "riesgo": "Su ganancia operativa cubre solo 3,7 veces los intereses de su deuda. Su deuda equivale a 2,6 años de lo que genera el negocio (EBITDA)."
   },
   "T": {
    "score": 30,
    "categoria": "Inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Recortó el dividendo en 2022. Su ganancia operativa cubre solo 3,7 veces los intereses de su deuda."
   },
   "TGT": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 14 veces los intereses de su deuda. El dividendo usa solo el 46 % del efectivo libre que genera.",
+   "riesgo": "Sus ventas caen 1,3 % por año (últimos 3 años)."
   },
   "TIMB": {
    "score": 35,
    "categoria": "Inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Está recortando el dividendo. Su ganancia operativa cubre solo 2 veces los intereses de su deuda."
   },
   "TJX": {
    "score": 75,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "No tiene deuda financiera. El dividendo usa solo el 33 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2020. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "TM": {
    "score": 59,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 32,2 veces los intereses de su deuda. Con la ganancia que esperan los analistas, el dividendo usaría el 30 %.",
+   "riesgo": "No genera efectivo libre para pagar el dividendo. Lleva solo 6 años seguidos subiendo el dividendo."
   },
   "TMO": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 5,8 veces los intereses de su deuda. El dividendo usa solo el 8,9 % del efectivo libre que genera.",
+   "riesgo": "Sus ventas caen 0,3 % por año (últimos 3 años). Su deuda equivale a 3 años de lo que genera el negocio (EBITDA)."
   },
   "TMUS": {
    "score": 74,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "El dividendo usa solo el 25 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 30 %.",
+   "riesgo": "Su ganancia operativa cubre solo 4,7 veces los intereses de su deuda. Lleva solo 2 años seguidos subiendo el dividendo."
   },
   "TRV": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su deuda tiene una calificación alta (AA, de S&P). Reparte el 13 % de lo que gana.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "TS": {
    "score": 70,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 43,9 veces los intereses de su deuda. El dividendo usa solo el 50 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2020. Su dividendo sube y baja de un año a otro."
   },
   "TSM": {
    "score": 90,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "No tiene deuda financiera. El dividendo usa solo el 39 % del efectivo libre que genera.",
+   "riesgo": "Lleva solo 5 años seguidos subiendo el dividendo."
   },
   "TTE": {
    "score": 49,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 13,2 veces los intereses de su deuda. El dividendo usa solo el 38 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2021. Sus ventas caen 11 % por año (últimos 3 años)."
   },
   "TV": {
    "score": 19,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Su ganancia operativa cubre solo 1,1 veces los intereses de su deuda. Recortó el dividendo en 2020."
   },
   "TX": {
    "score": 28,
    "categoria": "Inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Está recortando el dividendo. No genera efectivo libre para pagar el dividendo."
   },
   "TXN": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 15,1 veces los intereses de su deuda. Con la ganancia que esperan los analistas, el dividendo usaría el 54 %.",
+   "riesgo": "El dividendo se lleva el 71 % del efectivo libre que genera. Sus ventas caen 4,1 % por año (últimos 3 años)."
   },
   "UGP": {
    "score": 56,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "El dividendo usa solo el 36 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 55 %.",
+   "riesgo": "Recortó el dividendo en 2020. Su ganancia operativa cubre solo 3,4 veces los intereses de su deuda."
   },
   "UL": {
    "score": 69,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,9 veces los intereses de su deuda. Con la ganancia que esperan los analistas, el dividendo usaría el 53 %.",
+   "riesgo": "El dividendo se lleva el 61 % del efectivo libre que genera. Sus ventas caen 1,1 % por año (últimos 2 años)."
   },
   "UNH": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 6,2 veces los intereses de su deuda. El dividendo usa solo el 36 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "UNP": {
    "score": 75,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 8,3 veces los intereses de su deuda. El dividendo usa solo el 49 % del efectivo libre que genera.",
+   "riesgo": "Lleva solo 2 años seguidos subiendo el dividendo. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "USB": {
    "score": 95,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 10,8 % contra el 7,1 % que le exige el regulador. Reparte el 42 % de lo que gana.",
+   "riesgo": "Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "V": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 39,4 veces los intereses de su deuda. El dividendo usa solo el 23 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "VALE": {
    "score": 2,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Está recortando el dividendo. El dividendo es más grande que el efectivo libre que genera (131 %)."
   },
   "VIV": {
    "score": 52,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 7,4 veces los intereses de su deuda. El dividendo usa solo el 10 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2025. Con la ganancia que esperan los analistas, el dividendo sería más grande que lo que gane (110 %)."
   },
   "VOD": {
    "score": 19,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Perdió plata en 2 de los últimos 3 años. Recortó el dividendo en 2025."
   },
   "VRSN": {
    "score": 79,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 15 veces los intereses de su deuda. El dividendo usa solo el 29 % del efectivo libre que genera.",
+   "riesgo": "Acumuló pocas ganancias en su historia: equivalen al -224,2 % de sus activos. No subió el dividendo el último año."
   },
   "VST": {
    "score": 69,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Reparte el 12 % de lo que gana. Con la ganancia que esperan los analistas, el dividendo usaría el 9,1 %.",
+   "riesgo": "Su ganancia operativa cubre solo 4,8 veces los intereses de su deuda. Lleva solo 6 años seguidos subiendo el dividendo."
   },
   "VZ": {
    "score": 60,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Con la ganancia que esperan los analistas, el dividendo usaría el 54 %. Lleva 19 años seguidos subiendo el dividendo.",
+   "riesgo": "Su ganancia operativa cubre solo 3,8 veces los intereses de su deuda. El dividendo se lleva el 66 % del efectivo libre que genera."
   },
   "WB": {
    "score": 51,
    "categoria": "Límite",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 5,6 veces los intereses de su deuda. El dividendo usa solo el 41 % del efectivo libre que genera.",
+   "riesgo": "Está recortando el dividendo. Sus ventas caen 1,5 % por año (últimos 3 años)."
   },
   "WDC": {
    "score": 85,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 50,4 veces los intereses de su deuda. El dividendo usa solo el 4,7 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2020."
   },
   "WELL": {
    "score": 85,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Lo que generan sus propiedades cubre 4,6 veces los intereses de su deuda. Reparte el 55 % del efectivo que generan sus propiedades (AFFO).",
+   "riesgo": "Recortó el dividendo en 2020."
   },
   "WFC": {
    "score": 60,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Tiene capital de sobra: 10 % contra el 8,5 % que le exige el regulador. Reparte el 28 % de lo que gana.",
+   "riesgo": "Recortó el dividendo en 2021. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "WMT": {
    "score": 99,
    "categoria": "Muy seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 13,7 veces los intereses de su deuda. El dividendo usa el 57 % del efectivo libre que genera.",
+   "riesgo": "Nada relevante con los datos de hoy."
   },
   "XOM": {
    "score": 69,
    "categoria": "Seguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": "Su ganancia operativa cubre 55,6 veces los intereses de su deuda. El dividendo usa solo el 40 % del efectivo libre que genera.",
+   "riesgo": "Sus ventas caen 6,7 % por año (últimos 3 años). Lleva solo 4 años seguidos subiendo el dividendo."
   },
   "XP": {
    "score": null,
@@ -1135,7 +1583,9 @@
   "XRX": {
    "score": 0,
    "categoria": "Muy inseguro",
-   "clasificable": true
+   "clasificable": true,
+   "protege": null,
+   "riesgo": "Su ganancia operativa cubre solo 0,9 veces los intereses de su deuda. Recortó el dividendo en 2025."
   }
  }
 }

@@ -577,6 +577,12 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.120 — Leyenda del Score de Seguridad del Dividendo (Guille, 12/12/2026)
+- Ficha, solapa Dividendos: debajo de la barra, «Lo que lo protege» y «Lo que lo pone en riesgo» en Límite, Seguro y Muy seguro; en Inseguro y Muy inseguro, solo «Lo que lo pone en riesgo». Explican por qué el dividendo está en esa categoría, sin puntos ni pesos.
+- Primero lo que más pesa, 2 cosas por renglón. Si no hay nada en riesgo: «Nada relevante con los datos de hoy.» Si ya dice que recortó el dividendo, no se agrega que lleva pocos años subiéndolo.
+- Frases de riesgo de cada categoría (debajo del título, en color): Muy elevado / Elevado / Moderado / Poco / Muy poco riesgo de recorte.
+- Los textos los arma `data/score_dividendo.leyenda` y los guarda `calibrar_dividendo.bat` en `data/score_dividendo.json` junto con el puntaje.
+
 ### v1.5.119 — Score de Seguridad del Dividendo en pantalla (Guille, 08/12/2026)
 - Tabla principal: columna «Seguridad del Dividendo» al final, después del Puntaje de calidad, con la caja de la maqueta del 10/11/2026 en chico (número arriba y categoría abajo, en su color). Las que no pagan dividendo o no se pueden clasificar llevan un guion. Se ordena tocando el título y se filtra por categoría en el Filtro. También va al Excel.
 - Ficha, solapa Dividendos: recuadro «Score de Seguridad del Dividendo» con la caja grande, la frase de riesgo y la barra de 5 tramos con la flechita. Si no paga dividendo no va nada; si paga y no se puede clasificar, caja gris con un guion y «No clasificable». La conclusión de abajo espera que Guille apruebe las frases.
