@@ -778,6 +778,57 @@ def leer_eps(html: str) -> dict:
         y = re.search(r"(19|20)\d{2}", str(col))
         if y:
             out["anios"][int(y.group(0))] = float(v)
+    out["acciones"] = leer_acciones(html, tabla)          # v1.5.125: acciones promedio diluidas (Yahoo dejó de darlas el 08/12)
+    out["ingresos"] = leer_fila_anual(html, tabla, ("revenue", "total revenue"), ("growth",))   # v1.5.125: control de ventas
+    return out if (out["ttm"] is not None or out["anios"]) else {}
+
+
+_ESCALA_SA = {"millions": 1e6, "billions": 1e9, "thousands": 1e3}
+
+
+def leer_fila_anual(html: str, tabla: dict, empieza: tuple, sin: tuple = ()) -> dict:
+    """v1.5.125: una fila de cifras (en la escala de «Financials in millions …») por año fiscal: {"ttm": …, "anios": {2025: …}}."""
+    rot = next((k for k in (tabla or {}) if k.strip().lower().startswith(empieza) and not any(x in k.lower() for x in sin)), None)
+    if not rot:
+        return {}
+    m = re.search(r"Financials in (millions|billions|thousands)", html or "")
+    esc = _ESCALA_SA.get(m.group(1) if m else "millions", 1e6)
+    out = {"ttm": None, "anios": {}}
+    for col, val in tabla[rot].items():
+        v = val if isinstance(val, (int, float)) else _parse_number(str(val))
+        if v is None:
+            continue
+        if "ttm" in str(col).lower():
+            out["ttm"] = float(v) * esc
+            continue
+        y = re.search(r"(19|20)\d{2}", str(col))
+        if y:
+            out["anios"][int(y.group(0))] = float(v) * esc
+    return out if (out["ttm"] is not None or out["anios"]) else {}
+
+
+def leer_acciones(html: str, tabla: dict = None) -> dict:
+    """v1.5.125: «Shares Outstanding (Diluted)» del estado de resultados de Stock Analysis, en acciones (no en millones): {"ttm": …, "anios": {…}}.
+    Son acciones comunes (no ADR). {} si no está la fila."""
+    if not html:
+        return {}
+    tabla = tabla if tabla is not None else _parse_page(html, ["Shares Outstanding"])
+    rot = next((k for k in (tabla or {}) if k.strip().lower().startswith("shares outstanding (diluted)")), None)
+    if not rot:
+        return {}
+    m = re.search(r"Financials in (millions|billions|thousands)", html)
+    esc = _ESCALA_SA.get(m.group(1) if m else "millions", 1e6)
+    out = {"ttm": None, "anios": {}}
+    for col, val in tabla[rot].items():
+        v = val if isinstance(val, (int, float)) else _parse_number(str(val))
+        if v is None:
+            continue
+        if "ttm" in str(col).lower():
+            out["ttm"] = float(v) * esc
+            continue
+        y = re.search(r"(19|20)\d{2}", str(col))
+        if y:
+            out["anios"][int(y.group(0))] = float(v) * esc
     return out if (out["ttm"] is not None or out["anios"]) else {}
 
 
@@ -912,3 +963,23 @@ def aplicar_stockanalysis(result: dict, datos_sa: Optional[dict] = None, session
         result["annual_dividend"] = round(result["dividend_yield_actual"] * result["precio_actual"], 4)
     result["fuentes"] = fuentes
     return tomadas
+
+
+# ---------------------------------------------------------------------------
+# v1.5.125 (Guille 13/12/2026): dividendo anual de Stock Analysis (control del dividendo de Yahoo)
+# ---------------------------------------------------------------------------
+_DIV_ANUAL = re.compile(r"Annual Dividend(?:\s|<[^>]*>|&nbsp;|:)*\$\s*([0-9]+(?:\.[0-9]+)?)", re.I)
+
+
+def leer_dividendo_anual(html: str):
+    """«Annual Dividend $0.68» de la página de dividendos de Stock Analysis → 0.68 (dólares por acción o ADR que cotiza). None si no está."""
+    m = _DIV_ANUAL.search(html or "")
+    return float(m.group(1)) if m else None
+
+
+def fetch_dividendo_anual(ticker: str, session=None) -> dict:
+    """{"dividendo": 0.68} o {"error": …}."""
+    time.sleep(REQUEST_DELAY)
+    html = _fetch_html(f"https://stockanalysis.com/stocks/{ticker.lower().replace('.', '-')}/dividend/", session)
+    v = leer_dividendo_anual(html)
+    return {"dividendo": v} if v is not None else {"error": ULTIMO_ERROR or ("la página no trae «Annual Dividend»" if html else "sin respuesta")}

@@ -275,6 +275,8 @@ def fetch_ticker_data(ticker: str, modo_sa: Optional[str] = None) -> dict:
             or _safe_float(info.get("trailingAnnualDividendRate"), min_val=0, max_val=100)
         )
         result["annual_dividend"] = annual_div
+        # v1.5.125 (Guille 13/12): rendimiento que publica Yahoo (en %), para controlar dividendo ÷ precio (data/control_dividendo.py)
+        result["dy_yahoo_publicado"] = _safe_float(info.get("dividendYield"), min_val=0, max_val=100)
 
         # Dividend Yield = dividendo anual / precio (decimal: 0.0128 = 1.28%).
         # NO se usa info["dividendYield"]: Yahoo cambió sus unidades a porcentaje

@@ -66,8 +66,12 @@ def main(tickers=None):
     nombres = {r["ticker"]: r.get("nombre") or r["ticker"] for r in cache}
     todos = sorted(nombres)
     tickers = [t.upper() for t in tickers] if tickers else todos
-    datos, _ = py.cargar()
+    datos, fecha_vieja = py.cargar()
     fecha = datetime.datetime.now().strftime("%d/%m/%Y")
+    alertas = []                                          # v1.5.125: van a data/alertas_datos.json (la tarea programada las manda por mail)
+    from data import control_ventas as CV
+    from data import historico as hist_
+    archivo_est, registro_ventas = hist_.leer("estados.json", {}), CV.leer()
     avisos, seguidos_sin_dato, fallos_foto = [], 0, 0
     eps_rep = {"yahoo": [], "resumen": [], "sa": [], "sin": []}
     print(f"Bajando los datos de Yahoo de {len(tickers)} empresas (una por una, con pausa; no cierres la ventana)...")
@@ -89,7 +93,18 @@ def main(tickers=None):
             time.sleep(PAUSA_S * 3)
             continue
         seguidos_sin_dato = 0
-        _anotar_eps(t, util.get("estados") or {}, p.get("eps_sa"), eps_rep)     # v1.5.122
+        # v1.5.125: lo que ni Yahoo ni Stock Analysis resolvieron se toma de la bajada anterior (Guille 13/12: «el último dato bueno guardado»)
+        det_sa = p.get("eps_sa")
+        if det_sa and (str(det_sa).startswith("no cierra") or "tabla de ADR" in str(det_sa)):
+            alertas.append({"ticker": t, "tipo": "ganancia por acción de 12 meses", "detalle": str(det_sa)})
+        viejo = (datos.get(t) or {}).get("estados")
+        tomados = yx.ultimo_dato_bueno(util.get("estados"), viejo, fecha_vieja or "bajada anterior") if util.get("estados") else []
+        if tomados:
+            alertas.append({"ticker": t, "tipo": "dato anterior", "detalle": "no se resolvió en esta bajada; queda el último dato bueno: " + ", ".join(tomados)})
+        _anotar_eps(t, util.get("estados") or {}, det_sa, eps_rep)     # v1.5.122
+        if util.get("estados"):                           # v1.5.125: control de las ventas de cada año (Guille 13/12)
+            sa = p.get("sa") or {}
+            alertas += CV.revisar(t, util["estados"], archivo_est.get(t), sa.get("ingresos"), sa.get("moneda"), registro_ventas)
         ceo = _ceo(p.get("gobierno"))
         util["foto_ceo"] = fc.buscar_foto(ceo, nombres.get(t, t)) if ceo else None
         datos[t] = util
@@ -113,6 +128,16 @@ def main(tickers=None):
     except Exception as ex:  # noqa: BLE001
         avisos.insert(0, f"(No se pudo actualizar el archivo histórico: {ex})")
     avisos.extend(_texto_eps(eps_rep))
+    try:                                                  # v1.5.125
+        CV.escribir(registro_ventas)
+        pend = sum(1 for c in registro_ventas.values() if c.get("estado") == CV.PENDIENTE)
+        if pend:
+            avisos.append(f"Ventas con parche de Stock Analysis pendientes de la SEC: {pend} (correr bajar_sec.bat; ver data/parches_datos.json)")
+        from data import alertas_datos as AD
+        AD.escribir("paquetes", fecha, alertas)
+        avisos.append(f"Alertas para revisar (van por mail): {len(alertas)} (ver data/alertas_datos.json)")
+    except Exception as ex:  # noqa: BLE001
+        avisos.append(f"(No se pudieron guardar las alertas: {ex})")
     con_foto = sum(1 for v in datos.values() if v.get("foto_ceo"))
     texto = [f"Empresas con datos de Yahoo guardados: {len(datos)} de {len(todos)}", f"Con foto del CEO: {con_foto}", ""] + [f"- {a}" for a in avisos]
     with open(os.path.join(AQUI, "resultados_paquetes_yahoo.txt"), "w", encoding="utf-8") as f:

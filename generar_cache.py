@@ -63,6 +63,25 @@ def _limpiar(o):
     return o
 
 
+# v1.5.125 (Guille 13/12/2026): dividendo ÷ precio contra el rendimiento que publica Yahoo; más de medio punto → Stock Analysis + mail
+_alertas_cache = []
+try:
+    import pandas as pd
+    from data import control_dividendo as _CD
+    from data import stockanalysis as _SAd
+    _filas = df.to_dict(orient="records")
+    _alertas_cache = _CD.revisar(_filas, _SAd.fetch_dividendo_anual, _respaldo)
+    if _alertas_cache:
+        df = pd.DataFrame(_filas)
+        print(f"  Dividendo anual que no cerraba con Yahoo: {len(_alertas_cache)} empresas (van por mail)")
+except Exception as _ex:  # noqa: BLE001
+    _alertas_cache = [{"ticker": "-", "tipo": "error", "detalle": f"no se pudo controlar el dividendo anual: {_ex}"}]
+try:
+    from data import alertas_datos as _AD
+    _AD.escribir("cache", datetime.now().strftime("%d/%m/%Y"), _alertas_cache)
+except Exception:  # noqa: BLE001
+    pass
+
 print("Calculando scores...")
 scored = score_dataframe(df)
 

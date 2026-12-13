@@ -577,6 +577,15 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.125 — fuentes nuevas: tabla de ADR, Stock Analysis, controles de ventas y dividendo, alertas por mail (Guille, 13/12/2026)
+- **Tabla fija de ADR** (`data/adr_relaciones.json`, `data/adr.py`): acciones por ADR de 56 empresas con su fuente (20-F en la SEC o comunicado; Embraer 4 → 1 desde el 16/11/2026). Pendientes de confirmar: AKO-B, BAK, DEO, GGB, HMY, ING, KEP, NOK, PHG. La cuenta con Yahoo queda como control: si no cierra, no se usa y va el alerta con los números.
+- **Stock Analysis** (Yahoo dejó de dar la ganancia por acción y las acciones diluidas): acciones diluidas de 12 meses y de cada año, y ganancia por acción de cada año (juntas), donde Yahoo no trae nada (`completar_por_accion_sa`); fuente marcada en el archivo.
+- **Último dato bueno**: lo que no se resuelve en una bajada se toma de la anterior, con alerta (`ultimo_dato_bueno`).
+- **Control de ventas** (`data/control_ventas.py`, registro `data/parches_datos.json`): Yahoo cambia más de 5 % un año guardado → Stock Analysis; si coincide, se apaga; si no, parche + mail y la SEC (bajar_sec.bat) confirma o desestima (sin SEC → Yahoo).
+- **Control del dividendo anual** (`data/control_dividendo.py`, en generar_cache): dividendo ÷ precio contra el rendimiento que publica Yahoo; más de medio punto → Stock Analysis (o último dato bueno) + mail.
+- **Alertas** en `data/alertas_datos.json` (`data/alertas_datos.py`); tarea programada «Alertas de datos TodoCedears (mail diario)», 8:37, solo manda mail si hay algo nuevo.
+- Pruebas: `tests/test_v15125_adr_sa.py`, `tests/test_v15125_ventas.py`, `tests/test_v15125_dividendo.py`.
+
 ### v1.5.124 — múltiplos nuevos para la valuación (Guille, 13/12/2026)
 Decisión de Guille del 13/12/2026: queda la referencia actual (historia propia de cada empresa) y se adoptan los múltiplos nuevos y las correcciones
 (pruebas de error de precio con las 323 empresas, Damodaran y Dorsey; simulación revisada empresa por empresa en la planilla «Simulación múltiplos nuevos»).

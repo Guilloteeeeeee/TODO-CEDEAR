@@ -222,7 +222,9 @@ try:
     chk(any(n.startswith("sin extraordinarios") for n in res["PCAR"]["v4"]["notas"]), "PACCAR: sin el extraordinario de diciembre")
     # 08/12/2026: con las estimaciones nuevas las dos lecturas caen en la misma zona y la alerta ya no salta (depende de los datos)
     pf = v(res["KOF"]["v4"], "payout_futuro")
-    chk(pf and pf.get("base_estimacion") == "dólares por ADR" and 45 < pf["valor"] < 65, f"Coca-Cola FEMSA: payout futuro en su moneda ({pf})")
+    # 13/12/2026 (v1.5.125): la ganancia de 12 meses ahora viene por ADR (Stock Analysis × 10 de la tabla de ADR) y la estimación se reconoce
+    # como «dólares por acción» de esa unidad; el payout es el mismo (45 a 65 %)
+    chk(pf and pf.get("base_estimacion") in ("dólares por ADR", "dólares por acción") and 45 < pf["valor"] < 65, f"Coca-Cola FEMSA: payout futuro en su moneda ({pf})")
     chk(all(v(res[t]["v4"], "fcf_payout") and v(res[t]["v4"], "fcf_payout")["valor"] is not None for t in ("CCL", "CDE", "GFI")),
         "Carnival, Coeur y Gold Fields con los dividendos pagados del registro")
     chk(s4["CCL"] == 56 and s4["CDE"] == 69, f"Carnival y Coeur con historia nueva desde 2026: 56 y 69 ({s4['CCL']}, {s4['CDE']})")

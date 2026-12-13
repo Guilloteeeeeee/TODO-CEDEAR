@@ -170,11 +170,14 @@ def main(tickers=None):
     splits = H.leer("splits.json", {})
     filas, seguidos = {"ok": [], "corregido": [], "nada_nuevo": [], "no_coincide": [], "sin_datos": [], "sin_cik": [], "error": [],
                        "huecos": [], "huecos_no": []}, 0
+    from data import control_ventas as CV            # v1.5.125: ventas con parche de Stock Analysis que la SEC confirma o desestima
+    registro_ventas, alertas_sec = CV.leer(), []
     print(f"Sumando años viejos de la SEC a {len(tickers)} empresas (no cierres la ventana)...")
     for i, t in enumerate(tickers, 1):
         cik = mapa.get(t.replace("-", "."), mapa.get(t))
         if not cik:
             filas["sin_cik"].append(t)
+            alertas_sec += CV.resolver_con_sec(t, None, registro_ventas, presenta=False)
             print(f"  {i:3d}/{len(tickers)} {t:6} no presenta informes en la SEC")
             continue
         try:
@@ -198,6 +201,7 @@ def main(tickers=None):
                     print(f"  {i:3d}/{len(tickers)} {t:6} usa los informes de su registrante anterior ({viejo.get('entityName', '?')})")
             except Exception:  # noqa: BLE001
                 pass
+        alertas_sec += CV.resolver_con_sec(t, S.a_anios(facts), registro_ventas)       # v1.5.125
         estado, det, sumados = procesar(t, facts, archivo, cambios, splits=splits.get(t))
         # v1.5.72: celdas que Yahoo deja vacías en sus años (gasto por intereses, intereses pagados) y la SEC sí tiene
         hz, hz_no = S.huecos(S.a_anios(facts), archivo.get(t.upper()))
@@ -215,8 +219,26 @@ def main(tickers=None):
             H.escribir("estados.json", dict(sorted(archivo.items())))
             H.escribir("cambios.json", cambios)
         time.sleep(PAUSA)
+    n_arch = CV.aplicar_al_archivo(archivo, registro_ventas)     # v1.5.125
     H.escribir("estados.json", dict(sorted(archivo.items())))
     H.escribir("cambios.json", cambios)
+    CV.escribir(registro_ventas)
+    n_paq = 0
+    try:
+        from data import paquetes_yahoo as PY
+        paq, fecha_paq = PY.cargar()
+        n_paq = CV.aplicar_resueltos(paq, registro_ventas)
+        if n_paq:
+            with open(PY.RUTA, "w", encoding="utf-8") as f:
+                json.dump({"fecha": fecha_paq, "datos": {t: PY.a_json(v) for t, v in paq.items()}}, f, ensure_ascii=False)
+    except Exception as ex:  # noqa: BLE001
+        alertas_sec.append({"ticker": "-", "tipo": "error", "detalle": f"no se pudieron pasar las ventas resueltas a los paquetes: {ex}"})
+    try:
+        from data import alertas_datos as AD
+        AD.escribir("sec", f"{dt.datetime.now():%d/%m/%Y}", alertas_sec)
+    except Exception:  # noqa: BLE001
+        pass
+    pend = sum(1 for c in registro_ventas.values() if c.get("estado") == CV.PENDIENTE)
     r = H.resumen()
     texto = [f"AÑOS VIEJOS DE LA SEC ({dt.datetime.now():%d/%m/%Y %H:%M})",
              f"Archivo: {r['empresas_con_estados']} empresas, {r['anios_fiscales']} años fiscales (el más viejo, {r['anio_mas_viejo']})", "",
@@ -231,11 +253,15 @@ def main(tickers=None):
              "", f"■ Gasto por intereses / intereses pagados completados desde la SEC (Yahoo los dejaba vacíos): {len(filas['huecos'])}"] + [
              f"   {x}" for x in filas["huecos"]] + [
              "", f"■ Intereses que no se completaron porque el año no coincide: {len(filas['huecos_no'])}"] + [f"   {x}" for x in filas["huecos_no"]] + [
-             "", "■ Siguen sin gasto por intereses en su último año (ni Yahoo ni la SEC): " + ", ".join(sin_intereses(archivo, tickers))]
+             "", "■ Siguen sin gasto por intereses en su último año (ni Yahoo ni la SEC): " + ", ".join(sin_intereses(archivo, tickers)),
+             "", f"■ Control de ventas (v1.5.125): {len([a for a in alertas_sec if a['tipo'] == 'ventas resueltas'])} resueltas con la SEC "
+                 f"({n_arch} en el archivo, {n_paq} en los paquetes); siguen pendientes: {pend}"] + [
+             f"   {a['ticker']}: {a['detalle']}" for a in alertas_sec]
     with open(os.path.join(AQUI, "resultados_sec.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(texto) + "\n")
     print("\n" + "\n".join(texto))
-    print("\nListo. Mandame data/historico/estados.json, data/historico/cambios.json y resultados_sec.txt")
+    print("\nListo. Mandame data/historico/estados.json, data/historico/cambios.json, data/parches_datos.json, data/paquetes_yahoo.json, "
+          "data/alertas_datos.json y resultados_sec.txt")
 
 
 if __name__ == "__main__":

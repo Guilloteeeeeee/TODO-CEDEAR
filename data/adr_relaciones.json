@@ -1,0 +1,360 @@
+{
+ "_leeme": "Acciones por ADR de cada empresa de afuera (Guille, 13/12/2026: «armala y ya queda»). Fuente: el informe anual 20-F (o su anexo) presentado en la SEC, o el comunicado de la empresa. La cuenta de la app (ganancia de Yahoo en dólares ÷ ganancia de Stock Analysis × tipo de cambio) queda solo como control: si no cierra, se avisa por mail, se investiga y se actualiza esta tabla. Campos: n = acciones (o units/CPOs) por ADR; acc = qué representa; desde/anterior = cambios de relación; doc y url = fuente; verificado = fecha de la consulta.",
+ "verificado": "2026-12-13",
+ "pendientes": [
+  "AKO-B",
+  "BAK",
+  "DEO",
+  "GGB",
+  "HMY",
+  "ING",
+  "KEP",
+  "NOK",
+  "PHG"
+ ],
+ "tabla": {
+  "ABEV": {
+   "n": 1,
+   "acc": "acción común",
+   "doc": "20-F 2025 (03/03/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1565025/000129281426000640/abevform20f_2025.htm"
+  },
+  "AMX": {
+   "n": 20,
+   "acc": "acciones serie B",
+   "doc": "20-F 2025 (28/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1129137/000114036126017486/ef20060642_20f.htm"
+  },
+  "ASML": {
+   "n": 1,
+   "acc": "acción ordinaria (cotiza directo, sin ADR)",
+   "doc": "20-F 2025 (25/02/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm"
+  },
+  "ASR": {
+   "n": 10,
+   "acc": "acciones serie B",
+   "doc": "20-F 2025 (16/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1123452/000110465926044448/asurb-20251231x20f.htm"
+  },
+  "BABA": {
+   "n": 8,
+   "acc": "acciones ordinarias",
+   "doc": "20-F año fiscal a marzo 2026 (20/05/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/baba-20260331.htm"
+  },
+  "BBD": {
+   "n": 1,
+   "acc": "acción preferida",
+   "doc": "20-F 2025 (25/03/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1160330/000129281426001753/bbdform20f_2025.htm"
+  },
+  "BBVA": {
+   "n": 1,
+   "acc": "acción ordinaria",
+   "doc": "20-F 2025 (20/02/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/842180/000162828026010001/bbva-20251231.htm"
+  },
+  "BCS": {
+   "n": 4,
+   "acc": "acciones ordinarias de 25 peniques",
+   "doc": "20-F 2025 (10/02/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/312069/000031206926000004/bcs-20251231.htm"
+  },
+  "BIDU": {
+   "n": 8,
+   "acc": "acciones ordinarias clase A",
+   "doc": "20-F 2025 (17/03/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1329099/000119312526109289/d38065d20f.htm"
+  },
+  "BSBR": {
+   "n": 1,
+   "acc": "unit (1 acción común + 1 preferida)",
+   "doc": "20-F 2025 (27/02/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1471055/000129281426000592/bsbrform20f_2025.htm"
+  },
+  "E": {
+   "n": 2,
+   "acc": "acciones ordinarias",
+   "doc": "20-F 2025 (23/03/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1002242/000155485526000390/e-20251231.htm"
+  },
+  "EMBJ": {
+   "n": 1,
+   "acc": "acción común",
+   "desde": "2026-11-16",
+   "anterior": [
+    {
+     "n": 4,
+     "hasta": "2026-11-13"
+    }
+   ],
+   "doc": "Embraer, comunicado del 30/10/2026 (JPMorgan depositario)",
+   "url": "https://www.morningstar.com/news/pr-newswire/20261030sp85031/embraer-announces-change-in-ads-ratio"
+  },
+  "ERIC": {
+   "n": 1,
+   "acc": "acción B",
+   "doc": "20-F 2025 (12/03/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/717826/000119312526104149/d948057d20f.htm"
+  },
+  "FMX": {
+   "n": 10,
+   "acc": "BD units (cada una = 1 acción B + 2 D-B + 2 D-L)",
+   "doc": "20-F 2025, anexo 2.15 (24/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1061736/000162828026027231/ex215descriptionofsecuriti.htm"
+  },
+  "GFI": {
+   "n": 1,
+   "acc": "acción ordinaria",
+   "doc": "20-F 2025 (30/03/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1172724/000162828026021904/gfi-20251231.htm"
+  },
+  "GSK": {
+   "n": 2,
+   "acc": "acciones ordinarias",
+   "doc": "20-F 2025 (06/03/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1131399/000113139926000004/gsk-20251231.htm"
+  },
+  "HDB": {
+   "n": 3,
+   "acc": "acciones (equity shares)",
+   "doc": "20-F año fiscal a marzo 2026 (29/07/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1144967/000119312526322004/d88195d20f.htm"
+  },
+  "HMC": {
+   "n": 3,
+   "acc": "acciones comunes",
+   "doc": "20-F año fiscal a marzo 2026 (18/06/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/715153/000119312526274991/d116494d20f.htm"
+  },
+  "IBN": {
+   "n": 2,
+   "acc": "acciones (equity shares)",
+   "doc": "20-F año fiscal a marzo 2026 (20/07/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010326010820/dp249803_20f.htm"
+  },
+  "INFY": {
+   "n": 1,
+   "acc": "acción (equity share)",
+   "doc": "F-6 POS del 28/08/2026 (corrige un error de tipeo; la relación no cambia)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1067491/000095012726000087/f-6pos.htm"
+  },
+  "ITUB": {
+   "n": 1,
+   "acc": "acción preferida",
+   "doc": "20-F 2025 (30/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1132597/000113259726000132/itub-20251231.htm"
+  },
+  "JD": {
+   "n": 2,
+   "acc": "acciones ordinarias clase A",
+   "doc": "20-F 2025 (16/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1549802/000119312526157870/d53690d20f.htm"
+  },
+  "KB": {
+   "n": 1,
+   "acc": "acción común",
+   "doc": "20-F 2025 (28/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445930/000119312526183398/d79770d20f.htm"
+  },
+  "KOF": {
+   "n": 10,
+   "acc": "units (cada unit = 3 acciones serie B + 5 serie L)",
+   "doc": "20-F 2025 (16/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/910631/000162828026025313/kof-20251231.htm"
+  },
+  "LND": {
+   "n": 1,
+   "acc": "acción ordinaria",
+   "doc": "20-F año fiscal a junio 2026 (30/10/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1499849/000121390026114187/ea0309497-20f_brasilagro.htm"
+  },
+  "LYG": {
+   "n": 4,
+   "acc": "acciones ordinarias",
+   "doc": "20-F 2025, anexo 2(d) (13/02/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1160106/000116010626000010/lbgexhibit2d2025.htm"
+  },
+  "MFG": {
+   "n": 2,
+   "acc": "acciones comunes",
+   "doc": "20-F año fiscal a marzo 2026 (26/06/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1335730/000119312526283791/d119090d20f.htm"
+  },
+  "MUFG": {
+   "n": 1,
+   "acc": "acción común",
+   "doc": "20-F año fiscal a marzo 2026 (06/07/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/67088/000162828026047095/mufg-20260331.htm"
+  },
+  "NGG": {
+   "n": 5,
+   "acc": "acciones ordinarias",
+   "doc": "20-F año fiscal a marzo 2026 (03/06/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1004315/000100431526000006/nggtf-20260331.htm"
+  },
+  "NIO": {
+   "n": 1,
+   "acc": "acción ordinaria clase A",
+   "doc": "20-F 2025 (10/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926041765/nio-20251231x20f.htm"
+  },
+  "NMR": {
+   "n": 1,
+   "acc": "acción común",
+   "doc": "20-F año fiscal a marzo 2026 (22/06/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1163653/000119312526277134/d116282d20f.htm"
+  },
+  "NTES": {
+   "n": 5,
+   "acc": "acciones ordinarias",
+   "doc": "20-F 2025 (15/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1110646/000110465926043468/ntes-20251231x20f.htm"
+  },
+  "NVO": {
+   "n": 1,
+   "acc": "acción B",
+   "doc": "20-F 2025 (04/02/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/353278/000035327826000012/nvo-20251231.htm"
+  },
+  "NVS": {
+   "n": 1,
+   "acc": "acción",
+   "doc": "20-F 2025, anexo 2.3 (04/02/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1114448/000111444826000004/a26020420f-ex2_3.htm"
+  },
+  "PAC": {
+   "n": 10,
+   "acc": "acciones serie B",
+   "doc": "20-F 2025 (17/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1347557/000119312526161714/pac-20251231.htm"
+  },
+  "PBR": {
+   "n": 2,
+   "acc": "acciones comunes",
+   "doc": "20-F 2025, anexo 2.4 (09/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1119639/000129281426002168/ex2-4.htm"
+  },
+  "PDD": {
+   "n": 4,
+   "acc": "acciones ordinarias clase A",
+   "doc": "20-F 2025 (29/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm"
+  },
+  "PKX": {
+   "n": 0.25,
+   "acc": "un cuarto de acción común",
+   "doc": "20-F 2025 (29/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/889132/000119312526188766/d26797d20f.htm"
+  },
+  "SAN": {
+   "n": 1,
+   "acc": "acción",
+   "doc": "20-F 2025 (27/02/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/891478/000089147826000030/san-20251231.htm"
+  },
+  "SAP": {
+   "n": 1,
+   "acc": "acción ordinaria",
+   "doc": "20-F 2025 (26/02/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/sap-20251231x20f.htm"
+  },
+  "SBS": {
+   "n": 1,
+   "acc": "acción común",
+   "doc": "20-F 2025, anexo 2.1 (29/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1170858/000129281426002681/ex02-1.htm"
+  },
+  "SID": {
+   "n": 1,
+   "acc": "acción común",
+   "doc": "20-F 2025 (30/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1049659/000129281426002714/sidform20f_2025.htm"
+  },
+  "SONY": {
+   "n": 1,
+   "acc": "acción común",
+   "doc": "20-F año fiscal a marzo 2026 (18/06/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/313838/000119312526274893/d28719d20f.htm"
+  },
+  "SUZ": {
+   "n": 1,
+   "acc": "acción común",
+   "doc": "20-F 2025 (24/03/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/909327/000090932726000045/suz-20251231.htm"
+  },
+  "TCOM": {
+   "n": 1,
+   "acc": "acción ordinaria",
+   "doc": "20-F 2025 (28/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1269238/000119312526183379/d27369d20f.htm"
+  },
+  "TIMB": {
+   "n": 5,
+   "acc": "acciones comunes",
+   "doc": "20-F 2025 (30/03/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1826168/000129281426001915/timbform20f_2025.htm"
+  },
+  "TM": {
+   "n": 10,
+   "acc": "acciones comunes",
+   "doc": "20-F año fiscal a marzo 2026 (10/06/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1094517/000119312526264811/d101983d20f.htm"
+  },
+  "TSM": {
+   "n": 5,
+   "acc": "acciones comunes",
+   "doc": "20-F 2025, anexo 2.1 (16/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/exhibit21.htm"
+  },
+  "TTE": {
+   "n": 1,
+   "acc": "acción (cotiza directo en NYSE, sin ADR)",
+   "doc": "20-F 2025 (27/03/2026): la portada registra «Shares», sin ADS",
+   "url": "https://www.sec.gov/Archives/edgar/data/879764/000110465926035876/tot-20251231x20f.htm"
+  },
+  "TV": {
+   "n": 5,
+   "acc": "CPOs (cada CPO = 117 acciones: 25 A, 22 B, 35 D, 35 L)",
+   "doc": "20-F 2025 (30/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/912892/000110465926052976/tv-20251231x20f.htm"
+  },
+  "UGP": {
+   "n": 1,
+   "acc": "acción común",
+   "doc": "20-F 2025 (29/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1094972/000155485526000796/ugp-20251231.htm"
+  },
+  "UL": {
+   "n": 1,
+   "acc": "acción ordinaria de 3½ peniques",
+   "doc": "20-F 2025 (12/03/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/217410/000021741026000007/ul-20251231.htm"
+  },
+  "VALE": {
+   "n": 1,
+   "acc": "acción común",
+   "doc": "20-F 2025 (27/03/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/917851/000129281426001844/valeform20f_2025.htm"
+  },
+  "VIV": {
+   "n": 2,
+   "acc": "acciones comunes",
+   "doc": "20-F 2025 (24/02/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1066119/000207097926000018/viv-20251231.htm"
+  },
+  "VOD": {
+   "n": 10,
+   "acc": "acciones ordinarias",
+   "doc": "20-F año fiscal a marzo 2026 (22/05/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/839923/000119312526235425/d143190d20f.htm"
+  },
+  "XPEV": {
+   "n": 2,
+   "acc": "acciones ordinarias clase A",
+   "doc": "20-F 2025 (16/04/2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1810997/000119312526157849/d36361d20f.htm"
+  }
+ }
+}

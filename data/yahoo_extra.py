@@ -651,45 +651,164 @@ def acciones_por_adr(eps_usd_adr, eps_local_accion, usd_por_unidad):
     return mejor if abs(k / mejor - 1) <= TOLERANCIA_ADR else None
 
 
-def completar_eps_ttm_sa(estados, info, sa, usd_por_unidad):
+def _ttm_col(anios):
+    return next((a for a in anios if isinstance(a, str) and a.endswith("(TTM)")), None)
+
+
+def _poner(estados, grupo, rot, col, valor, fuente, tipo):
+    """Escribe una celda de los estados (crea la fila si no está, en su lugar) y marca su fuente en estados['fuentes'][rot][col]."""
+    res = estados.setdefault(grupo, {})
+    anios = res.get("anios") or []
+    i = anios.index(col)
+    filas = res.setdefault("filas", [])
+    fila = next((f for f in filas if f[0] == rot), None)
+    if fila is not None:
+        vals = list(fila[1])
+        vals[i] = valor
+        filas[filas.index(fila)] = (rot, vals, fila[2] if len(fila) > 2 else tipo)
+    else:
+        vals = [None] * len(anios)
+        vals[i] = valor
+        orden = [r for r, _c, _t in ESTADOS[grupo][1]]
+        pos = next((j for j, f in enumerate(filas) if f[0] in orden and rot in orden and orden.index(f[0]) > orden.index(rot)), len(filas))
+        filas.insert(pos, (rot, vals, tipo))
+    estados.setdefault("fuentes", {}).setdefault(rot, {})[col] = fuente
+
+
+def _celda(estados, grupo, rot, col):
+    res = (estados or {}).get(grupo) or {}
+    anios = res.get("anios") or []
+    fila = next((f for f in res.get("filas") or [] if f[0] == rot), None)
+    return None if fila is None or col not in anios else fila[1][anios.index(col)]
+
+
+def unidad_adr(ticker, pais=None):
+    """v1.5.125: acciones por ADR para pasar lo de Stock Analysis (por acción común) a la unidad de Yahoo (por ADR).
+    (n, origen) con la tabla fija data/adr_relaciones.json; empresas de EE.UU. = 1; de afuera sin tabla = (None, motivo)."""
+    from data import adr as ADR
+    n = ADR.relacion(ticker)
+    if n:
+        return n, "tabla de ADR"
+    if not pais or pais == "United States":
+        return 1.0, "empresa de EE.UU."
+    return None, "no está en la tabla de ADR" + (" (pendiente de confirmar)" if ADR.pendiente(ticker) else "")
+
+
+def completar_eps_ttm_sa(estados, info, sa, usd_por_unidad, ticker=None):
     """Si los estados están en otra moneda y no traen la ganancia de 12 meses, la completa con la de Stock Analysis (`sa` = fetch_eps_stockanalysis)
-    × acciones por ADR. Exige la misma moneda en Stock Analysis y en Yahoo. Devuelve (True, detalle) si completó, (False, motivo) si no."""
+    × acciones por ADR. v1.5.125 (Guille 13/12): las acciones por ADR salen de la tabla fija; la cuenta con la ganancia de Yahoo en dólares queda
+    como control y, si no cierra, no se usa y el motivo lleva los números. Devuelve (True, detalle) si completó, (False, motivo) si no."""
     res = (estados or {}).get("resultados") or {}
     anios = res.get("anios") or []
-    ttm = next((a for a in anios if isinstance(a, str) and a.endswith("(TTM)")), None)
+    ttm = _ttm_col(anios)
     mon = estados.get("moneda") or (info or {}).get("financialCurrency")
     if ttm is None or not mon or mon == "USD":
         return False, "sin columna de 12 meses o estados en dólares"
-    i = anios.index(ttm)
-    filas = res.setdefault("filas", [])
-    fila = next((f for f in filas if f[0] == EPS_ROT), None)
-    if fila is not None and fila[1][i] is not None:
+    if _celda(estados, "resultados", EPS_ROT, ttm) is not None:
         return False, "Yahoo ya la trae"
     if not sa or sa.get("ttm") is None:
         return False, "Stock Analysis no la trae" + (f" ({sa['error']})" if (sa or {}).get("error") else "")
     if sa.get("moneda") != mon:
         return False, f"moneda distinta: Stock Analysis {sa.get('moneda')}, Yahoo {mon}"
     eps_usd = _num((info or {}).get("trailingEps"))
-    if sa["ttm"] <= 0:
-        k = 1.0 if eps_usd is None else None          # con pérdida no se puede reconocer la relación por ADR
+    if ticker is None:                                    # sin ticker (pruebas viejas): la cuenta de antes
+        k = (1.0 if eps_usd is None else None) if sa["ttm"] <= 0 else acciones_por_adr(eps_usd, sa["ttm"], usd_por_unidad)
+        if k is None:
+            return False, "no se pudo reconocer las acciones por ADR (no cierra)"
+        origen = "cuenta"
     else:
-        k = acciones_por_adr(eps_usd, sa["ttm"], usd_por_unidad)
-    if k is None:
-        return False, "no se pudo reconocer las acciones por ADR (no cierra)"
-    v = sa["ttm"] * k
-    if fila is not None:
-        vals = list(fila[1])
-        vals[i] = v
-        filas[filas.index(fila)] = (EPS_ROT, vals, "eps")
-    else:
-        vals = [None] * len(anios)
-        vals[i] = v
-        orden = [r for r, _c, _t in ESTADOS["resultados"][1]]
-        pos = next((j for j, f in enumerate(filas) if f[0] in orden and orden.index(f[0]) > orden.index(EPS_ROT)), len(filas))
-        filas.insert(pos, (EPS_ROT, vals, "eps"))
-    det = f"{FUENTE_EPS_SA} ({sa['ttm']:g} {mon} por acción × {k:g} acciones por ADR)"
-    estados.setdefault("fuentes", {}).setdefault(EPS_ROT, {})[ttm] = det
+        k, origen = unidad_adr(ticker, (info or {}).get("country") or "extranjera")
+        if k is None:
+            return False, origen
+        if eps_usd is not None and usd_por_unidad:
+            v_usd = sa["ttm"] * k * usd_por_unidad
+            if (v_usd > 0) != (eps_usd > 0):
+                return False, (f"no cierra: Stock Analysis {sa['ttm']:g} {mon} por acción × {k:g} = {v_usd:.2f} dólares por ADR y Yahoo "
+                               f"{eps_usd:g} dólares (uno es ganancia y el otro pérdida)")
+            if eps_usd != 0 and abs(v_usd / eps_usd - 1) > TOLERANCIA_ADR:
+                return False, (f"no cierra: Stock Analysis {sa['ttm']:g} {mon} por acción × {k:g} acciones por ADR × {usd_por_unidad:.6g} = "
+                               f"{v_usd:.2f} dólares y Yahoo {eps_usd:g} dólares (diferencia {(v_usd / eps_usd - 1) * 100:+.0f} %)")
+    det = f"{FUENTE_EPS_SA} ({sa['ttm']:g} {mon} por acción × {k:g} acciones por ADR, {origen})"
+    _poner(estados, "resultados", EPS_ROT, ttm, sa["ttm"] * k, det, "eps")
     return True, det
+
+
+ACC_ROT = "Acciones promedio (diluidas)"
+
+
+def completar_por_accion_sa(estados, info, sa, ticker):
+    """v1.5.125 (Guille 13/12: «Tomarlas de Stock Analysis. SI»): Yahoo dejó de dar las acciones promedio diluidas y la ganancia por acción de
+    cada año. Completa, solo donde Yahoo no trae nada:
+      - acciones diluidas de 12 meses: las de Stock Analysis ÷ acciones por ADR;
+      - cada año fiscal: ganancia por acción × acciones por ADR y acciones ÷ acciones por ADR, LAS DOS JUNTAS (el archivo histórico guarda las
+        cifras por acción en bloque; mezclar fuentes en un año rompería el ajuste por splits).
+    La ganancia de Stock Analysis viene en la moneda de los estados; si no coincide con la de Yahoo, no se usa. Devuelve lista de lo completado."""
+    hechos = []
+    if not sa or not ticker:
+        return hechos
+    mon = estados.get("moneda") or (info or {}).get("financialCurrency") or "USD"
+    k, origen = unidad_adr(ticker, (info or {}).get("country"))
+    if k is None:
+        return hechos
+    res = estados.get("resultados") or {}
+    anios = res.get("anios") or []
+    acc = sa.get("acciones") or {}
+    misma = sa.get("moneda") == mon
+    det = f"{FUENTE_EPS_SA} (÷ {k:g} acciones por ADR, {origen})" if k != 1 else FUENTE_EPS_SA
+    ttm = _ttm_col(anios)
+    if ttm and acc.get("ttm") and _celda(estados, "resultados", ACC_ROT, ttm) is None:
+        _poner(estados, "resultados", ACC_ROT, ttm, acc["ttm"] / k, det, "n")
+        hechos.append(f"acciones {ttm}")
+    for a in anios:
+        if a == ttm or not isinstance(a, int):
+            continue
+        if _celda(estados, "resultados", EPS_ROT, a) is not None or _celda(estados, "resultados", ACC_ROT, a) is not None:
+            continue                                      # Yahoo trae algo de ese año: no se mezcla
+        eps, n_acc = (sa.get("anios") or {}).get(a), (acc.get("anios") or {}).get(a)
+        if eps is None or n_acc is None or not misma:
+            continue
+        _poner(estados, "resultados", EPS_ROT, a, eps * k, det.replace("÷", "×") if k != 1 else det, "eps")
+        _poner(estados, "resultados", ACC_ROT, a, n_acc / k, det, "n")
+        hechos.append(str(a))
+    return hechos
+
+
+def _fuente_de(fuentes, rot, col):
+    f = (fuentes or {}).get(rot) or {}
+    return str(f.get(col) or f.get(str(col)) or "Yahoo")
+
+
+def ultimo_dato_bueno(nuevo, viejo, fecha_vieja):
+    """v1.5.125 (Guille 13/12: «el último dato bueno guardado, hasta resolverlo»): lo que ni Yahoo ni Stock Analysis resolvieron en la bajada
+    nueva (ganancia por acción y acciones diluidas) se toma de la bajada anterior, misma columna, con la fuente «dato anterior (fecha)».
+    Los años fiscales van en bloque (las dos filas de la bajada anterior). Devuelve la lista de lo que se tomó."""
+    hechos = []
+    if not nuevo or not viejo:
+        return hechos
+    anios = ((nuevo.get("resultados") or {}).get("anios")) or []
+    anios_v = ((viejo.get("resultados") or {}).get("anios")) or []
+    fv = (viejo.get("fuentes") or {})
+    ttm = _ttm_col(anios)
+    for a in anios:
+        if a not in anios_v:
+            continue
+        if a == ttm:
+            for rot, tipo in ((EPS_ROT, "eps"), (ACC_ROT, "n")):
+                v = _celda(viejo, "resultados", rot, a)
+                if _celda(nuevo, "resultados", rot, a) is None and v is not None:
+                    _poner(nuevo, "resultados", rot, a, v, f"dato anterior ({fecha_vieja}): " + _fuente_de(fv, rot, a), tipo)
+                    hechos.append(f"{'ganancia por acción' if rot == EPS_ROT else 'acciones'} {a}")
+            continue
+        if _celda(nuevo, "resultados", EPS_ROT, a) is not None or _celda(nuevo, "resultados", ACC_ROT, a) is not None:
+            continue
+        ve, va = _celda(viejo, "resultados", EPS_ROT, a), _celda(viejo, "resultados", ACC_ROT, a)
+        if ve is None and va is None:
+            continue
+        for rot, v, tipo in ((EPS_ROT, ve, "eps"), (ACC_ROT, va, "n")):
+            if v is not None:
+                _poner(nuevo, "resultados", rot, a, v, f"dato anterior ({fecha_vieja}): " + _fuente_de(fv, rot, a), tipo)
+        hechos.append(str(a))
+    return hechos
 
 
 # --- un solo pedido a Yahoo por empresa ---------------------------------------------------------------------------------
@@ -758,12 +877,15 @@ def bajar_paquete(ticker, timeout=25.0, ticker_obj=None):
     except Exception:  # noqa: BLE001
         pass
     try:
+        from data import stockanalysis as SA
         mon = (out.get("estados") or {}).get("moneda")
+        sa = SA.fetch_eps_stockanalysis(str(ticker)) if out.get("estados") else {}
         if mon and mon != "USD":                          # v1.5.122: las que presentan en otra moneda, desde Stock Analysis
-            from data import stockanalysis as SA
             fx = _con_tope(lambda: _num(__import__("yfinance").Ticker(f"{mon}USD=X").fast_info["last_price"]), 10)
-            ok, det = completar_eps_ttm_sa(out["estados"], info, SA.fetch_eps_stockanalysis(str(ticker)), fx)
+            ok, det = completar_eps_ttm_sa(out["estados"], info, sa, fx, ticker=str(ticker))
             out["eps_sa"] = det
+        out["por_accion_sa"] = completar_por_accion_sa(out["estados"], info, sa, str(ticker))    # v1.5.125
+        out["sa"] = sa                                    # v1.5.125: lo usa el control de ventas (no se guarda en el paquete)
     except Exception as e:  # noqa: BLE001
         out["eps_sa"] = f"error: {e}"
     return out
