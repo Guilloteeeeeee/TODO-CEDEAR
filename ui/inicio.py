@@ -1,7 +1,10 @@
 """Pantalla de inicio (v1.5.7), según la maqueta aprobada por Guille: una frase fuerte, un solo botón («Comenzar») y una vista previa de la app (tortas, tabla con valoración y la
 ficha de una empresa en un celular). Sin otros links. «Comenzar» lleva a la tabla de empresas (?inicio=0).
-v1.5.9/1.5.10: la vista previa va un poco desenfocada y es una FOTO FIJA de la app (FOTO, abajo): empresas reales con los datos de la app del 02/11/2026, congelados a propósito.
-No se actualiza sola ni lee el caché al entrar (el uso de verdad está adentro de la app); se cambia a mano cuando se arme el score nuevo."""
+v1.5.9/1.5.10: la vista previa va un poco desenfocada y es una FOTO FIJA de la app (FOTO, abajo): empresas reales con datos de la app congelados a propósito.
+No se actualiza sola ni lee el caché al entrar (el uso de verdad está adentro de la app); se cambia a mano.
+v1.5.121 (Guille, 12/12/2026, «foto B»): datos del caché del 09/11/2026 y columna «Seg. Div.» con el Score de Seguridad del Dividendo (data/score_dividendo.json
+del 08/12/2026), con la cajita y los colores de la tabla."""
+from data import score_dividendo as _SDV
 import html
 
 TITULO_1 = "No compres CEDEARs a ciegas."
@@ -45,19 +48,28 @@ def _score(n, col):
             f'<b style="font-size:16px;line-height:26px;color:#111827">{n}</b><i style="font-style:normal;background:{col};color:#fff;font-size:9px;width:100%;text-align:center;line-height:12px">SCORE</i></span>')
 
 
-# Foto fija del 02/11/2026 (datos de la app: nombre, sector, valoración con su barra, score y dividendo). Los colores ya están oscurecidos para que se lean sobre blanco.
+# Foto fija (v1.5.121): valoración con su barra, score y dividendo del caché del 09/11/2026; «sd» = Score de Seguridad del Dividendo del 08/12/2026.
+# Los colores de la valoración ya están oscurecidos para que se lean sobre blanco.
 FOTO = [
-    {"nombre": "Microsoft Corporation", "sub": "MSFT · Software y nube", "pos": 28.5, "col": "#10632f", "txt": "Podría estar significativamente infravalorada", "sc": 71, "dy": "0,8%"},
-    {"nombre": "Alphabet Inc.", "sub": "GOOGL · Comunicación", "pos": 44.1, "col": "#b68b06", "txt": "Podría estar razonablemente valuada", "sc": 53, "dy": "0,3%"},
-    {"nombre": "The Coca-Cola Company", "sub": "KO · Consumo Básico", "pos": 64.2, "col": "#c25911", "txt": "Podría estar moderadamente sobrevalorada", "sc": 36, "dy": "2,2%"},
+    {"nombre": "Microsoft Corporation", "sub": "MSFT · Software y nube", "pos": 32.3, "col": "#4d7a12", "txt": "Podría estar moderadamente infravalorada", "sc": 68, "dy": "0,7%", "sd": 99},
+    {"nombre": "Alphabet Inc.", "sub": "GOOGL · Comunicación", "pos": 44.9, "col": "#a16207", "txt": "Podría estar razonablemente valuada", "sc": 53, "dy": "0,3%", "sd": 90},
+    {"nombre": "The Coca-Cola Company", "sub": "KO · Consumo Básico", "pos": 64.5, "col": "#c2410c", "txt": "Podría estar moderadamente sobrevalorada", "sc": 36, "dy": "2,2%", "sd": 79},
 ]
 
 
-def _fila(nom, tk, pos, col, txt, sc, dy):
+def _seg(sd):
+    """Cajita del Score de Seguridad del Dividendo (número arriba, categoría abajo, colores de la tabla)."""
+    nom, _frase, col, txt, _fc = _SDV.categoria(sd)
+    return (f'<span style="display:inline-flex;flex-direction:column;align-items:center;border:2px solid {col};border-radius:8px;overflow:hidden;width:58px">'
+            f'<b style="font-size:16px;line-height:24px;color:#111827">{sd}</b><i style="font-style:normal;background:{col};color:{txt};font-size:8.5px;width:100%;'
+            f'text-align:center;line-height:13px">{html.escape(nom)}</i></span>')
+
+
+def _fila(nom, tk, pos, col, txt, sc, dy, sd):
     return ('<div class="hr-fila">'
             f'<span style="display:flex;flex-direction:column"><b style="font-size:13px;color:#111827">{nom}</b><small style="color:#6b7280;font-size:11px">{tk}</small></span>'
             f'<span style="display:flex;flex-direction:column;gap:6px"><small style="color:{col};font-weight:700;font-size:11px">{txt}</small>{_barra(pos, col)}</span>'
-            f'{_score(sc, col)}<b style="font-size:13px;color:#111827;text-align:right">{dy}</b></div>')
+            f'{_score(sc, col)}<b style="font-size:13px;color:#111827;text-align:right">{dy}</b><span style="text-align:center">{_seg(sd)}</span></div>')
 
 
 def _marco(filas):
@@ -65,8 +77,8 @@ def _marco(filas):
                 + _tarjeta("Estructura", [(AZ, 50), (CE, 40), (NA, 10)], [(AZ, "Renta Variable"), (CE, "Renta Fija"), (NA, "Oro")])
                 + _tarjeta("Geografía", [(AZ, 75), (CE, 20), (MO, 5)], [(AZ, "EE.UU."), (CE, "Desarrollados"), (MO, "Emergentes")])
                 + _tarjeta("Supersectores", [(CE, 30), (AZ, 20), (VE, 50)], [(VE, "Defensivo"), (CE, "Sensible"), (AZ, "Cíclico")]) + "</div>")
-    tabla = ('<div class="hr-tabla"><div class="hr-fila hr-th"><span>Empresa</span><span>Valoración</span><span>Score</span><span style="text-align:right">Dividendo</span></div>'
-             + "".join(_fila(html.escape(f["nombre"]), html.escape(f["sub"]), f["pos"], f["col"], html.escape(f["txt"]), f["sc"], f["dy"]) for f in filas) + "</div>")
+    tabla = ('<div class="hr-tabla"><div class="hr-fila hr-th"><span>Empresa</span><span>Valoración</span><span>Score</span><span style="text-align:right">Dividendo</span><span style="text-align:center">Seg. Div.</span></div>'
+             + "".join(_fila(html.escape(f["nombre"]), html.escape(f["sub"]), f["pos"], f["col"], html.escape(f["txt"]), f["sc"], f["dy"], f["sd"]) for f in filas) + "</div>")
     return ('<div class="hr-marco"><div style="text-align:center;font-size:20px;font-weight:700;color:#111827">Evaluá tu Portfolio</div>' + tarjetas
             + '<div style="text-align:center;font-size:15px;font-weight:700;color:#111827;margin-top:4px">Empresas con su valoración</div>' + tabla + "</div>")
 
@@ -94,7 +106,7 @@ a.hr-btn:hover{filter:brightness(1.07)}
 .hr-marco{background:linear-gradient(135deg,#e6f0ea,#f3f6fb);border:1px solid #d5dde6;border-radius:18px;padding:16px;box-shadow:0 20px 50px rgba(15,23,42,.18);display:flex;flex-direction:column;gap:12px}
 .hr-tres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .hr-tabla{background:#fff;border:1px solid #e3e8ee;border-radius:12px;overflow:hidden;margin-left:196px}
-.hr-fila{display:grid;grid-template-columns:1.5fr 1.7fr 56px 60px;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid #eef1f5}
+.hr-fila{display:grid;grid-template-columns:1.5fr 1.7fr 56px 54px 64px;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid #eef1f5}
 .hr-th{background:#111827;color:#fff;font-size:11px;font-weight:700;border-top:0}
 .hr-cel{position:absolute;left:-24px;bottom:-14px}
 .hr-tel{width:190px;border:7px solid #111827;border-radius:28px;background:#fff;padding:14px 12px 16px;box-shadow:0 18px 40px rgba(15,23,42,.30);display:flex;flex-direction:column;gap:9px;align-items:center;box-sizing:content-box}
@@ -112,7 +124,7 @@ a.hr-btn:hover{filter:brightness(1.07)}
  .hr-ley{font-size:9.5px!important;gap:2px!important}
  .hr-ley span{align-items:center;gap:4px!important}
  .hr-tabla{margin-left:0}
- .hr-fila{grid-template-columns:minmax(0,1.15fr) minmax(0,1.25fr) 42px;gap:8px;padding:8px 9px}
+ .hr-fila{grid-template-columns:minmax(0,1.15fr) minmax(0,1.25fr) 42px 60px;gap:8px;padding:8px 9px}
  .hr-fila>:nth-child(4){display:none}
  .hr-fila b{font-size:12px!important}
  .hr-fila small{font-size:9.5px!important;line-height:1.25}

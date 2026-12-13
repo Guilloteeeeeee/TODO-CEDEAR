@@ -577,6 +577,15 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.122 — Ganancia por acción de 12 meses con las fuentes nuevas (Guille, 12/12/2026)
+- Yahoo dejó de traer la ganancia por acción en los estados (08/12). La de 12 meses sale ahora del resumen de Yahoo en las empresas que presentan en dólares (es el mismo número de antes), y de Stock Analysis en las que presentan en otra moneda (por acción común × acciones por ADR, en su moneda). Cada dato queda con su fuente marcada en `data/paquetes_yahoo.json` (no en pantalla).
+- `bajar_paquetes_yahoo.bat` informa al final cuántas salieron de cada fuente y cuáles quedaron sin dato.
+- Orden de fuentes de Guille (12/12/2026): Yahoo → SEC → Stock Analysis; la ganancia por acción de cada año suma la cuenta como último recurso (próximas etapas).
+
+### v1.5.121 — Foto de la pantalla de inicio con el score de dividendos (Guille, 12/12/2026)
+- La vista previa de inicio (foto fija, desenfocada) pasa a los datos del 09/11/2026 y suma la columna «Seg. Div.» con la cajita del Score de Seguridad del Dividendo: Microsoft 99, Alphabet 90 y Coca-Cola 79. En el celular la columna Dividendo se sigue ocultando y queda «Seg. Div.».
+- `diagnostico_eps2.bat`: revisa en qué otra parte de Yahoo sigue estando la ganancia por acción (no cambia nada de la app; genera `diagnostico_eps2.txt`).
+
 ### v1.5.120 — Leyenda del Score de Seguridad del Dividendo (Guille, 12/12/2026)
 - Ficha, solapa Dividendos: debajo de la barra, «Lo que lo protege» y «Lo que lo pone en riesgo» en Límite, Seguro y Muy seguro; en Inseguro y Muy inseguro, solo «Lo que lo pone en riesgo». Explican por qué el dividendo está en esa categoría, sin puntos ni pesos.
 - Primero lo que más pesa, 2 cosas por renglón. Si no hay nada en riesgo: «Nada relevante con los datos de hoy.» Si ya dice que recortó el dividendo, no se agrega que lleva pocos años subiéndolo.

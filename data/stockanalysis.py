@@ -732,6 +732,71 @@ def extraer_metricas_ratios(tabla: dict) -> dict:
     return salida
 
 
+
+# ---------------------------------------------------------------------------
+# v1.5.122 (Guille, 12/12/2026): ganancia por acción del estado de resultados
+# ---------------------------------------------------------------------------
+_MONEDA_SA = re.compile(r"Financials in (?:millions |billions |thousands )?([A-Z]{3})")
+
+
+def _rotulo_eps(tabla: dict):
+    """Fila de la ganancia por acción. En el estado de resultados es «EPS (Diluted)»; en la página general de finanzas el rótulo viene pegado
+    a su subtítulo («Earnings Per Share EPS Growth», 12/12/2026), así que se busca por cómo EMPIEZA y nunca la fila «EPS Growth»."""
+    rots = {k: k.strip().lower() for k in tabla}
+    for k, n in rots.items():
+        if n.startswith("eps (diluted)"):
+            return k
+    for k, n in rots.items():
+        if n.startswith("earnings per share"):
+            return k
+    return None
+
+
+def leer_eps(html: str) -> dict:
+    """Del HTML del estado de resultados de Stock Analysis: {"moneda": "JPY", "ttm": 344.07, "anios": {2026: 295.25, ...}}.
+    Usa «EPS (Diluted)» y, si no está, «Earnings Per Share». La ganancia viene por acción común, en la moneda de los estados (la que dice
+    «Financials in … XXX»; sin esa frase se toma USD). {} si no hay fila."""
+    if not html:
+        return {}
+    tabla = _parse_page(html, ["EPS", "Earnings Per Share"])
+    if not tabla:
+        return {}
+    rot = _rotulo_eps(tabla)
+    if not rot:
+        return {}
+    fila = tabla[rot]
+    out = {"moneda": None, "ttm": None, "anios": {}, "rotulo": rot}
+    m = _MONEDA_SA.search(html)
+    out["moneda"] = m.group(1) if m else "USD"
+    for col, val in fila.items():
+        v = val if isinstance(val, (int, float)) else _parse_number(str(val))
+        if v is None:
+            continue
+        if "ttm" in str(col).lower():
+            out["ttm"] = float(v)
+            continue
+        y = re.search(r"(19|20)\d{2}", str(col))
+        if y:
+            out["anios"][int(y.group(0))] = float(v)
+    return out if (out["ttm"] is not None or out["anios"]) else {}
+
+
+def fetch_eps_stockanalysis(ticker: str, session=None) -> dict:
+    """Ganancia por acción (12 meses y por año) de Stock Analysis, con la moneda de sus estados. {} si no responde."""
+    ticker_url = ticker.lower().replace(".", "-")
+    time.sleep(REQUEST_DELAY)
+    out, html = {}, None
+    for pagina in ("income-statement/", ""):          # estado de resultados (EPS diluida) y, si no, la página general (Earnings Per Share)
+        html = _fetch_html(f"https://stockanalysis.com/stocks/{ticker_url}/financials/{pagina}?p=annual", session)
+        out = leer_eps(html)
+        if out:
+            out["pagina"] = pagina or "general"
+            break
+    if not out:
+        out = {"error": (ULTIMO_ERROR or ("la página no trae la fila de ganancia por acción" if html else "sin respuesta"))}
+    return out
+
+
 def fetch_ratios_completos(ticker: str, session=None) -> dict:
     """
     Baja la pagina de ratios anuales de un ticker.

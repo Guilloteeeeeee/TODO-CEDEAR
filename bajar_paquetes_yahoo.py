@@ -38,6 +38,29 @@ def _ceo(gob):
     return None
 
 
+def _anotar_eps(t, est, det_sa, rep):
+    """v1.5.122: de dónde salió la ganancia por acción de 12 meses de cada empresa (Yahoo en los estados, resumen de Yahoo, Stock Analysis o nada)."""
+    res = est.get("resultados") or {}
+    anios = res.get("anios") or []
+    ttm = next((a for a in anios if isinstance(a, str) and a.endswith("(TTM)")), None)
+    fila = next((f for f in res.get("filas") or [] if f[0] == yx.EPS_ROT), None)
+    if ttm is None or fila is None or fila[1][anios.index(ttm)] is None:
+        rep["sin"].append(f"{t} ({det_sa or 'sin columna de 12 meses' if ttm is None else det_sa or 'Yahoo no la trae'})")
+        return
+    f = ((est.get("fuentes") or {}).get(yx.EPS_ROT) or {}).get(ttm)
+    rep["resumen" if f == yx.FUENTE_EPS_RESUMEN else ("sa" if f else "yahoo")].append(t)
+
+
+def _texto_eps(rep):
+    out = [f"Ganancia por acción de 12 meses: {len(rep['yahoo'])} de los estados de Yahoo, {len(rep['resumen'])} del resumen de Yahoo, "
+           f"{len(rep['sa'])} de Stock Analysis, {len(rep['sin'])} sin dato"]
+    if rep["sa"]:
+        out.append("  De Stock Analysis: " + ", ".join(rep["sa"]))
+    if rep["sin"]:
+        out.append("  SIN ganancia por acción de 12 meses: " + "; ".join(rep["sin"]))
+    return out
+
+
 def main(tickers=None):
     cache = json.load(open(os.path.join(AQUI, "data", "cache_datos.json"), encoding="utf-8"))["data"]
     nombres = {r["ticker"]: r.get("nombre") or r["ticker"] for r in cache}
@@ -46,6 +69,7 @@ def main(tickers=None):
     datos, _ = py.cargar()
     fecha = datetime.datetime.now().strftime("%d/%m/%Y")
     avisos, seguidos_sin_dato, fallos_foto = [], 0, 0
+    eps_rep = {"yahoo": [], "resumen": [], "sa": [], "sin": []}
     print(f"Bajando los datos de Yahoo de {len(tickers)} empresas (una por una, con pausa; no cierres la ventana)...")
     for i, t in enumerate(tickers, 1):
         t0 = time.time()
@@ -65,6 +89,7 @@ def main(tickers=None):
             time.sleep(PAUSA_S * 3)
             continue
         seguidos_sin_dato = 0
+        _anotar_eps(t, util.get("estados") or {}, p.get("eps_sa"), eps_rep)     # v1.5.122
         ceo = _ceo(p.get("gobierno"))
         util["foto_ceo"] = fc.buscar_foto(ceo, nombres.get(t, t)) if ceo else None
         datos[t] = util
@@ -87,6 +112,7 @@ def main(tickers=None):
         avisos.insert(0, f"Archivo histórico: {r['empresas']} empresas, {r['anios_nuevos']} años fiscales nuevos guardados, {r['correcciones']} correcciones de años ya guardados (ver data/historico/cambios.json)")
     except Exception as ex:  # noqa: BLE001
         avisos.insert(0, f"(No se pudo actualizar el archivo histórico: {ex})")
+    avisos.extend(_texto_eps(eps_rep))
     con_foto = sum(1 for v in datos.values() if v.get("foto_ceo"))
     texto = [f"Empresas con datos de Yahoo guardados: {len(datos)} de {len(todos)}", f"Con foto del CEO: {con_foto}", ""] + [f"- {a}" for a in avisos]
     with open(os.path.join(AQUI, "resultados_paquetes_yahoo.txt"), "w", encoding="utf-8") as f:

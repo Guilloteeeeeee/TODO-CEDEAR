@@ -4,6 +4,7 @@ noticias. Todo se pide en el momento (la app lo guarda en memoria un rato), con 
 dice "no disponible" y nunca se inventa un dato. Los analizadores (`analizar_*`) no tocan la red y se prueban con datos simulados.
 """
 import datetime as _dt
+import math
 import threading
 
 
@@ -590,6 +591,107 @@ def analizar_estados(dfs, moneda=None):
     return d if len(d) > 1 else {}
 
 
+# --- v1.5.122 (Guille, 12/12/2026): ganancia por acción de 12 meses del resumen de Yahoo -----------------------------------------------------
+# Desde el 08/12/2026 yfinance ya no trae «Diluted EPS» ni «Diluted Average Shares» en los estados. La de 12 meses sigue en el resumen (info:
+# trailingEps), en dólares y por ADR: en las empresas que presentan en dólares coincide con la de los estados (KO 3,41/3,40, JPM, NVS y HSBC iguales).
+# En las que presentan en otra moneda Yahoo la da convertida a dólares con un tipo de cambio que no informa (volverla a su moneda difiere 1 a 12 %):
+# esas quedan para la decisión de Guille (orden de fuentes: Yahoo → SEC → Stock Analysis; lo que no cierra va a Stock Analysis).
+EPS_ROT = "Ganancia por acción (diluida)"
+FUENTE_EPS_RESUMEN = "Yahoo (resumen, trailingEps)"
+
+
+def completar_eps_ttm(estados, info):
+    """Si los estados no traen la ganancia por acción de 12 meses, la toma de info['trailingEps'] (solo estados en dólares). Marca la fuente en
+    estados['fuentes'][rótulo][columna]. Devuelve True si completó."""
+    res = (estados or {}).get("resultados") or {}
+    anios = res.get("anios") or []
+    ttm = next((a for a in anios if isinstance(a, str) and a.endswith("(TTM)")), None)
+    if ttm is None:
+        return False
+    eps = _num((info or {}).get("trailingEps"))
+    if eps is None:
+        eps = _num((info or {}).get("epsTrailingTwelveMonths"))
+    mon = (info or {}).get("financialCurrency") or estados.get("moneda")
+    if eps is None or (mon or "USD") != "USD" or (estados.get("moneda") or "USD") != "USD":
+        return False
+    i = anios.index(ttm)
+    filas = res.setdefault("filas", [])
+    fila = next((f for f in filas if f[0] == EPS_ROT), None)
+    if fila is not None:
+        if fila[1][i] is not None:
+            return False
+        vals = list(fila[1])
+        vals[i] = eps
+        filas[filas.index(fila)] = (EPS_ROT, vals, "eps")
+    else:
+        vals = [None] * len(anios)
+        vals[i] = eps
+        orden = [r for r, _c, _t in ESTADOS["resultados"][1]]
+        pos = next((k for k, f in enumerate(filas) if f[0] in orden and orden.index(f[0]) > orden.index(EPS_ROT)), len(filas))
+        filas.insert(pos, (EPS_ROT, vals, "eps"))
+    estados.setdefault("fuentes", {}).setdefault(EPS_ROT, {})[ttm] = FUENTE_EPS_RESUMEN
+    return True
+
+
+# Empresas que presentan en otra moneda (Guille, 12/12/2026: «si dale»): la de 12 meses sale de Stock Analysis, que la da por acción común y en la
+# moneda de los estados; se pasa a la unidad de Yahoo (por ADR) multiplicando por las acciones de cada ADR. Las acciones por ADR se reconocen
+# comparando con la de Yahoo en dólares por ADR (trailingEps) al tipo de cambio de hoy, y se toma la relación posible más cercana; si ninguna queda
+# a menos de 15 % no se usa (no cierra).
+ADR_POSIBLES = (1, 2, 3, 4, 5, 6, 8, 10, 20, 1 / 2, 1 / 3, 1 / 4, 1 / 5, 1 / 10)   # las mismas de scoring/dividendo_v4.ADR_RELACIONES
+TOLERANCIA_ADR = 0.15
+FUENTE_EPS_SA = "Stock Analysis"
+
+
+def acciones_por_adr(eps_usd_adr, eps_local_accion, usd_por_unidad):
+    """Acciones comunes por ADR (de ADR_POSIBLES) o None si ninguna cierra a menos de TOLERANCIA_ADR."""
+    if not (eps_usd_adr and eps_local_accion and usd_por_unidad) or eps_usd_adr <= 0 or eps_local_accion <= 0:
+        return None
+    k = eps_usd_adr / (eps_local_accion * usd_por_unidad)
+    mejor = min(ADR_POSIBLES, key=lambda r: abs(math.log(k / r)))
+    return mejor if abs(k / mejor - 1) <= TOLERANCIA_ADR else None
+
+
+def completar_eps_ttm_sa(estados, info, sa, usd_por_unidad):
+    """Si los estados están en otra moneda y no traen la ganancia de 12 meses, la completa con la de Stock Analysis (`sa` = fetch_eps_stockanalysis)
+    × acciones por ADR. Exige la misma moneda en Stock Analysis y en Yahoo. Devuelve (True, detalle) si completó, (False, motivo) si no."""
+    res = (estados or {}).get("resultados") or {}
+    anios = res.get("anios") or []
+    ttm = next((a for a in anios if isinstance(a, str) and a.endswith("(TTM)")), None)
+    mon = estados.get("moneda") or (info or {}).get("financialCurrency")
+    if ttm is None or not mon or mon == "USD":
+        return False, "sin columna de 12 meses o estados en dólares"
+    i = anios.index(ttm)
+    filas = res.setdefault("filas", [])
+    fila = next((f for f in filas if f[0] == EPS_ROT), None)
+    if fila is not None and fila[1][i] is not None:
+        return False, "Yahoo ya la trae"
+    if not sa or sa.get("ttm") is None:
+        return False, "Stock Analysis no la trae" + (f" ({sa['error']})" if (sa or {}).get("error") else "")
+    if sa.get("moneda") != mon:
+        return False, f"moneda distinta: Stock Analysis {sa.get('moneda')}, Yahoo {mon}"
+    eps_usd = _num((info or {}).get("trailingEps"))
+    if sa["ttm"] <= 0:
+        k = 1.0 if eps_usd is None else None          # con pérdida no se puede reconocer la relación por ADR
+    else:
+        k = acciones_por_adr(eps_usd, sa["ttm"], usd_por_unidad)
+    if k is None:
+        return False, "no se pudo reconocer las acciones por ADR (no cierra)"
+    v = sa["ttm"] * k
+    if fila is not None:
+        vals = list(fila[1])
+        vals[i] = v
+        filas[filas.index(fila)] = (EPS_ROT, vals, "eps")
+    else:
+        vals = [None] * len(anios)
+        vals[i] = v
+        orden = [r for r, _c, _t in ESTADOS["resultados"][1]]
+        pos = next((j for j, f in enumerate(filas) if f[0] in orden and orden.index(f[0]) > orden.index(EPS_ROT)), len(filas))
+        filas.insert(pos, (EPS_ROT, vals, "eps"))
+    det = f"{FUENTE_EPS_SA} ({sa['ttm']:g} {mon} por acción × {k:g} acciones por ADR)"
+    estados.setdefault("fuentes", {}).setdefault(EPS_ROT, {})[ttm] = det
+    return True, det
+
+
 # --- un solo pedido a Yahoo por empresa ---------------------------------------------------------------------------------
 def bajar_paquete(ticker, timeout=25.0, ticker_obj=None):
     """Todo lo de Yahoo que usan las solapas, con UN solo objeto Ticker y UN solo pedido de `info` (antes cada solapa pedia el suyo en paralelo y Yahoo
@@ -652,6 +754,16 @@ def bajar_paquete(ticker, timeout=25.0, ticker_obj=None):
         out["estados"] = analizar_estados({"income_stmt": res.get("inc"), "balance_sheet": res.get("bal"), "cashflow": res.get("cf"),
                                           "q_income_stmt": res.get("qinc"), "q_balance_sheet": res.get("qbal"), "q_cashflow": res.get("qcf"),
                                           "t_income_stmt": res.get("tinc"), "t_cashflow": res.get("tcf")}, info.get("financialCurrency"))
+        completar_eps_ttm(out["estados"], info)          # v1.5.122
     except Exception:  # noqa: BLE001
         pass
+    try:
+        mon = (out.get("estados") or {}).get("moneda")
+        if mon and mon != "USD":                          # v1.5.122: las que presentan en otra moneda, desde Stock Analysis
+            from data import stockanalysis as SA
+            fx = _con_tope(lambda: _num(__import__("yfinance").Ticker(f"{mon}USD=X").fast_info["last_price"]), 10)
+            ok, det = completar_eps_ttm_sa(out["estados"], info, SA.fetch_eps_stockanalysis(str(ticker)), fx)
+            out["eps_sa"] = det
+    except Exception as e:  # noqa: BLE001
+        out["eps_sa"] = f"error: {e}"
     return out

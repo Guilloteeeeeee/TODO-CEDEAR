@@ -78,5 +78,11 @@ chk("frases de riesgo", [c[2] for c in S.CATEGORIAS] == ["Muy elevado riesgo de 
                                                           "Poco riesgo de recorte", "Muy poco riesgo de recorte"])
 chk("frase en la ficha", "Poco riesgo de recorte" in h)
 
+# v1.5.121: foto de inicio con la columna «Seg. Div.» (foto B de Guille, 12/12/2026), desenfocada como siempre
+from ui import inicio as I  # noqa: E402
+hi = I.hero_html()
+chk("foto con Seg. Div.", "Seg. Div." in hi and hi.count("Muy seguro") == 2 and ">79<" in hi and "blur(1.8px)" in I.CSS)
+chk("foto con datos del 09/11", [f["sc"] for f in I.FOTO] == [68, 53, 36] and [f["sd"] for f in I.FOTO] == [99, 90, 79])
+
 print(f"OK {OK} MAL {MAL}")
 sys.exit(1 if MAL else 0)
