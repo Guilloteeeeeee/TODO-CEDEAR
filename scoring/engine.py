@@ -471,47 +471,6 @@ def aplicar_respaldo_sector(datos: dict, sector: str, refs: dict) -> dict:
     return usados
 
 
-def _grupos_valuacion(dfs, ticker_to_sector: dict) -> dict:
-    """{ticker: grupo de valuación} para las filas de los DataFrames dados (v1.5.124). La industria sale de fichas.json (`industria_yahoo`)."""
-    from config.sectors import grupo_valuacion
-    from data import fichas as _fichas
-    fch = _fichas.cargar()[0]
-    out = {}
-    for d in dfs:
-        if d is None or len(d) == 0:
-            continue
-        for _, r in d.iterrows():
-            t = r.get("ticker", "")
-            out[t] = grupo_valuacion(t, ticker_to_sector.get(t, ""), r.get("per_actual"),
-                                     (fch.get(str(t).upper()) or {}).get("industria_yahoo"))
-    return out
-
-
-def _sin_dividendo_inseguro(df):
-    """(copia de df, {tickers}) con el dividendo y el rendimiento total en blanco y la marca `sin_dividendo_seguridad` en las empresas que pagan
-    dividendo (figuran en data/score_dividendo.json) y cuya categoría no es Seguro ni Muy seguro (v1.5.124, decisión de Guille del 13/12/2026).
-    Las que no pagan dividendo no figuran en ese archivo y siguen igual (conservan el rendimiento total, que mide recompras)."""
-    from config.sectors import DIVIDENDO_SOLO_SI_SEGURO
-    from data import score_dividendo as _sd
-    if df is None:
-        return None, set()
-    seg = _sd.cargar().get("datos") or {}
-    d = df.copy()
-    d["sin_dividendo_seguridad"] = False
-    marcados = set()
-    for i in d.index:
-        t = str(d.at[i, "ticker"] if "ticker" in d.columns else "").upper()
-        reg = seg.get(t)
-        if isinstance(reg, dict) and reg.get("categoria") not in DIVIDENDO_SOLO_SI_SEGURO:
-            for m in ("dividend_yield", "rend_total"):
-                for suf in ("_actual", "_mediana"):
-                    if f"{m}{suf}" in d.columns:
-                        d.at[i, f"{m}{suf}"] = None
-            d.at[i, "sin_dividendo_seguridad"] = True
-            marcados.add(d.at[i, "ticker"])
-    return d, marcados
-
-
 def score_dataframe(df: pd.DataFrame, ticker_to_sector: dict = None,
                     referencia: Optional[pd.DataFrame] = None) -> pd.DataFrame:
     """
@@ -531,24 +490,15 @@ def score_dataframe(df: pd.DataFrame, ticker_to_sector: dict = None,
     if ticker_to_sector is None:
         ticker_to_sector = TICKER_TO_SECTOR
 
-    # v1.5.124 (Guille, 13/12/2026): se puntúa con el GRUPO DE VALUACIÓN (config/sectors.grupo_valuacion) y el dividendo cuenta solo si el Score de
-    # Seguridad del Dividendo es Seguro o Muy seguro. La fila guardada conserva sus datos (la tabla sigue mostrando el dividendo) y el grupo de pantalla
-    # en `sector`; el grupo de cálculo queda en `grupo_valuacion` y la marca en `sin_dividendo_seguridad`.
-    grupos = _grupos_valuacion([df, referencia], ticker_to_sector)
-    df_calc, sin_div = _sin_dividendo_inseguro(df)
-    ref_calc = _sin_dividendo_inseguro(referencia)[0] if referencia is not None else None
-
-    refs = referencias_sector(df_calc, grupos, ref_calc)
-    pool_sombra = valores_actuales_por_sector(df_calc, grupos, ref_calc)
+    refs = referencias_sector(df, ticker_to_sector, referencia)
+    pool_sombra = valores_actuales_por_sector(df, ticker_to_sector, referencia)
 
     rows = []
-    for (_, row), (_, row_calc) in zip(df.iterrows(), df_calc.iterrows()):
+    for _, row in df.iterrows():
         ticker = row.get("ticker", "")
-        sector_pantalla = ticker_to_sector.get(ticker, "")
-        sector = grupos.get(ticker, sector_pantalla)
+        sector = ticker_to_sector.get(ticker, "")
         datos = row.to_dict()
-        base_calc = row_calc.to_dict()
-        calc = dict(base_calc)
+        calc = dict(datos)
         # v1.2.28: metricas excluidas a mano para esta empresa (ver METRICAS_EXCLUIDAS)
         excluidas = METRICAS_EXCLUIDAS.get(ticker, {})
         for m in excluidas:
@@ -574,13 +524,13 @@ def score_dataframe(df: pd.DataFrame, ticker_to_sector: dict = None,
             d["referencia"] = "sector" if m in usados else "propia"
             if m in usados:
                 d["referencia_origen"] = origen.get(m, "app")
-        datos_sombra = dict(base_calc)
+        datos_sombra = dict(datos)
         for m in excluidas:
             datos_sombra[f"{m}_actual"] = None
             datos_sombra[f"{m}_mediana"] = None
         sombra = puntaje_vs_sector(datos_sombra, sector, ticker, pool_sombra)
-        rows.append({**datos, **resultado, **fv_resultado, "sector": sector_pantalla, "grupo_valuacion": sector,
-                     "sin_dividendo_seguridad": ticker in sin_div, "respaldo_sector": usados, **sombra})
+        rows.append({**datos, **resultado, **fv_resultado, "sector": sector,
+                     "respaldo_sector": usados, **sombra})
 
     return pd.DataFrame(rows)
 
@@ -625,8 +575,7 @@ def rescorar_fila(row: dict) -> Optional[dict]:
     if not (p0 > 0 and p1 > 0) or np.isnan(p0) or np.isnan(p1):
         return None
     k = p1 / p0
-    gv = row.get("grupo_valuacion")      # v1.5.124: el grupo de cálculo (el de pantalla queda en `sector`)
-    sector = (gv if isinstance(gv, str) and gv else None) or row.get("sector") or TICKER_TO_SECTOR.get(row.get("ticker", ""), "")
+    sector = row.get("sector") or TICKER_TO_SECTOR.get(row.get("ticker", ""), "")
     det = row.get("detalle")
     if sector not in SECTOR_CONFIG or not isinstance(det, dict) or not det:
         return None

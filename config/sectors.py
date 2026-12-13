@@ -15,132 +15,131 @@ Distribución: 85% fundamental (4 métricas ponderadas) + 15% técnico (rango 52
 # ---------------------------------------------------------------------------
 
 SECTOR_CONFIG = {
-    # v1.5.124 (Guille, 13/12/2026: «adoptamos los múltiplos nuevos y las correcciones»): múltiplos y pesos nuevos por grupo (prueba de error de precio
-    # con las 323 empresas + Damodaran y Dorsey) y grupos de valuación más finos. Estos son los GRUPOS DE VALUACIÓN (columna `grupo_valuacion` del cache):
-    # en pantalla siguen los grupos de TICKER_UNIVERSE (columna `sector`). Ver grupo_valuacion() más abajo. «Bancos y seguros» y «Software y nube»
-    # quedan solo para mostrar. El dividendo / rendimiento total cuenta solo si el Score de Seguridad del Dividendo dice Seguro o Muy seguro
-    # (DIVIDENDO_SOLO_SI_SEGURO). Pesos anteriores: README, v1.5.123 y anteriores.
+    # v1.2.50: el P/B (10 %) sale de Materiales y de Energía (aporta poco fuera de los bancos); su peso se reparte en proporción.
     "Materiales Básicos": {
         "metrics": {
-            "ev_ebitda":     0.40,
-            "per":           0.35,
-            "p_fcf":         0.25,
+            "ev_ebitda":       0.39,
+            "p_fcf":           0.33,
+            "dividend_yield":  0.28,
         },
     },
     "REITs": {
         "metrics": {
-            "p_ffo":         0.50,
-            "p_affo":        0.30,
-            "dividend_yield": 0.20,
+            "p_ffo":           0.30,
+            "p_affo":          0.30,
+            "dividend_yield":  0.30,
+            "ev_ebitda":       0.10,
         },
     },
-    "Bancos": {
+    # v1.2.17: "Financieros" se separo en dos (el P/B pesa mucho para bancos y aseguradoras, pero casi no
+    # dice nada de empresas de pagos y datos, que casi no tienen activos y recompran acciones):
+    "Bancos y seguros": {          # bancos, aseguradoras, brokers y administradoras de activos
         "metrics": {
-            "per":           0.45,
-            "p_b":           0.35,
-            "dividend_yield": 0.20,
+            "p_b":             0.40,
+            "per":             0.35,
+            "dividend_yield":  0.25,
         },
     },
-    "Seguros, brokers y gestoras": {
+    "Pagos y datos": {             # redes de pago, datos financieros, cripto, corredores de seguros
         "metrics": {
-            "per":           0.60,
-            "p_b":           0.20,
-            "dividend_yield": 0.20,
-        },
-    },
-    "Pagos y datos": {
-        "metrics": {
-            "per":           0.50,
-            "p_fcf":         0.50,
-        },
-    },
-    "Minoristas": {
-        "metrics": {
-            "ev_ebitda":     0.60,
-            "per":           0.40,
+            "per":             0.35,
+            "p_fcf":           0.35,
+            "ev_ebitda":       0.20,
+            "dividend_yield":  0.10,
         },
     },
     "Consumo Discrecional": {
         "metrics": {
-            "per":           0.50,
-            "p_fcf":         0.25,
-            "ev_ebitda":     0.25,
+            "p_fcf":           0.30,
+            "ev_ebitda":       0.30,
+            "per":             0.25,
+            "dividend_yield":  0.15,
         },
     },
+    # v1.2.50: ningún sector pone más de 30 % en el rendimiento al accionista (antes: Consumo Básico 35 %, Utilities 45 %);
+    # el exceso se reparte en proporción entre las demás métricas.
     "Consumo Básico": {
         "metrics": {
-            "per":           0.40,
-            "p_fcf":         0.30,
-            "dividend_yield": 0.30,
+            "dividend_yield":  0.30,
+            "ev_ebitda":       0.27,
+            "per":             0.27,
+            "p_fcf":           0.16,
         },
     },
     "Comunicación": {
         "metrics": {
-            "per":           0.35,
-            "peg":           0.35,
-            "ev_ebitda":     0.30,
+            "peg":             0.30,
+            "ev_ebitda":       0.30,
+            "dividend_yield":  0.20,
+            "per":             0.20,
         },
     },
+    # v1.2.18: telecomunicaciones aparte de Comunicación. Son negocios lentos, con mucha deuda y que
+    # pagan dividendo: el PEG (crecimiento) no las describe; se miden por dividendo, EV/EBITDA y flujo.
     "Telecomunicaciones": {
         "metrics": {
-            "p_fcf":         0.40,
-            "per":           0.30,
-            "ev_ebitda":     0.30,
+            "dividend_yield":  0.30,
+            "ev_ebitda":       0.30,
+            "p_fcf":           0.25,
+            "per":             0.15,
         },
     },
     "Industrial": {
         "metrics": {
-            "per":           0.45,
-            "ev_ebitda":     0.30,
-            "p_fcf":         0.25,
+            "ev_ebitda":       0.30,
+            "per":             0.30,
+            "p_fcf":           0.25,
+            "dividend_yield":  0.15,
         },
     },
+    # v1.2.19: Tecnología en tres grupos de negocios parecidos. Los pesos son los mismos de antes
+    # (PEG 40 / P-FCF 20 / EV-EBITDA 20 / PER 20): lo que cambia es contra quien se compara el
+    # sector cuando falta la historia propia (sobre todo el PEG).
     "Semiconductores": {
         "metrics": {
-            "ev_ebitda":     0.35,
-            "p_fcf":         0.35,
-            "per":           0.30,
+            "ps":              0.40,   # v1.2.43: P/S en lugar del PEG (ver README)
+            "p_fcf":           0.20,
+            "ev_ebitda":       0.20,
+            "per":             0.20,
         },
     },
-    "Software maduro": {
+    "Software y nube": {
         "metrics": {
-            "p_fcf":         0.40,
-            "per":           0.30,
-            "peg":           0.30,
-        },
-    },
-    "Software de alto crecimiento": {
-        "metrics": {
-            "p_fcf":         0.50,
-            "per":           0.50,
+            "peg":             0.40,
+            "p_fcf":           0.20,
+            "ev_ebitda":       0.20,
+            "per":             0.20,
         },
     },
     "Hardware y servicios TI": {
         "metrics": {
-            "ev_ebitda":     0.40,
-            "per":           0.30,
-            "p_fcf":         0.30,
+            "ps":              0.40,   # v1.2.43: P/S en lugar del PEG (ver README)
+            "p_fcf":           0.20,
+            "ev_ebitda":       0.20,
+            "per":             0.20,
         },
     },
     "Energía": {
         "metrics": {
-            "p_fcf":         0.35,
-            "per":           0.35,
-            "p_b":           0.30,
+            "p_fcf":           0.39,
+            "ev_ebitda":       0.33,
+            "dividend_yield":  0.28,
         },
     },
     "Salud": {
         "metrics": {
-            "per":           0.50,
-            "ev_ebitda":     0.30,
-            "p_fcf":         0.20,
+            "p_fcf":           0.30,
+            "ev_ebitda":       0.25,
+            "per":             0.25,
+            "dividend_yield":  0.20,
         },
     },
     "Utilities": {
         "metrics": {
-            "per":           0.50,
-            "ev_ebitda":     0.30,
-            "dividend_yield": 0.20,
+            "dividend_yield":  0.30,
+            "p_fcf":           0.25,
+            "ev_ebitda":       0.25,
+            "per":             0.20,
         },
     },
 }
@@ -403,13 +402,6 @@ def metricas_de(row, sector) -> dict:
     Rendimiento total cuando la empresa tiene el dato nuevo. Los pesos siempre suman 1,0.
     """
     base = dict(SECTOR_CONFIG.get(sector, {}).get("metrics", {}))
-    # v1.5.124: dividendo solo si es seguro. La marca la pone el motor (scoring/engine.py) en las que pagan dividendo y no son Seguro / Muy seguro;
-    # el dividendo (y el rendimiento total que lo reemplaza) sale de los métodos de ESTA empresa y su peso se reparte en proporción entre los demás.
-    if row is not None and hasattr(row, "get") and es_verdadero(row.get("sin_dividendo_seguridad")):
-        base = {m: p for m, p in base.items() if m not in ("dividend_yield", "rend_total")}
-        tot = sum(base.values())
-        if tot > 0:
-            base = {m: round(p / tot, 6) for m, p in base.items()}
     if sector in PEG_CONDICIONAL["sectores"] and "peg" not in base and row is not None and peg_creible(row):
         w = PEG_CONDICIONAL["peso"]
         base = {m: round(p * (1.0 - w), 6) for m, p in base.items()}
@@ -419,43 +411,6 @@ def metricas_de(row, sector) -> dict:
         base = {(SUSTITUCIONES[m] if (m in SUSTITUCIONES and m not in SUSTITUCION_NO_APLICA.get(sector, ()) and
                                       _metrica_nueva_usable(row, SUSTITUCIONES[m])) else m): p for m, p in base.items()}
     return base
-
-
-# ---------------------------------------------------------------------------
-# v1.5.124 (Guille, 13/12/2026): GRUPOS DE VALUACIÓN
-# El grupo de pantalla (TICKER_UNIVERSE, columna `sector`) no cambia (decisión de Guille: «seguir mostrando esos nombres y usar los grupos nuevos
-# solo por dentro, para el cálculo»). Para el puntaje y el Fair Value algunos grupos se abren en dos:
-#   Bancos y seguros     -> Bancos (industria de Yahoo que empieza con «Banks») / Seguros, brokers y gestoras (el resto)
-#   Consumo Discrecional -> Minoristas (industria de Yahoo con «Retail» o «Stores») / Consumo Discrecional (el resto)
-#   Software y nube      -> Software maduro (P/E de 12 meses positivo y menor que SOFTWARE_PER_MADURO) / Software de alto crecimiento (el resto)
-#   STNE, PAGS y XYZ     -> Pagos y datos (en pantalla siguen en Software y nube)
-# ---------------------------------------------------------------------------
-SOFTWARE_PER_MADURO = 40
-A_PAGOS_Y_DATOS = {"STNE", "PAGS", "XYZ"}
-DIVIDENDO_SOLO_SI_SEGURO = {"Seguro", "Muy seguro"}   # categorías del Score de Seguridad del Dividendo con las que el dividendo cuenta
-
-
-def es_verdadero(v) -> bool:
-    """True solo para un verdadero de Python o de numpy (en un DataFrame la marca puede venir como numpy.bool_; NaN o None = False)."""
-    return v is True or (type(v).__module__ == "numpy" and type(v).__name__ in ("bool_", "bool") and bool(v))
-
-
-def grupo_valuacion(ticker, sector, per_actual=None, industria=None) -> str:
-    """Grupo con el que se puntúa y se calcula el Fair Value (claves de SECTOR_CONFIG). `sector` = grupo de pantalla; `industria` = la de Yahoo
-    (fichas.json, `industria_yahoo`). Ej.: JPM (Banks - Diversified) -> «Bancos»; TRV (Insurance) -> «Seguros, brokers y gestoras»;
-    MSFT con P/E 35 -> «Software maduro»; SNOW con pérdida -> «Software de alto crecimiento»."""
-    t = str(ticker or "").upper()
-    ind = industria if isinstance(industria, str) else ""
-    if t in A_PAGOS_Y_DATOS:
-        return "Pagos y datos"
-    if sector == "Bancos y seguros":
-        return "Bancos" if ind.startswith("Banks") else "Seguros, brokers y gestoras"
-    if sector == "Consumo Discrecional":
-        return "Minoristas" if ("Retail" in ind or "Stores" in ind) else "Consumo Discrecional"
-    if sector == "Software y nube":
-        pe = _num(per_actual)
-        return "Software maduro" if (pe is not None and 0 < pe < SOFTWARE_PER_MADURO) else "Software de alto crecimiento"
-    return sector or ""
 
 
 # v1.2.28: metricas que NO se usan para una empresa puntual (el peso se reparte entre las demas
