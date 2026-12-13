@@ -953,6 +953,12 @@ def _con_tope(func, args, segundos):
     return True, caja.get("r")
 
 
+def _tiene_precio(fila) -> bool:
+    """v1.5.123: la bajada guarda el precio como "precio_actual" (fetch_ticker_data); desde la v1.5.43 se miraba "precio",
+    así que TODAS las empresas se tomaban como vacías y se les volvía a poner el dato anterior (cache congelado desde el 05-08/11)."""
+    return bool(fila) and (fila.get("precio_actual") is not None or fila.get("precio") is not None)
+
+
 def fetch_all_tickers_seguro(tickers: list, modo_sa: Optional[str] = None, tope_seg: int = 150, respaldo: Optional[dict] = None,
                              parcial: Optional[str] = None, avisar=print, max_colgados: int = 6) -> tuple:
     """v1.5.43 (la corrida del 07/11 quedó colgada 4 horas sin decir nada): igual que fetch_all_tickers, pero
@@ -1012,11 +1018,11 @@ def fetch_all_tickers_seguro(tickers: list, modo_sa: Optional[str] = None, tope_
                     avisar(f"  {max_colgados} empresas seguidas sin respuesta: Yahoo parece trabado. Para el resto se usa el dato anterior.")
             else:
                 seguidos = 0
-                if fila and fila.get("precio") is not None:
+                if _tiene_precio(fila):
                     avisar(f"  [{i:3d}/{total}] {t:7s} ok ({time.time() - t0:.0f} s)")
                 elif fila:
                     avisar(f"  [{i:3d}/{total}] {t:7s} sin precio")
-        if fila is not None and fila.get("precio") is not None:
+        if _tiene_precio(fila):
             frescos[t] = fila
         else:
             ant = respaldo.get(t)

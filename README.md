@@ -577,6 +577,35 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.124 — múltiplos nuevos para la valuación (Guille, 13/12/2026)
+Decisión de Guille del 13/12/2026: queda la referencia actual (historia propia de cada empresa) y se adoptan los múltiplos nuevos y las correcciones
+(pruebas de error de precio con las 323 empresas, Damodaran y Dorsey; simulación revisada empresa por empresa en la planilla «Simulación múltiplos nuevos»).
+- **Pesos nuevos** (`SECTOR_CONFIG` en config/sectors.py): Bancos P/E 45 · P/B 35 · dividendo 20; Seguros, brokers y gestoras P/E 60 · P/B 20 · dividendo 20;
+  Pagos y datos P/E 50 · P/FCF 50; REITs P/FFO 50 · P/AFFO 30 · dividendo 20; Utilities P/E 50 · EV/EBITDA 30 · dividendo 20; Consumo Básico P/E 40 ·
+  P/FCF 30 · dividendo 30; Minoristas EV/EBITDA 60 · P/E 40; Consumo Discrecional P/E 50 · P/FCF 25 · EV/EBITDA 25; Industrial P/E 45 · EV/EBITDA 30 ·
+  P/FCF 25; Materiales EV/EBITDA 40 · P/E 35 · P/FCF 25; Energía P/FCF 35 · P/E 35 · P/B 30; Salud P/E 50 · EV/EBITDA 30 · P/FCF 20; Semiconductores
+  EV/EBITDA 35 · P/FCF 35 · P/E 30; Hardware y servicios TI EV/EBITDA 40 · P/E 30 · P/FCF 30; Software maduro P/FCF 40 · P/E 30 · PEG 30; Software de alto
+  crecimiento P/FCF 50 · P/E 50; Comunicación P/E 35 · PEG 35 · EV/EBITDA 30; Telecomunicaciones P/FCF 40 · P/E 30 · EV/EBITDA 30. Siguen las
+  sustituciones de la v1.2.50 (EV/Ventas por P/S, rendimiento total por dividendo cuando hay dato).
+- **Grupos de valuación por dentro** (`grupo_valuacion`, columna `grupo_valuacion` del cache; en pantalla siguen los grupos de siempre, columna `sector`,
+  decisión de Guille): Bancos y seguros → Bancos (industria de Yahoo «Banks…») / Seguros, brokers y gestoras; Consumo Discrecional → Minoristas
+  («Retail» o «Stores») / Consumo Discrecional; Software y nube → Software maduro (P/E de 12 meses positivo y menor que 40, `SOFTWARE_PER_MADURO`) /
+  Software de alto crecimiento; STNE, PAGS y XYZ → Pagos y datos (`A_PAGOS_Y_DATOS`).
+- **Dividendo solo si es seguro** (`DIVIDENDO_SOLO_SI_SEGURO`): en las que pagan dividendo y su Score de Seguridad del Dividendo no es Seguro ni Muy
+  seguro, el dividendo y el rendimiento total salen del puntaje y del Fair Value (marca `sin_dividendo_seguridad`; 79 empresas con el archivo del
+  12/12). El dato sigue en la tabla. Las que no pagan dividendo conservan el rendimiento total (recompras).
+- La deuda neta en los múltiplos con EV y el promedio solo con los métodos válidos ya estaban desde la v1.2.50.
+- Cache del 13/12 vuelto a puntuar (`rescorar_cache.py`): cambian de categoría 100 de 323 (igual que la simulación: 0 diferencias de categoría y de
+  Fair Value); foto de diciembre rehecha. Con los métodos nuevos, 55 empresas usan alguna referencia de respaldo (antes 52).
+- Prueba: `tests/test_v15124_multiplos_nuevos.py`.
+
+### v1.5.123 — generar_cache vuelve a actualizar las empresas (13/12/2026)
+- **Error encontrado:** desde la v1.5.43, `fetch_all_tickers_seguro` decidía si una empresa se había bajado bien mirando el campo `precio`, pero la bajada lo guarda como `precio_actual`. Resultado: TODAS las empresas se tomaban como vacías («sin precio» en la ventana) y se les volvía a poner el dato anterior. El cache quedó congelado con los datos del 05-08/11/2026 (corrida del 13/12: las 323 empresas idénticas al cache del 09/11).
+- **Arreglo:** `_tiene_precio` (acepta `precio_actual` y `precio`) en `data/fetcher.py`. Prueba `tests/test_v15123_cache_fresco.py` (falla sin el arreglo).
+- Datos de la PC de Guille del 13/12/2026: `data/multiplos_anuales.json` (321 de 323; AKO-B 404, SPCX sin tabla).
+- **`data/paquetes_yahoo.json` del 13/12 NO se subió:** Yahoo ya no trae «Acciones promedio (diluidas)» y con ese archivo fallan 4 pruebas (gráficos por acción de la ficha, crecimiento de EPS en Competidores, payout futuro de KOF). Queda el anterior hasta que la charla de las fuentes nuevas (etapa 2 de la v1.5.122) complete esos datos desde la SEC / Stock Analysis.
+- Cache nuevo del 13/12/2026 15:35, corrido con esta versión: 322 de 323 empresas con datos del día (NGG quedó con su dato anterior). Copia en `data/historial/cache_2026-12-13.json` y foto del mes en `data/historico/fotos/2026-12.json` (armada con el mismo cálculo de generar_cache). `tests/test_v1554_referencias.py`: 52 empresas con respaldo del sector (eran 51 con el cache del 09/11).
+
 ### v1.5.122 — Ganancia por acción de 12 meses con las fuentes nuevas (Guille, 12/12/2026)
 - Yahoo dejó de traer la ganancia por acción en los estados (08/12). La de 12 meses sale ahora del resumen de Yahoo en las empresas que presentan en dólares (es el mismo número de antes), y de Stock Analysis en las que presentan en otra moneda (por acción común × acciones por ADR, en su moneda). Cada dato queda con su fuente marcada en `data/paquetes_yahoo.json` (no en pantalla).
 - `bajar_paquetes_yahoo.bat` informa al final cuántas salieron de cada fuente y cuáles quedaron sin dato.

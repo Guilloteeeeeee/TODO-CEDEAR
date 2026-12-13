@@ -6,7 +6,7 @@ y técnicas de Stock Analysis y Yahoo Finance (caché que se actualiza una vez p
 Ejecutar: streamlit run app.py
 """
 
-APP_VERSION = "1.5.122"
+APP_VERSION = "1.5.124"
 
 import re
 import contextlib
@@ -1639,7 +1639,8 @@ def render_pagina_empresa(df: pd.DataFrame, ticker_sel: str, fecha_datos=None):
 
     # v1.2.49: el desglose de metricas pasó a "Estadisticas de la empresa" (ui/ficha.py): valor de hoy, mediana, dibujito, Fair Value y peso de cada una.
     usadas_d = row.get("metricas_usadas")
-    if sector in SECTOR_CONFIG and row.get("detalle") and _num_valido(usadas_d) and int(usadas_d) == 0:
+    _gv = row.get("grupo_valuacion") if isinstance(row.get("grupo_valuacion"), str) and row.get("grupo_valuacion") else sector   # v1.5.124
+    if _gv in SECTOR_CONFIG and row.get("detalle") and _num_valido(usadas_d) and int(usadas_d) == 0:
         st.info(
             "Ninguna métrica fundamental pudo usarse para esta empresa. "
             "Por eso esta empresa no tiene categoría."

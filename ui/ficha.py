@@ -815,7 +815,8 @@ def _tile_estadisticas(row, ficha, anuales=None):
     # --- Valoracion ---
     det = _dict(row.get("detalle"))
     fvd = _dict(row.get("fair_value_detalle"))
-    esperados = (metricas_de(row, row.get("sector")) or {}) if row.get("sector") else {}
+    _gv = row.get("grupo_valuacion") if isinstance(row.get("grupo_valuacion"), str) and row.get("grupo_valuacion") else row.get("sector")   # v1.5.124
+    esperados = (metricas_de(row, _gv) or {}) if _gv else {}
     filas_v, hay_sin_fv = [], False
     for clave, etiqueta, col_a, col_m in (("per", "P/E", "per_actual", "per_mediana"), ("p_b", "P/Book", "p_b_actual", "p_b_mediana"),
                                            ("ps", "P/S", "ps_actual", "ps_mediana"), ("ev_ventas", "EV/Ventas", "ev_ventas_actual", "ev_ventas_mediana"),
