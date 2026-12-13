@@ -45,7 +45,7 @@ chk("per" in METRICAS_EXCLUIDAS.get("GEV", {}) and "2027" in METRICAS_EXCLUIDAS[
 chk(n.loc["UPST", "detalle"]["per"].get("referencia_origen") == "industria GuruFocus", "el detalle guarda de dónde salió la referencia")
 cache = pd.DataFrame(json.load(open("data/cache_datos.json", encoding="utf-8"))["data"]).set_index("ticker")
 chk(all(cache.loc[t, "categoria"] == n.loc[t, "categoria"] for t in n.index), "el cache ya está puntuado con la regla nueva")
-chk(sum(1 for x in n["respaldo_sector"] if x) == 52, "52 empresas usan respaldo (cache del 13/12/2026; con el del 09/11 eran 51)")
+chk(sum(1 for x in n["respaldo_sector"] if x) == 55, "55 empresas usan respaldo (v1.5.124, múltiplos nuevos; con los anteriores eran 52)")
 src = open("ui/ficha.py", encoding="utf-8").read()
 chk("de su industria" in src, "la ficha dice «de su industria» cuando corresponde")
 print(f"OK {ok} MAL {mal}")
