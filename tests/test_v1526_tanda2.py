@@ -16,8 +16,8 @@ def chk(c, m):
 T2 = "SPCX HOOD MSTR CRWV RBLX RKLB OKLO NBIS FSLR XPEV NIO SE TCOM STNE XP PAGS EFX ZM UPST HIMS PATH AI ETSY TEM ASTS RGTI B KGC HMY GFI PAAS CDE HL MP NXE LAC FMX STLA HMC ERIC PHG NGG GT HOG ANF URBN YELP TRIP XYZ KB".split()
 # grupo final (propuesta de Claude + correcciones naranjas de Guille, 04/11/2026)
 GRUPO = {
- "Industrial": "SPCX RKLB EFX", "Bancos y seguros": "HOOD XP KB", "Pagos y datos": "UPST",
- "Software y nube": "MSTR CRWV ZM PATH AI STNE PAGS XYZ", "Comunicación": "RBLX NBIS YELP",
+ "Industrial": "SPCX RKLB EFX", "Bancos y seguros": "HOOD XP KB", "Pagos y datos": "UPST STNE PAGS XYZ",
+ "Software y nube": "MSTR CRWV ZM PATH AI", "Comunicación": "RBLX NBIS YELP",   # v1.5.125: STNE, PAGS y XYZ a Pagos y datos (Guille, 13/12/2026; el 04/11 habían ido a Software y nube)
  "Utilities": "OKLO NGG", "Semiconductores": "FSLR", "Hardware y servicios TI": "RGTI ERIC ASTS", "Energía": "NXE", "Consumo Básico": "FMX",
  "Salud": "HIMS TEM PHG", "Materiales Básicos": "B KGC HMY GFI PAAS CDE HL MP LAC",
  "Consumo Discrecional": "XPEV NIO SE TCOM ETSY STLA HMC GT HOG ANF URBN TRIP",
@@ -31,7 +31,7 @@ for t in T2:
     if t not in ("SPCX","HOOD","MSTR","CRWV","RBLX","RKLB","OKLO","FSLR","EFX","ZM","UPST","HIMS","PATH","AI","ETSY","TEM","ASTS","RGTI","MP","CDE","HL","LAC","GT","HOG","ANF","URBN","YELP","TRIP","XYZ"):
         chk(t in ADR or t in NO_ADR, f"{t} (extranjera) sin marcar como ADR / no ADR")
 # las correcciones de Guille (naranjas) que cambiaron el grupo propuesto
-for t, g in (("CRWV", "Software y nube"), ("NBIS", "Comunicación"), ("STNE", "Software y nube"), ("PAGS", "Software y nube"), ("XYZ", "Software y nube"),
+for t, g in (("CRWV", "Software y nube"), ("NBIS", "Comunicación"), ("STNE", "Pagos y datos"), ("PAGS", "Pagos y datos"), ("XYZ", "Pagos y datos"),
              ("EFX", "Industrial"), ("ASTS", "Hardware y servicios TI"), ("TRIP", "Consumo Discrecional")):
     chk(TICKER_TO_SECTOR.get(t) == g, f"corrección de Guille: {t} va en {g}")
 filas = list(csv.DictReader(open("data/cedears.csv", encoding="utf-8-sig"), delimiter=";"))

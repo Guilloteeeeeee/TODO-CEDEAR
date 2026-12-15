@@ -55,7 +55,20 @@ c = {r["ticker"]: r for r in cache}
 n = E.score_dataframe(pd.DataFrame(cache)).set_index("ticker")
 chk(all(c[t]["categoria"] == n.loc[t, "categoria"] for t in n.index), "el cache ya está puntuado con los múltiplos nuevos")
 chk(c["JPM"]["sector"] == "Bancos y seguros" and c["JPM"]["grupo_valuacion"] == "Bancos", "JPM: en pantalla Bancos y seguros, por dentro Bancos")
-chk(c["STNE"]["sector"] == "Software y nube" and c["STNE"]["grupo_valuacion"] == "Pagos y datos", "STNE: en pantalla Software y nube, por dentro Pagos y datos")
+chk(all(c[t]["sector"] == "Pagos y datos" and c[t]["grupo_valuacion"] == "Pagos y datos" for t in ("STNE", "PAGS", "XYZ")),
+    "v1.5.125: STNE, PAGS y XYZ en Pagos y datos, en pantalla y por dentro")
+# v1.5.125: software maduro = P/E < 40 y resultado neto positivo en 3 de los últimos 5 años
+chk(S.grupo_valuacion("TWLO", "Software y nube", 20, None, 1) == "Software de alto crecimiento", "P/E 20 pero ganancia en 1 de 5 años → alto crecimiento")
+chk(S.grupo_valuacion("XX", "Software y nube", 20, None, 3) == "Software maduro", "3 de 5 años con ganancia alcanza")
+chk(S.grupo_valuacion("XX", "Software y nube", 50, None, 5) == "Software de alto crecimiento", "5 de 5 años pero P/E 50 → alto crecimiento")
+chk(S.grupo_valuacion("XX", "Software y nube", 20, None, None) == "Software maduro", "sin historia guardada: solo el P/E")
+anios = E._anios_con_ganancia({"A": {"anios": {str(y): {"resultados": {"Resultado neto": v}} for y, v in
+                                              zip(range(2019, 2026), (5, 5, -1, -1, 2, -3, 4))}},
+                               "B": {"anios": {"2024": {"resultados": {"Resultado operativo": 1}}, "2025": {"resultados": {"Resultado neto": 1}}}}})
+chk(anios == {"A": 2, "B": 1}, "se cuentan los últimos 5 años con resultados; un año sin resultado neto no suma")
+madu = sorted(t for t, r in c.items() if r.get("grupo_valuacion") == "Software maduro")
+chk(madu == ["ADBE", "CRM", "MSFT", "ORCL", "SAP", "VRSN", "ZM"], f"software maduro con el cache del 13/12: {madu}")
+chk(all(c[t]["grupo_valuacion"] == "Software de alto crecimiento" for t in ("TWLO", "PATH", "MSTR")), "TWLO, PATH y MSTR pasan a alto crecimiento")
 seg = json.load(open("data/score_dividendo.json", encoding="utf-8"))["datos"]
 inseguras = {t for t, r in seg.items() if r.get("categoria") not in S.DIVIDENDO_SOLO_SI_SEGURO and t in c}
 chk({t for t, r in c.items() if r.get("sin_dividendo_seguridad")} == inseguras, "la marca está justo en las que pagan y no son Seguro / Muy seguro")

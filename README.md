@@ -577,6 +577,17 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.126 — software maduro con historia de ganancias; STNE, PAGS y XYZ en Pagos y datos (Guille, 13/12/2026)
+- **Software maduro** = P/E de 12 meses positivo y menor que 40 **y** resultado neto positivo en al menos 3 de los últimos 5 años fiscales
+  (`SOFTWARE_ANIOS_GANANCIA` 3, `SOFTWARE_ANIOS_MIRADOS` 5 en config/sectors.py; `_anios_con_ganancia` en scoring/engine.py lee
+  data/historico/estados.json; un año sin dato no suma). Guille eligió la opción 1 (resultado neto, «lo más simple») entre neto, operativo o cualquiera
+  de los dos, y aceptó que MSTR salga del software maduro. Quedan en maduro: MSFT, ORCL, SAP, CRM, ADBE, VRSN y ZM; TWLO, PATH y MSTR pasan a alto
+  crecimiento (TWLO: Fair Value 174,54 → 196,41, de «razonablemente valuada» a «moderadamente infravalorada»; PATH 17,18 → 14,37 sin cambiar de
+  categoría; MSTR igual).
+- **STNE, PAGS y XYZ** pasan a Pagos y datos también en pantalla (TICKER_UNIVERSE; el 04/11/2026 habían ido a Software y nube). Su categoría y su
+  Fair Value no cambian (por dentro ya eran Pagos y datos desde la v1.5.124).
+- Cache del 13/12 vuelto a puntuar y foto de diciembre rehecha. Pruebas: `tests/test_v15124_multiplos_nuevos.py`, `tests/test_v1526_tanda2.py`.
+
 ### v1.5.125 — fuentes nuevas: tabla de ADR, Stock Analysis, controles de ventas y dividendo, alertas por mail (Guille, 13/12/2026)
 - **Tabla fija de ADR** (`data/adr_relaciones.json`, `data/adr.py`): acciones por ADR de 56 empresas con su fuente (20-F en la SEC o comunicado; Embraer 4 → 1 desde el 16/11/2026). Pendientes de confirmar: AKO-B, BAK, DEO, GGB, HMY, ING, KEP, NOK, PHG. La cuenta con Yahoo queda como control: si no cierra, no se usa y va el alerta con los números.
 - **Stock Analysis** (Yahoo dejó de dar la ganancia por acción y las acciones diluidas): acciones diluidas de 12 meses y de cada año, y ganancia por acción de cada año (juntas), donde Yahoo no trae nada (`completar_por_accion_sa`); fuente marcada en el archivo.

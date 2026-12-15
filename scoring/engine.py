@@ -476,6 +476,7 @@ def _grupos_valuacion(dfs, ticker_to_sector: dict) -> dict:
     from config.sectors import grupo_valuacion
     from data import fichas as _fichas
     fch = _fichas.cargar()[0]
+    ganancia = _anios_con_ganancia()
     out = {}
     for d in dfs:
         if d is None or len(d) == 0:
@@ -483,7 +484,31 @@ def _grupos_valuacion(dfs, ticker_to_sector: dict) -> dict:
         for _, r in d.iterrows():
             t = r.get("ticker", "")
             out[t] = grupo_valuacion(t, ticker_to_sector.get(t, ""), r.get("per_actual"),
-                                     (fch.get(str(t).upper()) or {}).get("industria_yahoo"))
+                                     (fch.get(str(t).upper()) or {}).get("industria_yahoo"), ganancia.get(str(t).upper()))
+    return out
+
+
+def _anios_con_ganancia(estados=None) -> dict:
+    """{TICKER: años con resultado neto positivo entre los últimos SOFTWARE_ANIOS_MIRADOS años fiscales con resultados} del archivo histórico
+    (data/historico/estados.json). Un año sin el dato no suma ni resta. Empresa sin años guardados: no figura (solo se mira su P/E). v1.5.125."""
+    from config.sectors import SOFTWARE_ANIOS_MIRADOS
+    if estados is None:
+        try:
+            from data import historico as _hist
+            estados = _hist.leer("estados.json", {}) or {}
+        except Exception:  # noqa: BLE001
+            return {}
+    out = {}
+    for t, reg in (estados or {}).items():
+        anios = (reg or {}).get("anios") if isinstance(reg, dict) else None
+        if not isinstance(anios, dict):
+            continue
+        con = [a for a in sorted(anios) if isinstance((anios[a] or {}).get("resultados"), dict) and (anios[a]["resultados"])]
+        if not con:
+            continue
+        ult = con[-SOFTWARE_ANIOS_MIRADOS:]
+        out[str(t).upper()] = sum(1 for a in ult if _num_ok(anios[a]["resultados"].get("Resultado neto"))
+                                  and anios[a]["resultados"]["Resultado neto"] > 0)
     return out
 
 

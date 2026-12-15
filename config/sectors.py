@@ -167,7 +167,8 @@ TICKER_UNIVERSE = {
         "WFC", "BCS", "LYG",
         "HOOD", "XP", "KB",
     ],
-    "Pagos y datos":      ["V", "MA", "SPGI", "PYPL", "COIN", "FISV", "MRSH", "UPST"],   # MRSH = Marsh McLennan (antes MMC)
+    "Pagos y datos":      ["V", "MA", "SPGI", "PYPL", "COIN", "FISV", "MRSH", "UPST",   # MRSH = Marsh McLennan (antes MMC)
+                           "STNE", "PAGS", "XYZ"],                                       # v1.5.125: antes en Software y nube (Guille, 13/12/2026)
     "Consumo Discrecional": [
         "AMZN", "TSLA", "HD", "BABA", "TM", "BKNG", "PDD", "MELI",
         "SONY", "RACE", "NKE", "MCD", "SBUX", "TJX", "ABNB", "ORLY", "GM", "ROST",
@@ -191,7 +192,7 @@ TICKER_UNIVERSE = {
     "Software y nube":    [
         "MSFT", "ORCL", "PLTR", "PANW", "CRWD", "SAP", "SHOP", "CRM", "NOW", "ADBE", "SNOW",
         "DOCU", "TWLO", "TEAM", "VRSN",
-        "MSTR", "CRWV", "ZM", "PATH", "AI", "STNE", "PAGS", "XYZ",
+        "MSTR", "CRWV", "ZM", "PATH", "AI",     # v1.5.125: STNE, PAGS y XYZ pasaron a Pagos y datos (Guille, 13/12/2026)
     ],
     "Hardware y servicios TI": [
         "AAPL", "CSCO", "ANET", "IBM", "ACN", "ADP", "INFY", "DELL", "MSI", "WDC",
@@ -427,10 +428,14 @@ def metricas_de(row, sector) -> dict:
 # solo por dentro, para el cálculo»). Para el puntaje y el Fair Value algunos grupos se abren en dos:
 #   Bancos y seguros     -> Bancos (industria de Yahoo que empieza con «Banks») / Seguros, brokers y gestoras (el resto)
 #   Consumo Discrecional -> Minoristas (industria de Yahoo con «Retail» o «Stores») / Consumo Discrecional (el resto)
-#   Software y nube      -> Software maduro (P/E de 12 meses positivo y menor que SOFTWARE_PER_MADURO) / Software de alto crecimiento (el resto)
-#   STNE, PAGS y XYZ     -> Pagos y datos (en pantalla siguen en Software y nube)
+#   Software y nube      -> Software maduro (P/E de 12 meses positivo y menor que SOFTWARE_PER_MADURO y, desde la v1.5.125, resultado neto positivo en
+#                           al menos SOFTWARE_ANIOS_GANANCIA de los últimos SOFTWARE_ANIOS_MIRADOS años fiscales; un año sin dato no suma) /
+#                           Software de alto crecimiento (el resto). Guille, 13/12/2026: opción 1 (resultado neto, «lo más simple»).
+#   STNE, PAGS y XYZ     -> Pagos y datos (desde la v1.5.125 también en pantalla: TICKER_UNIVERSE)
 # ---------------------------------------------------------------------------
 SOFTWARE_PER_MADURO = 40
+SOFTWARE_ANIOS_GANANCIA = 3     # v1.5.125: años con resultado neto positivo que hacen falta…
+SOFTWARE_ANIOS_MIRADOS = 5      # …de los últimos 5 años fiscales guardados en data/historico/estados.json
 A_PAGOS_Y_DATOS = {"STNE", "PAGS", "XYZ"}
 DIVIDENDO_SOLO_SI_SEGURO = {"Seguro", "Muy seguro"}   # categorías del Score de Seguridad del Dividendo con las que el dividendo cuenta
 
@@ -440,10 +445,12 @@ def es_verdadero(v) -> bool:
     return v is True or (type(v).__module__ == "numpy" and type(v).__name__ in ("bool_", "bool") and bool(v))
 
 
-def grupo_valuacion(ticker, sector, per_actual=None, industria=None) -> str:
+def grupo_valuacion(ticker, sector, per_actual=None, industria=None, anios_ganancia=None) -> str:
     """Grupo con el que se puntúa y se calcula el Fair Value (claves de SECTOR_CONFIG). `sector` = grupo de pantalla; `industria` = la de Yahoo
     (fichas.json, `industria_yahoo`). Ej.: JPM (Banks - Diversified) -> «Bancos»; TRV (Insurance) -> «Seguros, brokers y gestoras»;
-    MSFT con P/E 35 -> «Software maduro»; SNOW con pérdida -> «Software de alto crecimiento»."""
+    MSFT con P/E 35 -> «Software maduro»; SNOW con pérdida -> «Software de alto crecimiento». `anios_ganancia` = años con resultado neto
+    positivo entre los últimos SOFTWARE_ANIOS_MIRADOS (v1.5.125): TWLO, con P/E 20 pero ganancia en 1 de 5 años -> «Software de alto crecimiento».
+    Sin el dato (None) solo se mira el P/E."""
     t = str(ticker or "").upper()
     ind = industria if isinstance(industria, str) else ""
     if t in A_PAGOS_Y_DATOS:
@@ -454,7 +461,10 @@ def grupo_valuacion(ticker, sector, per_actual=None, industria=None) -> str:
         return "Minoristas" if ("Retail" in ind or "Stores" in ind) else "Consumo Discrecional"
     if sector == "Software y nube":
         pe = _num(per_actual)
-        return "Software maduro" if (pe is not None and 0 < pe < SOFTWARE_PER_MADURO) else "Software de alto crecimiento"
+        maduro = pe is not None and 0 < pe < SOFTWARE_PER_MADURO
+        if maduro and anios_ganancia is not None and anios_ganancia < SOFTWARE_ANIOS_GANANCIA:
+            maduro = False
+        return "Software maduro" if maduro else "Software de alto crecimiento"
     return sector or ""
 
 
