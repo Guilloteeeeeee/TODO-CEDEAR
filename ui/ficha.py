@@ -1292,8 +1292,39 @@ def tab_analisis(row, envolver=True, af=None, estados=None, universo=None, histo
     return _env(*t) if envolver else "".join(t)
 
 
+def anuales_coherentes(row, anuales_sa):
+    """v1.5.127 (Guille 15/12: «debería cuadrar»): los años que se muestran al lado de la mediana son los MISMOS que la armaron.
+    Si la mediana de un múltiplo salió de Yahoo (cuenta de la app), se muestran los años de la app (`historia_anual` del cache);
+    si salió de Stock Analysis, los de data/multiplos_anuales.json (la misma página de Stock Analysis)."""
+    def _get(k):
+        try:
+            v = row.get(k) if hasattr(row, "get") else row[k]
+        except Exception:  # noqa: BLE001
+            return None
+        return v if isinstance(v, dict) else None
+    fuentes = _get("fuentes") or {}
+    propios = _get("historia_anual") or {}
+    out = dict(anuales_sa or {})
+    for m, ys in propios.items():
+        if str(fuentes.get(m, "")).startswith("Yahoo") and ys and "Stock Analysis" not in str(fuentes.get(m, "")):
+            out[m] = dict(ys)
+        elif str(fuentes.get(m, "")) == "Yahoo" and not ys:
+            out.pop(m, None)
+    for m, f in fuentes.items():                           # mediana de Yahoo sin años propios guardados: no se muestran años de otra fuente
+        if f == "Yahoo" and not propios.get(m):
+            out.pop(m, None)
+    return out
+
+
 def tab_valuacion(row, ficha, envolver=True, anuales=None):
-    t = [_tile_valoracion(row), _tile_estadisticas(row, ficha, anuales), linea_precios_html(row)]
+    t = [_tile_valoracion(row), _tile_estadisticas(row, ficha, anuales_coherentes(row, anuales)), linea_precios_html(row)]
+    try:
+        esc = int(float(row.get("escision_etapa"))) == 1
+    except (TypeError, ValueError):
+        esc = False
+    if esc:          # v1.5.127 (Guille 19/12/2026): escisión reciente
+        from data.escisiones import TEXTO_FICHA
+        t.insert(0, f'<div class="fch-sub" style="margin:0 0 10px">{html.escape(TEXTO_FICHA)}</div>')
     return _env(*t) if envolver else "".join(t)
 
 
@@ -1719,8 +1750,9 @@ AYUDA_ESTADOS = {
 }
 
 
-SOLO_SCORE = {"Ganancias retenidas", "Acciones en tesorería", "Intereses pagados", "Deuda por arrendamientos", "Resultado de operaciones continuas",
-              "Depreciación y amortización"}   # filas que se bajan para el score de dividendos v1
+SOLO_SCORE = {"Resultado operativo oficial", "Resultado neto para accionistas comunes", "Ganancias retenidas", "Acciones en tesorería", "Intereses pagados", "Deuda por arrendamientos", "Resultado de operaciones continuas",
+              "Depreciación y amortización",
+              "Participación minoritaria", "Acciones preferidas"}   # filas que se bajan para el score de dividendos v1
 
 
 def _tabla_estado_html(t, moneda, industria=None):

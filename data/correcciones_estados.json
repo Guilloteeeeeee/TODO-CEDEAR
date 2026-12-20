@@ -1,0 +1,5 @@
+{
+ "_leeme": "Correcciones a mano del archivo histórico (data/historico/estados.json), con fuente. Las aplica control_ventas.aplicar_al_archivo en cada corrida de bajar_sec.bat (leer() las suma al registro de parches). v1.5.127 (Guille 14/12/2026: «NIO 2021, ¿lo podés corregir?»).",
+ "NIO|2021|Ingresos": {"ticker": "NIO", "anio": 2021, "fila": "Ingresos", "moneda": "CNY", "valor_final": 36136000000.0, "estado": "corrección a mano (la SEC se había leído mal: 58 millones)", "fuente": "Stock Analysis, NIO, estado de resultados FY 2021: 36.136 millones de CNY (https://stockanalysis.com/stocks/nio/financials/)", "resuelto": "14/12/2026"},
+ "XRX|2018|Ingresos": {"ticker": "XRX", "anio": 2018, "fila": "Ingresos", "moneda": "USD", "valor_final": 9830000000.0, "estado": "corrección a mano (la SEC se había leído mal: 117 millones)", "fuente": "SEC, Xerox, Revenues 2018 del 10-K 0000108772-19-000011: 9.830 millones de USD (https://data.sec.gov/api/xbrl/companyconcept/CIK0000108772/us-gaap/Revenues.json)", "resuelto": "14/12/2026"}
+}

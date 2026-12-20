@@ -243,6 +243,21 @@ def fetch_ticker_data(ticker: str, modo_sa: Optional[str] = None) -> dict:
         result["pais"] = info.get("country") or _pais_manual(ticker)
         result["sector_yf"] = info.get("sector")
         result["market_cap"] = _safe_float(info.get("marketCap"))
+        if result["market_cap"]:
+            result["market_cap_fuente"] = "Yahoo"
+        else:
+            # v1.5.127 (Guille 19/12/2026, «1A»): sin capitalización de Yahoo → la de Stock Analysis (regla del 12/12); el control con
+            # precio × acciones ÷ ADR está en _ev_ebitda_propio (ev_ebitda.control_capitalizacion)
+            try:
+                from data import stockanalysis as _SA
+                cap = _SA.fetch_capitalizacion(ticker)
+            except Exception as e:  # noqa: BLE001
+                cap = {"error": str(e)}
+            if cap.get("capitalizacion"):
+                result["market_cap"] = cap["capitalizacion"]
+                result["market_cap_fuente"] = "Stock Analysis (Yahoo no trajo la capitalización)"
+            else:
+                result["market_cap_fuente"] = f"sin capitalización (Yahoo no la trajo; Stock Analysis: {cap.get('error')})"
         result["beta"] = _safe_float(info.get("beta"))
         result["precio_actual"] = precio
         result["precio_max_52s"] = _safe_float(info.get("fiftyTwoWeekHigh"))
@@ -312,6 +327,7 @@ def fetch_ticker_data(ticker: str, modo_sa: Optional[str] = None) -> dict:
         # --- Histórico anual para medianas ---
         time.sleep(REQUEST_DELAY)
         _enrich_with_history(tk, result, info, modo)
+        _marcar_escision(tk, result)
 
         # --- v1.2.12: Stock Analysis como fuente principal (si esta activado) ---
         if modo == "principal":
@@ -412,7 +428,7 @@ def _enrich_with_history(tk: yf.Ticker, result: dict, info: dict, modo: str = "r
     # Precio histórico anual (necesario para algunos cálculos de SA también)
     precio_hist = {}
     try:
-        hist = tk.history(period=f"{HISTORY_YEARS}y", interval="1mo")
+        hist = tk.history(period=f"{HISTORY_YEARS + 2}y", interval="1mo")   # v1.5.127: +2 años para el precio al cierre del 5.º año fiscal
         if not hist.empty:
             for year in range(hist.index[-1].year - HISTORY_YEARS + 1, hist.index[-1].year + 1):
                 p = _get_annual_price(hist, year)
@@ -426,6 +442,7 @@ def _enrich_with_history(tk: yf.Ticker, result: dict, info: dict, modo: str = "r
         income = tk.financials
         balance = tk.balance_sheet
         cashflow = tk.cashflow
+        income0, balance0, cashflow0 = income, balance, cashflow     # v1.5.127: sin convertir (EV/EBITDA propio, control contra la SEC)
         shares = (
             _safe_float(info.get("sharesOutstanding")) or
             _safe_float(info.get("impliedSharesOutstanding"))
@@ -450,17 +467,25 @@ def _enrich_with_history(tk: yf.Ticker, result: dict, info: dict, modo: str = "r
                 _corregir_actuales_extranjeras(result, info, balance, ctx)
         except Exception as e:
             logger.debug(f"Control de moneda fallo para {result['ticker']}: {e}")
+            ctx = {}
 
-        # --- EV/EBITDA histórico ---
-        if not (income is None or income.empty) and shares and not hist.empty:
-            vals = _calc_ev_ebitda_history(income, balance, hist, shares)
-            if vals:
-                result["ev_ebitda_mediana"] = round(float(np.median(vals)), 2)
-                result.setdefault("anios_historia", {})["ev_ebitda"] = len(vals)
+        # --- v1.5.127: P/FCF de hoy con el flujo libre de la app ---
+        try:
+            _pfcf_app(result, _fcf_app_12m(tk), (ctx.get("fxr") or 1.0) if ctx.get("activo") else 1.0)
+        except Exception as e:  # noqa: BLE001
+            logger.debug(f"P/FCF de la app fallo para {result['ticker']}: {e}")
+
+        # --- v1.5.127 (Guille 15-16/12/2026): EV/EBITDA propio — EBITDA oficial (C/2A/3A), EV con la fórmula completa y la deuda de la regla A,
+        # mediana de los últimos 5 años fiscales (Yahoo + SEC fila por fila solo si coincide). Stock Analysis ya no toca el EV/EBITDA. ---
+        try:
+            _ev_ebitda_propio(tk, info, result, ctx, income0, balance0, cashflow0, hist)
+        except Exception as e:  # noqa: BLE001
+            logger.debug(f"EV/EBITDA propio fallo para {result['ticker']}: {e}")
+            result.setdefault("alertas_ev", []).append(f"no se pudo calcular el EV/EBITDA propio: {type(e).__name__} {e}")
 
         # --- PER histórico ---
         if not (income is None or income.empty) and not hist.empty:
-            vals = _calc_per_history(income, balance, hist, shares, info)
+            vals = _calc_per_history(income, balance, hist, shares, info, anios=result.setdefault("historia_anual", {}).setdefault("per", {}))
             if vals:
                 result["per_mediana"] = round(float(np.median(vals)), 2)
                 result.setdefault("anios_historia", {})["per"] = len(vals)
@@ -468,14 +493,14 @@ def _enrich_with_history(tk: yf.Ticker, result: dict, info: dict, modo: str = "r
         # --- P/FCF histórico ---
         if (not (cashflow is None or cashflow.empty) and
                 not (balance is None or balance.empty) and not hist.empty):
-            vals = _calc_pfcf_history(cashflow, balance, hist, shares, info)
+            vals = _calc_pfcf_history(cashflow, balance, hist, shares, info, anios=result.setdefault("historia_anual", {}).setdefault("p_fcf", {}))
             if vals:
                 result["p_fcf_mediana"] = round(float(np.median(vals)), 2)
                 result.setdefault("anios_historia", {})["p_fcf"] = len(vals)
 
         # --- P/B histórico ---
         if not (balance is None or balance.empty) and not hist.empty:
-            vals = _calc_pb_history(balance, hist, shares, info)
+            vals = _calc_pb_history(balance, hist, shares, info, anios=result.setdefault("historia_anual", {}).setdefault("p_b", {}))
             if vals:
                 result["p_b_mediana"] = round(float(np.median(vals)), 2)
                 result.setdefault("anios_historia", {})["p_b"] = len(vals)
@@ -505,6 +530,8 @@ def _enrich_with_history(tk: yf.Ticker, result: dict, info: dict, modo: str = "r
     if modo == "respaldo":
         antes = {m: result.get(f"{m}_mediana") for m in _METRICAS}
         _enrich_with_stockanalysis_fallback(result, precio_hist)
+        if antes.get("ev_ebitda") is None and result.get("ev_ebitda_mediana") is not None:   # v1.5.127: el EV/EBITDA es solo el propio
+            result["ev_ebitda_mediana"] = None
         completadas = [m for m in _METRICAS if antes[m] is None and result.get(f"{m}_mediana") is not None]
         if completadas:
             fuentes = dict(result.get("fuentes") or {})
@@ -562,14 +589,196 @@ def _enrich_with_stockanalysis_fallback(result: dict, precio_hist: dict) -> None
         logger.debug(f"Error en Stock Analysis fallback para {result['ticker']}: {e}")
 
 
-def _calc_ev_ebitda_history(income, balance, hist, shares: float) -> list:
-    """Calcula EV/EBITDA para cada año disponible."""
+OPERATIVO_FILAS = ("Operating Income", "Total Operating Income As Reported")          # mismas claves que yahoo_extra.ESTADOS
+DA_FILAS = ("Depreciation And Amortization", "Depreciation Amortization Depletion")
+
+
+def _fila_exacta(df, nombres):
+    if df is None or df.empty:
+        return None
+    for n in nombres:
+        if n in df.index:
+            return n
+    return None
+
+
+def _valor_primero(df, nombres, col) -> Optional[float]:
+    """v1.5.127 (Guille 16/12/2026, caso GOOGL): el primer valor con dato entre varias filas de Yahoo, columna por columna
+    (Yahoo a veces manda una fila incompleta y la otra completa)."""
+    if df is None or col not in getattr(df, "columns", []):
+        return None
+    for n in nombres:
+        if n in df.index:
+            v = _get_col_value(df, n, col)
+            if v is not None:
+                return v
+    return None
+
+
+def _ebitda_app(income, cashflow, col) -> Optional[float]:
+    """v1.5.127 (Guille 14/12/2026, «mismo EBITDA para todo»): EBITDA = resultado operativo + depreciación y amortización
+    (la del estado de flujo de fondos), igual que la ficha y el score de dividendos."""
+    op = _get_col_value(income, _fila_exacta(income, OPERATIVO_FILAS), col)
+    da = _valor_primero(cashflow, DA_FILAS, col)
+    if op is None or da is None:
+        return None
+    return op + abs(da)
+
+
+def _ebitda_app_12m(tk) -> Optional[float]:
+    """v1.5.127: EBITDA de los últimos 12 meses con la cuenta de la app (suma de los 4 últimos trimestres), en la moneda de los estados."""
+    try:
+        qi, qc = tk.quarterly_income_stmt, tk.quarterly_cashflow
+        fo, fd = _fila_exacta(qi, OPERATIVO_FILAS), _fila_exacta(qc, DA_FILAS)      # fd: solo para saber que hay depreciación
+        if fo is None or fd is None:
+            return None
+        cols = list(qi.columns[:4])
+        if len(cols) < 4 or any(c not in qc.columns for c in cols):
+            return None
+        tot = 0.0
+        for c in cols:
+            op, da = _get_col_value(qi, fo, c), _valor_primero(qc, DA_FILAS, c)
+            if op is None or da is None:
+                return None
+            tot += op + abs(da)
+        return tot
+    except Exception:  # noqa: BLE001
+        return None
+
+
+OCF_FILAS = ("Operating Cash Flow", "Cash Flow From Continuing Operating Activities")
+CAPEX_FILAS = ("Capital Expenditure",)
+
+
+def _fcf_app_12m(tk) -> Optional[float]:
+    """v1.5.127 (Guille 15/12): flujo libre de los últimos 12 meses = flujo operativo − CAPEX de los 4 últimos trimestres, la misma cuenta
+    que los años de la mediana. En la moneda de los estados."""
+    try:
+        qc = tk.quarterly_cashflow
+        fo, fc = _fila_exacta(qc, OCF_FILAS), _fila_exacta(qc, CAPEX_FILAS)
+        if fo is None or fc is None:
+            return None
+        cols = list(qc.columns[:4])
+        if len(cols) < 4:
+            return None
+        tot = 0.0
+        for c in cols:
+            o, k = _get_col_value(qc, fo, c), _get_col_value(qc, fc, c)
+            if o is None or k is None:
+                return None
+            tot += o - abs(k)
+        return tot
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _pfcf_app(result: dict, fcf_12m: Optional[float], fxr: float = 1.0) -> None:
+    """v1.5.127: P/FCF de hoy con el flujo libre de la app (12 meses). Con flujo libre negativo no hay P/FCF (como en los años de la mediana).
+    Sin el dato queda el de Yahoo, marcado en `p_fcf_fuente`."""
+    mc = result.get("market_cap")
+    if not mc or mc <= 0 or fcf_12m is None:
+        if result.get("p_fcf_actual") is not None:
+            result["p_fcf_fuente"] = "Yahoo (falta flujo operativo o CAPEX de 12 meses)"
+        return
+    result["fcf_12m"] = fcf_12m
+    if fcf_12m <= 0:
+        result["p_fcf_actual"] = None
+        result["p_fcf_fuente"] = "cuenta de la app: flujo libre de 12 meses negativo, sin P/FCF"
+        return
+    v = mc / (fcf_12m * fxr)
+    result["p_fcf_actual"] = round(v, 2) if 0 < v < 5000 else None
+    result["p_fcf_fuente"] = "cuenta de la app: flujo operativo − CAPEX (12 meses)"
+
+
+def _ev_ebitda_app(result: dict, info: dict, ebitda_12m: Optional[float], fxr: float = 1.0) -> None:
+    """v1.5.127: EV/EBITDA de hoy con el EBITDA de la app (12 meses). Sin el dato queda el de Yahoo, marcado en `ev_ebitda_fuente`."""
+    mc = result.get("market_cap")
+    if not mc or mc <= 0 or not ebitda_12m or ebitda_12m <= 0:
+        if result.get("ev_ebitda_actual") is not None:
+            result["ev_ebitda_fuente"] = "Yahoo (falta resultado operativo o depreciación de 12 meses)"
+        return
+    deuda = _safe_float(info.get("totalDebt")) or 0.0
+    caja = _safe_float(info.get("totalCash")) or 0.0
+    ev = mc + (deuda - caja) * fxr
+    if ev <= 0:
+        return
+    v = ev / (ebitda_12m * fxr)
+    if 0 < v < 500:
+        result["ev_ebitda_actual"] = round(v, 3)
+        result["ebitda_12m"] = ebitda_12m
+        result["ev_ebitda_fuente"] = "cuenta de la app: resultado operativo + depreciación y amortización (12 meses)"
+
+
+_EV_SEC = None
+
+
+def _ev_sec(ticker):
+    """Datos de la SEC para la valuación propia (data/historico/ev_sec.json, lo arma bajar_sec.py)."""
+    global _EV_SEC
+    if _EV_SEC is None:
+        from data import ev_ebitda as EV
+        _EV_SEC = EV.leer_sec()
+    return _EV_SEC.get(ticker.upper()) or _EV_SEC.get(ticker.upper().replace("-", "."))
+
+
+def _marcar_escision(tk, result) -> None:
+    """v1.5.127 (Guille 19/12/2026): etapa de la escisión (data/escisiones.py) → `escision_etapa` (1 = datos insuficientes, 2 = referencia de
+    respaldo) y `escision_texto`. Sin escisión en el registro no hace nada."""
+    from data import escisiones as ESC
+    if not ESC.registro(result.get("ticker")):
+        return
+    try:
+        qi, ai = tk.quarterly_income_stmt, tk.income_stmt
+        ft = list(qi.columns) if qi is not None and not qi.empty else []
+        fa = list(ai.columns) if ai is not None and not ai.empty else []
+    except Exception:  # noqa: BLE001
+        ft, fa = [], []
+    sec = _ev_sec(result["ticker"]) or {}
+    et, txt = ESC.etapa(result["ticker"], ft, fa, sec.get("periodos"))
+    result["escision_etapa"], result["escision_texto"] = et, txt
+
+
+def _ev_ebitda_propio(tk, info, result, ctx, income0, balance0, cashflow0, hist) -> None:
+    """v1.5.127 (Guille 15-16/12/2026): EV/EBITDA de hoy y mediana de 5 años con data/ev_ebitda.py. Si no se puede calcular el de hoy, queda el de
+    Yahoo marcado en `ev_ebitda_fuente` (y va alerta); la mediana sin 3 años queda vacía (el motor usa la referencia de respaldo)."""
+    from data import ev_ebitda as EV
+    activo = bool(ctx.get("activo"))
+    try:                                   # precio de cierre sin ajustar por dividendos (solo por splits): el que tenía la acción ese día
+        hist = tk.history(period=f"{EV.MEDIANA_ANIOS + 2}y", interval="1mo", auto_adjust=False)
+    except Exception:  # noqa: BLE001
+        pass
+    r = EV.valuacion(result["ticker"], income0, balance0, cashflow0, tk.quarterly_income_stmt, tk.quarterly_cashflow, tk.quarterly_balance_sheet,
+                     hist, result.get("market_cap"), sec=_ev_sec(result["ticker"]), fx_anio=ctx.get("fx_anio") if activo else None,
+                     fxr=(ctx.get("fxr") or 1.0) if activo else 1.0, n_inv=(ctx.get("n_inv") or 1.0) if activo else 1.0,
+                     precio_hoy=result.get("precio_actual"))
+    result["ev_ebitda_familia"] = r["familia"]
+    result["ev_ebitda_detalle_familia"] = r["detalle"].get("familia")
+    if r["actual"] is not None:
+        result["ev_ebitda_actual"] = r["actual"]
+        result["ebitda_12m"] = r.get("ebitda_12m")
+        result["ev_ebitda_fuente"] = r["fuente_actual"]
+    elif r["detalle"].get("ebitda_negativo"):
+        # Guille 16/12/2026 (N2): EBITDA de 12 meses negativo → sin EV/EBITDA de hoy (como el P/FCF negativo); no queda el de Yahoo
+        result["ev_ebitda_actual"] = None
+        result["ev_ebitda_fuente"] = "sin EV/EBITDA: EBITDA de 12 meses negativo"
+    elif result.get("ev_ebitda_actual") is not None:
+        result["ev_ebitda_fuente"] = "Yahoo (no se pudo armar el de la app: revisar)"
+        r["alertas"].append("EV/EBITDA de hoy: quedó el de Yahoo (otra definición) porque no se pudo armar el de la app.")
+    result["ev_ebitda_mediana"] = r["mediana"]
+    result.setdefault("historia_anual", {})["ev_ebitda"] = r["anios"]
+    result.setdefault("anios_historia", {})["ev_ebitda"] = r["anios_n"]
+    if r.get("fuentes_anios"):
+        result["ev_ebitda_anios_fuente"] = r["fuentes_anios"]
+    if r["mediana"] is None and r["anios_n"]:
+        r["alertas"].append(f"EV/EBITDA con solo {r['anios_n']} años válidos (hacen falta 3): sin mediana propia.")
+    if r["alertas"]:
+        result.setdefault("alertas_ev", []).extend(r["alertas"])
+
+
+def _calc_ev_ebitda_history(income, balance, hist, shares: float, cashflow=None, anios=None) -> list:
+    """Calcula EV/EBITDA para cada año disponible (v1.5.127: EBITDA = resultado operativo + depreciación y amortización)."""
     values = []
     try:
-        # Buscar EBITDA directo o calcular desde EBIT + D&A
-        ebitda_row = _find_row(income, "ebitda")
-        ebit_row = _find_row(income, "ebit", exclude=["ebitda"])
-        da_row = _find_row(income, "depreciation") or _find_row(income, "amortization")
 
         # Buscar deuda y caja en balance
         debt_row = (
@@ -589,12 +798,7 @@ def _calc_ev_ebitda_history(income, balance, hist, shares: float) -> list:
             if not price:
                 continue
 
-            ebitda = _get_col_value(income, ebitda_row, col)
-            if ebitda is None and ebit_row and da_row:
-                ebit = _get_col_value(income, ebit_row, col)
-                da = _get_col_value(income, da_row, col)
-                if ebit is not None and da is not None:
-                    ebitda = ebit + abs(da)
+            ebitda = _ebitda_app(income, cashflow, col)
 
             if ebitda is None or ebitda <= 0:
                 continue
@@ -610,13 +814,15 @@ def _calc_ev_ebitda_history(income, balance, hist, shares: float) -> list:
             val = ev / ebitda
             if 0 < val < 200:
                 values.append(val)
+                if anios is not None:
+                    anios[str(year)] = round(float(val), 2)   # v1.5.127: los años que arman la mediana (la ficha los muestra)
 
     except Exception as e:
         logger.debug(f"EV/EBITDA history error: {e}")
     return values
 
 
-def _calc_per_history(income, balance, hist, shares: Optional[float], info: dict) -> list:
+def _calc_per_history(income, balance, hist, shares: Optional[float], info: dict, anios=None) -> list:
     """Calcula PER para cada año disponible."""
     values = []
     try:
@@ -660,13 +866,15 @@ def _calc_per_history(income, balance, hist, shares: Optional[float], info: dict
                 val = price / eps
                 if 0 < val < 1000:
                     values.append(val)
+                    if anios is not None:
+                        anios[str(year)] = round(float(val), 2)   # v1.5.127: los años que arman la mediana (la ficha los muestra)
 
     except Exception as e:
         logger.debug(f"PER history error: {e}")
     return values
 
 
-def _calc_pfcf_history(cashflow, balance, hist, shares: Optional[float], info: dict) -> list:
+def _calc_pfcf_history(cashflow, balance, hist, shares: Optional[float], info: dict, anios=None) -> list:
     """Calcula P/FCF para cada año disponible."""
     values = []
     try:
@@ -699,14 +907,16 @@ def _calc_pfcf_history(cashflow, balance, hist, shares: Optional[float], info: d
             if not price:
                 continue
 
-            fcf = _get_col_value(cashflow, fcf_row, col)
-
-            # Si no hay FCF directo, calcular desde OpCF - CapEx
-            if fcf is None and opcf_row:
+            # v1.5.127 (Guille 15/12: «tiene que ser igual»): flujo libre = operativo − CAPEX, la misma cuenta que el dato de hoy;
+            # la fila «Free Cash Flow» de Yahoo queda de respaldo
+            fcf = None
+            if opcf_row:
                 opcf = _get_col_value(cashflow, opcf_row, col)
                 capex = _get_col_value(cashflow, capex_row, col) or 0
                 if opcf is not None:
                     fcf = opcf - abs(capex)  # capex suele ser negativo
+            if fcf is None:
+                fcf = _get_col_value(cashflow, fcf_row, col)
 
             if fcf is None or fcf <= 0:
                 continue
@@ -723,13 +933,15 @@ def _calc_pfcf_history(cashflow, balance, hist, shares: Optional[float], info: d
             val = price / fcf_per_share
             if 0 < val < 1000:
                 values.append(val)
+                if anios is not None:
+                    anios[str(year)] = round(float(val), 2)   # v1.5.127: los años que arman la mediana (la ficha los muestra)
 
     except Exception as e:
         logger.debug(f"P/FCF history error: {e}")
     return values
 
 
-def _calc_pb_history(balance, hist, shares: Optional[float], info: dict) -> list:
+def _calc_pb_history(balance, hist, shares: Optional[float], info: dict, anios=None) -> list:
     """Calcula P/B para cada año disponible."""
     values = []
     try:
@@ -770,6 +982,8 @@ def _calc_pb_history(balance, hist, shares: Optional[float], info: dict) -> list
             val = price / bvps
             if 0 < val < 100:
                 values.append(val)
+                if anios is not None:
+                    anios[str(year)] = round(float(val), 2)   # v1.5.127: los años que arman la mediana (la ficha los muestra)
 
     except Exception as e:
         logger.debug(f"P/B history error: {e}")

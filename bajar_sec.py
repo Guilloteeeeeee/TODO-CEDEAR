@@ -172,6 +172,21 @@ def main(tickers=None):
                        "huecos": [], "huecos_no": []}, 0
     from data import control_ventas as CV            # v1.5.125: ventas con parche de Stock Analysis que la SEC confirma o desestima
     registro_ventas, alertas_sec = CV.leer(), []
+    from data import control_filas as CF              # v1.5.127: medición de la opción C del EBITDA
+    oficial, oficial_sin_sec = {}, []
+    from data import medicion_ev as ME                # v1.5.127 (Guille 15/12): prueba de la valuación EV/EBITDA propia (no cambia datos)
+    medicion_ev, mcap_ev, usan_ev = {}, {}, set()
+    from data import ev_ebitda as EVp                 # v1.5.127 (Guille 16/12): EV/EBITDA propio → data/historico/ev_sec.json
+    ev_sec = EVp.leer_sec()
+    try:
+        from config import sectors as _SC
+        _grupos_ev = {g for g, v in _SC.SECTOR_CONFIG.items() if "ev_ebitda" in (v.get("metrics") or {})}
+        for _r in json.load(open(os.path.join(AQUI, "data", "cache_datos.json"), encoding="utf-8"))["data"]:
+            mcap_ev[_r["ticker"].upper()] = _r.get("market_cap")
+            if (_r.get("grupo_valuacion") or _r.get("sector")) in _grupos_ev:
+                usan_ev.add(_r["ticker"].upper())
+    except Exception as ex:  # noqa: BLE001
+        print(f"  (no pude leer el cache para la prueba de EV/EBITDA: {ex})")
     print(f"Sumando años viejos de la SEC a {len(tickers)} empresas (no cierres la ventana)...")
     for i, t in enumerate(tickers, 1):
         cik = mapa.get(t.replace("-", "."), mapa.get(t))
@@ -202,6 +217,22 @@ def main(tickers=None):
             except Exception:  # noqa: BLE001
                 pass
         alertas_sec += CV.resolver_con_sec(t, S.a_anios(facts), registro_ventas)       # v1.5.125
+        try:                                              # v1.5.127 (Guille 15/12): medición de la opción C del EBITDA
+            _sa = S.a_anios(facts)
+            if any((x.get("resultados") or {}).get("Resultado operativo") is not None for x in _sa.values()):
+                oficial[t] = CF.medir_oficial(_sa, archivo.get(t.upper()))
+            else:
+                oficial_sin_sec.append(t)
+        except Exception as ex:  # noqa: BLE001
+            filas["error"].append(f"{t}: medición del resultado operativo oficial: {ex}")
+        try:                                              # v1.5.127 (Guille 16/12): datos de la SEC para la valuación EV/EBITDA propia
+            ev_sec[t.upper()] = EVp.desde_sec(facts)
+        except Exception as ex:  # noqa: BLE001
+            filas["error"].append(f"{t}: datos de la SEC para el EV/EBITDA: {type(ex).__name__} {ex}")
+        try:                                              # v1.5.127 (Guille 15/12): prueba de la valuación EV/EBITDA propia
+            medicion_ev[t] = ME.medir(facts, archivo.get(t.upper()), mcap_ev.get(t.upper()))
+        except Exception as ex:  # noqa: BLE001
+            filas["error"].append(f"{t}: prueba de EV/EBITDA: {type(ex).__name__} {ex}")
         estado, det, sumados = procesar(t, facts, archivo, cambios, splits=splits.get(t))
         # v1.5.72: celdas que Yahoo deja vacías en sus años (gasto por intereses, intereses pagados) y la SEC sí tiene
         hz, hz_no = S.huecos(S.a_anios(facts), archivo.get(t.upper()))
@@ -229,6 +260,10 @@ def main(tickers=None):
         paq, fecha_paq = PY.cargar()
         n_paq = CV.aplicar_resueltos(paq, registro_ventas)
         if n_paq:
+            from data import yahoo_extra as YX               # v1.5.127: los márgenes con las ventas corregidas
+            for v in paq.values():
+                if (v or {}).get("estados"):
+                    YX.calcular_ratios(v["estados"])
             with open(PY.RUTA, "w", encoding="utf-8") as f:
                 json.dump({"fecha": fecha_paq, "datos": {t: PY.a_json(v) for t, v in paq.items()}}, f, ensure_ascii=False)
     except Exception as ex:  # noqa: BLE001
@@ -256,12 +291,15 @@ def main(tickers=None):
              "", "■ Siguen sin gasto por intereses en su último año (ni Yahoo ni la SEC): " + ", ".join(sin_intereses(archivo, tickers)),
              "", f"■ Control de ventas (v1.5.125): {len([a for a in alertas_sec if a['tipo'] == 'ventas resueltas'])} resueltas con la SEC "
                  f"({n_arch} en el archivo, {n_paq} en los paquetes); siguen pendientes: {pend}"] + [
-             f"   {a['ticker']}: {a['detalle']}" for a in alertas_sec]
+             f"   {a['ticker']}: {a['detalle']}" for a in alertas_sec] + CF.texto_oficial(oficial, oficial_sin_sec) + ME.texto(medicion_ev, usan_ev)
+    EVp.escribir_sec(ev_sec)
+    with open(os.path.join(AQUI, "data", "medicion_ev.json"), "w", encoding="utf-8") as f:
+        json.dump({"fecha": str(__import__("datetime").date.today()), "usan_ev": sorted(usan_ev), "empresas": medicion_ev}, f, ensure_ascii=False, indent=1)
     with open(os.path.join(AQUI, "resultados_sec.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(texto) + "\n")
     print("\n" + "\n".join(texto))
     print("\nListo. Mandame data/historico/estados.json, data/historico/cambios.json, data/parches_datos.json, data/paquetes_yahoo.json, "
-          "data/alertas_datos.json y resultados_sec.txt")
+          "data/alertas_datos.json, data/medicion_ev.json, data/historico/ev_sec.json y resultados_sec.txt")
 
 
 if __name__ == "__main__":

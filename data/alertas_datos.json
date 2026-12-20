@@ -1,0 +1,1556 @@
+{
+ "actualizado": "20/12/2026",
+ "secciones": {
+  "paquetes": {
+   "fecha": "20/12/2026",
+   "alertas": [
+    {
+     "ticker": "AGRO",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial 269 contra Yahoo 206 millones (+30 %); 2025: oficial 94 contra Yahoo 66 millones (+42 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "AKO-B",
+     "tipo": "dato anterior",
+     "detalle": "no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM), acciones 2026 (TTM), 2025, 2024, 2023, 2022",
+     "nueva": true
+    },
+    {
+     "ticker": "BA",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial 9.735 contra Yahoo -165 millones (+6000 %); 2025: oficial 4.281 contra Yahoo -5.416 millones (+179 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "BB",
+     "tipo": "ganancia por acción anual",
+     "detalle": "entra Stock Analysis pero no cierra con el resultado de los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): 2023 a confirmar (-1.35 contra resultado ÷ acciones -1.15)",
+     "nueva": true
+    },
+    {
+     "ticker": "BBD",
+     "tipo": "ganancia por acción anual",
+     "detalle": "error grosero de Stock Analysis (unidad o moneda); queda el último dato bueno: 2025 descartado (error grosero: 2.24 contra resultado ÷ acciones 1.07); 2024 descartado (error grosero: 1.63 contra resultado ÷ acciones 0.77); 2023 descartado (error grosero: 1.34 contra resultado ÷ acciones 0.64); 2022 descartado (error grosero: 1.99 contra resultado ÷ acciones 0.95)",
+     "nueva": true
+    },
+    {
+     "ticker": "BBD",
+     "tipo": "dato anterior",
+     "detalle": "no se resolvió en esta bajada; queda el último dato bueno: 2025, 2024, 2023, 2022",
+     "nueva": true
+    },
+    {
+     "ticker": "BIDU",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial 10.724 contra Yahoo 8.326 millones (+29 %); 2025: oficial -5.823 contra Yahoo 10.367 millones (-156 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "BIOX",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial -32 contra Yahoo -4 millones (-621 %); 2026: oficial -23 contra Yahoo 6 millones (-477 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "BMNR",
+     "tipo": "ganancia por acción anual",
+     "detalle": "entra Stock Analysis pero no cierra con el resultado de los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): 2024 a confirmar (-1.32 contra resultado ÷ acciones -1.65); 2023 a confirmar (-1.00 contra resultado ÷ acciones -1.23)",
+     "nueva": true
+    },
+    {
+     "ticker": "BSBR",
+     "tipo": "ganancia por acción de 12 meses",
+     "detalle": "no cierra: Stock Analysis 3.42 BRL por acción × 2 acciones por ADR × 0.176112 = 1.20 dólares y Yahoo 0.31 dólares (diferencia +289 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "BSBR",
+     "tipo": "ganancia por acción anual",
+     "detalle": "error grosero de Stock Analysis (unidad o moneda); queda el último dato bueno: 2025 descartado (error grosero: 6.84 contra resultado ÷ acciones 3.32); 2024 descartado (error grosero: 7.16 contra resultado ÷ acciones 3.48); 2023 descartado (error grosero: 5.08 contra resultado ÷ acciones 2.47); 2022 descartado (error grosero: 7.68 contra resultado ÷ acciones 3.73)",
+     "nueva": true
+    },
+    {
+     "ticker": "BSBR",
+     "tipo": "dato anterior",
+     "detalle": "no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM), 2025, 2024, 2023, 2022",
+     "nueva": true
+    },
+    {
+     "ticker": "CAAP",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2023: oficial 541 contra Yahoo 418 millones (+29 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "CAH",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial 1.243 contra Yahoo 2.130 millones (-42 %); 2023: oficial 752 contra Yahoo 1.789 millones (-58 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "CDE",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2023: oficial -39 contra Yahoo 16 millones (-343 %); 2022: oficial -39 contra Yahoo 1 millones (-2912 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "COIN",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial 201 contra Yahoo 320 millones (-37 %); 2023: oficial -162 contra Yahoo -54 millones (-201 %); 2022: oficial -2.710 contra Yahoo -1.947 millones (-39 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "CRM",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2023: oficial 1.030 contra Yahoo 1.858 millones (-45 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "CVS",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2025: oficial 4.660 contra Yahoo 10.385 millones (-55 %); 2022: oficial 7.954 contra Yahoo 16.290 millones (-51 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "CX",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial 1.600 contra Yahoo 2.268 millones (-29 %); 2025: oficial 1.005 contra Yahoo 1.789 millones (-44 %); 2022: oficial 873 contra Yahoo 1.361 millones (-36 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "DOCU",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial 32 contra Yahoo 62 millones (-49 %); 2023: oficial -88 contra Yahoo -60 millones (-47 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "E",
+     "tipo": "ganancia por acción de 12 meses",
+     "detalle": "no cierra: Stock Analysis 2.49 EUR por acción × 2 acciones por ADR × 1.06689 = 5.31 dólares y Yahoo 3.44 dólares (diferencia +54 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "E",
+     "tipo": "dato anterior",
+     "detalle": "no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM)",
+     "nueva": true
+    },
+    {
+     "ticker": "EMBJ",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2022: oficial -110 contra Yahoo 220 millones (-150 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "EMBJ",
+     "tipo": "dato anterior",
+     "detalle": "no se resolvió en esta bajada; queda el último dato bueno: acciones 2026 (TTM), 2025, 2024, 2023, 2022",
+     "nueva": true
+    },
+    {
+     "ticker": "ETSY",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2025: oficial 266 contra Yahoo 368 millones (-28 %); 2022: oficial -659 contra Yahoo 386 millones (-270 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "FISV",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial -2.270 contra Yahoo 3.988 millones (-157 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "FMX",
+     "tipo": "ganancia por acción de 12 meses",
+     "detalle": "no cierra: Stock Analysis 10.55 MXN por acción × 10 acciones por ADR × 0.0497315 = 5.25 dólares y Yahoo 15.45 dólares (diferencia -66 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "FMX",
+     "tipo": "dato anterior",
+     "detalle": "no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM)",
+     "nueva": true
+    },
+    {
+     "ticker": "FSLR",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2022: oficial -27 contra Yahoo -281 millones (+90 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "GGB",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2025: oficial 3.739 contra Yahoo 5.618 millones (-33 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "GILD",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial -2.362 contra Yahoo 11.699 millones (-120 %); 2024: oficial 1.662 contra Yahoo 10.596 millones (-84 %); 2022: oficial 7.330 contra Yahoo 10.974 millones (-33 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "GLOB",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial 158 contra Yahoo 220 millones (-28 %); 2025: oficial 172 contra Yahoo 231 millones (-26 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "GPRK",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2025: oficial 111 contra Yahoo 155 millones (-29 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "GSK",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial 4.021 contra Yahoo 5.542 millones (-27 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "HAL",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2025: oficial 2.260 contra Yahoo 3.091 millones (-27 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "ING",
+     "tipo": "ganancia por acción de 12 meses",
+     "detalle": "no cierra: Stock Analysis 3.04 EUR por acción × 1 acciones por ADR × 1.06689 = 3.24 dólares y Yahoo 2.73 dólares (diferencia +19 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "ING",
+     "tipo": "ganancia por acción anual",
+     "detalle": "error grosero de Stock Analysis (unidad o moneda); queda el último dato bueno: 2022 descartado (error grosero: 3.35 contra resultado ÷ acciones 1.01)",
+     "nueva": true
+    },
+    {
+     "ticker": "ING",
+     "tipo": "ganancia por acción anual",
+     "detalle": "entra Stock Analysis pero no cierra con el resultado de los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): 2025 a confirmar (2.78 contra resultado ÷ acciones 2.12); 2024 a confirmar (1.65 contra resultado ÷ acciones 1.98); 2023 a confirmar (1.16 contra resultado ÷ acciones 2.04)",
+     "nueva": true
+    },
+    {
+     "ticker": "ING",
+     "tipo": "dato anterior",
+     "detalle": "no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM), 2022",
+     "nueva": true
+    },
+    {
+     "ticker": "IREN",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "cambió de yahoo a oficial: oficial",
+     "nueva": true
+    },
+    {
+     "ticker": "IREN",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial -1.157 contra Yahoo -511 millones (-127 %); 2026: oficial -1.047 contra Yahoo -379 millones (-176 %); 2023: oficial -157 contra Yahoo -49 millones (-224 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "JOYY",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial -406 contra Yahoo 48 millones (-951 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "KEEL",
+     "tipo": "ganancia por acción anual",
+     "detalle": "error grosero de Stock Analysis (unidad o moneda); queda el último dato bueno: 2024 descartado (error grosero: -0.07 contra resultado ÷ acciones -0.02)",
+     "nueva": true
+    },
+    {
+     "ticker": "KEEL",
+     "tipo": "ganancia por acción anual",
+     "detalle": "entra Stock Analysis pero no cierra con el resultado de los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): 2025 a confirmar (-0.52 contra resultado ÷ acciones -0.38); 2023 a confirmar (-0.21 contra resultado ÷ acciones -0.15)",
+     "nueva": true
+    },
+    {
+     "ticker": "KEEL",
+     "tipo": "dato anterior",
+     "detalle": "no se resolvió en esta bajada; queda el último dato bueno: 2024",
+     "nueva": true
+    },
+    {
+     "ticker": "KEP",
+     "tipo": "ganancia por acción de 12 meses",
+     "detalle": "no cierra: Stock Analysis 7665.59 KRW por acción × 0.5 acciones por ADR × 0.000742391 = 2.85 dólares y Yahoo 2.47 dólares (diferencia +15 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "KEP",
+     "tipo": "dato anterior",
+     "detalle": "no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM)",
+     "nueva": true
+    },
+    {
+     "ticker": "KGC",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2022: oficial 118 contra Yahoo 92 millones (+28 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "KMB",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2023: oficial 1.928 contra Yahoo 2.586 millones (-25 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "KO",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial 9.992 contra Yahoo 14.022 millones (-29 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "MMM",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2022: oficial 4.369 contra Yahoo 1.916 millones (+128 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "MOS",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial -606 contra Yahoo -110 millones (-450 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "MP",
+     "tipo": "ganancia por acción anual",
+     "detalle": "entra Stock Analysis pero no cierra con el resultado de los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): 2024 a confirmar (-0.57 contra resultado ÷ acciones -0.38)",
+     "nueva": true
+    },
+    {
+     "ticker": "MP",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial -82 contra Yahoo -46 millones (-77 %); 2023: oficial -18 contra Yahoo 4 millones (-591 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "MUFG",
+     "tipo": "ganancia por acción de 12 meses",
+     "detalle": "no cierra: Stock Analysis 182.1 JPY por acción × 1 acciones por ADR × 0.0061921 = 1.13 dólares y Yahoo 1.55 dólares (diferencia -27 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "MUFG",
+     "tipo": "ganancia por acción anual",
+     "detalle": "error grosero de Stock Analysis (unidad o moneda); queda el último dato bueno: 2023 descartado (error grosero: 30.68 contra resultado ÷ acciones 90.63)",
+     "nueva": true
+    },
+    {
+     "ticker": "MUFG",
+     "tipo": "ganancia por acción anual",
+     "detalle": "entra Stock Analysis pero no cierra con el resultado de los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): 2026 a confirmar (151.09 contra resultado ÷ acciones 212.95); 2025 a confirmar (108.18 contra resultado ÷ acciones 159.84)",
+     "nueva": true
+    },
+    {
+     "ticker": "MUFG",
+     "tipo": "dato anterior",
+     "detalle": "no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM)",
+     "nueva": true
+    },
+    {
+     "ticker": "NIO",
+     "tipo": "ganancia por acción de 12 meses",
+     "detalle": "no cierra: Stock Analysis -0.54 CNY por acción × 1 acciones por ADR × 0.149178 = -0.08 dólares y Yahoo -0.06 dólares (diferencia +34 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "NIO",
+     "tipo": "dato anterior",
+     "detalle": "no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM)",
+     "nueva": true
+    },
+    {
+     "ticker": "ONDS",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2022: oficial -69 contra Yahoo -50 millones (-39 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "PAC",
+     "tipo": "ganancia por acción de 12 meses",
+     "detalle": "no cierra: Stock Analysis 18.21 MXN por acción × 10 acciones por ADR × 0.0497315 = 9.06 dólares y Yahoo 11.75 dólares (diferencia -23 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "PAC",
+     "tipo": "dato anterior",
+     "detalle": "no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM)",
+     "nueva": true
+    },
+    {
+     "ticker": "PBR",
+     "tipo": "dato anterior",
+     "detalle": "no se resolvió en esta bajada; queda el último dato bueno: acciones 2026 (TTM), 2025, 2024, 2023, 2022",
+     "nueva": true
+    },
+    {
+     "ticker": "PHG",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2023: oficial -115 contra Yahoo -168 millones (+32 %); 2022: oficial -1.529 contra Yahoo -177 millones (-764 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "PINS",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial 196 contra Yahoo 262 millones (-25 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "PKX",
+     "tipo": "ganancia por acción anual",
+     "detalle": "entra Stock Analysis pero no cierra con el resultado de los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): 2024 a confirmar (3062.39 contra resultado ÷ acciones 3606.99)",
+     "nueva": true
+    },
+    {
+     "ticker": "PKX",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial 1.451.828 contra Yahoo 2.300.549 millones (-37 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "SAP",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial 4.665 contra Yahoo 7.808 millones (-40 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "SATL",
+     "tipo": "ganancia por acción anual",
+     "detalle": "error grosero de Stock Analysis (unidad o moneda); queda el último dato bueno: 2025 descartado (error grosero: -0.18 contra resultado ÷ acciones -0.04)",
+     "nueva": true
+    },
+    {
+     "ticker": "SATL",
+     "tipo": "ganancia por acción anual",
+     "detalle": "entra Stock Analysis pero no cierra con el resultado de los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): 2022 a confirmar (-0.66 contra resultado ÷ acciones -0.44)",
+     "nueva": true
+    },
+    {
+     "ticker": "SATL",
+     "tipo": "dato anterior",
+     "detalle": "no se resolvió en esta bajada; queda el último dato bueno: 2025",
+     "nueva": true
+    },
+    {
+     "ticker": "SE",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2023: oficial 225 contra Yahoo 343 millones (-34 %); 2022: oficial -1.488 contra Yahoo -1.133 millones (-31 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "SHOP",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2023: oficial -1.418 contra Yahoo 74 millones (-2016 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "SNDK",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2025: oficial -1.377 contra Yahoo 507 millones (-372 %); 2023: oficial -2.035 contra Yahoo -1.295 millones (-57 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "SONY",
+     "tipo": "ganancia por acción de 12 meses",
+     "detalle": "no cierra: Stock Analysis -22.67 JPY por acción × 1 = -0.14 dólares por ADR y Yahoo 1.37 dólares (uno es ganancia y el otro pérdida)",
+     "nueva": true
+    },
+    {
+     "ticker": "SONY",
+     "tipo": "dato anterior",
+     "detalle": "no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM)",
+     "nueva": true
+    },
+    {
+     "ticker": "SPGI",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2022: oficial 4.944 contra Yahoo 3.019 millones (+64 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "SPOT",
+     "tipo": "ganancia por acción anual",
+     "detalle": "entra Stock Analysis pero no cierra con el resultado de los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): 2022 a confirmar (-2.93 contra resultado ÷ acciones -2.19)",
+     "nueva": true
+    },
+    {
+     "ticker": "STLA",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial 3.687 contra Yahoo 5.435 millones (-32 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "SWKS",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026: oficial 217 contra Yahoo 341 millones (-36 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "T",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2022: oficial -4.587 contra Yahoo 22.911 millones (-120 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "TCOM",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2022: oficial 88 contra Yahoo 706 millones (-88 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "TRIP",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial -358 contra Yahoo 52 millones (-791 %); 2025: oficial 80 contra Yahoo 123 millones (-35 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "TV",
+     "tipo": "ganancia por acción de 12 meses",
+     "detalle": "no cierra: Stock Analysis -2.31 MXN por acción × 5 acciones por ADR × 0.0497315 = -0.57 dólares y Yahoo -84.85 dólares (diferencia -99 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "TV",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial -2.819 contra Yahoo 281 millones (-1102 %); 2023: oficial 1.858 contra Yahoo 2.844 millones (-35 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "TV",
+     "tipo": "dato anterior",
+     "detalle": "no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM)",
+     "nueva": true
+    },
+    {
+     "ticker": "TWLO",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial -54 contra Yahoo -40 millones (-33 %); 2023: oficial -877 contra Yahoo -390 millones (-125 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "UPST",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "cambió de yahoo a oficial: oficial",
+     "nueva": true
+    },
+    {
+     "ticker": "VALE",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial 5.426 contra Yahoo 10.516 millones (-48 %); 2025: oficial 5.897 contra Yahoo 11.343 millones (-48 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "VALE",
+     "tipo": "dato anterior",
+     "detalle": "no se resolvió en esta bajada; queda el último dato bueno: acciones 2026 (TTM), 2025, 2024, 2023, 2022",
+     "nueva": true
+    },
+    {
+     "ticker": "VIST",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2025: oficial 1.251 contra Yahoo 828 millones (+51 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "VOD",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial 1.199 contra Yahoo 7.155 millones (-83 %); 2025: oficial -411 contra Yahoo 4.138 millones (-110 %); 2023: oficial 14.451 contra Yahoo 5.238 millones (+176 %)",
+     "nueva": true
+    },
+    {
+     "ticker": "WDC",
+     "tipo": "resultado operativo (ficha y score)",
+     "detalle": "extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial -403 contra Yahoo 97 millones (-515 %); 2023: oficial -548 contra Yahoo -402 millones (-36 %)",
+     "nueva": true
+    }
+   ],
+   "nuevas": 94
+  },
+  "sec": {
+   "fecha": "20/12/2026",
+   "alertas": [],
+   "nuevas": 0
+  },
+  "cache": {
+   "fecha": "20/12/2026",
+   "alertas": [
+    {
+     "ticker": "CAAP",
+     "tipo": "dividendo anual",
+     "detalle": "Yahoo: dividendo 0.91 ÷ precio 24.21 = 3.76 % y Yahoo publica 0.00 % (se separan 3.76 puntos); se usa el de Stock Analysis: 1.82",
+     "nueva": true
+    },
+    {
+     "ticker": "XRX",
+     "tipo": "dividendo anual",
+     "detalle": "Yahoo: dividendo 0.1 ÷ precio 0.75 = 13.33 % y Yahoo publica 0.00 % (se separan 13.33 puntos); se usa el de Stock Analysis: 0.1",
+     "nueva": true
+    },
+    {
+     "ticker": "SWKS",
+     "tipo": "dividendo anual",
+     "detalle": "Yahoo: dividendo 2.13 ÷ precio 81.02 = 2.63 % y Yahoo publica 0.00 % (se separan 2.63 puntos); se usa el de Stock Analysis: 1.42",
+     "nueva": true
+    },
+    {
+     "ticker": "VALE",
+     "tipo": "control E2",
+     "clave": "E2|VALE|per",
+     "detalle": "P/E de hoy 109,3 contra su mediana 7,4 (14,84 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: -87 %. Pista (resultado operativo): -18 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "NUE",
+     "tipo": "control E2",
+     "clave": "E2|NUE|p_fcf",
+     "detalle": "P/FCF de hoy 22,6 contra su mediana 7,7 (2,92 veces). Flujo libre de 12 meses contra el promedio de 3 años: +45 %. Pista (resultado neto): +30 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "IP",
+     "tipo": "control E2",
+     "clave": "E2|IP|per",
+     "detalle": "P/E de hoy 11,7 contra su mediana 31,0 (0,38 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado operativo): +18 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "IP",
+     "tipo": "control E2",
+     "clave": "E2|IP|p_fcf",
+     "detalle": "P/FCF de hoy 205,8 contra su mediana 15,2 (13,56 veces). Flujo libre de 12 meses contra el promedio de 3 años: -83 %. Pista (resultado neto): sin dato. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "IFF",
+     "tipo": "control E2",
+     "clave": "E2|IFF|per",
+     "detalle": "P/E de hoy 226,6 contra su mediana 78,7 (2,88 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado operativo): -1 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "KGC",
+     "tipo": "control E2",
+     "clave": "E2|KGC|per",
+     "detalle": "P/E de hoy 7,1 contra su mediana 16,1 (0,44 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +157 %. Pista (resultado operativo): +141 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "KGC",
+     "tipo": "control E2",
+     "clave": "E2|KGC|p_fcf",
+     "detalle": "P/FCF de hoy 8,3 contra su mediana 19,0 (0,44 veces). Flujo libre de 12 meses contra el promedio de 3 años: +79 %. Pista (resultado neto): +154 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "KGC",
+     "tipo": "control E2",
+     "clave": "E2|KGC|ev_ebitda",
+     "detalle": "EV/EBITDA de hoy 3,6 contra su mediana 7,5 (0,48 veces). Ebitda de 12 meses contra el promedio de 3 años: +86 %. Pista (ventas): +54 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "GFI",
+     "tipo": "control E2",
+     "clave": "E2|GFI|p_fcf",
+     "detalle": "P/FCF de hoy 7,2 contra su mediana 15,1 (0,48 veces). Flujo libre de 12 meses contra el promedio de 3 años: +188 %. Pista (resultado neto): +139 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "PAAS",
+     "tipo": "control E2",
+     "clave": "E2|PAAS|per",
+     "detalle": "P/E de hoy 9,2 contra su mediana 53,8 (0,17 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +348 %. Pista (resultado operativo): +241 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "PAAS",
+     "tipo": "control E2",
+     "clave": "E2|PAAS|p_fcf",
+     "detalle": "P/FCF de hoy 10,5 contra su mediana 28,4 (0,37 veces). Flujo libre de 12 meses contra el promedio de 3 años: +168 %. Pista (resultado neto): +377 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "HL",
+     "tipo": "control E2",
+     "clave": "E2|HL|per",
+     "detalle": "P/E de hoy 20,7 contra su mediana 81,3 (0,25 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +515 %. Pista (resultado operativo): +207 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "HL",
+     "tipo": "control E2",
+     "clave": "E2|HL|p_fcf",
+     "detalle": "P/FCF de hoy 14,8 contra su mediana 41,5 (0,36 veces). Flujo libre de 12 meses contra el promedio de 3 años: +944 %. Pista (resultado neto): +320 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "HL",
+     "tipo": "control E2",
+     "clave": "E2|HL|ev_ebitda",
+     "detalle": "EV/EBITDA de hoy 7,8 contra su mediana 17,4 (0,45 veces). Ebitda de 12 meses contra el promedio de 3 años: +116 %. Pista (ventas): +55 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "BAK",
+     "tipo": "control E2",
+     "clave": "E2|BAK|ev_ebitda",
+     "detalle": "EV/EBITDA de hoy 7,0 contra su mediana 16,6 (0,42 veces). Ebitda de 12 meses contra el promedio de 3 años: +165 %. Pista (ventas): -0 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "BIOX",
+     "tipo": "control E2",
+     "clave": "E2|BIOX|per",
+     "detalle": "P/E de hoy 0,2 contra su mediana 66,0 (0,00 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado operativo): -121 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "BIOX",
+     "tipo": "control E2",
+     "clave": "E2|BIOX|p_fcf",
+     "detalle": "P/FCF de hoy 0,2 contra su mediana 6,3 (0,03 veces). Flujo libre de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado neto): sin dato. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "GGB",
+     "tipo": "control E2",
+     "clave": "E2|GGB|per",
+     "detalle": "P/E de hoy 17,7 contra su mediana 5,3 (3,31 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: -36 %. Pista (resultado operativo): +10 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "LAR",
+     "tipo": "control E2",
+     "clave": "E2|LAR|per",
+     "detalle": "P/E de hoy 26,0 contra su mediana 0,8 (32,91 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: -94 %. Pista (resultado operativo): sin dato. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "FISV",
+     "tipo": "control E2",
+     "clave": "E2|FISV|per",
+     "detalle": "P/E de hoy 6,2 contra su mediana 25,4 (0,24 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: -233 %. Pista (resultado operativo): -27 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "FISV",
+     "tipo": "control E2",
+     "clave": "E2|FISV|p_fcf",
+     "detalle": "P/FCF de hoy 8,2 contra su mediana 21,1 (0,39 veces). Flujo libre de 12 meses contra el promedio de 3 años: -28 %. Pista (resultado neto): -222 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "UPST",
+     "tipo": "control E2",
+     "clave": "E2|UPST|per",
+     "detalle": "P/E de hoy 29,5 contra su mediana 80,0 (0,37 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado operativo): sin dato. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "STNE",
+     "tipo": "control E2",
+     "clave": "E2|STNE|per",
+     "detalle": "P/E de hoy 2,8 contra su mediana 10,8 (0,26 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +360 %. Pista (resultado operativo): +9 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "STNE",
+     "tipo": "control E2",
+     "clave": "E2|STNE|p_fcf",
+     "detalle": "P/FCF de hoy 3,1 contra su mediana 18,1 (0,17 veces). Flujo libre de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado neto): +297 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "PAGS",
+     "tipo": "control E2",
+     "clave": "E2|PAGS|per",
+     "detalle": "P/E de hoy 4,9 contra su mediana 10,0 (0,49 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +23 %. Pista (resultado operativo): +22 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "PAGS",
+     "tipo": "control E2",
+     "clave": "E2|PAGS|p_fcf",
+     "detalle": "P/FCF de hoy 2,2 contra su mediana 6,1 (0,36 veces). Flujo libre de 12 meses contra el promedio de 3 años: +651 %. Pista (resultado neto): +11 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "XYZ",
+     "tipo": "control E2",
+     "clave": "E2|XYZ|per",
+     "detalle": "P/E de hoy 97,3 contra su mediana 239,2 (0,41 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: -66 %. Pista (resultado operativo): +99 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "XYZ",
+     "tipo": "control E2",
+     "clave": "E2|XYZ|p_fcf",
+     "detalle": "P/FCF de hoy 13,0 contra su mediana 69,2 (0,19 veces). Flujo libre de 12 meses contra el promedio de 3 años: +164 %. Pista (resultado neto): -67 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "IREN",
+     "tipo": "control E2",
+     "clave": "E2|IREN|per",
+     "detalle": "P/E de hoy 52,5 contra su mediana 112,1 (0,47 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado operativo): sin dato. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "AMZN",
+     "tipo": "control E2",
+     "clave": "E2|AMZN|per",
+     "detalle": "P/E de hoy 21,4 contra su mediana 44,8 (0,48 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +138 %. Pista (resultado operativo): +69 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "TSLA",
+     "tipo": "control E2",
+     "clave": "E2|TSLA|per",
+     "detalle": "P/E de hoy 432,1 contra su mediana 181,8 (2,38 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: -62 %. Pista (resultado operativo): -49 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "TSLA",
+     "tipo": "control E2",
+     "clave": "E2|TSLA|p_fcf",
+     "detalle": "P/FCF de hoy 470,7 contra su mediana 213,4 (2,21 veces). Flujo libre de 12 meses contra el promedio de 3 años: -30 %. Pista (resultado neto): -63 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "PDD",
+     "tipo": "control E2",
+     "clave": "E2|PDD|ev_ebitda",
+     "detalle": "EV/EBITDA de hoy 3,5 contra su mediana 12,8 (0,28 veces). Ebitda de 12 meses contra el promedio de 3 años: +46 %. Pista (ventas): +26 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "LVS",
+     "tipo": "control E2",
+     "clave": "E2|LVS|p_fcf",
+     "detalle": "P/FCF de hoy 9,2 contra su mediana 22,8 (0,40 veces). Flujo libre de 12 meses contra el promedio de 3 años: +34 %. Pista (resultado neto): +13 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "SE",
+     "tipo": "control E2",
+     "clave": "E2|SE|per",
+     "detalle": "P/E de hoy 27,0 contra su mediana 137,2 (0,20 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +138 %. Pista (resultado operativo): +148 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "SE",
+     "tipo": "control E2",
+     "clave": "E2|SE|ev_ebitda",
+     "detalle": "EV/EBITDA de hoy 13,8 contra su mediana 29,5 (0,47 veces). Ebitda de 12 meses contra el promedio de 3 años: +96 %. Pista (ventas): +72 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "ETSY",
+     "tipo": "control E2",
+     "clave": "E2|ETSY|per",
+     "detalle": "P/E de hoy 7,2 contra su mediana 32,6 (0,22 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +89 %. Pista (resultado operativo): +33 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "HMC",
+     "tipo": "control E2",
+     "clave": "E2|HMC|p_fcf",
+     "detalle": "P/FCF de hoy 34,9 contra su mediana 6,8 (5,15 veces). Flujo libre de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado neto): -143 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "TRIP",
+     "tipo": "control E2",
+     "clave": "E2|TRIP|per",
+     "detalle": "P/E de hoy 9,8 contra su mediana 211,5 (0,05 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: -2407 %. Pista (resultado operativo): -59 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "AAP",
+     "tipo": "control E2",
+     "clave": "E2|AAP|ev_ebitda",
+     "detalle": "EV/EBITDA de hoy 4,0 contra su mediana 12,7 (0,31 veces). Ebitda de 12 meses contra el promedio de 3 años: +186 %. Pista (ventas): -4 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "ARCO",
+     "tipo": "control E2",
+     "clave": "E2|ARCO|p_fcf",
+     "detalle": "P/FCF de hoy 12,9 contra su mediana 58,4 (0,22 veces). Flujo libre de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado neto): -24 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "SDA",
+     "tipo": "control E2",
+     "clave": "E2|SDA|p_fcf",
+     "detalle": "P/FCF de hoy 2,0 contra su mediana 114,0 (0,02 veces). Flujo libre de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado neto): sin dato. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "NFLX",
+     "tipo": "control E2",
+     "clave": "E2|NFLX|per",
+     "detalle": "P/E de hoy 17,8 contra su mediana 39,4 (0,45 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +85 %. Pista (resultado operativo): +52 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "NBIS",
+     "tipo": "control E2",
+     "clave": "E2|NBIS|per",
+     "detalle": "P/E de hoy 252,0 contra su mediana 28,4 (8,88 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado operativo): sin dato. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "JOYY",
+     "tipo": "control E2",
+     "clave": "E2|JOYY|per",
+     "detalle": "P/E de hoy 19,3 contra su mediana 7,0 (2,78 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: -70 %. Pista (resultado operativo): +14 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "TV",
+     "tipo": "control E2",
+     "clave": "E2|TV|per",
+     "detalle": "P/E de hoy 8,6 contra su mediana 531,6 (0,02 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado operativo): +151 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "TMUS",
+     "tipo": "control E2",
+     "clave": "E2|TMUS|p_fcf",
+     "detalle": "P/FCF de hoy 9,4 contra su mediana 21,2 (0,44 veces). Flujo libre de 12 meses contra el promedio de 3 años: +61 %. Pista (resultado neto): +11 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "VOD",
+     "tipo": "control E2",
+     "clave": "E2|VOD|per",
+     "detalle": "P/E de hoy 9,8 contra su mediana 93,7 (0,10 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado operativo): +84 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "DE",
+     "tipo": "control E2",
+     "clave": "E2|DE|per",
+     "detalle": "P/E de hoy 34,7 contra su mediana 16,8 (2,06 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: -31 %. Pista (resultado operativo): -28 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "UBER",
+     "tipo": "control E2",
+     "clave": "E2|UBER|per",
+     "detalle": "P/E de hoy 35,7 contra su mediana 16,9 (2,11 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: -50 %. Pista (resultado operativo): +123 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "UBER",
+     "tipo": "control E2",
+     "clave": "E2|UBER|p_fcf",
+     "detalle": "P/FCF de hoy 11,7 contra su mediana 28,1 (0,42 veces). Flujo libre de 12 meses contra el promedio de 3 años: +56 %. Pista (resultado neto): -52 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "UBER",
+     "tipo": "control E2",
+     "clave": "E2|UBER|ev_ebitda",
+     "detalle": "EV/EBITDA de hoy 16,5 contra su mediana 37,1 (0,45 veces). Ebitda de 12 meses contra el promedio de 3 años: +99 %. Pista (ventas): +27 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "BA",
+     "tipo": "control E2",
+     "clave": "E2|BA|per",
+     "detalle": "P/E de hoy 15,7 contra su mediana 90,2 (0,17 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado operativo): sin dato. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "GEV",
+     "tipo": "control E2",
+     "clave": "E2|GEV|per",
+     "detalle": "P/E de hoy 21,5 contra su mediana 47,1 (0,46 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +427 %. Pista (resultado operativo): +806 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "GEV",
+     "tipo": "control E2",
+     "clave": "E2|GEV|p_fcf",
+     "detalle": "P/FCF de hoy 12,6 contra su mediana 50,2 (0,25 veces). Flujo libre de 12 meses contra el promedio de 3 años: +777 %. Pista (resultado neto): +419 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "UAL",
+     "tipo": "control E2",
+     "clave": "E2|UAL|p_fcf",
+     "detalle": "P/FCF de hoy 31,1 contra su mediana 9,9 (3,15 veces). Flujo libre de 12 meses contra el promedio de 3 años: -45 %. Pista (resultado neto): +18 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "AAL",
+     "tipo": "control E2",
+     "clave": "E2|AAL|per",
+     "detalle": "P/E de hoy 11,1 contra su mediana 39,4 (0,28 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: -184 %. Pista (resultado operativo): -65 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "EFX",
+     "tipo": "control E2",
+     "clave": "E2|EFX|p_fcf",
+     "detalle": "P/FCF de hoy 17,8 contra su mediana 41,3 (0,43 veces). Flujo libre de 12 meses contra el promedio de 3 años: +34 %. Pista (resultado neto): +23 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "CAR",
+     "tipo": "control E2",
+     "clave": "E2|CAR|per",
+     "detalle": "P/E de hoy 35,9 contra su mediana 3,0 (11,97 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado operativo): -55 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "EMBJ",
+     "tipo": "control E2",
+     "clave": "E2|EMBJ|per",
+     "detalle": "P/E de hoy 9,6 contra su mediana 21,5 (0,45 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +42 %. Pista (resultado operativo): +62 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "PBI",
+     "tipo": "control E2",
+     "clave": "E2|PBI|p_fcf",
+     "detalle": "P/FCF de hoy 4,0 contra su mediana 8,4 (0,48 veces). Flujo libre de 12 meses contra el promedio de 3 años: +218 %. Pista (resultado neto): sin dato. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "NVDA",
+     "tipo": "control E2",
+     "clave": "E2|NVDA|per",
+     "detalle": "P/E de hoy 15,2 contra su mediana 50,6 (0,30 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +217 %. Pista (resultado operativo): +142 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "NVDA",
+     "tipo": "control E2",
+     "clave": "E2|NVDA|p_fcf",
+     "detalle": "P/FCF de hoy 22,9 contra su mediana 57,4 (0,40 veces). Flujo libre de 12 meses contra el promedio de 3 años: +106 %. Pista (resultado neto): +160 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "NVDA",
+     "tipo": "control E2",
+     "clave": "E2|NVDA|ev_ebitda",
+     "detalle": "EV/EBITDA de hoy 16,7 contra su mediana 38,9 (0,43 veces). Ebitda de 12 meses contra el promedio de 3 años: +141 %. Pista (ventas): +123 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "MU",
+     "tipo": "control E2",
+     "clave": "E2|MU|p_fcf",
+     "detalle": "P/FCF de hoy 10,0 contra su mediana 51,1 (0,20 veces). Flujo libre de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado neto): sin dato. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "AMD",
+     "tipo": "control E2",
+     "clave": "E2|AMD|p_fcf",
+     "detalle": "P/FCF de hoy 120,4 contra su mediana 54,8 (2,20 veces). Flujo libre de 12 meses contra el promedio de 3 años: +106 %. Pista (resultado neto): +235 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "INTC",
+     "tipo": "control E2",
+     "clave": "E2|INTC|per",
+     "detalle": "P/E de hoy 32,8 contra su mediana 68,6 (0,48 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado operativo): sin dato. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "SWKS",
+     "tipo": "control E2",
+     "clave": "E2|SWKS|per",
+     "detalle": "P/E de hoy 71,1 contra su mediana 24,0 (2,96 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado operativo): sin dato. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "SWKS",
+     "tipo": "control E2",
+     "clave": "E2|SWKS|p_fcf",
+     "detalle": "P/FCF de hoy 83,0 contra su mediana 10,3 (8,02 veces). Flujo libre de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado neto): sin dato. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "FSLR",
+     "tipo": "control E2",
+     "clave": "E2|FSLR|per",
+     "detalle": "P/E de hoy 8,7 contra su mediana 19,1 (0,45 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +54 %. Pista (resultado operativo): +46 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "FSLR",
+     "tipo": "control E2",
+     "clave": "E2|FSLR|p_fcf",
+     "detalle": "P/FCF de hoy 69,0 contra su mediana 23,6 (2,92 veces). Flujo libre de 12 meses contra el promedio de 3 años: +638 %. Pista (resultado neto): +53 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "FSLR",
+     "tipo": "control E2",
+     "clave": "E2|FSLR|ev_ebitda",
+     "detalle": "EV/EBITDA de hoy 5,9 contra su mediana 12,1 (0,49 veces). Ebitda de 12 meses contra el promedio de 3 años: +45 %. Pista (ventas): +18 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "PANW",
+     "tipo": "control E2",
+     "clave": "E2|PANW|per",
+     "detalle": "P/E de hoy 862,5 contra su mediana 138,1 (6,25 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: -68 %. Pista (resultado operativo): -45 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "CRM",
+     "tipo": "control E2",
+     "clave": "E2|CRM|per",
+     "detalle": "P/E de hoy 14,2 contra su mediana 65,8 (0,22 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +83 %. Pista (resultado operativo): +26 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "CRM",
+     "tipo": "control E2",
+     "clave": "E2|CRM|p_fcf",
+     "detalle": "P/FCF de hoy 8,7 contra su mediana 26,4 (0,33 veces). Flujo libre de 12 meses contra el promedio de 3 años: +25 %. Pista (resultado neto): +63 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "NOW",
+     "tipo": "control E2",
+     "clave": "E2|NOW|p_fcf",
+     "detalle": "P/FCF de hoy 17,4 contra su mediana 53,5 (0,32 veces). Flujo libre de 12 meses contra el promedio de 3 años: +34 %. Pista (resultado neto): -12 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "ADBE",
+     "tipo": "control E2",
+     "clave": "E2|ADBE|per",
+     "detalle": "P/E de hoy 11,2 contra su mediana 33,4 (0,34 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +36 %. Pista (resultado operativo): +20 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "ADBE",
+     "tipo": "control E2",
+     "clave": "E2|ADBE|p_fcf",
+     "detalle": "P/FCF de hoy 7,5 contra su mediana 25,2 (0,30 veces). Flujo libre de 12 meses contra el promedio de 3 años: +29 %. Pista (resultado neto): +21 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "TWLO",
+     "tipo": "control E2",
+     "clave": "E2|TWLO|per",
+     "detalle": "P/E de hoy 20,4 contra su mediana 640,8 (0,03 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado operativo): sin dato. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "MSTR",
+     "tipo": "control E2",
+     "clave": "E2|MSTR|per",
+     "detalle": "P/E de hoy 3,4 contra su mediana 24,8 (0,14 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado operativo): sin dato. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "ZM",
+     "tipo": "control E2",
+     "clave": "E2|ZM|per",
+     "detalle": "P/E de hoy 8,9 contra su mediana 30,9 (0,29 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +177 %. Pista (resultado operativo): +44 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "BB",
+     "tipo": "control E2",
+     "clave": "E2|BB|p_fcf",
+     "detalle": "P/FCF de hoy 86,4 contra su mediana 268,1 (0,32 veces). Flujo libre de 12 meses contra el promedio de 3 años: +1032 %. Pista (resultado neto): sin dato. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "SNDK",
+     "tipo": "control E2",
+     "clave": "E2|SNDK|per",
+     "detalle": "P/E de hoy 6,2 contra su mediana 1,2 (5,23 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +521 %. Pista (resultado operativo): +404 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "SNDK",
+     "tipo": "control E2",
+     "clave": "E2|SNDK|p_fcf",
+     "detalle": "P/FCF de hoy 6,0 contra su mediana 1,2 (5,17 veces). Flujo libre de 12 meses contra el promedio de 3 años: +378 %. Pista (resultado neto): +539 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "CLS",
+     "tipo": "control E2",
+     "clave": "E2|CLS|p_fcf",
+     "detalle": "P/FCF de hoy 56,5 contra su mediana 17,4 (3,24 veces). Flujo libre de 12 meses contra el promedio de 3 años: +70 %. Pista (resultado neto): +148 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "GLOB",
+     "tipo": "control E2",
+     "clave": "E2|GLOB|per",
+     "detalle": "P/E de hoy 18,5 contra su mediana 55,8 (0,33 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: -32 %. Pista (resultado operativo): -3 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "GLOB",
+     "tipo": "control E2",
+     "clave": "E2|GLOB|p_fcf",
+     "detalle": "P/FCF de hoy 6,2 contra su mediana 41,9 (0,15 veces). Flujo libre de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado neto): -32 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "GLOB",
+     "tipo": "control E2",
+     "clave": "E2|GLOB|ev_ebitda",
+     "detalle": "EV/EBITDA de hoy 5,2 contra su mediana 23,3 (0,22 veces). Ebitda de 12 meses contra el promedio de 3 años: -40 %. Pista (ventas): +5 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "NOK",
+     "tipo": "control E2",
+     "clave": "E2|NOK|p_fcf",
+     "detalle": "P/FCF de hoy 8.726,4 contra su mediana 21,3 (410,07 veces). Flujo libre de 12 meses contra el promedio de 3 años: -99 %. Pista (resultado neto): -10 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "NOK",
+     "tipo": "control E2",
+     "clave": "E2|NOK|ev_ebitda",
+     "detalle": "EV/EBITDA de hoy 25,8 contra su mediana 6,2 (4,20 veces). Ebitda de 12 meses contra el promedio de 3 años: -36 %. Pista (ventas): +3 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "OXY",
+     "tipo": "control E2",
+     "clave": "E2|OXY|per",
+     "detalle": "P/E de hoy 6,7 contra su mediana 17,9 (0,38 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +69 %. Pista (resultado operativo): +57 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "CCJ",
+     "tipo": "control E2",
+     "clave": "E2|CCJ|p_fcf",
+     "detalle": "P/FCF de hoy 118,9 contra su mediana 46,4 (2,56 veces). Flujo libre de 12 meses contra el promedio de 3 años: -53 %. Pista (resultado neto): +6 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "AKO-B",
+     "tipo": "control E2",
+     "clave": "E2|AKO-B|per",
+     "detalle": "P/E de hoy 14,1 contra su mediana 136,1 (0,10 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +39 %. Pista (resultado operativo): +19 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "AKO-B",
+     "tipo": "control E2",
+     "clave": "E2|AKO-B|p_fcf",
+     "detalle": "P/FCF de hoy 24,0 contra su mediana 185,0 (0,13 veces). Flujo libre de 12 meses contra el promedio de 3 años: +102 %. Pista (resultado neto): +33 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "LND",
+     "tipo": "control E2",
+     "clave": "E2|LND|per",
+     "detalle": "P/E de hoy 28,8 contra su mediana 10,1 (2,84 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: -39 %. Pista (resultado operativo): -73 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "LND",
+     "tipo": "control E2",
+     "clave": "E2|LND|p_fcf",
+     "detalle": "P/FCF de hoy 39,4 contra su mediana 16,9 (2,32 veces). Flujo libre de 12 meses contra el promedio de 3 años: -27 %. Pista (resultado neto): -59 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "MRK",
+     "tipo": "control E2",
+     "clave": "E2|MRK|per",
+     "detalle": "P/E de hoy 137,6 contra su mediana 14,8 (9,27 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: -79 %. Pista (resultado operativo): -59 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "MRK",
+     "tipo": "control E2",
+     "clave": "E2|MRK|ev_ebitda",
+     "detalle": "EV/EBITDA de hoy 28,0 contra su mediana 12,3 (2,28 veces). Ebitda de 12 meses contra el promedio de 3 años: -32 %. Pista (ventas): +7 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "PFE",
+     "tipo": "control E2",
+     "clave": "E2|PFE|per",
+     "detalle": "P/E de hoy 36,8 contra su mediana 18,2 (2,02 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: -34 %. Pista (resultado operativo): +36 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "ISRG",
+     "tipo": "control E2",
+     "clave": "E2|ISRG|p_fcf",
+     "detalle": "P/FCF de hoy 40,2 contra su mediana 97,8 (0,41 veces). Flujo libre de 12 meses contra el promedio de 3 años: +138 %. Pista (resultado neto): +27 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "NVO",
+     "tipo": "control E2",
+     "clave": "E2|NVO|p_fcf",
+     "detalle": "P/FCF de hoy 16,8 contra su mediana 34,4 (0,49 veces). Flujo libre de 12 meses contra el promedio de 3 años: -20 %. Pista (resultado neto): +18 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "NVO",
+     "tipo": "control E2",
+     "clave": "E2|NVO|ev_ebitda",
+     "detalle": "EV/EBITDA de hoy 7,4 contra su mediana 23,0 (0,32 veces). Ebitda de 12 meses contra el promedio de 3 años: +29 %. Pista (ventas): +20 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "BIIB",
+     "tipo": "control E2",
+     "clave": "E2|BIIB|per",
+     "detalle": "P/E de hoy 127,9 contra su mediana 20,0 (6,40 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: -75 %. Pista (resultado operativo): -18 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "NTRA",
+     "tipo": "control E2",
+     "clave": "E2|NTRA|p_fcf",
+     "detalle": "P/FCF de hoy 1.420,2 contra su mediana 388,9 (3,65 veces). Flujo libre de 12 meses contra el promedio de 3 años: sin dato. Pista (resultado neto): sin dato. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "HIMS",
+     "tipo": "control E2",
+     "clave": "E2|HIMS|p_fcf",
+     "detalle": "P/FCF de hoy 98,5 contra su mediana 33,5 (2,94 veces). Flujo libre de 12 meses contra el promedio de 3 años: -92 %. Pista (resultado neto): -348 %. Primer paso: el múltiplo ya sale de Stock Analysis: comparar con la SEC (si la empresa no presenta trimestres en la SEC, con Yahoo). Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    },
+    {
+     "ticker": "KEP",
+     "tipo": "control E2",
+     "clave": "E2|KEP|per",
+     "detalle": "P/E de hoy 3,9 contra su mediana 1,7 (2,27 veces). Ganancia por acción de 12 meses contra el promedio de 3 años: +108 %. Pista (resultado operativo): +48 %. Primer paso: comparar con Stock Analysis. Salidas: mantener, promedio de 3 años, excluir hasta una fecha, corregir con el dato de la empresa o cortar la historia por escisión.",
+     "nueva": true
+    }
+   ],
+   "nuevas": 109
+  }
+ },
+ "vistas": {
+  "paquetes": {
+   "paquetes|AGRO|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial 269 contra Yahoo 206 millones (+30 %); 2025: oficial 94 contra Yahoo 66 millones (+42 %)": "20/12/2026",
+   "paquetes|AKO-B|dato anterior|no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM), acciones 2026 (TTM), 2025, 2024, 2023, 2022": "20/12/2026",
+   "paquetes|BA|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial 9.735 contra Yahoo -165 millones (+6000 %); 2025: oficial 4.281 contra Yahoo -5.416 millones (+179 %)": "20/12/2026",
+   "paquetes|BB|ganancia por acción anual|entra Stock Analysis pero no cierra con el resultado de los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): 2023 a confirmar (-1.35 contra resultado ÷ acciones -1.15)": "20/12/2026",
+   "paquetes|BBD|ganancia por acción anual|error grosero de Stock Analysis (unidad o moneda); queda el último dato bueno: 2025 descartado (error grosero: 2.24 contra resultado ÷ acciones 1.07); 2024 descartado (error grosero: 1.63 contra resultado ÷ acciones 0.77); 2023 descartado (error grosero: 1.34 contra resultado ÷ acciones 0.64); 2022 descartado (error grosero: 1.99 contra resultado ÷ acciones 0.95)": "20/12/2026",
+   "paquetes|BBD|dato anterior|no se resolvió en esta bajada; queda el último dato bueno: 2025, 2024, 2023, 2022": "20/12/2026",
+   "paquetes|BIDU|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial 10.724 contra Yahoo 8.326 millones (+29 %); 2025: oficial -5.823 contra Yahoo 10.367 millones (-156 %)": "20/12/2026",
+   "paquetes|BIOX|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial -32 contra Yahoo -4 millones (-621 %); 2026: oficial -23 contra Yahoo 6 millones (-477 %)": "20/12/2026",
+   "paquetes|BMNR|ganancia por acción anual|entra Stock Analysis pero no cierra con el resultado de los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): 2024 a confirmar (-1.32 contra resultado ÷ acciones -1.65); 2023 a confirmar (-1.00 contra resultado ÷ acciones -1.23)": "20/12/2026",
+   "paquetes|BSBR|ganancia por acción de 12 meses|no cierra: Stock Analysis 3.42 BRL por acción × 2 acciones por ADR × 0.176112 = 1.20 dólares y Yahoo 0.31 dólares (diferencia +289 %)": "20/12/2026",
+   "paquetes|BSBR|ganancia por acción anual|error grosero de Stock Analysis (unidad o moneda); queda el último dato bueno: 2025 descartado (error grosero: 6.84 contra resultado ÷ acciones 3.32); 2024 descartado (error grosero: 7.16 contra resultado ÷ acciones 3.48); 2023 descartado (error grosero: 5.08 contra resultado ÷ acciones 2.47); 2022 descartado (error grosero: 7.68 contra resultado ÷ acciones 3.73)": "20/12/2026",
+   "paquetes|BSBR|dato anterior|no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM), 2025, 2024, 2023, 2022": "20/12/2026",
+   "paquetes|CAAP|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2023: oficial 541 contra Yahoo 418 millones (+29 %)": "20/12/2026",
+   "paquetes|CAH|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial 1.243 contra Yahoo 2.130 millones (-42 %); 2023: oficial 752 contra Yahoo 1.789 millones (-58 %)": "20/12/2026",
+   "paquetes|CDE|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2023: oficial -39 contra Yahoo 16 millones (-343 %); 2022: oficial -39 contra Yahoo 1 millones (-2912 %)": "20/12/2026",
+   "paquetes|COIN|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial 201 contra Yahoo 320 millones (-37 %); 2023: oficial -162 contra Yahoo -54 millones (-201 %); 2022: oficial -2.710 contra Yahoo -1.947 millones (-39 %)": "20/12/2026",
+   "paquetes|CRM|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2023: oficial 1.030 contra Yahoo 1.858 millones (-45 %)": "20/12/2026",
+   "paquetes|CVS|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2025: oficial 4.660 contra Yahoo 10.385 millones (-55 %); 2022: oficial 7.954 contra Yahoo 16.290 millones (-51 %)": "20/12/2026",
+   "paquetes|CX|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial 1.600 contra Yahoo 2.268 millones (-29 %); 2025: oficial 1.005 contra Yahoo 1.789 millones (-44 %); 2022: oficial 873 contra Yahoo 1.361 millones (-36 %)": "20/12/2026",
+   "paquetes|DOCU|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial 32 contra Yahoo 62 millones (-49 %); 2023: oficial -88 contra Yahoo -60 millones (-47 %)": "20/12/2026",
+   "paquetes|E|ganancia por acción de 12 meses|no cierra: Stock Analysis 2.49 EUR por acción × 2 acciones por ADR × 1.06689 = 5.31 dólares y Yahoo 3.44 dólares (diferencia +54 %)": "20/12/2026",
+   "paquetes|E|dato anterior|no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM)": "20/12/2026",
+   "paquetes|EMBJ|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2022: oficial -110 contra Yahoo 220 millones (-150 %)": "20/12/2026",
+   "paquetes|EMBJ|dato anterior|no se resolvió en esta bajada; queda el último dato bueno: acciones 2026 (TTM), 2025, 2024, 2023, 2022": "20/12/2026",
+   "paquetes|ETSY|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2025: oficial 266 contra Yahoo 368 millones (-28 %); 2022: oficial -659 contra Yahoo 386 millones (-270 %)": "20/12/2026",
+   "paquetes|FISV|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial -2.270 contra Yahoo 3.988 millones (-157 %)": "20/12/2026",
+   "paquetes|FMX|ganancia por acción de 12 meses|no cierra: Stock Analysis 10.55 MXN por acción × 10 acciones por ADR × 0.0497315 = 5.25 dólares y Yahoo 15.45 dólares (diferencia -66 %)": "20/12/2026",
+   "paquetes|FMX|dato anterior|no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM)": "20/12/2026",
+   "paquetes|FSLR|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2022: oficial -27 contra Yahoo -281 millones (+90 %)": "20/12/2026",
+   "paquetes|GGB|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2025: oficial 3.739 contra Yahoo 5.618 millones (-33 %)": "20/12/2026",
+   "paquetes|GILD|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial -2.362 contra Yahoo 11.699 millones (-120 %); 2024: oficial 1.662 contra Yahoo 10.596 millones (-84 %); 2022: oficial 7.330 contra Yahoo 10.974 millones (-33 %)": "20/12/2026",
+   "paquetes|GLOB|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial 158 contra Yahoo 220 millones (-28 %); 2025: oficial 172 contra Yahoo 231 millones (-26 %)": "20/12/2026",
+   "paquetes|GPRK|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2025: oficial 111 contra Yahoo 155 millones (-29 %)": "20/12/2026",
+   "paquetes|GSK|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial 4.021 contra Yahoo 5.542 millones (-27 %)": "20/12/2026",
+   "paquetes|HAL|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2025: oficial 2.260 contra Yahoo 3.091 millones (-27 %)": "20/12/2026",
+   "paquetes|ING|ganancia por acción de 12 meses|no cierra: Stock Analysis 3.04 EUR por acción × 1 acciones por ADR × 1.06689 = 3.24 dólares y Yahoo 2.73 dólares (diferencia +19 %)": "20/12/2026",
+   "paquetes|ING|ganancia por acción anual|error grosero de Stock Analysis (unidad o moneda); queda el último dato bueno: 2022 descartado (error grosero: 3.35 contra resultado ÷ acciones 1.01)": "20/12/2026",
+   "paquetes|ING|ganancia por acción anual|entra Stock Analysis pero no cierra con el resultado de los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): 2025 a confirmar (2.78 contra resultado ÷ acciones 2.12); 2024 a confirmar (1.65 contra resultado ÷ acciones 1.98); 2023 a confirmar (1.16 contra resultado ÷ acciones 2.04)": "20/12/2026",
+   "paquetes|ING|dato anterior|no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM), 2022": "20/12/2026",
+   "paquetes|IREN|resultado operativo (ficha y score)|cambió de yahoo a oficial: oficial": "20/12/2026",
+   "paquetes|IREN|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial -1.157 contra Yahoo -511 millones (-127 %); 2026: oficial -1.047 contra Yahoo -379 millones (-176 %); 2023: oficial -157 contra Yahoo -49 millones (-224 %)": "20/12/2026",
+   "paquetes|JOYY|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial -406 contra Yahoo 48 millones (-951 %)": "20/12/2026",
+   "paquetes|KEEL|ganancia por acción anual|error grosero de Stock Analysis (unidad o moneda); queda el último dato bueno: 2024 descartado (error grosero: -0.07 contra resultado ÷ acciones -0.02)": "20/12/2026",
+   "paquetes|KEEL|ganancia por acción anual|entra Stock Analysis pero no cierra con el resultado de los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): 2025 a confirmar (-0.52 contra resultado ÷ acciones -0.38); 2023 a confirmar (-0.21 contra resultado ÷ acciones -0.15)": "20/12/2026",
+   "paquetes|KEEL|dato anterior|no se resolvió en esta bajada; queda el último dato bueno: 2024": "20/12/2026",
+   "paquetes|KEP|ganancia por acción de 12 meses|no cierra: Stock Analysis 7665.59 KRW por acción × 0.5 acciones por ADR × 0.000742391 = 2.85 dólares y Yahoo 2.47 dólares (diferencia +15 %)": "20/12/2026",
+   "paquetes|KEP|dato anterior|no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM)": "20/12/2026",
+   "paquetes|KGC|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2022: oficial 118 contra Yahoo 92 millones (+28 %)": "20/12/2026",
+   "paquetes|KMB|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2023: oficial 1.928 contra Yahoo 2.586 millones (-25 %)": "20/12/2026",
+   "paquetes|KO|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial 9.992 contra Yahoo 14.022 millones (-29 %)": "20/12/2026",
+   "paquetes|MMM|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2022: oficial 4.369 contra Yahoo 1.916 millones (+128 %)": "20/12/2026",
+   "paquetes|MOS|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial -606 contra Yahoo -110 millones (-450 %)": "20/12/2026",
+   "paquetes|MP|ganancia por acción anual|entra Stock Analysis pero no cierra con el resultado de los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): 2024 a confirmar (-0.57 contra resultado ÷ acciones -0.38)": "20/12/2026",
+   "paquetes|MP|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial -82 contra Yahoo -46 millones (-77 %); 2023: oficial -18 contra Yahoo 4 millones (-591 %)": "20/12/2026",
+   "paquetes|MUFG|ganancia por acción de 12 meses|no cierra: Stock Analysis 182.1 JPY por acción × 1 acciones por ADR × 0.0061921 = 1.13 dólares y Yahoo 1.55 dólares (diferencia -27 %)": "20/12/2026",
+   "paquetes|MUFG|ganancia por acción anual|error grosero de Stock Analysis (unidad o moneda); queda el último dato bueno: 2023 descartado (error grosero: 30.68 contra resultado ÷ acciones 90.63)": "20/12/2026",
+   "paquetes|MUFG|ganancia por acción anual|entra Stock Analysis pero no cierra con el resultado de los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): 2026 a confirmar (151.09 contra resultado ÷ acciones 212.95); 2025 a confirmar (108.18 contra resultado ÷ acciones 159.84)": "20/12/2026",
+   "paquetes|MUFG|dato anterior|no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM)": "20/12/2026",
+   "paquetes|NIO|ganancia por acción de 12 meses|no cierra: Stock Analysis -0.54 CNY por acción × 1 acciones por ADR × 0.149178 = -0.08 dólares y Yahoo -0.06 dólares (diferencia +34 %)": "20/12/2026",
+   "paquetes|NIO|dato anterior|no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM)": "20/12/2026",
+   "paquetes|ONDS|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2022: oficial -69 contra Yahoo -50 millones (-39 %)": "20/12/2026",
+   "paquetes|PAC|ganancia por acción de 12 meses|no cierra: Stock Analysis 18.21 MXN por acción × 10 acciones por ADR × 0.0497315 = 9.06 dólares y Yahoo 11.75 dólares (diferencia -23 %)": "20/12/2026",
+   "paquetes|PAC|dato anterior|no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM)": "20/12/2026",
+   "paquetes|PBR|dato anterior|no se resolvió en esta bajada; queda el último dato bueno: acciones 2026 (TTM), 2025, 2024, 2023, 2022": "20/12/2026",
+   "paquetes|PHG|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2023: oficial -115 contra Yahoo -168 millones (+32 %); 2022: oficial -1.529 contra Yahoo -177 millones (-764 %)": "20/12/2026",
+   "paquetes|PINS|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial 196 contra Yahoo 262 millones (-25 %)": "20/12/2026",
+   "paquetes|PKX|ganancia por acción anual|entra Stock Analysis pero no cierra con el resultado de los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): 2024 a confirmar (3062.39 contra resultado ÷ acciones 3606.99)": "20/12/2026",
+   "paquetes|PKX|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial 1.451.828 contra Yahoo 2.300.549 millones (-37 %)": "20/12/2026",
+   "paquetes|SAP|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial 4.665 contra Yahoo 7.808 millones (-40 %)": "20/12/2026",
+   "paquetes|SATL|ganancia por acción anual|error grosero de Stock Analysis (unidad o moneda); queda el último dato bueno: 2025 descartado (error grosero: -0.18 contra resultado ÷ acciones -0.04)": "20/12/2026",
+   "paquetes|SATL|ganancia por acción anual|entra Stock Analysis pero no cierra con el resultado de los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): 2022 a confirmar (-0.66 contra resultado ÷ acciones -0.44)": "20/12/2026",
+   "paquetes|SATL|dato anterior|no se resolvió en esta bajada; queda el último dato bueno: 2025": "20/12/2026",
+   "paquetes|SE|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2023: oficial 225 contra Yahoo 343 millones (-34 %); 2022: oficial -1.488 contra Yahoo -1.133 millones (-31 %)": "20/12/2026",
+   "paquetes|SHOP|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2023: oficial -1.418 contra Yahoo 74 millones (-2016 %)": "20/12/2026",
+   "paquetes|SNDK|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2025: oficial -1.377 contra Yahoo 507 millones (-372 %); 2023: oficial -2.035 contra Yahoo -1.295 millones (-57 %)": "20/12/2026",
+   "paquetes|SONY|ganancia por acción de 12 meses|no cierra: Stock Analysis -22.67 JPY por acción × 1 = -0.14 dólares por ADR y Yahoo 1.37 dólares (uno es ganancia y el otro pérdida)": "20/12/2026",
+   "paquetes|SONY|dato anterior|no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM)": "20/12/2026",
+   "paquetes|SPGI|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2022: oficial 4.944 contra Yahoo 3.019 millones (+64 %)": "20/12/2026",
+   "paquetes|SPOT|ganancia por acción anual|entra Stock Analysis pero no cierra con el resultado de los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): 2022 a confirmar (-2.93 contra resultado ÷ acciones -2.19)": "20/12/2026",
+   "paquetes|STLA|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial 3.687 contra Yahoo 5.435 millones (-32 %)": "20/12/2026",
+   "paquetes|SWKS|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026: oficial 217 contra Yahoo 341 millones (-36 %)": "20/12/2026",
+   "paquetes|T|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2022: oficial -4.587 contra Yahoo 22.911 millones (-120 %)": "20/12/2026",
+   "paquetes|TCOM|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2022: oficial 88 contra Yahoo 706 millones (-88 %)": "20/12/2026",
+   "paquetes|TRIP|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial -358 contra Yahoo 52 millones (-791 %); 2025: oficial 80 contra Yahoo 123 millones (-35 %)": "20/12/2026",
+   "paquetes|TV|ganancia por acción de 12 meses|no cierra: Stock Analysis -2.31 MXN por acción × 5 acciones por ADR × 0.0497315 = -0.57 dólares y Yahoo -84.85 dólares (diferencia -99 %)": "20/12/2026",
+   "paquetes|TV|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial -2.819 contra Yahoo 281 millones (-1102 %); 2023: oficial 1.858 contra Yahoo 2.844 millones (-35 %)": "20/12/2026",
+   "paquetes|TV|dato anterior|no se resolvió en esta bajada; queda el último dato bueno: ganancia por acción 2026 (TTM)": "20/12/2026",
+   "paquetes|TWLO|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial -54 contra Yahoo -40 millones (-33 %); 2023: oficial -877 contra Yahoo -390 millones (-125 %)": "20/12/2026",
+   "paquetes|UPST|resultado operativo (ficha y score)|cambió de yahoo a oficial: oficial": "20/12/2026",
+   "paquetes|VALE|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial 5.426 contra Yahoo 10.516 millones (-48 %); 2025: oficial 5.897 contra Yahoo 11.343 millones (-48 %)": "20/12/2026",
+   "paquetes|VALE|dato anterior|no se resolvió en esta bajada; queda el último dato bueno: acciones 2026 (TTM), 2025, 2024, 2023, 2022": "20/12/2026",
+   "paquetes|VIST|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2025: oficial 1.251 contra Yahoo 828 millones (+51 %)": "20/12/2026",
+   "paquetes|VOD|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2026 (TTM): oficial 1.199 contra Yahoo 7.155 millones (-83 %); 2025: oficial -411 contra Yahoo 4.138 millones (-110 %); 2023: oficial 14.451 contra Yahoo 5.238 millones (+176 %)": "20/12/2026",
+   "paquetes|WDC|resultado operativo (ficha y score)|extraordinario en el resultado operativo oficial (más de 25 % contra Yahoo), esas columnas van con el de Yahoo: 2024: oficial -403 contra Yahoo 97 millones (-515 %); 2023: oficial -548 contra Yahoo -402 millones (-36 %)": "20/12/2026"
+  },
+  "cache": {
+   "cache|CAAP|dividendo anual|Yahoo: dividendo 0.91 ÷ precio 24.21 = 3.76 % y Yahoo publica 0.00 % (se separan 3.76 puntos); se usa el de Stock Analysis: 1.82": "20/12/2026",
+   "cache|XRX|dividendo anual|Yahoo: dividendo 0.1 ÷ precio 0.75 = 13.33 % y Yahoo publica 0.00 % (se separan 13.33 puntos); se usa el de Stock Analysis: 0.1": "20/12/2026",
+   "cache|SWKS|dividendo anual|Yahoo: dividendo 2.13 ÷ precio 81.02 = 2.63 % y Yahoo publica 0.00 % (se separan 2.63 puntos); se usa el de Stock Analysis: 1.42": "20/12/2026",
+   "E2|VALE|per": "20/12/2026",
+   "E2|NUE|p_fcf": "20/12/2026",
+   "E2|IP|per": "20/12/2026",
+   "E2|IP|p_fcf": "20/12/2026",
+   "E2|IFF|per": "20/12/2026",
+   "E2|KGC|per": "20/12/2026",
+   "E2|KGC|p_fcf": "20/12/2026",
+   "E2|KGC|ev_ebitda": "20/12/2026",
+   "E2|GFI|p_fcf": "20/12/2026",
+   "E2|PAAS|per": "20/12/2026",
+   "E2|PAAS|p_fcf": "20/12/2026",
+   "E2|HL|per": "20/12/2026",
+   "E2|HL|p_fcf": "20/12/2026",
+   "E2|HL|ev_ebitda": "20/12/2026",
+   "E2|BAK|ev_ebitda": "20/12/2026",
+   "E2|BIOX|per": "20/12/2026",
+   "E2|BIOX|p_fcf": "20/12/2026",
+   "E2|GGB|per": "20/12/2026",
+   "E2|LAR|per": "20/12/2026",
+   "E2|FISV|per": "20/12/2026",
+   "E2|FISV|p_fcf": "20/12/2026",
+   "E2|UPST|per": "20/12/2026",
+   "E2|STNE|per": "20/12/2026",
+   "E2|STNE|p_fcf": "20/12/2026",
+   "E2|PAGS|per": "20/12/2026",
+   "E2|PAGS|p_fcf": "20/12/2026",
+   "E2|XYZ|per": "20/12/2026",
+   "E2|XYZ|p_fcf": "20/12/2026",
+   "E2|IREN|per": "20/12/2026",
+   "E2|AMZN|per": "20/12/2026",
+   "E2|TSLA|per": "20/12/2026",
+   "E2|TSLA|p_fcf": "20/12/2026",
+   "E2|PDD|ev_ebitda": "20/12/2026",
+   "E2|LVS|p_fcf": "20/12/2026",
+   "E2|SE|per": "20/12/2026",
+   "E2|SE|ev_ebitda": "20/12/2026",
+   "E2|ETSY|per": "20/12/2026",
+   "E2|HMC|p_fcf": "20/12/2026",
+   "E2|TRIP|per": "20/12/2026",
+   "E2|AAP|ev_ebitda": "20/12/2026",
+   "E2|ARCO|p_fcf": "20/12/2026",
+   "E2|SDA|p_fcf": "20/12/2026",
+   "E2|NFLX|per": "20/12/2026",
+   "E2|NBIS|per": "20/12/2026",
+   "E2|JOYY|per": "20/12/2026",
+   "E2|TV|per": "20/12/2026",
+   "E2|TMUS|p_fcf": "20/12/2026",
+   "E2|VOD|per": "20/12/2026",
+   "E2|DE|per": "20/12/2026",
+   "E2|UBER|per": "20/12/2026",
+   "E2|UBER|p_fcf": "20/12/2026",
+   "E2|UBER|ev_ebitda": "20/12/2026",
+   "E2|BA|per": "20/12/2026",
+   "E2|GEV|per": "20/12/2026",
+   "E2|GEV|p_fcf": "20/12/2026",
+   "E2|UAL|p_fcf": "20/12/2026",
+   "E2|AAL|per": "20/12/2026",
+   "E2|EFX|p_fcf": "20/12/2026",
+   "E2|CAR|per": "20/12/2026",
+   "E2|EMBJ|per": "20/12/2026",
+   "E2|PBI|p_fcf": "20/12/2026",
+   "E2|NVDA|per": "20/12/2026",
+   "E2|NVDA|p_fcf": "20/12/2026",
+   "E2|NVDA|ev_ebitda": "20/12/2026",
+   "E2|MU|p_fcf": "20/12/2026",
+   "E2|AMD|p_fcf": "20/12/2026",
+   "E2|INTC|per": "20/12/2026",
+   "E2|SWKS|per": "20/12/2026",
+   "E2|SWKS|p_fcf": "20/12/2026",
+   "E2|FSLR|per": "20/12/2026",
+   "E2|FSLR|p_fcf": "20/12/2026",
+   "E2|FSLR|ev_ebitda": "20/12/2026",
+   "E2|PANW|per": "20/12/2026",
+   "E2|CRM|per": "20/12/2026",
+   "E2|CRM|p_fcf": "20/12/2026",
+   "E2|NOW|p_fcf": "20/12/2026",
+   "E2|ADBE|per": "20/12/2026",
+   "E2|ADBE|p_fcf": "20/12/2026",
+   "E2|TWLO|per": "20/12/2026",
+   "E2|MSTR|per": "20/12/2026",
+   "E2|ZM|per": "20/12/2026",
+   "E2|BB|p_fcf": "20/12/2026",
+   "E2|SNDK|per": "20/12/2026",
+   "E2|SNDK|p_fcf": "20/12/2026",
+   "E2|CLS|p_fcf": "20/12/2026",
+   "E2|GLOB|per": "20/12/2026",
+   "E2|GLOB|p_fcf": "20/12/2026",
+   "E2|GLOB|ev_ebitda": "20/12/2026",
+   "E2|NOK|p_fcf": "20/12/2026",
+   "E2|NOK|ev_ebitda": "20/12/2026",
+   "E2|OXY|per": "20/12/2026",
+   "E2|CCJ|p_fcf": "20/12/2026",
+   "E2|AKO-B|per": "20/12/2026",
+   "E2|AKO-B|p_fcf": "20/12/2026",
+   "E2|LND|per": "20/12/2026",
+   "E2|LND|p_fcf": "20/12/2026",
+   "E2|MRK|per": "20/12/2026",
+   "E2|MRK|ev_ebitda": "20/12/2026",
+   "E2|PFE|per": "20/12/2026",
+   "E2|ISRG|p_fcf": "20/12/2026",
+   "E2|NVO|p_fcf": "20/12/2026",
+   "E2|NVO|ev_ebitda": "20/12/2026",
+   "E2|BIIB|per": "20/12/2026",
+   "E2|NTRA|p_fcf": "20/12/2026",
+   "E2|HIMS|p_fcf": "20/12/2026",
+   "E2|KEP|per": "20/12/2026"
+  },
+  "sec": {}
+ }
+}

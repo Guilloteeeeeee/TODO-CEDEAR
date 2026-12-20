@@ -82,6 +82,32 @@ def anuales(facts, rotulo):
     return out
 
 
+def serie(facts, tax, concepto, instantaneo=False):
+    """v1.5.127 (prueba de la valuación propia, Guille 15/12): {año: (valor, unidad, fecha fin, presentado)} de un concepto suelto de la SEC,
+    con las mismas reglas que `anuales` (informes anuales; flujos de un año completo; balances a la fecha de cierre más nueva del año)."""
+    c = ((facts.get("facts") or {}).get(tax) or {}).get(concepto)
+    out = {}
+    if not c:
+        return out
+    for unidad, filas in (c.get("units") or {}).items():
+        for f in filas:
+            if f.get("form") not in FORMULARIOS or f.get("val") is None or not f.get("end"):
+                continue
+            fin = f["end"]
+            if not instantaneo:
+                ini = f.get("start")
+                if not ini:
+                    continue
+                if not 350 <= (_dt.date.fromisoformat(fin) - _dt.date.fromisoformat(ini)).days <= 380:
+                    continue
+            anio = int(fin[:4])
+            prev = out.get(anio)
+            clave = (fin, f.get("filed", ""))
+            if not prev or clave > (prev[2], prev[3]):
+                out[anio] = (float(f["val"]), unidad.split("/")[0], fin, f.get("filed", ""))
+    return out
+
+
 def a_anios(facts):
     """companyfacts -> {"2015": {"moneda", "presentado", "resultados": {rot: v}, "balance": {…}, "flujo": {…}}} con los rótulos de la app.
     La moneda de cada año es la de sus ingresos (o la más repetida); los datos en otra moneda ese año se descartan."""

@@ -20,6 +20,7 @@ CARPETA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "referencias"
 FRANJAS = {"per": (5.0, 50.0), "p_fcf": (5.0, 50.0), "peg": (0.3, 5.0), "p_b": (0.5, 20.0), "ps": (0.1, 20.0)}
 DE_GURUFOCUS = ("per", "p_fcf", "p_b", "ps")
 DE_FINVIZ = ("peg",)
+PROMEDIO_INDUSTRIA = ("per", "p_fcf")      # v1.5.127 (Guille 19/12/2026): promedio de la industria en GuruFocus y Finviz
 
 # Sector de Yahoo -> nombre del sector en cada fuente (los que no figuran se llaman igual)
 SECTOR_FINVIZ = {"Financial Services": "Financial"}
@@ -145,6 +146,16 @@ def referencias(ticker, refs_app, clasificacion=None, carpeta=None):
         cascadas[m] = [((f.get("industrias") or {}).get(ind), "industria Finviz"),
                        ((f.get("sectores") or {}).get(SECTOR_FINVIZ.get(sec, sec)), "sector Finviz")]
     for m, pasos in cascadas.items():
+        if m in PROMEDIO_INDUSTRIA:
+            # v1.5.127 (Guille 19/12/2026): PER y P/FCF = promedio de la industria en GuruFocus y en Finviz (P/E común); si una de las dos no la
+            # tiene, la otra sola; si ninguna, sigue la cascada de siempre (sector de GuruFocus)
+            vg = ((g.get("industrias") or {}).get(INDUSTRIA_GURUFOCUS.get(ind)) or {}).get(m)
+            vf = ((f.get("industrias") or {}).get(ind) or {}).get(m)
+            vals = [(float(v), n) for v, n in ((vg, "GuruFocus"), (vf, "Finviz")) if en_franja(m, v)]
+            if vals:
+                refs[m] = sum(v for v, _ in vals) / len(vals)
+                origen[m] = "promedio industria GuruFocus + Finviz" if len(vals) == 2 else f"industria {vals[0][1]}"
+                continue
         for d, nombre in pasos:
             v = d.get(m) if isinstance(d, dict) else None
             if en_franja(m, v):

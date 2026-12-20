@@ -20,6 +20,8 @@ Salida: {"score", "categoria", "clasificable", "motivo", "variables", "pasos", "
 import datetime as _dt
 import math
 
+from data import adr as ADR
+from data import ev_ebitda as EV
 from data import registro_dividendos as RD
 from scoring import dividendo as V0
 from scoring import dividendo_v1 as V1
@@ -312,13 +314,27 @@ def calcular(e):
         vs.append(dict(clave=clave, pts=pts, max=mx, valor=valor, principal=principal, **extra))
 
     # ---- EBITDA = resultado operativo + amortizaciones (6.3); sin amortizaciones, el de Yahoo con alerta (Guille 07/12/2026)
+    # v1.5.127 (Guille 16/12/2026, opción C y «mismo EBITDA para todo»): con el resultado operativo OFICIAL si la empresa lo presenta, sin mezclar.
+    # Guille 19/12/2026 (B1): la familia es la de la valuación (est["familia_ebitda"], la pone calibrar_dividendo desde el paquete); sin ella, la
+    # regla de antes (oficial si Yahoo lo trae en el último año fiscal). E1: período con el oficial a más de 25 % del de Yahoo → Yahoo en ese
+    # período; familia Yahoo sin dato de Yahoo en un período → el oficial. La cobertura de intereses usa este mismo resultado operativo.
+    ofi = S("Resultado operativo oficial")
+    anuales = [k for k in op if not isinstance(k, str)]
+    fam = est.get("familia_ebitda") if isinstance(est, dict) else None
+    if fam not in ("oficial", "yahoo"):
+        fam = "oficial" if (ofi and anuales and ofi.get(max(anuales)) is not None) else "yahoo"
+    op_e, extra_op, resp_op = EV.resultado_operativo(op, ofi, fam)
+    if extra_op:
+        notas.append("resultado operativo de Yahoo en " + ", ".join(str(k) for k in extra_op) + " (extraordinario en el oficial: más de 25 %)")
+    if resp_op:
+        notas.append("resultado operativo oficial en " + ", ".join(str(k) for k in resp_op) + " (Yahoo no trae el suyo)")
     ebitda = {}
-    for k in set(op) | set(ebitda_y):
-        if op.get(k) is not None and da.get(k) is not None:
-            ebitda[k] = op[k] + abs(da[k])
-        elif ebitda_y.get(k) is not None:
+    for k in set(op_e) | set(ebitda_y):
+        if op_e.get(k) is not None and da.get(k) is not None:
+            ebitda[k] = op_e[k] + abs(da[k])
+        elif ebitda_y.get(k) is not None and not (fam == "oficial" and op.get(k) is not None):   # sin el oficial de esa columna: no se mezcla
             ebitda[k] = ebitda_y[k]
-    ebitda = {k: ebitda[k] for k in list(op) + [x for x in ebitda_y if x not in op] if k in ebitda}
+    ebitda = {k: ebitda[k] for k in list(op_e) + [x for x in ebitda_y if x not in op_e] if k in ebitda}
     if not any(v is not None for v in da.values()):
         alerta("ebitda_yahoo", "sin la fila de amortizaciones: se usa el EBITDA de Yahoo (correr bajar_paquetes_yahoo.bat con la versión nueva)")
     # ---- dividendos pagados de 12 meses cargados a mano cuando Yahoo no los trae (registro; Guille 08/12/2026)
@@ -357,7 +373,26 @@ def calcular(e):
                 fx_e = 1.0
                 notas.append(f"estados en dólares (Yahoo los marca en {mon})")
 
+    # v1.5.127 (20/12/2026, error de lectura informado): la cuenta de acciones por ADR usa la capitalización de Yahoo; si esa capitalización
+    # viene mal (BSBR: Yahoo multiplica las 7.490 millones de acciones por el precio del ADR, que es 1 unit = 2 acciones, y da el doble)
+    # la cuenta da 1 y la ganancia por ADR queda a la mitad. Se usa la tabla fija de ADR (data/adr_relaciones.json) solo cuando con la tabla
+    # la ganancia cierra con la de Yahoo por ADR (precio ÷ PER, 15 %) y con la cuenta no (más de 50 % de diferencia).
+    n_tab = ADR.relacion(t) if otra else None
+    usar_tabla = False
+    if n_tab and ancla and fx_e:
+        p0, g0 = _primero(eps)
+        if g0 and g0 > 0:
+            k0 = k_cap(p0)
+            if k0 is None:
+                k0 = _k(ancla / (g0 * fx_e))
+            if (k0 != n_tab and abs(math.log(g0 * fx_e * n_tab / ancla)) < math.log(1.15)
+                    and abs(math.log(g0 * fx_e * k0 / ancla)) > math.log(1.5)):
+                usar_tabla = True
+                notas.append(f"acciones por ADR de la tabla ({n_tab:g}): la capitalización de Yahoo no cierra")
+
     def acc_adr(per):
+        if usar_tabla:
+            return n_tab
         k = k_cap(per)
         if k is not None:
             return k
@@ -429,7 +464,8 @@ def calcular(e):
     # ---- cobertura de intereses / CET1 / solvencia / calificación (25, principal)
     cob = None
     if tp in ("general", "reit", "utility", "administradora"):
-        base_s = ebitda if tp == "reit" else op
+        # Guille 19/12/2026: el mismo resultado operativo que el EBITDA (oficial con E1); período sin él, el de Yahoo (como antes)
+        base_s = ebitda if tp == "reit" else {k: (op_e.get(k) if op_e.get(k) is not None else op.get(k)) for k in set(op) | set(op_e)}
         if finp:
             trim = bool(finp.get("hasta"))
             try:

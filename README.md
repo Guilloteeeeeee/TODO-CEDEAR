@@ -577,6 +577,44 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.127 — ventas verdaderas desde Yahoo, red de seguridad de la SEC, Stock Analysis por ADR (13/12/2026)
+- **19/12/2026 (noche), paquete de valuación:** capitalización de Stock Analysis cuando Yahoo no la trae + control con precio × acciones ÷ ADR (TX, KOF, LND); tabla de ADR corregida (AZN 1 desde 02/02/2026, MFG 0,2); control E2 de los múltiplos con registro de decisiones (`data/revision_e2.json`); escisiones (`data/escisiones.json`, 10 confirmadas): «Datos insuficientes por escisión reciente» y después referencia de respaldo; referencia de respaldo de PER y P/FCF = promedio de GuruFocus y Finviz por industria; alertas de EV/EBITDA solo en los grupos que lo usan y alertas repetidas una sola vez.
+- **20/12/2026 (Guille):** BSBR con 2 acciones por ADR en la tabla (1 ADS = 1 unit = 1 común + 1 preferida) y, como Yahoo da su capitalización al doble, el score de dividendos usa la tabla cuando la cuenta con la capitalización no cierra (solo cambia BSBR: 10 → 46, payout 69,6 %); ING y SBS con sus dividendos por ejercicio (ING 46 con los 0,27 € de octubre de 2021 como extraordinario; SBS 52); la celda «Datos Insuficientes Por Escisión Reciente» con mayúscula en cada palabra; datos del 20/12 de la PC de Guille.
+
+- **EBITDA de la app (Guille 14/12):** resultado operativo + depreciación y amortización, el mismo en la ficha, el score, el archivo y la valuación (EV/EBITDA de hoy con 4 trimestres y mediana histórica).
+- **EV/EBITDA propio (Guille 15-16/12, `data/ev_ebitda.py`):** EBITDA con el resultado operativo **oficial** («as reported», opción C; 2A para las que lo tienen solo en la SEC; 3A: las que no lo presentan usan el de Yahoo), también en la ficha y en el score de dividendos; EV con la fórmula completa (deuda de la regla A, minoritaria, preferidas, caja + inversiones de corto plazo); **mediana de los últimos 5 años fiscales**, con el 5.º año (y los huecos de Yahoo) desde la SEC fila por fila solo si coincide con Yahoo (4A y 5A); sin deuda = cero; Stock Analysis ya no toca el EV/EBITDA; lo que no cierra va al mail de alertas. Lecturas corregidas: depreciación de Yahoo celda por celda (GOOGL) y deuda de la SEC año por año (Broadcom).
+- **Extraordinarios y un solo resultado operativo (Guille 19/12):** si en un período el oficial se aleja más de 25 % del de Yahoo (un cargo o una ganancia de una sola vez), ese período va con el de Yahoo, con alerta (E1); la ficha, el score de dividendos y el archivo usan la misma familia que la valuación (B1), con aviso cuando cambia y el oficial de respaldo si a Yahoo le falta un período; la cobertura de intereses del score usa el mismo resultado operativo. Si la diferencia pasa el 25 % en 3 o más de los últimos 5 años, no es un extraordinario sino otra definición y la empresa entera va con el de Yahoo (Disney y 12 más).
+- **Ganancia por acción anual:** la de Stock Analysis entra «a confirmar con la SEC» si no cierra con el resultado de los accionistas comunes ÷ acciones; solo se descarta un error grosero (el doble o signo distinto).
+- **Ventas («Total Revenue»)**: el diagnóstico del 13/12 (`diagnostico_ventas.py`/`.bat`) confirmó que yfinance 1.7.0 ya no trae la fila «Total
+  Revenue» en ninguna empresa, solo «Operating Revenue», que en muchas es otro número (PM 93.859 con impuestos al tabaco en lugar de 40.648; NIO
+  76.884 solo autos en lugar de 87.488; Visa antes de incentivos; aerolíneas solo pasajes). Ahora ventas = utilidad bruta + costo de ventas de
+  Yahoo, que da exacto el «Total Revenue» de la página de Yahoo (`ingresos_desde_bruta` en data/yahoo_extra.py; coincide con Stock Analysis en
+  102 de los 103 parches del 13/12). Si «Total Revenue» vuelve, manda esa fila; sin utilidad bruta (bancos, aseguradoras) queda lo de antes, con
+  el control de ventas. Corrige también la columna de 12 meses (PM 96.349 → 43.138) y unas 69 empresas con diferencias chicas (META, AMGN, MCD…).
+- **Control contra Stock Analysis en todos los años (Guille 13/12: «para que el dato sirva tiene que coincidir con Stock Analysis»)**: aunque el año
+  no haya cambiado contra el archivo, si se separa más de 5 % de Stock Analysis → parche de Stock Analysis + mail + SEC. En los bancos Stock
+  Analysis da las ventas ya restadas las provisiones por incobrables: se suman de vuelta para comparar (BAC 2025: 107.422 + 5.675 = 113.097, igual
+  que el informe del banco y la página de Yahoo). La columna de 12 meses no se compara (Stock Analysis la corta en otro trimestre).
+- **Márgenes** recalculados después de corregir las ventas (`calcular_ratios`, separado de `analizar_estados`; lo llaman bajar_paquetes_yahoo.py
+  y bajar_sec.py).
+- **Red de seguridad de 5 % (Guille 13/12)**: si la SEC no coincide con Yahoo ni con Stock Analysis, se toma como error de lectura de la SEC,
+  queda Stock Analysis y va alerta (`RED` en data/control_ventas.py; antes quedaba la SEC: NIO 2022/2023 quedó en 122,7 y 167,2 millones). Los casos
+  viejos pasan solos al leer el registro (`aplicar_red`). Un caso resuelto se cierra si Yahoo y Stock Analysis vuelven a coincidir (Altria pasa a
+  ventas sin impuestos, como la página de Yahoo: 20.139 millones en 2025). El rótulo «parche hasta la SEC» se actualiza al confirmarse.
+- **Stock Analysis por ADR (Guille 13/12: «PERFECTO»)**: si su ganancia sin multiplicar cierra con la de Yahoo y multiplicada por la tabla no,
+  ya viene por ADR (BABA, BIDU, PDD, JD, KOF) (`unidad_sa`).
+- Alertas: ya no se avisan las ganancias de 12 meses que salieron bien (eran 34 de las 66 del 13/12). Acciones diluidas de bancos y REIT de Stock
+  Analysis con el rótulo «Diluted Shares Outstanding».
+- **Las 3 capas de control (Guille 13/12: «vamos por las 3 capas, metele nomás»)**, `data/control_filas.py`:
+  capa 1 = detector de reemplazos (qué fila de Yahoo se usó para cada rótulo queda en `estados["claves"]`; si cambia o una fila deja de venir →
+  alerta, y la fila que falta queda con el último dato bueno); capa 2 = un año guardado que cambia más de 5 % → queda lo guardado + alerta
+  (sin las ventas, que tienen su control, y sin diferencias de menos de 0,5 % de las ventas del año); capa 3 = medición contra Stock Analysis
+  de las filas clave (`FILAS_SA`, `fetch_estados_sa`: resultado operativo, neto, EBITDA, intereses, caja, deuda total, flujo operativo, CAPEX,
+  dividendos pagados), sin cambiar datos: informe en `data/medicion_sa.json` y en resultados_paquetes_yahoo.txt, para decidir con Guille cómo
+  se enciende cada fila. Hallazgo al simular con el archivo: el EBITDA cambió más de 5 % en unas 200 empresas entre el 24/11 y el 08/12
+  (ABBV 2025 17.629 → 22.703); `diagnostico_filas.py`/`.bat` muestra qué filas de Yahoo llegan hoy.
+- Pruebas: `tests/test_v15127_ventas_yahoo.py`, `tests/test_v15127_capas.py`; `tests/test_v15125_ventas.py` con la red de seguridad.
+
 ### v1.5.126 — software maduro con historia de ganancias; STNE, PAGS y XYZ en Pagos y datos (Guille, 13/12/2026)
 - **Software maduro** = P/E de 12 meses positivo y menor que 40 **y** resultado neto positivo en al menos 3 de los últimos 5 años fiscales
   (`SOFTWARE_ANIOS_GANANCIA` 3, `SOFTWARE_ANIOS_MIRADOS` 5 en config/sectors.py; `_anios_con_ganancia` en scoring/engine.py lee

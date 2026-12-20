@@ -780,6 +780,9 @@ def leer_eps(html: str) -> dict:
             out["anios"][int(y.group(0))] = float(v)
     out["acciones"] = leer_acciones(html, tabla)          # v1.5.125: acciones promedio diluidas (Yahoo dejó de darlas el 08/12)
     out["ingresos"] = leer_fila_anual(html, tabla, ("revenue", "total revenue"), ("growth",))   # v1.5.125: control de ventas
+    # v1.5.127: en los bancos Stock Analysis da las ventas YA restadas las provisiones por incobrables (BAC 2025: 113.097 − 5.675 = 107.422);
+    # para comparar con Yahoo (113.097, igual que el informe del banco) se suman de vuelta
+    out["provisiones"] = leer_fila_anual(html, tabla, ("provision for loan", "provision for credit"))
     return out if (out["ttm"] is not None or out["anios"]) else {}
 
 
@@ -813,7 +816,8 @@ def leer_acciones(html: str, tabla: dict = None) -> dict:
     if not html:
         return {}
     tabla = tabla if tabla is not None else _parse_page(html, ["Shares Outstanding"])
-    rot = next((k for k in (tabla or {}) if k.strip().lower().startswith("shares outstanding (diluted)")), None)
+    # bancos y REIT: «Diluted Shares Outstanding» (BAC, JPM, O…); el resto: «Shares Outstanding (Diluted)»
+    rot = next((k for k in (tabla or {}) if k.strip().lower().startswith(("shares outstanding (diluted)", "diluted shares outstanding"))), None)
     if not rot:
         return {}
     m = re.search(r"Financials in (millions|billions|thousands)", html)
@@ -842,9 +846,65 @@ def fetch_eps_stockanalysis(ticker: str, session=None) -> dict:
         out = leer_eps(html)
         if out:
             out["pagina"] = pagina or "general"
+            if pagina:
+                out["_html"] = html                       # v1.5.127: lo reusa fetch_estados_sa (no se guarda)
             break
     if not out:
         out = {"error": (ULTIMO_ERROR or ("la página no trae la fila de ganancia por acción" if html else "sin respuesta"))}
+    return out
+
+
+# v1.5.127 (Guille 13/12, capa 3): filas de Stock Analysis para la doble confirmación de las filas clave de la app.
+# fila de la app → (grupo, comienzos del rótulo de Stock Analysis, palabras que descartan el rótulo)
+FILAS_SA = {
+    "Resultado operativo": ("resultados", ("operating income",), ("growth", "margin")),
+    "Resultado neto": ("resultados", ("net income",), ("growth", "margin", "to common", "per share")),
+    "EBITDA": ("resultados", ("ebitda",), ("growth", "margin")),
+    "Gasto por intereses": ("resultados", ("interest expense",), ()),
+    "Caja e inversiones de corto plazo": ("balance", ("cash & short-term investments",), ()),
+    "Deuda total": ("balance", ("total debt",), ()),
+    "Flujo de efectivo operativo": ("flujo", ("operating cash flow",), ("growth", "margin", "per share")),
+    "Inversión en activos fijos (CAPEX)": ("flujo", ("capital expenditures",), ()),
+    "Dividendos pagados": ("flujo", ("common dividends paid", "dividends paid", "total dividends paid"), ()),
+}
+_PAGINAS_SA = {"resultados": "income-statement/", "balance": "balance-sheet/", "flujo": "cash-flow-statement/"}
+
+
+def leer_filas_sa(html: str, grupo: str) -> dict:
+    """Las filas de FILAS_SA de un grupo, de una página de Stock Analysis: {fila de la app: {"ttm", "anios"}}."""
+    if not html:
+        return {}
+    claves = [c for _g, comienzos, _s in FILAS_SA.values() if _g == grupo for c in comienzos]
+    tabla = _parse_page(html, [c.split()[0].title() for c in claves] + ["Revenue", "Total", "Cash"])
+    out = {}
+    for fila, (g, comienzos, sin) in FILAS_SA.items():
+        if g != grupo:
+            continue
+        for c in comienzos:                               # el primer rótulo que exista, en el orden de preferencia
+            v = leer_fila_anual(html, tabla, (c,), sin)
+            if v:
+                out[fila] = v
+                break
+    return out
+
+
+def fetch_estados_sa(ticker: str, html_resultados: str = None, session=None) -> dict:
+    """v1.5.127: filas clave de los tres estados de Stock Analysis: {"moneda", "resultados": {…}, "balance": {…}, "flujo": {…}}.
+    El estado de resultados se reusa si ya se bajó (html_resultados). {} si no responde nada."""
+    ticker_url = ticker.lower().replace(".", "-")
+    out = {}
+    for grupo, pagina in _PAGINAS_SA.items():
+        html = html_resultados if (grupo == "resultados" and html_resultados) else None
+        if html is None:
+            time.sleep(REQUEST_DELAY)
+            html = _fetch_html(f"https://stockanalysis.com/stocks/{ticker_url}/financials/{pagina}?p=annual", session)
+        if not html:
+            continue
+        m = _MONEDA_SA.search(html)
+        out.setdefault("moneda", m.group(1) if m else "USD")
+        filas = leer_filas_sa(html, grupo)
+        if filas:
+            out[grupo] = filas
     return out
 
 
@@ -928,6 +988,10 @@ def diagnosticar_pagina(ticker: str, session=None):
     return lineas, crudo
 
 
+# v1.5.127 (Guille 15/12/2026): el EV/EBITDA usa el EBITDA propio de la app (dato de hoy y mediana); Stock Analysis no lo pisa.
+SIN_STOCK_ANALYSIS = {"ev_ebitda"}
+
+
 def aplicar_stockanalysis(result: dict, datos_sa: Optional[dict] = None, session=None) -> list:
     """
     Pisa los valores de Yahoo por los de Stock Analysis, metrica por metrica, cuando SA trae el
@@ -942,6 +1006,8 @@ def aplicar_stockanalysis(result: dict, datos_sa: Optional[dict] = None, session
     anios_hist = dict(result.get("anios_historia") or {})
     for metrica, d in (datos_sa.get("metricas") or {}).items():
         actual, serie = d.get("actual"), d.get("historia") or []
+        if metrica in SIN_STOCK_ANALYSIS:
+            continue
         if actual is None or len(serie) < SA_MIN_PUNTOS:
             continue
         dec = 4 if metrica in ("dividend_yield", "rend_total") else 2
@@ -949,6 +1015,7 @@ def aplicar_stockanalysis(result: dict, datos_sa: Optional[dict] = None, session
         result[f"{metrica}_mediana"] = round(float(np.median(serie)), dec)
         fuentes[metrica] = "Stock Analysis"
         anios_hist[metrica] = len(serie)
+        (result.get("historia_anual") or {}).pop(metrica, None)   # v1.5.127: los años de la mediana son los de Stock Analysis
         if metrica == "dividend_yield":
             # v1.2.28: serie anual (de la mas vieja a la mas nueva) para el minigrafico de la tabla
             result["dividend_yield_serie"] = [round(float(x), 4) for x in reversed(serie)]
@@ -983,3 +1050,29 @@ def fetch_dividendo_anual(ticker: str, session=None) -> dict:
     html = _fetch_html(f"https://stockanalysis.com/stocks/{ticker.lower().replace('.', '-')}/dividend/", session)
     v = leer_dividendo_anual(html)
     return {"dividendo": v} if v is not None else {"error": ULTIMO_ERROR or ("la página no trae «Annual Dividend»" if html else "sin respuesta")}
+
+
+# ---------------------------------------------------------------------------
+# v1.5.127 (Guille 19/12/2026, «1A»): capitalización de Stock Analysis cuando Yahoo no la trae (TX, KOF, LND el 19/12)
+# ---------------------------------------------------------------------------
+def leer_capitalizacion(html: str):
+    """Fila «Market Capitalization», columna «Current», de la página de ratios (millones de dólares) → dólares. None si no está."""
+    try:
+        tabla = _parse_page(html or "", ["Market Capitalization"])
+    except Exception:  # noqa: BLE001
+        return None
+    for rot, fila in (tabla or {}).items():
+        if rot.strip().lower() == "market capitalization":
+            v = fila.get("Current")
+            if v is not None and v > 0:
+                return float(v) * 1e6
+    return None
+
+
+def fetch_capitalizacion(ticker: str, session=None) -> dict:
+    """{"capitalizacion": 9.951e9} o {"error": …}."""
+    time.sleep(REQUEST_DELAY)
+    html = _fetch_html(f"https://stockanalysis.com/stocks/{ticker.lower().replace('.', '-')}/financials/ratios/?p=annual", session)
+    v = leer_capitalizacion(html)
+    return {"capitalizacion": v} if v is not None else {
+        "error": ULTIMO_ERROR or ("la página no trae «Market Capitalization»" if html else "sin respuesta")}

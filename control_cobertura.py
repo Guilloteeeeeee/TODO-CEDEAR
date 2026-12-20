@@ -18,7 +18,7 @@ PENDIENTES = {}   # v1.5.39: HWM (ratio 52:1, dato de Guille) y VXX (categoría 
 EXCLUIDAS = {
     "Segundo ticker de una empresa que ya tiene ficha (se muestra como segunda línea en la ficha del ADR)":
         "ABEV3 BBDC3 ITUB3 CSNA3 SUZB3 TIMS3 VALE3 VIVT3 PETR3".split(),
-    "Ya no cotiza (cerrada, comprada o fusionada)": "AABA TWTR CS SI EA WBA".split(),
+    "Ya no cotiza (cerrada, comprada o fusionada)": "AABA TWTR CS SI EA WBA ROKU".split(),   # ROKU: Fox la compró el 06/11/2026 (Guille 15/12: «sacala»)
     "Empresa rusa: sin datos confiables": "ATAD LKOD OGZD NLM MBT".split(),
     "Símbolo mal escrito en la lista de BYMA (hay que confirmarlo con BYMA)": "NYSE UN".split(),
     "No se carga (decisión de Guille, 06/11/2026): el ADR ya no cotiza en EE.UU., no figura en Balanz o no hay datos confiables": "BRFS CAJ CBRD EBR ELP AOCA AUY FMCC FNMA HNPIY SHPW YZCA LFC PTR SNP ORAN TTM PSO TIIAY".split(),

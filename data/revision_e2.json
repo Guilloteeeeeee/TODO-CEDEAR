@@ -1,0 +1,4 @@
+{
+ "_leeme": "Decisiones de la revisión del control E2 (data/control_e2.py). Formato: {\"decisiones\": {\"TICKER\": {\"per\"|\"p_fcf\"|\"ev_ebitda\": {\"decision\": \"mantener|promedio|excluir|corregir|escision\", \"fecha\": \"aaaa-mm-dd\", \"hasta\": \"aaaa-mm-dd (obligatorio en excluir; en las demás, 6 meses desde la fecha)\", \"valor\": \"dato de la empresa (solo corregir)\", \"motivo\": \"…\", \"fuente\": \"documento o página\"}}}. Cada decisión la toma Guille.",
+ "decisiones": {}
+}

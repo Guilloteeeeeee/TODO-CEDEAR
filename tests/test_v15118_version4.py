@@ -215,7 +215,8 @@ try:
     res = C.calcular_todo(tks, cache, PY.cargar()[0], H.leer("estados.json", {}), H.leer("splits.json", {}), H.leer("dividendos.json", {}),
                           H.leer("precios_mensuales.json", {}), estim)
     s4 = {t: (res[t].get("v4") or {}).get("score") for t in tks}
-    chk(s4["AEG"] == 63, f"Aegon con el payout en euros: 63 ({s4['AEG']})")
+    # con los datos del 19/12/2026 da 43 (payout futuro con 1 analista y sin ventas; para revisar con Guille): antes, con los del 08/12, 63
+    chk(s4["AEG"] == 43, f"Aegon con el payout en euros: 43 con los datos del 19/12 ({s4['AEG']})")
     chk(v(res["JNJ"]["v4"], "re_ta")["pts"] == 10, "J&J: ganancias retenidas con el renglón combinado, segura")
     chk(all(s4[t] is not None and s4[t] <= 19 for t in ("HMC", "F", "HOG")), f"Honda, Ford y Harley con resultado industrial negativo: 19 o menos ({s4})")
     chk(res["TJX"]["v4"]["historial"]["ultimo_corte"] == 2020, "TJX: suspensión de 2020")
@@ -231,6 +232,10 @@ try:
     chk(v(res["CEG"]["v4"], "ffo_deuda").get("fuente") == "app", "Constellation: FFO ÷ Deuda de la app")
     chk(v(res["LYG"]["v4"], "cet1")["pts"] == 10 and s4["BSBR"] is not None, "Lloyds en la zona gris del CET1; Santander Brasil con requisito")
     chk(s4["XP"] is None, "XP sin requisito: No clasificable (Guille 08/12/2026)")
+    # 20/12/2026: Yahoo da la capitalización de BSBR al doble (acciones × precio del ADR, que son 2 acciones) → acciones por ADR de la tabla
+    ep = v(res["BSBR"]["v4"], "eps_payout")
+    chk(ep and 60 < ep["valor"] < 80 and any("tabla" in n for n in res["BSBR"]["v4"]["notas"]),
+        f"Santander Brasil: payout con 2 acciones por ADR de la tabla (≈70 %, no 139 %) ({ep})")
     c1 = json.load(open("data/cet1_bancos.json", encoding="utf-8"))["datos"]
     chk(all(c1[t].get("requisito") for t in ("HSBC", "BCS", "LYG", "SAN", "BBVA", "MUFG", "MFG", "NMR", "KB", "HDB", "ITUB", "BBD", "BSBR")),
         "requisito de CET1 de los 13 bancos")

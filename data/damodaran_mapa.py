@@ -74,7 +74,7 @@ _G_TANDA1 = {
     "Recreation": "CCL",
     "Hotel/Gaming": "LVS",
     "Shoe": "DECK",
-    "Software (Internet)": "PINS SNAP ROKU BIDU VRSN",
+    "Software (Internet)": "PINS SNAP BIDU VRSN",
     "Telecom (Wireless)": "AMX VOD",
     "Building Materials": "JCI",
     "Machinery": "SNA",

@@ -175,7 +175,7 @@ TICKER_UNIVERSE = {
         "F", "EBAY", "CCL", "LVS", "DECK", "JD", "AVY",
         "XPEV", "NIO", "SE", "TCOM", "ETSY", "STLA", "HMC", "GT", "HOG", "ANF", "URBN", "TRIP",
     ],
-    "Comunicación":       ["GOOGL", "META", "NFLX", "DIS", "SPOT", "NTES", "PINS", "SNAP", "ROKU", "BIDU", "RBLX", "NBIS", "YELP"],   # internet y medios
+    "Comunicación":       ["GOOGL", "META", "NFLX", "DIS", "SPOT", "NTES", "PINS", "SNAP", "BIDU", "RBLX", "NBIS", "YELP"],   # internet y medios
     "Telecomunicaciones": ["T", "VZ", "TMUS", "AMX", "VOD"],
     "Industrial":         [
         "CAT", "GE", "RTX", "SIEGY", "DE", "UNP", "UBER", "LMT",

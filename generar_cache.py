@@ -76,14 +76,60 @@ try:
         print(f"  Dividendo anual que no cerraba con Yahoo: {len(_alertas_cache)} empresas (van por mail)")
 except Exception as _ex:  # noqa: BLE001
     _alertas_cache = [{"ticker": "-", "tipo": "error", "detalle": f"no se pudo controlar el dividendo anual: {_ex}"}]
+# v1.5.127 (Guille 19/12/2026, blindaje de B1): aviso cuando una empresa cambia de resultado operativo (oficial ↔ Yahoo) en la valuación
+try:
+    with open(os.path.join("data", "cache_datos.json"), encoding="utf-8") as _f:
+        _fam_vieja = {_x.get("ticker"): _x.get("ev_ebitda_familia") for _x in (json.load(_f).get("data") or [])}
+    for _r in df.to_dict(orient="records"):
+        _v, _n = _fam_vieja.get(_r.get("ticker")), _r.get("ev_ebitda_familia")
+        if _v in ("oficial", "yahoo") and _n in ("oficial", "yahoo") and _v != _n:
+            _alertas_cache.append({"ticker": _r.get("ticker"), "tipo": "ev_ebitda", "detalle": f"cambió el resultado operativo de la valuación: "
+                                   f"de {_v} a {_n} ({(_r.get('ev_ebitda_detalle_familia') or '').strip()})"})
+except Exception:  # noqa: BLE001
+    pass
+# v1.5.127 (Guille 19/12/2026): decisiones vigentes de la revisión del control E2 («promedio» y «corregir»; las exclusiones las aplica el motor)
+try:
+    from data import control_e2 as _E2
+    from data import paquetes_yahoo as _PQ
+    _paq = _PQ.cargar()[0] or {}
+    _filas = df.to_dict(orient="records")
+    if _E2.aplicar(_filas, _paq):
+        import pandas as pd
+        df = pd.DataFrame(_filas)
+except Exception as _ex:  # noqa: BLE001
+    _paq = {}
+    _alertas_cache.append({"ticker": "-", "tipo": "error", "detalle": f"no se pudieron aplicar las decisiones del control E2: {_ex}"})
+
+print("Calculando scores...")
+scored = score_dataframe(df)
+
+# v1.5.127 (Guille 16/12/2026): lo que no cerró en el EV/EBITDA propio también va al mail («si no está el dato me tenés que avisar»).
+# v1.5.127 (Guille 19/12/2026): solo de las empresas cuyo grupo de valuación usa el EV/EBITDA.
+try:
+    from config.sectors import SECTOR_CONFIG as _SC
+    from data import control_e2 as _E2
+    for _r in scored.to_dict(orient="records"):
+        if not _E2.pesos(_r, _SC).get("ev_ebitda"):
+            continue
+        for _a in (_r.get("alertas_ev") or []):
+            _alertas_cache.append({"ticker": _r.get("ticker"), "tipo": "ev_ebitda", "detalle": _a})
+except Exception:  # noqa: BLE001
+    pass
+# v1.5.127 (Guille 19/12/2026): control E2 de los múltiplos → los casos «a revisión» van al mail (los 110 de la primera vez, Guille 19/12)
+try:
+    from config.sectors import SECTOR_CONFIG as _SC
+    from data import control_e2 as _E2
+    _casos_e2 = _E2.controlar(scored.to_dict(orient="records"), _paq, _SC)
+    _alertas_cache.extend(_E2.alertas(_casos_e2))
+    print(f"  Control E2: {sum(1 for c in _casos_e2 if c['resultado'] == 'a revisión')} múltiplos a revisión "
+          f"({sum(1 for c in _casos_e2 if c['resultado'] == 'a revisión' and c['decision'])} con decisión vigente)")
+except Exception as _ex:  # noqa: BLE001
+    _alertas_cache.append({"ticker": "-", "tipo": "error", "detalle": f"no se pudo correr el control E2: {_ex}"})
 try:
     from data import alertas_datos as _AD
     _AD.escribir("cache", datetime.now().strftime("%d/%m/%Y"), _alertas_cache)
 except Exception:  # noqa: BLE001
     pass
-
-print("Calculando scores...")
-scored = score_dataframe(df)
 
 os.makedirs("data", exist_ok=True)
 ahora = datetime.now()

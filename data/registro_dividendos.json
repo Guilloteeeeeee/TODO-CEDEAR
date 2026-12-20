@@ -369,6 +369,59 @@
     "ADR Diageo: pagos de 2026 de US$ 0,80 y 1,20 por ADR (4 acciones)"
    ],
    "cargado": "2026-12-07"
+  },
+  "ING": {
+   "moneda": "EUR",
+   "unidad": "euros por acción; año = ejercicio (Euronext Amsterdam)",
+   "valores": {
+    "2015": 0.65,
+    "2016": 0.66,
+    "2017": 0.67,
+    "2018": 0.68,
+    "2019": 0.24,
+    "2020": 0.12,
+    "2021": 0.62,
+    "2022": 0.873,
+    "2023": 1.106,
+    "2024": 1.221,
+    "2025": 1.258
+   },
+   "extraordinarios": {
+    "2021": 0.27
+   },
+   "motivo": "Medido por ejercicio con la tabla oficial de ING (paga hasta 3 veces por año: a cuenta en agosto, «adicional» en enero y final en abril; la regla de último pago × frecuencia lo leía como recorte en 2025). Opción II (Guille 20/12/2026): los 0,27 € «adicionales» de octubre de 2021 son el dividendo retenido por la recomendación del BCE (27/03/2020 a 30/09/2021) → extraordinario; 2021 regular = 0,21 + 0,41 = 0,62. 2019 y 2020: recortes por el BCE. 2026: a cuenta 0,40 (ejercicio sin cerrar, no se carga).",
+   "fuentes": [
+    "ING, Dividend and distribution policy (tabla de dividendos en efectivo por ejercicio, Euronext Amsterdam): https://ing.com/investors/share-information/dividend-and-distribution-policy"
+   ],
+   "decision": "Guille 20/12/2026 (opción A + II)",
+   "cargado": "2026-12-20"
+  },
+  "SBS": {
+   "moneda": "BRL",
+   "unidad": "reales por acción de hoy (Yahoo SBSP3.SA, ajustado por el split 5:1 de 2026 y las bonificaciones); año = ejercicio",
+   "valores": {
+    "2015": 0.042529,
+    "2016": 0.233646,
+    "2017": 0.199708,
+    "2018": 0.224764,
+    "2019": 0.266982,
+    "2020": 0.077164,
+    "2021": 0.182817,
+    "2022": 0.247454,
+    "2023": 0.279336,
+    "2024": 0.723447,
+    "2025": 0.694614
+   },
+   "extraordinarios": {},
+   "motivo": "Medido por ejercicio (Guille 20/12/2026, opción A): la lectura por año calendario comparaba 2026 sin cerrar contra 2025 (falso recorte en curso). Hasta 2024 un pago por año en abril-mayo del año siguiente (ejercicio = año de pago − 1). Ejercicio 2025 = juros de diciembre de 2025 (0,527929) + juros de marzo de 2026 (0,166685), ambos del ejercicio 2025 según sus fatos relevantes. Ejercicio 2026: juros de noviembre de 2026 (0,749856) a cuenta, sin cerrar, no se carga. 2025 contra 2024: −4 % = recorte por la regla de más de 1 %. Nota: Yahoo registró la bonificación de marzo de 2026 como 1,0016 y el fato relevante dice 0,02834562 acciones nuevas por acción; con el factor de la empresa 2025 sigue ~4 % por debajo de 2024.",
+   "fuentes": [
+    "Yahoo SBSP3.SA (dividendos_locales.json)",
+    "Sabesp, fato relevante del 19/12/2025 (juros de R$ 1.798 millones, R$ 2,63 por acción antes de la bonificación, pago 30/04/2026)",
+    "Sabesp, fato relevante del 16/03/2026 (juros relativos al ejercicio 2025, R$ 0,829190381 por acción, pago 30/04/2026; bonificación de 0,02834562 acciones por acción)",
+    "Sabesp, fato relevante del 05/11/2026 (juros de R$ 2.636.971.532,99 imputados a los dividendos obligatorios del ejercicio 2026)"
+   ],
+   "decision": "Guille 20/12/2026 (opción A)",
+   "cargado": "2026-12-20"
   }
  },
  "recorte_en_curso": {

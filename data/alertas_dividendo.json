@@ -1,0 +1,253 @@
+{
+ "fecha": "2026-12-20",
+ "pueden_cambiar_la_categoria": [
+  {
+   "ticker": "ADP",
+   "codigo": "dos_lecturas_payout futuro",
+   "detalle": "payout futuro: en su moneda 50.9 % y con el dividendo de Yahoo en dólares 56.8 % caen en zonas distintas: revisar",
+   "puede_cambiar_categoria": true
+  },
+  {
+   "ticker": "AEG",
+   "codigo": "dos_lecturas_payout de ganancias",
+   "detalle": "payout de ganancias: en su moneda 69.6 % y con el dividendo de Yahoo en dólares 74.1 % caen en zonas distintas: revisar",
+   "puede_cambiar_categoria": true
+  },
+  {
+   "ticker": "BBVA",
+   "codigo": "dos_lecturas_payout de ganancias",
+   "detalle": "payout de ganancias: en su moneda 49.6 % y con el dividendo de Yahoo en dólares 52.7 % caen en zonas distintas: revisar",
+   "puede_cambiar_categoria": true
+  },
+  {
+   "ticker": "BHP",
+   "codigo": "dos_lecturas_payout futuro",
+   "detalle": "payout futuro: en su moneda 72.0 % y con el dividendo de Yahoo en dólares 82.9 % caen en zonas distintas: revisar",
+   "puede_cambiar_categoria": true
+  },
+  {
+   "ticker": "BMNR",
+   "codigo": "no_clasificable",
+   "detalle": "falta variable principal: deuda",
+   "puede_cambiar_categoria": true
+  },
+  {
+   "ticker": "BX",
+   "codigo": "dos_lecturas_payout futuro",
+   "detalle": "payout futuro: en su moneda 62.6 % y con el dividendo de Yahoo en dólares 70.7 % caen en zonas distintas: revisar",
+   "puede_cambiar_categoria": true
+  },
+  {
+   "ticker": "MCD",
+   "codigo": "dos_lecturas_payout futuro",
+   "detalle": "payout futuro: en su moneda 55.0 % y con el dividendo de Yahoo en dólares 57.0 % caen en zonas distintas: revisar",
+   "puede_cambiar_categoria": true
+  },
+  {
+   "ticker": "NMR",
+   "codigo": "dos_lecturas_payout de ganancias",
+   "detalle": "payout de ganancias: en su moneda 43.7 % y con el dividendo de Yahoo en dólares 51.9 % caen en zonas distintas: revisar",
+   "puede_cambiar_categoria": true
+  },
+  {
+   "ticker": "PAGS",
+   "codigo": "dos_lecturas_payout futuro",
+   "detalle": "payout futuro: en su moneda 34.2 % y con el dividendo de Yahoo en dólares 66.0 % caen en zonas distintas: revisar",
+   "puede_cambiar_categoria": true
+  },
+  {
+   "ticker": "SBS",
+   "codigo": "dos_lecturas_payout de ganancias",
+   "detalle": "payout de ganancias: en su moneda 65.7 % y con el dividendo de Yahoo en dólares 78.7 % caen en zonas distintas: revisar",
+   "puede_cambiar_categoria": true
+  },
+  {
+   "ticker": "UGP",
+   "codigo": "dos_lecturas_payout futuro",
+   "detalle": "payout futuro: en su moneda 54.8 % y con el dividendo de Yahoo en dólares 60.3 % caen en zonas distintas: revisar",
+   "puede_cambiar_categoria": true
+  },
+  {
+   "ticker": "XP",
+   "codigo": "cet1_sin_requisito",
+   "detalle": "CET1 cargado sin el requisito regulatorio del banco: no se puede medir",
+   "puede_cambiar_categoria": true
+  },
+  {
+   "ticker": "XP",
+   "codigo": "no_clasificable",
+   "detalle": "falta variable principal: cet1",
+   "puede_cambiar_categoria": true
+  }
+ ],
+ "resto": [
+  {
+   "ticker": "ABEV",
+   "codigo": "falta_re_ta",
+   "detalle": "falta re_ta: techo 79 hasta conseguir el dato",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "AEG",
+   "codigo": "falta_ventas",
+   "detalle": "falta ventas: techo 79 hasta conseguir el dato",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "AKO-B",
+   "codigo": "ebitda_yahoo",
+   "detalle": "sin la fila de amortizaciones: se usa el EBITDA de Yahoo (correr bajar_paquetes_yahoo.bat con la versión nueva)",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "BBD",
+   "codigo": "unidades_dividendo",
+   "detalle": "el dividendo en BRL (1.7271) no cierra con el de Yahoo por ADR (0.23 dólares): los payouts se leen en dólares",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "BSBR",
+   "codigo": "ingresos_12m",
+   "detalle": "los ingresos de 12 meses caen más de 20 % contra 2025: revisar (el dato no se reemplaza)",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "BSBR",
+   "codigo": "unidades_dividendo",
+   "detalle": "el dividendo en BRL (1.60402) no cierra con el de Yahoo por ADR (0.4 dólares): los payouts se leen en dólares",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "CAT",
+   "codigo": "perimetro_flujo",
+   "detalle": "financiera propia: el flujo libre es el consolidado (incluye la financiera)",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "DD",
+   "codigo": "ingresos_12m",
+   "detalle": "los ingresos de 12 meses caen más de 20 % contra 2025: revisar (el dato no se reemplaza)",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "DE",
+   "codigo": "perimetro_flujo",
+   "detalle": "financiera propia: el flujo libre es el consolidado (incluye la financiera)",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "F",
+   "codigo": "perimetro_flujo",
+   "detalle": "financiera propia: el flujo libre es el consolidado (incluye la financiera)",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "GGB",
+   "codigo": "unidades_dividendo",
+   "detalle": "el dividendo en BRL (1.36) no cierra con el de Yahoo por ADR (0.16 dólares): los payouts se leen en dólares",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "GM",
+   "codigo": "perimetro_flujo",
+   "detalle": "financiera propia: el flujo libre es el consolidado (incluye la financiera)",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "GPRK",
+   "codigo": "sin_estimacion",
+   "detalle": "sin estimación de analistas: el payout futuro falta (techo 79)",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "HMC",
+   "codigo": "perimetro_flujo",
+   "detalle": "financiera propia: el flujo libre es el consolidado (incluye la financiera)",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "IBM",
+   "codigo": "perimetro_flujo",
+   "detalle": "financiera propia: el flujo libre es el consolidado (incluye la financiera)",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "IBM",
+   "codigo": "financiera_ebitda",
+   "detalle": "EBITDA del negocio industrial sin cargar: se usa el consolidado",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "IBN",
+   "codigo": "ingresos_12m",
+   "detalle": "los ingresos de 12 meses caen más de 20 % contra 2026: revisar (el dato no se reemplaza)",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "INFY",
+   "codigo": "deuda_no_cierra",
+   "detalle": "la deuda total (TTM) no cierra con corto + largo plazo",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "LND",
+   "codigo": "sin_estimacion",
+   "detalle": "sin estimación de analistas: el payout futuro falta (techo 79)",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "PBR",
+   "codigo": "falta_re_ta",
+   "detalle": "falta re_ta: techo 79 hasta conseguir el dato",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "PCAR",
+   "codigo": "perimetro_flujo",
+   "detalle": "financiera propia: el flujo libre es el consolidado (incluye la financiera)",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "SBS",
+   "codigo": "falta_re_ta",
+   "detalle": "falta re_ta: techo 79 hasta conseguir el dato",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "SUZ",
+   "codigo": "unidades_dividendo",
+   "detalle": "el dividendo en BRL (0.00508) no cierra con el de Yahoo por ADR (0.16 dólares): los payouts se leen en dólares",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "TIMB",
+   "codigo": "falta_re_ta",
+   "detalle": "falta re_ta: techo 79 hasta conseguir el dato",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "TM",
+   "codigo": "perimetro_flujo",
+   "detalle": "financiera propia: el flujo libre es el consolidado (incluye la financiera)",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "TRV",
+   "codigo": "calificacion_vencida",
+   "detalle": "calificación con más de 200 días: verificarla (no cambia sola)",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "UGP",
+   "codigo": "falta_re_ta",
+   "detalle": "falta re_ta: techo 79 hasta conseguir el dato",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "VIV",
+   "codigo": "falta_re_ta",
+   "detalle": "falta re_ta: techo 79 hasta conseguir el dato",
+   "puede_cambiar_categoria": false
+  }
+ ]
+}

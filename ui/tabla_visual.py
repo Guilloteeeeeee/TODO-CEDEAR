@@ -702,6 +702,14 @@ def _celda_fv(row):
 
 
 def _celda_categoria(row, con_aviso=True):
+    try:
+        esc = int(float(row.get("escision_etapa"))) == 1
+    except (TypeError, ValueError):
+        esc = False
+    if esc:          # v1.5.127 (Guille 19/12/2026): «Datos insuficientes por escisión reciente»
+        from data.escisiones import TEXTO_TABLA
+        return (f'<div class="tv-vl" style="color:{texto_categoria(_txt(row.get("color_hex"), "#6e7781"))}">'
+                f'<span class="tv-vn">{_dos_lineas(_mayusculas(TEXTO_TABLA))}</span></div>')
     return _texto_categoria(_txt(row.get("categoria"), "—"), _txt(row.get("color_hex"), "#6e7781"), con_aviso)
 
 

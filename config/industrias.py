@@ -112,7 +112,6 @@ INDUSTRIA = {
     "ALAB": "Semiconductores",
     "PINS": "Redes sociales y publicidad",
     "SNAP": "Redes sociales y publicidad",
-    "ROKU": "Entretenimiento (streaming)",
     "BIDU": "Internet y publicidad",
     "WFC": "Bancos diversificados",
     "BCS": "Bancos diversificados",

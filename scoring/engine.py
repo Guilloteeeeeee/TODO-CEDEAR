@@ -537,6 +537,23 @@ def _sin_dividendo_inseguro(df):
     return d, marcados
 
 
+_REG_E2 = {}
+
+
+def excluidas_de(ticker) -> dict:
+    """Métricas descartadas para una empresa: las de METRICAS_EXCLUIDAS (a mano) más las exclusiones vigentes de la revisión del control E2
+    (v1.5.127, data/revision_e2.json)."""
+    out = dict(METRICAS_EXCLUIDAS.get(ticker, {}))
+    try:
+        from data import control_e2 as _E2
+        if "r" not in _REG_E2:
+            _REG_E2["r"] = _E2.leer()
+        out.update(_E2.exclusiones(ticker, registro=_REG_E2["r"]))
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
+
 def score_dataframe(df: pd.DataFrame, ticker_to_sector: dict = None,
                     referencia: Optional[pd.DataFrame] = None) -> pd.DataFrame:
     """
@@ -575,10 +592,16 @@ def score_dataframe(df: pd.DataFrame, ticker_to_sector: dict = None,
         base_calc = row_calc.to_dict()
         calc = dict(base_calc)
         # v1.2.28: metricas excluidas a mano para esta empresa (ver METRICAS_EXCLUIDAS)
-        excluidas = METRICAS_EXCLUIDAS.get(ticker, {})
+        excluidas = excluidas_de(ticker)
         for m in excluidas:
             calc[f"{m}_actual"] = None
             calc[f"{m}_mediana"] = None
+        # v1.5.127 (Guille 19/12/2026): escisión en etapa 2 → sin medianas propias (referencia de respaldo) hasta 3 años fiscales puros
+        etapa_esc = _num_ok(datos.get("escision_etapa")) and int(datos.get("escision_etapa"))
+        if etapa_esc == 2:
+            for c in list(calc):
+                if c.endswith("_mediana"):
+                    calc[c] = None
         # v1.5.54: la referencia de respaldo sale de GuruFocus (PER, P/FCF, P/B, P/S) y Finviz (PEG) por industria, con la franja
         # anti-disparates; lo demás (EV/EBITDA…) sigue con la de la app. Ver data/referencias_externas.py
         refs_emp, origen = _rx.referencias(ticker, refs.get(sector, {}))
@@ -593,6 +616,11 @@ def score_dataframe(df: pd.DataFrame, ticker_to_sector: dict = None,
             desc = fv_resultado.get("fair_value_descartados")
             if isinstance(desc, dict) and m in SECTOR_CONFIG.get(sector, {}).get("metrics", {}):
                 desc[m] = motivo
+        if etapa_esc == 1:
+            # v1.5.127: escisión en etapa 1 → «Datos insuficientes por escisión reciente» (sin puntaje ni Fair Value hasta 4 trimestres propios)
+            resultado.update({"score_fundamental": None, "score_total": None, "categoria": CATEGORIA_GRIS[0], "color_hex": CATEGORIA_GRIS[1],
+                              "emoji": CATEGORIA_GRIS[2]})
+            fv_resultado = {k: (None if k.startswith("fair_value") else v) for k, v in fv_resultado.items()}
         fuentes = _fuentes_de(row)
         for m, d in resultado["detalle"].items():
             d["fuente"] = fuentes.get(m)
@@ -649,6 +677,8 @@ def rescorar_fila(row: dict) -> Optional[dict]:
         return None
     if not (p0 > 0 and p1 > 0) or np.isnan(p0) or np.isnan(p1):
         return None
+    if _num_ok(row.get("escision_etapa")) and int(row.get("escision_etapa")) == 1:
+        return None                     # v1.5.127: «Datos insuficientes por escisión reciente» no se rehace con el precio de hoy
     k = p1 / p0
     gv = row.get("grupo_valuacion")      # v1.5.124: el grupo de cálculo (el de pantalla queda en `sector`)
     sector = (gv if isinstance(gv, str) and gv else None) or row.get("sector") or TICKER_TO_SECTOR.get(row.get("ticker", ""), "")
@@ -661,7 +691,7 @@ def rescorar_fila(row: dict) -> Optional[dict]:
         a = d.get("actual") if isinstance(d, dict) else None
         calc[f"{m}_actual"] = (float(a) * factor_metrica(m, k, ev_cap)) if _num_ok(a) else None
         calc[f"{m}_mediana"] = d.get("mediana") if isinstance(d, dict) else None
-    for m in METRICAS_EXCLUIDAS.get(row.get("ticker", ""), {}):
+    for m in excluidas_de(row.get("ticker", "")):
         calc[f"{m}_actual"] = None
         calc[f"{m}_mediana"] = None
     r = calcular_score(calc, sector)

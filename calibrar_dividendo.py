@@ -149,6 +149,9 @@ def calcular_todo(tickers, cache, paquetes, archivo, splits, divs, precios, esti
         if not row:
             continue
         est = H.estados_completos(t, (paquetes.get(t) or {}).get("estados"), archivo=archivo, splits=splits.get(t, []), max_anios=13)
+        fam_e = (((paquetes.get(t) or {}).get("estados") or {}).get("fuentes") or {}).get("familia_ebitda")
+        if fam_e and est:                                 # v1.5.127 (Guille 19/12, B1): el score usa la familia de la valuación
+            est = dict(est, familia_ebitda=fam_e)
         hoy = None
         act = (precios.get(t) or {}).get("act")
         if act:

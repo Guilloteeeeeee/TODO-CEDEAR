@@ -1,0 +1,15 @@
+{
+ "_leeme": "Escisiones (paquete de valuación de Guille, 13 al 19/12/2026). Etapa 1: hasta 4 trimestres publicados sin el negocio separado (2 semestres si la empresa presenta por semestre) → «Datos insuficientes por escisión reciente». Etapa 2: referencia de respaldo hasta 3 años fiscales puros. Después, la historia propia de siempre. Cada escisión lleva su fuente. Guille 19/12/2026: HON decidida; las otras 9, confirmadas con documento el 19/12/2026.",
+ "escisiones": {
+  "HON": {"fecha": "2026-06-29", "separado": "Solstice Advanced Materials", "presenta": "trimestral", "fuente": "decidida por Guille (13-19/12/2026); Honeywell, separación de Solstice"},
+  "FDX": {"fecha": "2026-06-01", "separado": "FedEx Freight (FDXF), 80,1 %", "presenta": "trimestral", "fuente": "FedEx, 8-K y comunicado del 01/06/2026: https://www.sec.gov/Archives/edgar/data/0002082247/000110465926060223/tm2520565d14_ex99-1.htm"},
+  "SPGI": {"fecha": "2026-07-01", "separado": "Mobility Global (MBGL), 100 %", "presenta": "trimestral", "fuente": "S&P Global, 8-K del 01/07/2026: https://www.sec.gov/Archives/edgar/data/0000064040/000110465926080005/tm2619099d1_8k.htm"},
+  "DD": {"fecha": "2025-11-01", "separado": "Qnity Electronics (Q), 100 %", "presenta": "trimestral", "fuente": "Qnity, 10-Q del 3.er trimestre de 2025: https://www.sec.gov/Archives/edgar/data/2058873/000205887325000023/q-20250930.htm"},
+  "UL": {"fecha": "2025-12-06", "separado": "The Magnum Ice Cream Company (MICC)", "presenta": "semestral", "fuente": "Unilever, RNS 6092K del 08/12/2025 y https://www.unilever.com/investors/the-magnum-ice-cream-company-demerger/"},
+  "WDC": {"fecha": "2025-02-21", "separado": "Sandisk (SNDK), 80,1 %", "presenta": "trimestral", "fuente": "Western Digital, 10-K del año fiscal 2025: https://www.sec.gov/Archives/edgar/data/106040/000010604025000038/wdc-20250627.htm"},
+  "GE": {"fecha": "2024-04-02", "separado": "GE Vernova (GEV)", "presenta": "trimestral", "fuente": "GE Aerospace, comunicado del 02/04/2024: https://www.ge.com/news/press-releases/ge-aerospace-launches-as-independent-investment-grade-public-company-following"},
+  "MMM": {"fecha": "2024-04-01", "separado": "Solventum (SOLV), 80,1 %", "presenta": "trimestral", "fuente": "3M, comunicado del 01/04/2024: https://news.3m.com/2024-04-01-3M-Completes-Spin-off-of-Solventum"},
+  "DHR": {"fecha": "2023-09-30", "separado": "Veralto (VLTO)", "presenta": "trimestral", "fuente": "Veralto, 10-K 2023: https://www.sec.gov/Archives/edgar/data/1967680/000196768024000033/vlto-20231231.htm"},
+  "LAR": {"fecha": "2023-10-03", "separado": "Lithium Americas (LAC), negocio de América del Norte", "presenta": "trimestral", "fuente": "Lithium Americas, 6-K del 03/10/2023: https://www.sec.gov/Archives/edgar/data/1966983/000119312523251404/d499267dex991.htm"}
+ }
+}

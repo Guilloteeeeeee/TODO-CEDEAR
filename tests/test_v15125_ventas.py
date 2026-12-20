@@ -30,13 +30,13 @@ ing = lambda e, a: dict(zip(e["resultados"]["anios"], e["resultados"]["filas"][0
 reg = {}
 e = est(93.859e9)
 al = CV.revisar("PM", e, ARCH, {"anios": {2025: 40.648e9, 2024: 37.9e9}}, "USD", reg, hoy="13/12/2026")
-chk(ing(e, 2025) == 40.648e9 and "parche" in e["fuentes"]["Ingresos"][2025], "PM: queda Stock Analysis como parche")
+chk(ing(e, 2025) == 93.859e9 and "a confirmar con la SEC" in e["fuentes"]["Ingresos"][2025], "PM: mismo nombre → queda Yahoo hasta la SEC (regla 14/12)")
 chk(len(al) == 1 and "SEC" in al[0]["detalle"] and "+131 %" in al[0]["detalle"], f"PM: una alerta con los números ({al})")
 chk(reg["PM|2025|Ingresos"]["estado"] == CV.PENDIENTE and reg["PM|2025|Ingresos"]["yahoo"] == 93.859e9, "PM: caso pendiente de la SEC")
 chk(ing(e, 2024) == 37.9e9, "2024 sin cambios")
 # segunda bajada igual: sin alerta repetida
 e2 = est(93.859e9)
-chk(CV.revisar("PM", e2, ARCH, {"anios": {2025: 40.648e9}}, "USD", reg, hoy="14/12/2026") == [] and ing(e2, 2025) == 40.648e9, "sin alerta repetida")
+chk(CV.revisar("PM", e2, ARCH, {"anios": {2025: 40.648e9}}, "USD", reg, hoy="14/12/2026") == [] and ing(e2, 2025) == 93.859e9, "sin alerta repetida")
 
 # crecimiento real: Stock Analysis confirma a Yahoo → se apaga, sin alerta
 reg2 = {}
@@ -48,11 +48,11 @@ chk(CV.revisar("XX", e, ARCH, {}, "USD", reg2) == [] and ing(e, 2025) == 41.5e9,
 # Stock Analysis sin el año: último dato bueno + alerta
 e = est(93.859e9)
 al = CV.revisar("XX", e, ARCH, {"anios": {}}, "USD", reg2)
-chk(ing(e, 2025) == 40.648e9 and al and "último dato bueno" in al[0]["detalle"], "sin Stock Analysis: dato anterior")
+chk(ing(e, 2025) == 93.859e9 and al and "queda Yahoo" in al[0]["detalle"], "sin Stock Analysis: queda Yahoo hasta la SEC (regla 14/12)")
 
 # la SEC
 for sec, estado, final in ((40.65e9, "Stock Analysis (confirmado por la SEC)", 40.648e9), (93.8e9, "Yahoo (confirmado por la SEC)", 93.859e9),
-                           (60e9, "SEC (no coincide con Yahoo ni con Stock Analysis)", 60e9)):
+                           (60e9, CV.RED, 93.859e9)):          # regla del 14/12: la SEC no coincide con ninguno → queda Yahoo
     r = copy.deepcopy(reg)
     al = CV.resolver_con_sec("PM", {"2025": {"moneda": "USD", "resultados": {"Ingresos": sec}}}, r, hoy="15/12/2026")
     c = r["PM|2025|Ingresos"]

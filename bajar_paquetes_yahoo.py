@@ -70,7 +70,10 @@ def main(tickers=None):
     fecha = datetime.datetime.now().strftime("%d/%m/%Y")
     alertas = []                                          # v1.5.125: van a data/alertas_datos.json (la tarea programada las manda por mail)
     from data import control_ventas as CV
+    from data import control_filas as CF                 # v1.5.127: las 3 capas de control (Guille 13/12)
     from data import historico as hist_
+    yx._MEDIR_SA = True                                   # capa 3: bajar también los estados de Stock Analysis (medición)
+    medicion = []
     archivo_est, registro_ventas = hist_.leer("estados.json", {}), CV.leer()
     avisos, seguidos_sin_dato, fallos_foto = [], 0, 0
     eps_rep = {"yahoo": [], "resumen": [], "sa": [], "sin": []}
@@ -95,16 +98,38 @@ def main(tickers=None):
         seguidos_sin_dato = 0
         # v1.5.125: lo que ni Yahoo ni Stock Analysis resolvieron se toma de la bajada anterior (Guille 13/12: «el último dato bueno guardado»)
         det_sa = p.get("eps_sa")
-        if det_sa and (str(det_sa).startswith("no cierra") or "tabla de ADR" in str(det_sa)):
+        if det_sa and (str(det_sa).startswith("no cierra") or str(det_sa).startswith("no está en la tabla de ADR")):   # v1.5.127: no los que salieron bien
             alertas.append({"ticker": t, "tipo": "ganancia por acción de 12 meses", "detalle": str(det_sa)})
+        desc = [x for x in (p.get("por_accion_sa") or []) if "descartado" in str(x)]
+        if desc:                                          # v1.5.127: ganancia por acción anual de Stock Analysis con error grosero
+            alertas.append({"ticker": t, "tipo": "ganancia por acción anual", "detalle": "error grosero de Stock Analysis (unidad o moneda); "
+                            "queda el último dato bueno: " + "; ".join(desc)})
+        conf = [x for x in (p.get("por_accion_sa") or []) if "a confirmar" in str(x)]
+        if conf:                                          # v1.5.127 (Guille 14/12): entra Stock Analysis, a confirmar con la SEC
+            alertas.append({"ticker": t, "tipo": "ganancia por acción anual", "detalle": "entra Stock Analysis pero no cierra con el resultado de "
+                            "los accionistas comunes ÷ acciones; a confirmar con la SEC (correr bajar_sec.bat): " + "; ".join(conf)})
         viejo = (datos.get(t) or {}).get("estados")
+        # v1.5.127 (Guille 19/12, B1 y E1): cambio de familia del resultado operativo y extraordinarios de la ficha y el score → mail
+        fu_n, fu_v = ((util.get("estados") or {}).get("fuentes") or {}), ((viejo or {}).get("fuentes") or {})
+        if fu_n.get("familia_ebitda") and fu_v.get("familia_ebitda") and fu_n["familia_ebitda"] != fu_v["familia_ebitda"]:
+            alertas.append({"ticker": t, "tipo": "resultado operativo (ficha y score)", "detalle": f"cambió de {fu_v['familia_ebitda']} a "
+                            f"{fu_n['familia_ebitda']}: {fu_n.get('familia_motivo') or ''}"})
+        for _al in fu_n.get("alertas_ebitda") or []:
+            alertas.append({"ticker": t, "tipo": "resultado operativo (ficha y score)", "detalle": _al})
         tomados = yx.ultimo_dato_bueno(util.get("estados"), viejo, fecha_vieja or "bajada anterior") if util.get("estados") else []
         if tomados:
             alertas.append({"ticker": t, "tipo": "dato anterior", "detalle": "no se resolvió en esta bajada; queda el último dato bueno: " + ", ".join(tomados)})
         _anotar_eps(t, util.get("estados") or {}, det_sa, eps_rep)     # v1.5.122
         if util.get("estados"):                           # v1.5.125: control de las ventas de cada año (Guille 13/12)
             sa = p.get("sa") or {}
-            alertas += CV.revisar(t, util["estados"], archivo_est.get(t), sa.get("ingresos"), sa.get("moneda"), registro_ventas)
+            al1, cambiados, en_reemplazo = CF.capa1(t, util["estados"], viejo, fecha_vieja)   # v1.5.127: filas que cambian de nombre
+            alertas += al1
+            alertas += CV.revisar(t, util["estados"], archivo_est.get(t), sa.get("ingresos"), sa.get("moneda"), registro_ventas,
+                                  sa_provisiones=sa.get("provisiones"), nombre_cambio=("Ingresos" in cambiados))
+            alertas += CF.capa2(t, util["estados"], archivo_est.get(t), registro_ventas, p.get("sa_estados"), cambiados, en_reemplazo)
+            alertas += CF.completar_faltantes(t, util["estados"], viejo, fecha_vieja)
+            medicion += CF.capa3_medir(t, util["estados"], p.get("sa_estados"))   # v1.5.127: medición contra Stock Analysis (sin cambios)
+            yx.calcular_ratios(util["estados"])          # v1.5.127: los márgenes con las cifras que quedaron
         ceo = _ceo(p.get("gobierno"))
         util["foto_ceo"] = fc.buscar_foto(ceo, nombres.get(t, t)) if ceo else None
         datos[t] = util
@@ -124,10 +149,23 @@ def main(tickers=None):
     try:
         from data import historico as hist
         r = hist.archivar_estados(datos)
+        try:                                              # v1.5.127: el EBITDA de los años guardados con la cuenta de la app
+            arch_e = hist.leer("estados.json", {})
+            fams = {tk: ((x.get("estados") or {}).get("fuentes") or {}).get("familia_ebitda") for tk, x in datos.items()}
+            if CF.ebitda_en_archivo(arch_e, fams):         # Guille 19/12 (B1): con la familia de la valuación
+                hist.escribir("estados.json", arch_e)
+        except Exception as ex:  # noqa: BLE001
+            print(f"(No se pudo rehacer el EBITDA del archivo: {ex})")
         avisos.insert(0, f"Archivo histórico: {r['empresas']} empresas, {r['anios_nuevos']} años fiscales nuevos guardados, {r['correcciones']} correcciones de años ya guardados (ver data/historico/cambios.json)")
     except Exception as ex:  # noqa: BLE001
         avisos.insert(0, f"(No se pudo actualizar el archivo histórico: {ex})")
     avisos.extend(_texto_eps(eps_rep))
+    try:                                                  # v1.5.127: informe de la medición contra Stock Analysis (capa 3)
+        CF.escribir_medicion(medicion, fecha)
+        avisos.append("Medición contra Stock Analysis (no cambia datos; ver data/medicion_sa.json):")
+        avisos.extend("   " + x for x in (CF.resumen_medicion(medicion) or ["sin comparaciones (Stock Analysis no respondió)"]))
+    except Exception as ex:  # noqa: BLE001
+        avisos.append(f"(No se pudo guardar la medición contra Stock Analysis: {ex})")
     try:                                                  # v1.5.125
         CV.escribir(registro_ventas)
         pend = sum(1 for c in registro_ventas.values() if c.get("estado") == CV.PENDIENTE)
@@ -143,7 +181,7 @@ def main(tickers=None):
     with open(os.path.join(AQUI, "resultados_paquetes_yahoo.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(texto) + "\n")
     print("\n" + "\n".join(texto))
-    print("\nListo. Se guardo data/paquetes_yahoo.json y la carpeta data/historico (subí las dos a GitHub) y resultados_paquetes_yahoo.txt")
+    print("\nListo. Se guardo data/paquetes_yahoo.json, la carpeta data/historico, data/medicion_sa.json y resultados_paquetes_yahoo.txt")
 
 
 if __name__ == "__main__":

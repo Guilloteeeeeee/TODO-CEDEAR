@@ -30,7 +30,8 @@ chk(all(r.get("url") and r.get("doc") and r.get("n") for r in t["tabla"].values(
 chk(ADR.relacion("TM") == 10 and ADR.relacion("SONY") == 1 and ADR.relacion("PKX") == 0.25 and ADR.relacion("VOD") == 10, "relaciones del 20-F")
 chk(ADR.relacion("EMBJ") == 1 and ADR.relacion("EMBJ", "2026-11-13") == 4 and ADR.relacion("EMBJ", "2026-11-16") == 1, "Embraer: 4 hasta el 13/11, 1 desde el 16/11")
 chk(ADR.relacion("KO") is None and yx.unidad_adr("KO", "United States") == (1.0, "empresa de EE.UU."), "EE.UU. = 1")
-chk(yx.unidad_adr("ING", "Netherlands")[0] is None and ADR.pendiente("ING"), "pendiente de confirmar: sin relación")
+chk(yx.unidad_adr("ING", "Netherlands") == (1.0, "tabla de ADR") and not ADR.pendiente("ING"), "ING confirmada (14/12): 1 acción por ADR")
+chk(yx.unidad_adr("ZZZZ", "Netherlands")[0] is None, "de afuera sin tabla: sin relación")
 
 # --- Stock Analysis: acciones diluidas ---
 H = ("<html><body><p>Financials in millions MXN.</p><table><tr><th>Fiscal Year</th><th>TTM</th><th>FY 2025</th><th>FY 2024</th></tr>"
@@ -54,7 +55,7 @@ chk(not ok and det.startswith("no cierra") and "9 dólares" in det and "%" in de
 e = est_base()
 ok, det = yx.completar_eps_ttm_sa(e, {"trailingEps": -1.0, "country": "Mexico"}, sa, 0.0545, ticker="KOF")
 chk(not ok and "pérdida" in det, "ganancia contra pérdida no cierra")
-ok, det = yx.completar_eps_ttm_sa(est_base(), {"trailingEps": 6.3, "country": "Netherlands"}, {**sa, "moneda": "MXN"}, 0.0545, ticker="ING")
+ok, det = yx.completar_eps_ttm_sa(est_base(), {"trailingEps": 6.3, "country": "Netherlands"}, {**sa, "moneda": "MXN"}, 0.0545, ticker="ZZZZ")
 chk(not ok and "tabla de ADR" in det, "sin relación en la tabla: no se completa")
 
 e = est_base()
@@ -66,6 +67,11 @@ chk(yx._celda(e, "resultados", yx.EPS_ROT, 2024) == 113.0, "2024 de Yahoo queda"
 chk("Stock Analysis" in str(e["fuentes"][yx.ACC_ROT]["2026 (TTM)"]), "fuente marcada")
 e = est_base()
 chk(yx.completar_por_accion_sa(e, {"country": "Mexico"}, {**sa, "moneda": "USD"}, "KOF") == ["acciones 2026 (TTM)"], "otra moneda: solo las acciones de 12 meses")
+
+HB = ("<p>Financials in millions USD.</p><table><tr><th>Fiscal Year</th><th>TTM</th><th>FY 2025</th></tr>"
+      "<tr><td>EPS (Diluted)</td><td>3.9</td><td>3.8</td></tr><tr><td>Basic Shares Outstanding</td><td>7,700</td><td>7,800</td></tr>"
+      "<tr><td>Diluted Shares Outstanding</td><td>7,750</td><td>7,850</td></tr></table>")
+chk(SA.leer_eps(HB)["acciones"] == {"ttm": 7750e6, "anios": {2025: 7850e6}}, "bancos y REIT: «Diluted Shares Outstanding»")
 
 # --- último dato bueno ---
 viejo = {"moneda": "MXN", "resultados": {"anios": ["2026 (TTM)", 2025, 2024], "filas": [
