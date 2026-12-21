@@ -577,6 +577,12 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.129 — pantalla de inicio: todo entra en la pantalla, sin barra de cotizaciones y tabla de muestra más simple (Guille, 21/12/2026)
+- Todo el inicio entra en la pantalla de la compu sin scroll: el bloque arranca 32 px debajo de la franja (antes 104 px), sin el espacio vacío que Streamlit agrega abajo; en pantallas bajas el texto y la vista previa se achican para entrar (desde 820 px de alto).
+- Sin barra de cotizaciones en el inicio (la app ya no la baja ni la espera en esta pantalla; el resto de la app sigue igual).
+- Tabla de muestra: solo el nombre de la empresa (sin ticker ni sector) y la Seguridad del Dividendo como cuadradito con el número en el color de su categoría, sin el nombre de la categoría (solo en el inicio).
+- Celular de la vista previa: Dividendo y Seg. Div. centrados.
+
 ### v1.5.128 — pantalla de inicio nueva con los colores de Argentina; el tema arranca según el dispositivo (Guille, 21/12/2026)
 - Estética nueva del inicio (maqueta aprobada el 20/12, lienzo «TodoCedears · Maqueta pantalla de inicio»): franja propia con logo, interruptor de tema y toro; barra de mercados con minigráficos del último mes en la oscura; título en 4 renglones, párrafo justificado, un solo botón; vista previa nítida (portfolio, tabla y celular); «Powered by Claude AI»; sin pie en esta pantalla.
 - Colores de Argentina (Guille 21/12): «Cedears» celeste (oscura #74ACDF con brillo, clara celeste vivo sin brillo), «Comenzar» dorado con letra oscura, mensaje en celeste, resplandor celeste y dorado de fondo y franja celeste-blanca-celeste arriba.

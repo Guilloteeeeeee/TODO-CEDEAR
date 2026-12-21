@@ -6,7 +6,7 @@ y técnicas de Stock Analysis y Yahoo Finance (caché que se actualiza una vez p
 Ejecutar: streamlit run app.py
 """
 
-APP_VERSION = "1.5.128"
+APP_VERSION = "1.5.129"
 
 import re
 import contextlib
@@ -2405,9 +2405,9 @@ def _main(ctx):
     if en_landing:
         from ui import inicio as _inicio
         # v1.5.127 (estética nueva, maqueta aprobada por Guille el 20/12/2026): franja propia, barra de mercados con minigráficos y sin pie (aviso legal) en el inicio
-        from ui import mercados as _mk_ini
         from ui.marca import logo_uri as _toro
-        st.markdown(_inicio.pagina_html(_mk_ini.obtener(esperar=6), _mk_ini.series_por_nombre(), _toro()), unsafe_allow_html=True)
+        # v1.5.129 (Guille 21/12/2026): el inicio va sin barra de cotizaciones (y no espera a bajarlas)
+        st.markdown(_inicio.pagina_html(None, None, _toro()), unsafe_allow_html=True)
         return
 
     # v1.2.83: "Ideas de inversión" (?pagina=ideas): por ahora un aviso; la sección se arma más adelante

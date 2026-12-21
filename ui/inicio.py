@@ -138,12 +138,14 @@ def _vars(p):
 _EXCEPCIONES_OSCURO = ("img,picture,video,svg image,[data-testid='stImage'],.mc-band,.mc-fv,.mc-lg,.mc-flag,[class*='bandera'],[style*='background-image']")
 
 CSS = ("""
-.ti{__CLARO__;width:100vw;margin-left:calc(50% - 50vw);min-height:100vh;box-sizing:border-box;background-color:var(--bg);background-image:var(--glow);
+.ti{__CLARO__;width:100vw;margin-left:calc(50% - 50vw);min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;background-color:var(--bg);background-image:var(--glow);
  font-family:'Inter','Source Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--tx);padding-bottom:56px}
+@media (min-width:981px){.ti{padding-bottom:0}}
 html.mc-oscuro .ti{__OSCURO__}
 html.mc-oscuro:has(.ti){filter:none!important;background:#0B101B}
 html.mc-oscuro:has(.ti) :is(__EXC__){filter:none!important}
 html:has(.ti) .stApp,html:has(.ti) [data-testid="stAppViewContainer"],html:has(.ti) [data-testid="stMain"]{background:#F5F9FD!important}
+html:has(.ti) [data-testid="stMainBlockContainer"]{padding-bottom:0!important}
 html.mc-oscuro:has(.ti) .stApp,html.mc-oscuro:has(.ti) [data-testid="stAppViewContainer"],html.mc-oscuro:has(.ti) [data-testid="stMain"]{background:#0B101B!important}
 .ti a{text-decoration:none!important}
 [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .ti){gap:0!important}
@@ -168,7 +170,12 @@ button.mc-tema.ti-tema{display:inline-flex;gap:2px;padding:3px;border-radius:999
 .ti-p{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px}
 html.mc-oscuro .ti-p{padding:0;font-size:12.5px}
 .ti-up{color:var(--up);background:var(--upbg)}.ti-down{color:var(--down);background:var(--downbg)}
-.ti-hero{max-width:1290px;margin:0 auto;display:flex;align-items:center;gap:84px;padding:104px 24px 40px;box-sizing:border-box}
+.ti-hero{flex:0 0 auto;width:100%;max-width:1290px;margin:0 auto;display:flex;align-items:center;gap:84px;padding:32px 24px 44px;box-sizing:border-box}
+@media (min-width:981px) and (max-height:820px){.ti-hero{zoom:0.92;max-width:1402px;padding-left:26px;padding-right:26px}}
+@media (min-width:981px) and (max-height:760px){.ti-hero{zoom:0.84;max-width:1536px;padding-left:29px;padding-right:29px}}
+@media (min-width:981px) and (max-height:700px){.ti-hero{zoom:0.76;max-width:1697px;padding-left:32px;padding-right:32px}}
+@media (min-width:981px) and (max-height:640px){.ti-hero{zoom:0.68;max-width:1897px;padding-left:35px;padding-right:35px}}
+@media (min-width:981px) and (max-height:580px){.ti-hero{zoom:0.6;max-width:2150px;padding-left:40px;padding-right:40px}}
 .hr-izq{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;gap:20px}
 .ti-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:11.5px;font-weight:600;
  letter-spacing:.7px;text-transform:uppercase;background:var(--badgebg);border:1px solid var(--badgebd);color:var(--badgetx)}
@@ -195,7 +202,7 @@ a.ti-btn:hover{filter:brightness(1.06)}
 .ti .ti-dn-o{display:none}html.mc-oscuro .ti .ti-dn-c{display:none}html.mc-oscuro .ti .ti-dn-o{display:block;filter:drop-shadow(0 0 6px rgba(59,130,246,.45)) drop-shadow(0 0 2px rgba(103,232,249,.35))}
 html.mc-oscuro .hr-ley i{box-shadow:0 0 6px currentColor}
 .ti-tab{position:relative;z-index:1;margin:-78px 0 0 84px;padding:14px 16px 6px 22px;background:var(--card2)!important}
-.hr-fila{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.3fr) 36px 62px 108px;gap:9px;align-items:center;padding:12px 4px;border-top:1px solid var(--row)}
+.hr-fila{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.3fr) 36px 62px 56px;gap:9px;align-items:center;padding:12px 4px;border-top:1px solid var(--row)}
 .ti-th{white-space:nowrap;font-size:10.5px;font-weight:500;letter-spacing:.2px;color:var(--tx2);padding:8px 4px;border-top:0}
 .ti-emp{display:flex;align-items:center;gap:10px;min-width:0}
 .ti-lg{width:28px;height:28px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 1px var(--logobd)}
@@ -208,9 +215,8 @@ html.mc-oscuro .hr-ley i{box-shadow:0 0 6px currentColor}
 .hr-bar i{display:block;height:4px;border-radius:2px;background:linear-gradient(90deg,#10B981,#F59E0B)}
 .ti-sc{justify-self:start;min-width:32px;text-align:center;padding:3px 0;border-radius:7px;font-size:12.5px;font-weight:700}
 .ti-dy{font-size:12.5px;font-weight:600;text-align:right;color:var(--dy)}
-.ti-sd{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;font-size:11px;color:var(--tx2)}
-.ti-sd i{width:7px;height:7px;border-radius:50%;display:block;flex:none;background:var(--pos)}
-.ti-sd b{font-size:12.5px;font-weight:600;color:var(--tx)}
+.ti .ti-sd2{color:var(--cf);background:color-mix(in srgb,var(--c) 16%,transparent)}
+html.mc-oscuro .ti .ti-sd2{color:color-mix(in srgb,var(--c) 40%,#fff);background:color-mix(in srgb,var(--c) 38%,transparent)}
 .ti-pos{color:var(--pos)}.ti-neu{color:var(--neu)}.ti-neg{color:var(--neg)}
 .ti-sc.ti-pos{background:var(--posbg)}.ti-sc.ti-neu{background:var(--neubg)}.ti-sc.ti-neg{background:var(--negbg)}
 .hr-cel{position:absolute;left:-30px;bottom:-34px;z-index:2;width:124px;box-sizing:border-box;padding:7px 8px 12px;border-radius:26px;border:4px solid var(--phonebd);
@@ -291,13 +297,13 @@ def _tarjeta(titulo, partes):
 
 
 def _fila(f):
-    nom, frase, _f2, _c, _t = _SDV.categoria(f["sd"])
+    _nom, _frase, color, _txt, color_frase = _SDV.categoria(f["sd"])
     est = f"ti-{f['est']}"
     return (f'<div class="hr-fila"><span class="ti-emp"><span class="ti-lg"><img src="app/static/logos/{f["tk"]}.png" alt=""></span>'
-            f'<em><b>{html.escape(f["nombre"])}</b><u>{html.escape(f["sub"])}</u></em></span>'
+            f'<em><b>{html.escape(f["nombre"])}</b></em></span>'
             f'<span class="ti-val {est}">{html.escape(_corto(f["txt"]))}<span class="hr-bar"><i style="width:{f["sc"]}%"></i></span></span>'
             f'<span class="ti-sc {est}">{f["sc"]}</span><span class="ti-dy">{f["dy"]}</span>'
-            f'<span class="ti-sd"><i></i><b>{f["sd"]}</b>{html.escape(nom)}</span></div>')
+            f'<span class="ti-sc ti-sd2" style="--c:{color};--cf:{color_frase}">{f["sd"]}</span></div>')
 
 
 def _marco(filas):
@@ -326,8 +332,8 @@ def _celular(f):
             f'<img src="app/static/logos/{f["tk"]}.png" alt="" style="width:9px;height:9px"></span><b style="font-size:7.5px">{html.escape(f["nombre"])}</b></span>'
             f'<span style="display:flex;justify-content:space-between;align-items:center"><small>Score <b style="font-size:9.5px;color:var(--tx)">{f["sc"]}</b></small>'
             f'<small class="ti-sc ti-{f["est"]}" style="font-size:6.5px;padding:2px 5px;min-width:0;border-radius:5px">Mod. infravalorada</small></span></div>'
-            f'<div class="ti-dos"><span class="ti-mini" style="padding:6px;gap:0"><small>Dividendo</small><b style="font-size:9px">{f["dy"]}</b></span>'
-            f'<span class="ti-mini" style="padding:6px;gap:0"><small>Seg. Div.</small><b style="font-size:9px">{f["sd"]}</b></span></div>'
+            f'<div class="ti-dos"><span class="ti-mini" style="padding:6px;gap:0;align-items:center;text-align:center"><small>Dividendo</small><b style="font-size:9px">{f["dy"]}</b></span>'
+            f'<span class="ti-mini" style="padding:6px;gap:0;align-items:center;text-align:center"><small>Seg. Div.</small><b style="font-size:9px">{f["sd"]}</b></span></div>'
             '<div class="ti-mini" style="gap:4px"><b style="font-size:7.5px">Precio último año</b>'
             '<svg viewBox="0 0 150 54" width="100%" height="46" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ti-ar" x1="0" y1="0" x2="0" y2="1">'
             '<stop offset="0" style="stop-color:var(--graffill)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--graffill)" stop-opacity="0"/></linearGradient></defs>'

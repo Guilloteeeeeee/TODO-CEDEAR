@@ -82,7 +82,7 @@ chk("frase en la ficha", "Poco riesgo de recorte" in h)
 from ui import inicio as I  # noqa: E402
 hi = I.hero_html()
 # v1.5.127 (estética nueva, Guille 20/12/2026): la vista previa ya no va desenfocada
-chk("foto con Seg. Div.", "Seg. Div." in hi and hi.count("Muy seguro") == 2 and ">79<" in hi and "blur(1.8px)" not in I.CSS)
+chk("foto con Seg. Div. (21/12: solo el cuadradito con el número, sin el nombre de la categoría)", "Seg. Div." in hi and hi.count("ti-sd2") == 3 and ">79<" in hi and "Muy seguro" not in hi and "blur(1.8px)" not in I.CSS)
 chk("foto con datos del 09/11", [f["sc"] for f in I.FOTO] == [68, 53, 36] and [f["sd"] for f in I.FOTO] == [99, 90, 79])
 
 print(f"OK {OK} MAL {MAL}")
