@@ -577,6 +577,9 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.130 — el inicio llena la pantalla (Guille, 21/12/2026)
+- En la compu, el bloque del inicio (texto y vista previa) se agranda o se achica según la pantalla para ocupar todo el alto libre debajo de la franja, sin pasarse del ancho; el logo y el toro quedan alineados con el bloque. En la versión anterior, en pantallas con escalado de Windows (por ejemplo 125 %) se achicaba de más y quedaba chato. En el celular no cambia.
+
 ### v1.5.129 — pantalla de inicio: todo entra en la pantalla, sin barra de cotizaciones y tabla de muestra más simple (Guille, 21/12/2026)
 - Todo el inicio entra en la pantalla de la compu sin scroll: el bloque arranca 32 px debajo de la franja (antes 104 px), sin el espacio vacío que Streamlit agrega abajo; en pantallas bajas el texto y la vista previa se achican para entrar (desde 820 px de alto).
 - Sin barra de cotizaciones en el inicio (la app ya no la baja ni la espera en esta pantalla; el resto de la app sigue igual).

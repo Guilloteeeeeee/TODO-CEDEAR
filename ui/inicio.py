@@ -151,7 +151,7 @@ html.mc-oscuro:has(.ti) .stApp,html.mc-oscuro:has(.ti) [data-testid="stAppViewCo
 [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .ti){gap:0!important}
 .ti-franja{height:4px;background:__FRANJA__}
 .ti-hd{background:var(--head);border-bottom:1px solid var(--bd);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.ti-hd-in{max-width:1296px;margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ti-hd-in{max-width:var(--ti-ancho,1296px);margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .ti-logo{font-family:'Source Sans',sans-serif!important;font-weight:800;font-size:40px;letter-spacing:-1px;line-height:1;color:var(--tx)!important}
 .ti-logo span,.ti-cel-logo span{background:var(--logo);-webkit-background-clip:text;background-clip:text;color:transparent;filter:var(--logoglow)}
 .ti-der-hd{display:flex;align-items:center;gap:10px}.ti-der-hd .ti-tema{order:0}.ti-der-hd .ti-toro{order:1}
@@ -356,3 +356,19 @@ def pagina_html(items=None, series=None, toro_uri=None):
     """La pantalla de inicio completa, lista para st.markdown."""
     return (f"<style>{_fuentes()}{CSS}</style>"
             f'<div class="ti">{cabecera_html(items, series, toro_uri)}{hero_html()}</div>')
+
+
+# v1.5.130 (Guille 21/12/2026, «que quede más grande y ocupando también para abajo»): en la compu el bloque del inicio se agranda o se achica
+# para llenar el alto libre debajo de la franja, sin pasarse del ancho. Calcula zoom = mín(alto libre ÷ alto del bloque, ancho ÷ 1290),
+# entre 0,6 y 1,6. Sin JavaScript quedan los escalones de las @media (achican en pantallas bajas). En el celular (≤ 980 px) no toca nada.
+SCRIPT_TAMANIO = ("(function(){if(window.__tiTam)return;window.__tiTam=1;var pend=0;"
+    "function aj(){pend=0;var h=document.querySelector('.ti-hero'),ti=document.querySelector('.ti'),hd=document.querySelector('.ti-hd');if(!h||!ti||!hd)return;"
+    "var W=window.innerWidth,H=window.innerHeight;"
+    "if(980>=W){h.style.zoom='';h.style.maxWidth='';h.style.paddingLeft='';h.style.paddingRight='';ti.style.removeProperty('--ti-ancho');return}"
+    "h.style.zoom='1';h.style.maxWidth='1290px';h.style.paddingLeft='24px';h.style.paddingRight='24px';"
+    "var alto=h.getBoundingClientRect().height,libre=H-hd.getBoundingClientRect().bottom-4;if(50>alto)return;"
+    "var z=Math.max(0.6,Math.min(1.6,libre/alto,(W-48)/1290));z=Math.floor(z*1000)/1000;"
+    "h.style.zoom=String(z);ti.style.setProperty('--ti-ancho',(1242*z+48)+'px')}"
+    "function pedir(){if(!pend){pend=1;requestAnimationFrame(aj)}}"
+    "window.addEventListener('resize',pedir);new MutationObserver(function(){if(document.querySelector('.ti-hero:not([data-tam])')){var h=document.querySelector('.ti-hero');h.setAttribute('data-tam','1');pedir()}})"
+    ".observe(document.body,{childList:true,subtree:true});pedir();setTimeout(pedir,600);setTimeout(pedir,2000)})();")

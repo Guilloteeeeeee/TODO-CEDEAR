@@ -6,7 +6,7 @@ y técnicas de Stock Analysis y Yahoo Finance (caché que se actualiza una vez p
 Ejecutar: streamlit run app.py
 """
 
-APP_VERSION = "1.5.129"
+APP_VERSION = "1.5.130"
 
 import re
 import contextlib
@@ -1189,7 +1189,8 @@ def poner_esc():
     """La tecla ESC cierra el menú y sus paneles (v1.2.84). Usa st.html con JavaScript (Streamlit nuevo) o, si no existe, un componente de 0 px de alto."""
     try:
         from ui.tema import SCRIPT_TEMA
-        st.html(f"<script>{SCRIPT_ESC}{SCRIPT_TEMA}{SCRIPT_ATRAS}</script>", unsafe_allow_javascript=True)
+        from ui.inicio import SCRIPT_TAMANIO  # v1.5.130: el inicio llena la pantalla (solo actúa si está el inicio)
+        st.html(f"<script>{SCRIPT_ESC}{SCRIPT_TEMA}{SCRIPT_ATRAS}{SCRIPT_TAMANIO}</script>", unsafe_allow_javascript=True)
     except Exception:  # noqa: BLE001
         try:
             import streamlit.components.v1 as _cmp
