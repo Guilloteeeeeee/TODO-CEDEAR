@@ -15,6 +15,7 @@ Este archivo existe para no tener que releer toda la app en cada sesión: buscá
 - Nada pago ni instalaciones en su PC. En el texto de los informes no nombrar a Damodaran ni a Nelissen (en la línea de fuentes sí puede ir Damodaran).
 - Palabras prohibidas en informes y devoluciones: «dosis chica(s)» (usar «posición pequeña»).
 - Textos justificados; tortas, no barras; nada de "malas noticias" en la evaluación de cartera (ver abajo).
+- **Estética aprobada (Guille, 21/12/2026): `GUIA_DE_ESTILO.md`** (colores, brillos, fondo, letras y tema de los dos modos, con los valores exactos). No se cambia nada de esa guía sin su decisión; si se cambia con su decisión, se actualiza la guía en el mismo momento.
 
 ## Cómo fluyen los datos
 1. (v1.5.43: `generar_cache.py` usa `fetch_all_tickers_seguro` de data/fetcher.py: tope por empresa, dato anterior de respaldo, avance en `data/cache_parcial.json`.) En la PC de Guille corren los `.bat` (Yahoo/Stock Analysis): `generar_cache.bat` → `data/cache_datos.json` (balances, múltiplos, score; fecha en `timestamp`),
