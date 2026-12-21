@@ -577,6 +577,13 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.133 — estética nueva de la tabla de empresas (Guille, 21/12/2026)
+- Franja de arriba y cotizaciones como la pantalla de «Comenzar» (ya no negra), con «Evalúa tu Portfolio» en dorado.
+- Tabla de empresas: Nro., Ticker y País en su columna, precio y capitalización sin signo, Valoración con línea fina y puntito de color (opción 2), Calidad de la Empresa y Seguridad del Dividendo con número y barrita celeste. El Dividend Yield queda para elegir en el Filtro. En el celular, tarjetas con la misma línea y el nombre de la categoría.
+- Solapas de cada empresa con íconos: «Nuestro Análisis» y «Técnico». Letra Inter en toda la app.
+- Modo oscuro propio en la tabla; en el resto se sigue invirtiendo el contenido, sin tocar la franja ni las cotizaciones.
+- Pantalla de «Comenzar»: «Rent. Div.» y «Seg. Div.» centrados en la tabla de muestra.
+
 ### v1.5.132 — fondo del inicio en toda la app y tema al arrancar (Guille, 21/12/2026)
 - El fondo del inicio (celeste arriba a la derecha y dorado abajo a la izquierda) pasa a toda la app, en el modo claro y en el oscuro. El fondo blanco grisáceo anterior queda reemplazado.
 - Tema al arrancar (opción C): si la persona no eligió con la luna o el sol, según su dispositivo; si el dispositivo no informa nada, oscuro (antes claro).

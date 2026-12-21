@@ -15,8 +15,9 @@ from ui.tabla_visual import COLUMNAS_BASE, OPCIONALES
 
 # Explicaciones cortas de las variables de siempre (se ven al pasar el mouse por la pastilla). Las de los criterios salen de ui/criterios.py.
 AYUDA_BASE = {
-    "nombre": "Nombre de la empresa y, abajo, su país y su ticker (el código con el que cotiza). Tocá el nombre para ver su página con todo el detalle. "
-              "Se ve siempre.",
+    "nombre": "Nombre de la empresa. Tocá el nombre para ver su página con todo el detalle. Se ve siempre.",
+    "ticker": "El código con el que la empresa cotiza en su bolsa de origen.",
+    "pais": "El país de la empresa.",
     "sector_txt": "A qué se dedica la empresa: el sector y, abajo, su industria. Es solo información: no cambia la valoración.",
     "precio_actual": "Lo que cuesta una acción en su mercado de origen, en dólares (US$).",
     "market_cap": "Lo que vale la empresa entera en la bolsa (precio × cantidad de acciones), en dólares (US$).",
@@ -31,7 +32,7 @@ VARIABLES = (
     + [{"clave": c["clave"], "nombre": c["nombre"], "ayuda": c["ayuda"], "base": False, "fija": False} for c in _criterios.CRITERIOS]
 )
 POR_CLAVE = {v["clave"]: v for v in VARIABLES}
-DEFECTO = [v["clave"] for v in VARIABLES if v["base"] or v["clave"] == "dividend_yield_actual"]          # las que vienen elegidas (desde la v1.2.74 tambien Dividend Yield)
+DEFECTO = [v["clave"] for v in VARIABLES if v["base"]]          # las que vienen elegidas (Guille 21/12/2026: el Dividend Yield sale de la tabla y queda para elegir en el Filtro)
 CLAVES = [v["clave"] for v in VARIABLES]
 
 

@@ -77,7 +77,8 @@ VISTA_POR_DEFECTO = "clasica"
 # "": usa la tipografia que trae Streamlit (Source Sans).
 FUENTE_APP = "Inter"
 # v1.2.52: fuente condensada (estilo Morningstar) para titulos, tickers y numeros financieros. "" = se apaga y todo queda en Inter.
-FUENTE_NUMEROS = "Roboto Condensed"
+# Guille 21/12/2026: Inter en toda la app (antes "Roboto Condensed").
+FUENTE_NUMEROS = ""
 # v1.2.54: True = el titulo TodoCedears se escribe como texto en la fuente condensada (para ver como queda); False = la imagen del titulo.
 TITULO_EN_FUENTE_CONDENSADA = True
 

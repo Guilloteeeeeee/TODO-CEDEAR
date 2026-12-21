@@ -140,7 +140,8 @@ CSS_BUSCADOR = """
 @media (min-width:901px){
 [data-testid="stMainBlockContainer"]{position:relative;padding-left:28px!important;padding-right:28px!important}
 div[data-baseweb="popover"]:has(ul[role="listbox"]){min-width:min(340px,92vw)!important}      /* la lista de sugerencias es más ancha que la caja */
-[data-testid="stMainBlockContainer"]>[data-testid="stVerticalBlock"]>[data-testid="stLayoutWrapper"]>.st-key-buscador,[data-testid="stMainBlockContainer"]>[data-testid="stVerticalBlock"]>.st-key-buscador{position:absolute;top:__BTOP__px;left:196px;width:270px;margin:0;z-index:60}   /* v1.5.29: en las páginas de empresa, ETF, etc. va donde está en la tabla (a la izquierda, después del interruptor), no en el borde derecho */
+.st-key-cuerpo{position:relative}
+.st-key-cuerpo>[data-testid="stLayoutWrapper"]>.st-key-buscador,.st-key-cuerpo>.st-key-buscador{position:absolute;top:__BTOP__px;left:206px;width:270px;margin:0;z-index:60}   /* v1.5.29: en las páginas de empresa, ETF, etc. va donde está en la tabla (a la izquierda, después del interruptor), no en el borde derecho */
 /* en las páginas de empresa, ETF y cartera el contenido sube (los elementos vacíos de Streamlit dejaban aire bajo la barra de mercados) */
 [data-testid="stLayoutWrapper"]:has(>.st-key-fila_volver){margin-top:-62px;margin-bottom:-55px}
 .st-key-fila_volver{margin:0;flex:0 0 auto!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:0 40px!important}
@@ -151,7 +152,7 @@ div[data-baseweb="popover"]:has(ul[role="listbox"]){min-width:min(340px,92vw)!im
 .st-key-fila_volver .st-key-buscador{position:relative!important;top:auto!important;left:auto!important;width:100%!important;margin:0!important;z-index:60}
 .st-key-fila_volver .st-key-buscador input{height:34px;font-size:14.5px;border-radius:9px;border:1px solid #c3ccd8!important;box-shadow:none;padding-left:36px!important;background-position:11px center;background-size:17px}
 [data-testid="stElementContainer"]:has(.cr-top){margin-top:-46px}
-[data-testid="stMainBlockContainer"]>[data-testid="stVerticalBlock"]>[data-testid="stLayoutWrapper"]>.st-key-buscador input,[data-testid="stMainBlockContainer"]>[data-testid="stVerticalBlock"]>.st-key-buscador input{height:34px;font-size:14.5px;border-radius:9px;border:1px solid #c3ccd8!important;box-shadow:none;padding-left:36px!important;background-position:11px center;background-size:17px}
+.st-key-cuerpo>[data-testid="stLayoutWrapper"]>.st-key-buscador input,.st-key-cuerpo>.st-key-buscador input{height:34px;font-size:14.5px;border-radius:9px;border:1px solid #c3ccd8!important;box-shadow:none;padding-left:36px!important;background-position:11px center;background-size:17px}
 }
 /* panel del filtro: los recuadros se acomodan en hasta 4 columnas, y los rótulos de cada grupo de variables respiran (antes quedaban pegados a las pastillas) */
 .st-key-fly_filtro>[data-testid="stLayoutWrapper"]>[data-testid="stHorizontalBlock"]>[data-testid="stColumn"]{min-width:230px}
@@ -227,7 +228,7 @@ body:has(#bn-filtro:checked) .st-key-fly_filtro{top:__FTOP__px;bottom:auto;left:
 .mc-tema{order:2}   /* en el celular el logo va primero y a la derecha la luna, el toro y el menú */
 }
 """
-CSS_BUSCADOR = CSS_BUSCADOR.replace("__BTOP__", "148").replace("__SUBE__", "-116").replace("__FTOP__", "184").replace("__NTOP__", "84")
+CSS_BUSCADOR = CSS_BUSCADOR.replace("__BTOP__", "-2").replace("__SUBE__", "-116").replace("__FTOP__", "198").replace("__NTOP__", "80")
 CSS += CSS_BUSCADOR
 
 
@@ -735,7 +736,6 @@ CSS_NAV = (".nav-ai{display:flex;align-items:center;gap:6px;margin:0}"
            ".nav-ai a{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:#1d4ed8!important;text-decoration:none!important;"
            "padding:5px 10px 5px 6px;border-radius:9px;line-height:1}"
            ".nav-ai a:hover{background:#e8f0fe}.nav-ai svg{width:18px;height:18px;flex:none}"
-           ".mc-oscuro .nav-ai a{color:#93c5fd!important}.mc-oscuro .nav-ai a:hover{background:rgba(147,197,253,.12)}"
            '[data-testid="stElementContainer"]:has(>[data-testid="stMarkdown"] .nav-fila){margin-bottom:-6px}')
 
 SCRIPT_ATRAS = ("(function(){if(window.__mcAtras)return;window.__mcAtras=1;document.addEventListener('click',function(e){"

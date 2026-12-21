@@ -13,17 +13,18 @@ INDICES = [
     ("Nasdaq", "^IXIC", 2, ""),
     ("Dow 30", "^DJI", 2, ""),
     ("Russell 2000", "^RUT", 2, ""),
+    ("Bitcoin", "BTC-USD", 0, ""),            # Guille 21/12/2026: Bitcoin, Oro y Petróleo pasan antes del bono (orden de la maqueta)
+    ("Oro", "GC=F", 2, ""),
+    ("Petróleo Brent", "BZ=F", 2, ""),
     ("Bono EE.UU. 10 años", "^TNX", 2, "%"),
     ("VIX", "^VIX", 2, ""),
-    ("Oro (US$)", "GC=F", 2, ""),
-    ("Petróleo Brent (US$)", "BZ=F", 2, ""),
-    ("Bitcoin (US$)", "BTC-USD", 0, ""),
     ("Euro Stoxx 50", "^STOXX50E", 2, ""),
     ("DAX (Alemania)", "^GDAXI", 2, ""),
     ("FTSE 100 (Reino Unido)", "^FTSE", 2, ""),
     ("CAC 40 (Francia)", "^FCHI", 2, ""),
 ]
-DOLARES = [("Dólar oficial", "oficial"), ("Dólar MEP", "bolsa"), ("Dólar CCL", "contadoconliqui")]
+EN_DOLARES = ("Bitcoin", "Oro", "Petróleo Brent")      # llevan el signo $ adelante del número (como en las capturas de Guille)
+DOLARES = [("Dólar Oficial", "oficial"), ("Dólar MEP", "bolsa"), ("Dólar CCL", "contadoconliqui")]
 TTL = 300.0
 _LOCK = threading.Lock()
 _EST = {"t": 0.0, "items": None, "hilo": None}
@@ -139,7 +140,7 @@ def armar(indices, dolares):
     items = []
     for nom, clave in DOLARES:
         if dolares.get(clave):
-            items.append({"nombre": nom, "valor": "$ " + num_es(dolares[clave], 2), "var": "", "pct": "", "signo": 0})
+            items.append({"nombre": nom, "valor": "$" + num_es(dolares[clave], 2), "var": "", "pct": "", "signo": 0})
     for nom, sim, dec, suf in INDICES:
         if sim not in indices:
             continue
@@ -147,7 +148,7 @@ def armar(indices, dolares):
         dif, pct = u - a, (u / a - 1) * 100
         sg = 1 if round(dif, dec) > 0 else (-1 if round(dif, dec) < 0 else 0)
         mas = "+" if sg > 0 else ""
-        items.append({"nombre": nom, "valor": num_es(u, dec) + suf, "var": mas + num_es(dif, dec), "pct": mas + num_es(pct, 2) + "%", "signo": sg})
+        items.append({"nombre": nom, "valor": ("$" if nom in EN_DOLARES else "") + num_es(u, dec) + suf, "var": mas + num_es(dif, dec), "pct": mas + num_es(pct, 2) + "%", "signo": sg})
     return items
 
 
@@ -202,9 +203,9 @@ def barra_html(items):
     for it in items:
         cls = {1: "mk-sube", -1: "mk-baja"}.get(it["signo"], "mk-igual")
         if it["var"]:
-            celdas.append(f'<div class="mk-it"><span class="mk-n">{html.escape(it["nombre"])}</span><span class="mk-v">{html.escape(it["valor"])}</span>'
-                          f'<span class="mk-c {cls}">{html.escape(it["pct"])}</span></div>')      # v1.5.34: solo el porcentaje del día, sin la variación en puntos
+            celdas.append(f'<div class="mk-it"><span class="mk-n">{html.escape(it["nombre"])}</span><span class="mk-l"><span class="mk-v">{html.escape(it["valor"])}</span>'
+                          f'<span class="mk-c {cls}">{html.escape(it["pct"])}</span></span></div>')      # v1.5.34: solo el porcentaje del día, sin la variación en puntos
         else:       # dólares: sin tercera línea; nombre y valor a la misma altura que en los demás casilleros
-            celdas.append(f'<div class="mk-it"><span class="mk-n">{html.escape(it["nombre"])}</span><span class="mk-v">{html.escape(it["valor"])}</span></div>')
+            celdas.append(f'<div class="mk-it"><span class="mk-n">{html.escape(it["nombre"])}</span><span class="mk-l"><span class="mk-v">{html.escape(it["valor"])}</span></span></div>')
     flecha = '<div class="mk-fl" aria-hidden="true">&rsaquo;</div>'   # puntita: avisa que se puede deslizar hacia la derecha
     return f'<style>{CSS_BARRA}</style><div class="mk-bar"><div class="mk-in">{"".join(celdas)}{flecha}</div></div>'

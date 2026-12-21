@@ -1,14 +1,23 @@
 """Modo oscuro (v1.4.2). Se prende desde el menú (las 3 rayitas) con el interruptor "Modo oscuro" y vale mientras dure la sesión; con ?tema=oscuro en el link arranca prendido.
-Cómo funciona: en vez de reescribir los cientos de colores de la app, se invierte la luminosidad de toda la página (fondo claro -> oscuro, texto oscuro -> claro) manteniendo
+Cómo funciona: en vez de reescribir los cientos de colores de la app, se invierte la luminosidad del contenido (fondo claro -> oscuro, texto oscuro -> claro) manteniendo
 los tonos (el verde sigue verde y el rojo, rojo), y se les devuelve su aspecto original a lo que no debe invertirse: imágenes y logos, banderas, íconos y la franja de arriba.
 Se apaga igual que se prende: sin el interruptor, la página queda exactamente como estaba."""
 
+# Guille 21/12/2026: se invierte por piezas y no la página entera: la franja de arriba y las cotizaciones tienen su paleta oscura propia (ui/estilo.py) y el dorado del botón
+# no sobrevive a dos inversiones (queda durazno). «cuerpo» es todo lo que va debajo de la franja (app.py); la tabla de empresas (.tp-emp) tiene paleta propia y no se invierte.
+_INV = "invert(1) hue-rotate(180deg)"
+_PANELES = (".st-key-menu_lateral,.st-key-fly_filtro,.st-key-fly_noticias,.st-key-fly_cal,.fly,[data-baseweb='popover'],[data-testid='stSelectboxVirtualDropdown'],[data-testid='stMultiSelectDropdown'],[data-testid='stTooltipContent'],body>div>[data-trigger],[data-testid='stDialog']")      # fuera de «cuerpo»
+_EN_TABLA = ".mc-pie,.fch-carga,[data-testid='stAlert'],.st-key-orden_movil_caja,[data-testid='stExpander']"      # lo que en la pantalla de la tabla todavía no tiene diseño oscuro propio
+# lo que NO se invierte: imágenes, logos, banderas, íconos con fondo propio y videos
+_IMAGENES = ":is(img,picture,video,svg image,[data-testid='stImage'],.mc-fv,.mc-lg,.mc-flag,[class*='bandera'],[style*='background-image'])"
 CSS_OSCURO = (
-    "html.mc-oscuro{filter:invert(1) hue-rotate(180deg);background:#fff}"
-    # lo que NO se invierte: imágenes, logos, banderas, íconos con fondo propio, videos y la franja de arriba con el nombre
-    "html.mc-oscuro :is(img,picture,video,svg image,[data-testid='stImage'],.mc-band,.mc-fv,.mc-lg,.mc-flag,[class*='bandera'],[style*='background-image']){filter:invert(1) hue-rotate(180deg)}"
+    "html.mc-oscuro{background:#0B101B}"
+    f"html.mc-oscuro:not(:has(.tp-emp)) .st-key-cuerpo,html.mc-oscuro :is({_PANELES}),html.mc-oscuro:has(.tp-emp) .st-key-cuerpo :is({_EN_TABLA}){{filter:{_INV}}}"
+    f"html.mc-oscuro:not(:has(.tp-emp)) .st-key-cuerpo {_IMAGENES},html.mc-oscuro :is({_PANELES}) {_IMAGENES}{{filter:{_INV}}}"
     # una imagen dentro de otra cosa ya revertida no se vuelve a revertir
-    "html.mc-oscuro :is(.mc-band img,.mc-band [style*='background-image'],[data-testid='stImage'] img){filter:none}"
+    "html.mc-oscuro [data-testid='stImage'] img{filter:none!important}"
+    # gráfico a pantalla completa: se invierte el gráfico y no el «cuerpo» (un filtro ahí lo dejaría encerrado)
+    f"html.mc-oscuro:has(body[style*='overflow: hidden']) .st-key-cuerpo{{filter:none!important}}html.mc-oscuro:not(:has(.tp-emp)) body[style*='overflow: hidden'] [data-testid='stFullScreenFrame']{{filter:{_INV}}}"
     "::selection{background:#93c5fd}"
 )
 

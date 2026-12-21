@@ -50,8 +50,8 @@ chk("label.mn-ab-redes{display:none!important}" in MA.CSS and "label.mn-ce-redes
 chk(".mn-it.mn-ce{display:none}" in MA.CSS, "cerrado: la de cerrar está escondida")
 
 # --- paneles desde arriba y mapa
-chk("body:has(#bn-cal:checked) .st-key-fly_cal{top:84px" in MA.CSS and "left:32px;right:32px" in MA.CSS.split("st-key-fly_cal{top:84px")[1][:200], "el calendario se despliega desde arriba, a todo el ancho")
-chk("height:calc(100dvh - 84px - 16px)" in MA.CSS, "los paneles llegan casi al pie de la pantalla")
+chk("body:has(#bn-cal:checked) .st-key-fly_cal{top:80px" in MA.CSS and "left:32px;right:32px" in MA.CSS.split("st-key-fly_cal{top:80px")[1][:200], "el calendario se despliega desde arriba, a todo el ancho")
+chk("height:calc(100dvh - 80px - 16px)" in MA.CSS, "los paneles llegan casi al pie de la pantalla")
 chk("margin:-62px auto 0" in M.CSS and "font-weight:400;opacity:.9" in M.CSS, "mapa: más aire con el buscador y letra más fina")
 
 print(f"OK {ok} MAL {mal}")

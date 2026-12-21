@@ -104,8 +104,10 @@ AYUDA_COLUMNAS = {
     "fv_upside": ("Valoración", "Una estimación, no una recomendación: si la empresa cotiza barata, razonable o cara frente a sus propios múltiplos históricos. "
                                 "El Fair Value (el precio que resultaría de esos múltiplos) está en la página de cada empresa; también lo podés sumar a la tabla "
                                 "desde “Variables a ver en la tabla”, en el Filtro de empresas."),
-    "score_total": ("Puntaje de calidad", "De 0 (más cara) a 100 (más barata). Por ahora es el puntaje de precio del screener; más adelante sumará la "
-                                          "calidad del negocio. Abajo, cuántas métricas se pudieron usar para calcularlo."),
+    "ticker": ("Ticker", "El código con el que la empresa cotiza en su bolsa de origen."),
+    "pais": ("País", "El país de la empresa."),
+    "score_total": ("Calidad de la Empresa", "De 0 (más cara) a 100 (más barata). Por ahora es el puntaje de precio del screener; más adelante sumará la "
+                                          "calidad del negocio."),
     # v1.5.119: frase de la maqueta aprobada el 10/11/2026
     "seg_div": ("Seguridad del Dividendo", "Estima el riesgo de que la empresa recorte su dividendo, con un puntaje de 0 a 100."),
 }
@@ -176,11 +178,13 @@ def css_ayuda_solapas(clave, textos):
 
 # Columnas por defecto (clave de orden, titulo, ancho relativo). Los encabezados (botones de Streamlit) y las filas (grilla CSS) usan los mismos anchos.
 COLUMNAS_BASE = [
-    ("nombre", "Empresa", 3.2), ("sector_txt", "Sector e Industria", 2.5), ("precio_actual", "Precio", 1.1),
-    ("market_cap", "Capitalización bursátil", 1.5), ("fv_upside", "Valoración", 2.4), ("score_total", "Puntaje de calidad", 1.2),
-    ("seg_div", "Seguridad del Dividendo", 1.3),       # v1.5.119 (Guille 08/12/2026): al final, después del Puntaje de calidad
+    # Guille 21/12/2026 (maqueta aprobada): Nro. · Empresa · Ticker · Sector e Industria · País · Cap. · Precio · Valoración · Calidad · Seguridad del Dividendo
+    ("nombre", "Empresa", 17.2), ("ticker", "Ticker", 6.6), ("sector_txt", "Sector e Industria", 13.4), ("pais", "País", 7.2),
+    ("market_cap", "Capitalización bursátil", 8.0), ("precio_actual", "Precio", 10.6), ("fv_upside", "Valoración", 17.0),
+    ("score_total", "Calidad de la Empresa", 7.9), ("seg_div", "Seguridad del Dividendo", 8.5),
 ]
-ANCHO_EXTRA = 1.7
+ANCHO_NRO = 3.4         # la primera columna, «Nro.»: el lugar de la empresa en la tabla tal como está ordenada
+ANCHO_EXTRA = 8.5
 # v1.2.48: se puede sacar cualquier columna menos Empresa (v1.2.49: desde "Variables a ver en la tabla"). (clave, titulo) de las que se pueden sacar:
 OPCIONALES = [(k, t) for k, t, _ in COLUMNAS_BASE if k != "nombre"]
 
@@ -192,12 +196,18 @@ def columnas_base(visibles=None):
 
 def anchos(n_extra=0, visibles=None):
     """Anchos relativos de todas las columnas visibles (las de siempre que se ven y las agregadas)."""
-    return [w for _, _, w in columnas_base(visibles)] + [ANCHO_EXTRA] * int(n_extra)
+    return [ANCHO_NRO] + [w for _, _, w in columnas_base(visibles)] + [ANCHO_EXTRA] * int(n_extra)
 
 
 def css_columnas(n_extra=0, visibles=None):
     """Plantilla de la grilla de las filas para la cantidad de columnas visibles (solo vale en pantallas anchas: en el celular cada fila es una tarjeta)."""
-    return ".tv2-r{grid-template-columns:" + " ".join(f"minmax(0,{w}fr)" for w in anchos(n_extra, visibles)) + "}"
+    css = ".tv2-r{grid-template-columns:" + " ".join(f"minmax(0,{w}fr)" for w in anchos(n_extra, visibles)) + "}"
+    # con columnas agregadas la tabla necesita más ancho: si no entra en la pantalla, se desliza de costado
+    ancho = int(round(12.6 * sum(anchos(n_extra, visibles))))
+    if int(n_extra):
+        css += (f'@media (min-width:901px){{.stApp .st-key-tabla_emp{{overflow-x:auto}}.stApp .st-key-tabla_emp div[data-testid="stHorizontalBlock"]:has(.st-key-tvh_nombre),'
+                f'.stApp .st-key-tabla_emp [data-testid="stElementContainer"]:has(>[data-testid="stMarkdown"] .tn){{min-width:{ancho}px!important;flex:none!important}}}}')
+    return css
 
 
 def css_movil(visibles=None):
@@ -927,29 +937,131 @@ def _celda_dy(row, grande=False):
     return f'<div class="{cls}" title="{html.escape(tip)}"><div class="tv2-dyr"><span class="tv2-dyn">{pct:.2f}%</span>{dibujo}</div>{pie}</div>'
 
 
+# --- celdas de la tabla de empresas (estética nueva, Guille 21/12/2026; el estilo está en ui/estilo.py) ---------------------------------------------------
+_PAIS_CORTO = {"Estados Unidos": "EE. UU."}
+
+
+def _es(v, dec):
+    """1234.5 -> '1.234,5' (formato argentino)."""
+    return f"{v:,.{dec}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def _t_empresa(row, estado=None):
+    t = _txt(row.get("ticker"), "—")
+    nombre = html.escape(_nombre_limpio(row.get("nombre"), t))
+    href = html.escape(_href_empresa(t, estado), quote=True)
+    ttl = f"Ver la página de {nombre}"
+    pais = _txt(row.get("pais"), "")
+    chico = html.escape(t) + (f" · {html.escape(_PAIS_CORTO.get(pais, pais))}" if pais else "")       # solo en el celular (ahí no hay columnas de Ticker ni de País)
+    return (f'<div class="tv2-emp"><a class="tv2-lg" href="{href}" target="_self" title="{ttl}">{logo_html(t, 34)}</a><div class="tv2-ec">'
+            f'<a class="tv2-l1" href="{href}" target="_self" title="{ttl}"><span class="tv2-nm">{nombre}</span></a><div class="tn-sub">{chico}</div></div></div>')
+
+
+def _t_sector(row):
+    sector, industria = sector_industria(row)
+    if not sector:
+        return "—"
+    ind = f'<div class="tn-in" title="{html.escape(industria, quote=True)}">{html.escape(industria)}</div>' if industria else ""
+    return f'<div><div class="tn-se">{html.escape(sector)}</div>{ind}</div>'
+
+
+def _t_pais(row):
+    p = _txt(row.get("pais"), "")
+    return f'<span class="tn-pa">{html.escape(_PAIS_CORTO.get(p, p)) or "—"}</span>'
+
+
+def _t_mcap(row):
+    """Sin signo y con coma: «5,0T», «913,4B», «750,2M» (la aclaración de T, B y M está en la ayuda del título)."""
+    v = _n(row.get("market_cap"))
+    if not v or v <= 0:
+        return '<span class="tn-mc">—</span>'
+    for lim, suf in ((1e12, "T"), (1e9, "B"), (1e6, "M")):
+        if v >= lim:
+            return f'<span class="tn-mc">{_es(v / lim, 1)}{suf}</span>'
+    return f'<span class="tn-mc">{_es(v, 0)}</span>'
+
+
+def _t_precio(row):
+    """Precio sin signo y la variación del día al lado. Sin dato de variación no se muestra nada (nunca se inventa)."""
+    p = _n(row.get("precio_actual"))
+    if not (p and p > 0):
+        return '<div class="tn-pr"><b>—</b><span></span></div>'
+    v = _n(row.get("var_dia"))
+    if v is None:
+        var = "<span></span>"
+    elif abs(v) < 0.05:
+        var = "<span>0,0%</span>"
+    else:
+        var = f'<span class="{"up" if v > 0 else "dn"}" title="Variación de hoy respecto del cierre anterior">{"+" if v > 0 else "-"}{_es(abs(v), 1)}%</span>'
+    return f'<div class="tn-pr"><b>{_es(p, 2)}</b>{var}</div>'
+
+
+def _nivel(row):
+    """(1 a 5, nombre de la categoría) de la más barata a la más cara, o (None, texto) si no tiene categoría."""
+    from scoring.engine import CATEGORIAS, nombre_visible
+    try:
+        esc = int(float(row.get("escision_etapa"))) == 1
+    except (TypeError, ValueError):
+        esc = False
+    if esc:
+        from data.escisiones import TEXTO_TABLA
+        return None, _mayusculas(TEXTO_TABLA)
+    cat = _txt(row.get("categoria"), "—")
+    nombre = _mayusculas(_partes_nombre(nombre_visible(cat))[1])
+    for k, c in enumerate(CATEGORIAS, 1):
+        if c[1] == cat:
+            return k, nombre
+    return None, nombre
+
+
+def _t_valoracion(row):
+    """Opción 2 de Guille (21/12/2026): línea fina gris y un puntito del color de la categoría, a la izquierda barata y a la derecha cara. Sin letras en la compu
+    (el nombre se ve al pasar el mouse); en el celular va escrito, porque ahí no hay mouse."""
+    k, nombre = _nivel(row)
+    s = _n(row.get("score_total"))
+    if k is None or s is None:
+        return f'<span class="tn-sin">{html.escape(nombre)}</span>'
+    n = html.escape(nombre, quote=True)
+    return (f'<div class="tn-va" title="{n}"><div class="tn-ex"><span>Barata</span><span>Cara</span></div>'
+            f'<div class="tn-li" role="img" aria-label="{n}"><i class="k{k}" style="left:{_clamp(100 - s, 3, 97):.0f}%"></i></div><div class="tn-no">{n}</div></div>')
+
+
+def _t_puntaje(v):
+    """Número y barrita celeste; sin dato, un guion."""
+    v = _n(v)
+    if v is None:
+        return '<span class="tn-sin">—</span>'
+    return f'<div class="tn-sc"><b>{v:.0f}</b><span><i style="width:{_clamp(v):.0f}%"></i></span></div>'
+
+
 def html_tabla_visual(df: pd.DataFrame, estado=None, extras=(), visibles=None) -> str:
     """HTML de las filas de `df`, en el orden recibido (los encabezados ordenables los dibuja la app). `estado` es el texto con los filtros que
     viajan en el link de cada empresa para poder volver a la tabla tal cual estaba. `extras`: criterios agregados (ui/criterios.py), una columna cada uno.
     `visibles` (v1.2.48): claves de las columnas de siempre que se ven (None = todas; Empresa se ve siempre)."""
     from ui import criterios as K
     ver = {c[0] for c in columnas_base(visibles)}
+    # clave -> (clase de la celda, rótulo en el celular, función)
+    piezas = {
+        "nombre": ("c-emp", "", lambda r: _t_empresa(r, estado)),
+        "ticker": ("tv2-c c-tk", "", lambda r: f'<span class="tn-tk">{html.escape(_txt(r.get("ticker"), "—"))}</span>'),
+        "sector_txt": ("c-sec", "", _t_sector),
+        "pais": ("c-pai", "", _t_pais),
+        "market_cap": ("tv2-c c-cap", "Cap. Bursátil", _t_mcap),
+        "precio_actual": ("tv2-c c-pre", "Precio", _t_precio),
+        "fv_upside": ("tv2-c tv2-v c-val", "Valoración", _t_valoracion),
+        "score_total": ("tv2-c c-pts", "Calidad", lambda r: _t_puntaje(r.get("score_total"))),
+        "seg_div": ("tv2-c c-sdv", "Seg. Dividendo", lambda r: _t_puntaje(r.get("seg_div"))),
+    }
     filas = []
-    for _, row in df.iterrows():
+    for n, (_, row) in enumerate(df.iterrows(), 1):
         r = row.to_dict()
-        celdas = [f'<div class="c-emp">{_celda_empresa(r, estado)}</div>']
-        if "sector_txt" in ver:
-            celdas.append(f'<div class="c-sec">{_celda_sector(r)}</div>')
-        if "precio_actual" in ver:
-            celdas.append(f'<div class="tv2-c c-pre"><span class="tv2-lbl">Precio (US$)</span>{_celda_precio(r)}</div>')
-        if "market_cap" in ver:
-            celdas.append(f'<div class="tv2-c c-cap"><span class="tv2-lbl">Capitalización bursátil</span>{_celda_mcap(r)}</div>')
-        if "fv_upside" in ver:
-            celdas.append(f'<div class="tv2-c tv2-v c-val"><span class="tv2-lbl">Valoración</span>{_celda_valoracion_tabla(r)}</div>')
-        if "score_total" in ver:
-            celdas.append(f'<div class="tv2-c c-pts"><span class="tv2-lbl">Puntaje de calidad</span>{_celda_puntaje(r)}</div>')
-        if "seg_div" in ver:
-            celdas.append(f'<div class="tv2-c c-sdv"><span class="tv2-lbl">Seguridad del Dividendo</span>{celda_seguridad(r)}</div>')
+        celdas = [f'<div class="c-nro">{n}</div>']
+        for clave, _t, _w in COLUMNAS_BASE:
+            if clave not in ver:
+                continue
+            cls, rot, fn = piezas[clave]
+            celdas.append(f'<div class="{cls}">' + (f'<span class="tv2-lbl">{rot}</span>' if rot else "") + fn(r) + "</div>")
         for c in extras:
             celdas.append(f'<div class="tv2-c c-x"><span class="tv2-lbl">{html.escape(c["nombre"])}</span>{K.celda(c, r)}</div>')
         filas.append('<div class="tv2-r">' + "".join(celdas) + '</div>')
-    return f'<div class="tv2">{"".join(filas)}</div>'
+    return f'<div class="tv2 tn">{"".join(filas)}</div>'

@@ -145,7 +145,7 @@ def css_fondo_app():
             ".stApp,[data-testid=\"stAppViewContainer\"],[data-testid=\"stMain\"]{background:transparent!important}"
             ".stApp::before{content:\"\";position:fixed;inset:0;z-index:-1;pointer-events:none;"
             f"background-color:{CLARO['bg']};background-image:{CLARO['glow']}}}"
-            f"html.mc-oscuro .stApp::before{{background-color:{OSCURO['bg']};background-image:{OSCURO['glow']};filter:invert(1) hue-rotate(180deg)}}"
+            f"html.mc-oscuro .stApp::before{{background-color:{OSCURO['bg']};background-image:{OSCURO['glow']}}}"
             "html:has(.ti) .stApp::before{display:none}")
 
 
@@ -226,8 +226,8 @@ html.mc-oscuro .hr-ley i{box-shadow:0 0 6px currentColor}
 .hr-bar{display:block;height:4px;border-radius:2px;background:var(--track);width:100%;max-width:110px;overflow:hidden}
 .hr-bar i{display:block;height:4px;border-radius:2px;background:linear-gradient(90deg,#10B981,#F59E0B)}
 .ti-sc{justify-self:start;min-width:32px;text-align:center;padding:3px 0;border-radius:7px;font-size:12.5px;font-weight:700}
-.ti-dy{font-size:12.5px;font-weight:600;text-align:right;color:var(--dy)}
-.ti .ti-sd2{color:var(--cf);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.ti-dy{font-size:12.5px;font-weight:600;text-align:center;color:var(--dy)}
+.ti .ti-sd2{justify-self:center;color:var(--cf);background:color-mix(in srgb,var(--c) 16%,transparent)}
 html.mc-oscuro .ti .ti-sd2{color:color-mix(in srgb,var(--c) 40%,#fff);background:color-mix(in srgb,var(--c) 38%,transparent)}
 .ti-pos{color:var(--pos)}.ti-neu{color:var(--neu)}.ti-neg{color:var(--neg)}
 .ti-sc.ti-pos{background:var(--posbg)}.ti-sc.ti-neu{background:var(--neubg)}.ti-sc.ti-neg{background:var(--negbg)}
@@ -322,7 +322,7 @@ def _marco(filas):
     port = ('<div class="ti-card ti-port"><b>Evaluá tu Portfolio</b><div class="ti-tres">'
             + "".join(_tarjeta(t, p) for t, p in TORTAS) + "</div></div>")
     tabla = ('<div class="ti-card ti-tab"><b>Empresas con su valoración</b>'
-             '<div class="hr-fila ti-th"><span>Empresa</span><span>Valoración</span><span>Score</span><span style="text-align:right">Dividendo</span><span>Seg. Div.</span></div>'
+             '<div class="hr-fila ti-th"><span>Empresa</span><span>Valoración</span><span>Score</span><span style="text-align:center">Rent. Div.</span><span style="text-align:center">Seg. Div.</span></div>'
              + "".join(_fila(f) for f in filas) + "</div>")
     return port + tabla
 
@@ -344,7 +344,7 @@ def _celular(f):
             f'<img src="app/static/logos/{f["tk"]}.png" alt="" style="width:9px;height:9px"></span><b style="font-size:7.5px">{html.escape(f["nombre"])}</b></span>'
             f'<span style="display:flex;justify-content:space-between;align-items:center"><small>Score <b style="font-size:9.5px;color:var(--tx)">{f["sc"]}</b></small>'
             f'<small class="ti-sc ti-{f["est"]}" style="font-size:6.5px;padding:2px 5px;min-width:0;border-radius:5px">Mod. infravalorada</small></span></div>'
-            f'<div class="ti-dos"><span class="ti-mini" style="padding:6px;gap:0;align-items:center;text-align:center"><small>Dividendo</small><b style="font-size:9px">{f["dy"]}</b></span>'
+            f'<div class="ti-dos"><span class="ti-mini" style="padding:6px;gap:0;align-items:center;text-align:center"><small>Rent. Div.</small><b style="font-size:9px">{f["dy"]}</b></span>'
             f'<span class="ti-mini" style="padding:6px;gap:0;align-items:center;text-align:center"><small>Seg. Div.</small><b style="font-size:9px">{f["sd"]}</b></span></div>'
             '<div class="ti-mini" style="gap:4px"><b style="font-size:7.5px">Precio último año</b>'
             '<svg viewBox="0 0 150 54" width="100%" height="46" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ti-ar" x1="0" y1="0" x2="0" y2="1">'

@@ -70,7 +70,7 @@ chk(TV.celda_seguridad({}) == '<div class="sdv-no">—</div>', "guion si no est�
 df = pd.DataFrame([{"ticker": "KO", "nombre": "Coca-Cola", "seg_div": 79.0, "seg_div_cat": "Seguro", "precio_actual": 60, "market_cap": 1e11,
                     "score_total": 50, "categoria": "Razonable"}])
 ht = TV.html_tabla_visual(df)
-chk("c-sdv" in ht and "Seguro" in ht, "la fila lleva la celda")
+chk("c-sdv" in ht and "<b>79</b>" in ht and "Seguro<" not in ht, "la fila lleva la celda: número y barrita, sin la palabra (Guille 21/12/2026)")
 chk('"pre cap sdv"' in TV.CSS or "pre cap sdv" in TV.CSS, "en el celular va al lado de la capitalización")
 
 # orden y filtro (app.py)

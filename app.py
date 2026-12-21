@@ -6,7 +6,7 @@ y técnicas de Stock Analysis y Yahoo Finance (caché que se actualiza una vez p
 Ejecutar: streamlit run app.py
 """
 
-APP_VERSION = "1.5.132"
+APP_VERSION = "1.5.133"
 
 import re
 import contextlib
@@ -48,6 +48,7 @@ except ImportError:      # ajustes.py viejo
 from ui.tabla_visual import (CSS as CSS_VISUAL, escala_valoracion_html, COLUMNAS_BASE, columnas_base, css_encabezado, html_tabla_visual,
                              ayuda_texto, css_ayudas, anchos as anchos_tabla, _mayusculas)
 from ui import criterios as _criterios
+from ui.estilo import css_orden as _css_orden
 from ui import variables as _variables
 from ui.ficha import ficha_html, texto_fuente, CSS as CSS_FICHA
 from ui.flecha import poner_flecha, CSS_OCULTAR as CSS_FLECHA
@@ -706,7 +707,7 @@ def _num_valido(x) -> bool:
 # v1.2.45: al abrir la pagina la tabla va ordenada por capitalizacion bursatil, de mayor a menor (antes: por Valoracion)
 ORDEN_INICIAL = ("market_cap", False)
 MIN_METRICAS = 1       # v1.2.49: ya no hay slider "Métricas mínimas"; queda fijo en 1 (como venia por defecto)
-ORDENES_VALIDOS = ("nombre", "ticker", "sector_txt", "market_cap", "precio_actual", "fv_upside", "categoria", "score_total", "seg_div") + tuple(c["clave"] for c in _criterios.CRITERIOS)
+ORDENES_VALIDOS = ("nombre", "ticker", "sector_txt", "pais", "market_cap", "precio_actual", "fv_upside", "categoria", "score_total", "seg_div") + tuple(c["clave"] for c in _criterios.CRITERIOS)
 MKTCAP_OPCIONES = {
     "Sin mínimo": 0,
     "≥ US$ 1B": 1e9,
@@ -847,7 +848,7 @@ def render_filtros_inline(universe: dict, df: pd.DataFrame = None) -> dict:
             cats_sel = st.multiselect("Valoración", cats_disponibles, format_func=lambda c: _mayusculas(nombre_corto(c)),
                                       placeholder="Todas las valoraciones", key="flt_valoracion", label_visibility="collapsed")
     if "score_total" in elegidas:
-        with caja("score_total", "Puntaje de calidad", "0 a 100"):
+        with caja("score_total", "Calidad de la Empresa", "0 a 100"):
             puntaje_lim = minmax("flt_score", 5)
     if "seg_div" in elegidas:
         with caja("seg_div", "Seguridad del Dividendo"):
@@ -1292,9 +1293,11 @@ def ordenes_movil(extras=(), visibles=None):
     o = [
         ("Capitalización bursátil: de mayor a menor", "market_cap", False), ("Capitalización bursátil: de menor a mayor", "market_cap", True),
         ("Valoración: de más barata a más cara", "fv_upside", False), ("Valoración: de más cara a más barata", "fv_upside", True),
-        ("Puntaje de calidad: de mayor a menor", "score_total", False), ("Puntaje de calidad: de menor a mayor", "score_total", True),
+        ("Calidad de la Empresa: de mayor a menor", "score_total", False), ("Calidad de la Empresa: de menor a mayor", "score_total", True),
         ("Empresa: de la A a la Z", "nombre", True), ("Empresa: de la Z a la A", "nombre", False),
         ("Sector e Industria: de la A a la Z", "sector_txt", True), ("Sector e Industria: de la Z a la A", "sector_txt", False),
+        ("Ticker: de la A a la Z", "ticker", True), ("Ticker: de la Z a la A", "ticker", False),
+        ("País: de la A a la Z", "pais", True), ("País: de la Z a la A", "pais", False),
         ("Precio: de mayor a menor", "precio_actual", False), ("Precio: de menor a mayor", "precio_actual", True),
         ("Seguridad del Dividendo: de mayor a menor", "seg_div", False), ("Seguridad del Dividendo: de menor a mayor", "seg_div", True),
     ]
@@ -1322,7 +1325,7 @@ def render_tabla_visual(df_show: pd.DataFrame, estado=None, fecha=None, extras=(
     sort_asc = st.session_state.get("sort_asc", ORDEN_INICIAL[1])
     _tit = [(clave, etiqueta) for clave, etiqueta, _ in columnas_base(visibles)] + [(c["clave"], c["nombre"]) for c in extras]
     _css_ay = css_ayudas([(clave, ayuda_texto(clave, fecha)) for clave, _e in _tit])
-    st.markdown(f"<style>{css_encabezado(sort_col, len(extras), visibles, bool(sort_asc))}{_css_ay}</style>", unsafe_allow_html=True)
+    st.markdown(f"<style>{css_encabezado(sort_col, len(extras), visibles, bool(sort_asc))}{_css_ay}{_css_orden(_orden_efectivo(sort_col, extras, visibles), bool(sort_asc))}</style>", unsafe_allow_html=True)
 
     # Celular: el selector reemplaza a los titulos (la hoja de estilos esconde uno u otro segun el ancho de la pantalla)
     opciones = ordenes_movil(extras, visibles)
@@ -1336,16 +1339,22 @@ def render_tabla_visual(df_show: pd.DataFrame, estado=None, fecha=None, extras=(
     with st.container(key="orden_movil_caja"):
         st.selectbox("Ordenar por", [t for t, _, _ in opciones], key="orden_movil", on_change=_cambiar_orden_movil)
 
+    with st.container(key="tabla_emp"):      # Guille 21/12/2026: la tabla entera (títulos y filas) es una sola tarjeta (ui/estilo.py)
+        _titulos_y_filas(df_show, estado, extras, visibles, sort_col, sort_asc)
+
+
+def _titulos_y_filas(df_show, estado, extras, visibles, sort_col, sort_asc):
     cols = st.columns(anchos_tabla(len(extras), visibles), gap="small")
+    cols[0].markdown('<div class="tvh-nro">Nro.</div>', unsafe_allow_html=True)
     titulos = [(clave, "Cap. Bursátil" if clave == "market_cap" else etiqueta) for clave, etiqueta, _ in columnas_base(visibles)] + [(c["clave"], c["nombre"].split(" (")[0]) for c in extras]
-    for contenedor, (clave, etiqueta) in zip(cols, titulos):
+    for contenedor, (clave, etiqueta) in zip(cols[1:], titulos):
         activo = sort_col == clave
         if contenedor.button(etiqueta, key=f"tvh_{clave}", use_container_width=True):
             if activo:
                 st.session_state["sort_asc"] = not sort_asc
             else:
                 st.session_state["sort_col"] = clave
-                st.session_state["sort_asc"] = (clave in ("nombre", "ticker", "sector_txt"))
+                st.session_state["sort_asc"] = (clave in ("nombre", "ticker", "sector_txt", "pais"))
             st.rerun()
     st.markdown(html_tabla_visual(df_show, estado, extras, visibles), unsafe_allow_html=True)
 
@@ -1575,7 +1584,8 @@ def render_pagina_empresa(df: pd.DataFrame, ticker_sel: str, fecha_datos=None):
     with st.spinner("Aguarde mientras se cargan los datos..."):
         extra = _extras_empresa(tk)
     pares = extra.get("historial")
-    nombres = ["Resumen", "Análisis Fundamental", "Análisis Técnico y Rendimiento", "Valuación", "Estados Financieros", "Dividendos", "Competidores", "Directivos", "Accionariado", "Noticias"]
+    # Guille 21/12/2026: «Análisis Fundamental» → «Nuestro Análisis» y «Análisis Técnico y Rendimiento» → «Técnico», con íconos (ui/estilo.py, ICONOS_SOLAPAS, en este orden)
+    nombres = ["Resumen", "Nuestro Análisis", "Técnico", "Valuación", "Estados Financieros", "Dividendos", "Competidores", "Directivos", "Accionariado", "Noticias"]
     # v1.5.52 (Guille): la explicación de cada solapa sale HACIA ARRIBA al pasar el mouse por el título (en el celular sigue arriba de cada solapa)
     st.markdown("<style>" + _tv.css_ayuda_solapas("sol_emp", [_ficha.INTROS.get(k) for k in ("resumen", "analisis", "grafico", "valuacion", "estados", "dividendos",
                                                                                               "competidores", "directivos", "accionariado", "noticias")]) + "</style>",
@@ -2386,13 +2396,30 @@ def _main(ctx):
         pass
     from ui.tema import css_oscuro
     st.markdown(css_oscuro(), unsafe_allow_html=True)      # v1.4.3: modo oscuro (botón sol / luna en la franja negra)
+    if not en_landing:      # estética nueva (Guille 21/12/2026): franja, cotizaciones, tabla de empresas y solapas; ver ui/estilo.py
+        from ui import estilo as _estilo
+        st.markdown(f"<style>{_estilo.css()}</style>" + (_estilo.MARCA_TABLA if en_inicio and not en_etfs else ""), unsafe_allow_html=True)
     poner_flecha()      # v1.2.71: flecha "hay más abajo" en todas las páginas
     # v1.2.83: menu lateral (las 3 rayitas). Fuera del inicio se llena ya; en el inicio se llena mas abajo, cuando estan los datos (Filtro, Noticias, Calendario)
     menu_box = st.container(key="menu_lateral")
     render_menu_estatico(menu_box, home=en_inicio and not en_landing, filtro="Filtro de ETFs" if home_etfs else "Filtro de Empresas")
     poner_esc()
+    fly_filtro = fly_noticias = fly_cal = None
     if en_inicio and not en_landing:
         fly_filtro, fly_noticias, fly_cal = st.container(key="fly_filtro"), st.container(key="fly_noticias"), st.container(key="fly_cal")
+    if en_landing:
+        from ui import inicio as _inicio
+        # v1.5.127 (estética nueva, maqueta aprobada por Guille el 20/12/2026): franja propia, barra de mercados con minigráficos y sin pie (aviso legal) en el inicio
+        from ui.marca import logo_uri as _toro
+        # v1.5.129 (Guille 21/12/2026): el inicio va sin barra de cotizaciones (y no espera a bajarlas)
+        st.markdown(_inicio.pagina_html(None, None, _toro()), unsafe_allow_html=True)
+        return
+    # Guille 21/12/2026: todo lo que va debajo de la franja y de las cotizaciones vive en «cuerpo»: el modo oscuro invierte solo eso (ui/tema.py) y la franja queda con sus colores reales
+    with st.container(key="cuerpo"):
+        _pagina(universe, universe_key, etf_sel, home_etfs, en_quienes, en_cartera, en_ideas, en_mapa, fly_filtro, fly_noticias, fly_cal)
+
+
+def _pagina(universe, universe_key, etf_sel, home_etfs, en_quienes, en_cartera, en_ideas, en_mapa, fly_filtro, fly_noticias, fly_cal):
     # v1.2.60/83: al lado del nombre va el boton de la otra tabla ("Empresas" <-> "Exchange Traded Funds (ETFs)"); el buscador esta en todas las paginas (el de las tablas se dibuja mas abajo, con la tabla)
     if en_quienes or en_cartera or en_ideas or en_mapa:      # v1.5.47 (Guille): «← Atrás · ⌂ Inicio» en azul en todas las páginas (antes «Volver al inicio»)
         _atras = "?pagina=ideas" if (en_ideas and st.query_params.get("lista")) else "?inicio=0"
@@ -2403,14 +2430,6 @@ def _main(ctx):
         render_buscador()      # v1.5.44: en Ideas no va (se superponía con el título; cada lista lleva a la ficha de la empresa)      # v1.5.43: en el mapa el buscador va en la fila del título (render_mapa)
     aviso = texto_aviso_legal()
     fecha = None
-    if en_landing:
-        from ui import inicio as _inicio
-        # v1.5.127 (estética nueva, maqueta aprobada por Guille el 20/12/2026): franja propia, barra de mercados con minigráficos y sin pie (aviso legal) en el inicio
-        from ui.marca import logo_uri as _toro
-        # v1.5.129 (Guille 21/12/2026): el inicio va sin barra de cotizaciones (y no espera a bajarlas)
-        st.markdown(_inicio.pagina_html(None, None, _toro()), unsafe_allow_html=True)
-        return
-
     # v1.2.83: "Ideas de inversión" (?pagina=ideas): por ahora un aviso; la sección se arma más adelante
     if en_ideas:      # v1.5.44: Ideas de Inversión con mosaicos (ui/ideas.py); ?lista=clave abre la lista
         render_ideas(universe_key)
