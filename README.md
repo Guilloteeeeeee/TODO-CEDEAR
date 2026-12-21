@@ -577,6 +577,12 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.128 — pantalla de inicio nueva con los colores de Argentina; el tema arranca según el dispositivo (Guille, 21/12/2026)
+- Estética nueva del inicio (maqueta aprobada el 20/12, lienzo «TodoCedears · Maqueta pantalla de inicio»): franja propia con logo, interruptor de tema y toro; barra de mercados con minigráficos del último mes en la oscura; título en 4 renglones, párrafo justificado, un solo botón; vista previa nítida (portfolio, tabla y celular); «Powered by Claude AI»; sin pie en esta pantalla.
+- Colores de Argentina (Guille 21/12): «Cedears» celeste (oscura #74ACDF con brillo, clara celeste vivo sin brillo), «Comenzar» dorado con letra oscura, mensaje en celeste, resplandor celeste y dorado de fondo y franja celeste-blanca-celeste arriba.
+- El tema (claro / oscuro) arranca según el celular o la compu si la persona no eligió; si no se puede saber, claro. Lo que elija con luna / sol queda guardado y manda (`ui/tema.py`).
+- Pendiente: el modo oscuro del resto de la app (hoy invierte colores) y el fondo iluminado en todas las pantallas.
+
 ### v1.5.127 — ventas verdaderas desde Yahoo, red de seguridad de la SEC, Stock Analysis por ADR (13/12/2026)
 - **19/12/2026 (noche), paquete de valuación:** capitalización de Stock Analysis cuando Yahoo no la trae + control con precio × acciones ÷ ADR (TX, KOF, LND); tabla de ADR corregida (AZN 1 desde 02/02/2026, MFG 0,2); control E2 de los múltiplos con registro de decisiones (`data/revision_e2.json`); escisiones (`data/escisiones.json`, 10 confirmadas): «Datos insuficientes por escisión reciente» y después referencia de respaldo; referencia de respaldo de PER y P/FCF = promedio de GuruFocus y Finviz por industria; alertas de EV/EBITDA solo en los grupos que lo usan y alertas repetidas una sola vez.
 - **20/12/2026 (Guille):** BSBR con 2 acciones por ADR en la tabla (1 ADS = 1 unit = 1 común + 1 preferida) y, como Yahoo da su capitalización al doble, el score de dividendos usa la tabla cuando la cuenta con la capitalización no cierra (solo cambia BSBR: 10 → 46, payout 69,6 %); ING y SBS con sus dividendos por ejercicio (ING 46 con los 0,27 € de octubre de 2021 como extraordinario; SBS 52); la celda «Datos Insuficientes Por Escisión Reciente» con mayúscula en cada palabra; datos del 20/12 de la PC de Guille.

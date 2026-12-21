@@ -6,7 +6,7 @@ y técnicas de Stock Analysis y Yahoo Finance (caché que se actualiza una vez p
 Ejecutar: streamlit run app.py
 """
 
-APP_VERSION = "1.5.127"
+APP_VERSION = "1.5.128"
 
 import re
 import contextlib
@@ -2366,7 +2366,8 @@ def _main(ctx):
     en_landing = en_inicio and not dict(st.query_params) and not st.session_state.get("entro")      # v1.5.7: pantalla de inicio (solo con la URL pelada y antes de tocar «Comenzar»)
     activa = "cartera" if en_cartera else ("etfs" if en_etfs else ("" if (en_quienes or en_ideas or en_mapa) else "empresas"))
     st.markdown(f"<style>{CSS_MARCA}{css_nav(activa)}{CSS_BUSQUEDA}{CSS_FLECHA}{CSS_NAV}</style>"
-                + encabezado_html(NOMBRE_APP, activa=activa, menu_abierto=st.query_params.get("menu") == "1", links=not en_landing, home=en_inicio and not en_landing), unsafe_allow_html=True)
+                + ("" if en_landing else       # v1.5.127 (estética nueva, Guille 20/12/2026): el inicio trae su propia franja (ui/inicio.py)
+                   encabezado_html(NOMBRE_APP, activa=activa, menu_abierto=st.query_params.get("menu") == "1", links=not en_landing, home=en_inicio and not en_landing)), unsafe_allow_html=True)
     # v1.5.36: en el celu no se veia el «Aguarde»: la barra de mercados espera hasta 8 s la primera vez y hasta ahi no habia nada en pantalla. Ahora el aviso sale ANTES y se borra cuando la barra esta lista.
     # v1.5.43: la barra de mercados (dólares, Merval, bolsas…) se dibuja YA si está guardada; si no (primera visita), se reserva su lugar y se completa al final (main)
     try:
@@ -2374,7 +2375,9 @@ def _main(ctx):
         _items_mk = _mk.obtener(esperar=0)
         if not (en_quienes or en_cartera or en_ideas):
             _arrancar_precios(universe_key)       # los precios bajan en paralelo con la barra
-        if _items_mk:
+        if en_landing:
+            pass        # v1.5.127: en el inicio la barra va dentro de la pantalla nueva (ui/inicio.py), con su propio estilo
+        elif _items_mk:
             st.markdown(_mk.barra_html(_items_mk), unsafe_allow_html=True)
         else:
             ctx["barra"] = st.empty()
@@ -2401,8 +2404,10 @@ def _main(ctx):
     fecha = None
     if en_landing:
         from ui import inicio as _inicio
-        st.markdown(_inicio.hero_html(), unsafe_allow_html=True)
-        st.markdown(pie_html(APP_VERSION, aviso=aviso), unsafe_allow_html=True)
+        # v1.5.127 (estética nueva, maqueta aprobada por Guille el 20/12/2026): franja propia, barra de mercados con minigráficos y sin pie (aviso legal) en el inicio
+        from ui import mercados as _mk_ini
+        from ui.marca import logo_uri as _toro
+        st.markdown(_inicio.pagina_html(_mk_ini.obtener(esperar=6), _mk_ini.series_por_nombre(), _toro()), unsafe_allow_html=True)
         return
 
     # v1.2.83: "Ideas de inversión" (?pagina=ideas): por ahora un aviso; la sección se arma más adelante

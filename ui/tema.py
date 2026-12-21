@@ -23,9 +23,11 @@ BOTON_HTML = ('<button type="button" class="mc-tema" title="Modo claro / oscuro"
               '<svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/>'
               '<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>')
 
-# Se guarda la elección en el navegador (localStorage); con ?tema=oscuro en el link arranca en oscuro. El clic se escucha en todo el documento, así sobrevive a que Streamlit redibuje la franja.
+# Se guarda la elección en el navegador (localStorage); con ?tema=oscuro en el link arranca en oscuro.
+# v1.5.127 (Guille, 21/12/2026): si la persona todavía no eligió, arranca según el celular o la compu (oscuro si el dispositivo está en oscuro;
+# si no, o si no se puede saber, claro). Lo que elija con luna / sol queda guardado y manda sobre el dispositivo. El clic se escucha en todo el documento, así sobrevive a que Streamlit redibuje la franja.
 SCRIPT_TEMA = ("(function(){if(window.__mcTema)return;window.__mcTema=1;var d=document.documentElement,v=null;try{v=localStorage.getItem('mc-tema')}catch(e){}"
-               "if(/[?&]tema=(oscuro|dark)/.test(location.search))v='1';if(v==='1')d.classList.add('mc-oscuro');"
+               "if(v===null){try{v=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'1':'0'}catch(e){v='0'}}if(/[?&]tema=(oscuro|dark)/.test(location.search))v='1';if(v==='1')d.classList.add('mc-oscuro');"
                "document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mc-tema');if(!b)return;var o=!d.classList.contains('mc-oscuro');"
                "d.classList.toggle('mc-oscuro',o);try{localStorage.setItem('mc-tema',o?'1':'0')}catch(x){}});})();")
 

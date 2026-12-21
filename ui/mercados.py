@@ -64,14 +64,52 @@ def _ultimos_dos(datos, simbolos):
     return out
 
 
+def _series_mes(datos, simbolos):
+    """{símbolo: [cierres del último mes]} para los minigráficos de la pantalla de inicio (v1.5.127, estética nueva); lo que no se pueda leer se salta."""
+    out = {}
+    try:
+        if datos is None or len(datos) == 0:
+            return out
+        multi = hasattr(datos.columns, "nlevels") and datos.columns.nlevels > 1
+        for s in simbolos:
+            try:
+                if multi:
+                    nivel0 = set(datos.columns.get_level_values(0))
+                    serie = datos[s]["Close"] if s in nivel0 else datos["Close"][s]
+                else:
+                    serie = datos["Close"] if len(simbolos) == 1 else None
+                if serie is None:
+                    continue
+                v = [float(x) for x in serie.dropna().tolist() if float(x) > 0]
+                if len(v) >= 5:
+                    out[s] = v
+            except Exception:  # noqa: BLE001
+                continue
+    except Exception:  # noqa: BLE001
+        return {}
+    return out
+
+
 def descargar_indices(timeout=15):
     simbolos = [s for _, s, _, _ in INDICES]
     try:
         import yfinance as yf
-        datos = yf.download(simbolos, period="5d", interval="1d", auto_adjust=False, progress=False, threads=True, group_by="ticker", timeout=timeout)
+        # v1.5.127 (estética nueva): un mes en vez de 5 días, para los minigráficos del inicio; el último y el anterior salen igual que antes
+        datos = yf.download(simbolos, period="1mo", interval="1d", auto_adjust=False, progress=False, threads=True, group_by="ticker", timeout=timeout)
     except Exception:  # noqa: BLE001
         return {}
+    ser = _series_mes(datos, simbolos)
+    if ser:
+        with _LOCK:
+            _EST["series"] = ser
     return _ultimos_dos(datos, simbolos)
+
+
+def series_por_nombre():
+    """{nombre que se ve: [cierres del último mes]} (vacío si todavía no bajó nada)."""
+    with _LOCK:
+        ser = dict(_EST.get("series") or {})
+    return {nom: ser[sim] for nom, sim, _, _ in INDICES if sim in ser}
 
 
 def descargar_dolares(timeout=8, get=None):

@@ -8,12 +8,15 @@ def chk(c, m):
     if c: ok += 1
     else: mal += 1; print("MAL:", m)
 h = inicio.hero_html()
-media = re.search(r"@media \(max-width:980px\)\{(.*?)\n\}", inicio.CSS, re.S).group(1)
-chk(".hr-marco{display:none}" not in media, "el mosaico de tortas y tabla ya no se esconde en el celu")
-for c in ("hr-tt", "hr-ley", "hr-tj", "hr-tr", "hr-bar"):
+# v1.5.127 (estética nueva, Guille 20/12/2026): en el celu se apilan texto y vista previa; tortas y tabla se ven, el celular y Dividendo/Seg. Div. se ocultan
+m980 = re.search(r"@media \(max-width:980px\)\{(.*?)\n\}", inicio.CSS, re.S).group(1)
+m640 = re.search(r"@media \(max-width:640px\)\{(.*?)\n\}", inicio.CSS, re.S).group(1)
+chk("flex-direction:column" in m980 and ".hr-der" in m980, "en pantallas angostas el texto va arriba y la vista previa abajo")
+for c in ("hr-tt", "hr-ley", "hr-tj", "hr-bar", "hr-cel"):
     chk(f'class="{c}"' in h, f"clase {c} en el HTML")
-    chk(f".{c}" in media, f"regla celu para {c}")
-chk("display:none" in media and "nth-child(4)" in media, "en el celu se oculta la columna Dividendo")
+chk(".hr-tj{display:none}" not in inicio.CSS and ".ti-port{display:none}" not in inicio.CSS, "las tortas no se esconden en el celu")
+chk(".hr-cel{display:none}" in m640 and "nth-child(4)" in m640, "en el celu se ocultan el celular y la columna Dividendo")
+chk("container-type:inline-size" in inicio.CSS and "@container" in inicio.CSS, "las tarjetas de tortas se acomodan al ancho (nada se sale del cuadro)")
 chk("Evalu" in h and "Microsoft" in h, "sigue la vista previa con empresas reales")
 src = open("app.py", encoding="utf-8").read()
 # v1.5.43: la barra ya no frena la página (se dibuja al final si no estaba guardada), así que no hace falta el «Aguarde» previo
