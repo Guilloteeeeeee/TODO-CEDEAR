@@ -1,5 +1,72 @@
 {
- "_leeme": "Correcciones a mano del archivo histórico (data/historico/estados.json), con fuente. Las aplica control_ventas.aplicar_al_archivo en cada corrida de bajar_sec.bat (leer() las suma al registro de parches). v1.5.127 (Guille 14/12/2026: «NIO 2021, ¿lo podés corregir?»).",
- "NIO|2021|Ingresos": {"ticker": "NIO", "anio": 2021, "fila": "Ingresos", "moneda": "CNY", "valor_final": 36136000000.0, "estado": "corrección a mano (la SEC se había leído mal: 58 millones)", "fuente": "Stock Analysis, NIO, estado de resultados FY 2021: 36.136 millones de CNY (https://stockanalysis.com/stocks/nio/financials/)", "resuelto": "14/12/2026"},
- "XRX|2018|Ingresos": {"ticker": "XRX", "anio": 2018, "fila": "Ingresos", "moneda": "USD", "valor_final": 9830000000.0, "estado": "corrección a mano (la SEC se había leído mal: 117 millones)", "fuente": "SEC, Xerox, Revenues 2018 del 10-K 0000108772-19-000011: 9.830 millones de USD (https://data.sec.gov/api/xbrl/companyconcept/CIK0000108772/us-gaap/Revenues.json)", "resuelto": "14/12/2026"}
+ "_leeme": "Correcciones a mano del archivo histórico (data/historico/estados.json), con fuente. Las aplica control_ventas.aplicar_al_archivo en cada corrida de bajar_sec.bat (leer() las suma al registro de parches). v1.5.127 (Guille 14/12/2026: «NIO 2021, ¿lo podés corregir?»). 21/12/2026 (Guille): XP 2025 y AEG 2023-2025 con Stock Analysis (opción B); NU 2025 cargado a mano (11.196,1 millones = ventas antes de provisiones, su decisión del 15/12), sin fuente por pedido de Guille.",
+ "NIO|2021|Ingresos": {
+  "ticker": "NIO",
+  "anio": 2021,
+  "fila": "Ingresos",
+  "moneda": "CNY",
+  "valor_final": 36136000000.0,
+  "estado": "corrección a mano (la SEC se había leído mal: 58 millones)",
+  "fuente": "Stock Analysis, NIO, estado de resultados FY 2021: 36.136 millones de CNY (https://stockanalysis.com/stocks/nio/financials/)",
+  "resuelto": "14/12/2026"
+ },
+ "XRX|2018|Ingresos": {
+  "ticker": "XRX",
+  "anio": 2018,
+  "fila": "Ingresos",
+  "moneda": "USD",
+  "valor_final": 9830000000.0,
+  "estado": "corrección a mano (la SEC se había leído mal: 117 millones)",
+  "fuente": "SEC, Xerox, Revenues 2018 del 10-K 0000108772-19-000011: 9.830 millones de USD (https://data.sec.gov/api/xbrl/companyconcept/CIK0000108772/us-gaap/Revenues.json)",
+  "resuelto": "14/12/2026"
+ },
+ "XP|2025|Ingresos": {
+  "ticker": "XP",
+  "anio": 2025,
+  "fila": "Ingresos",
+  "moneda": "BRL",
+  "valor_final": 17773000000.0,
+  "estado": "corrección a mano (Stock Analysis: ingresos totales, opción B de Guille)",
+  "fuente": "Stock Analysis (decisión de Guille 21/12/2026, opción B): 17.773 millones de BRL; la SEC no tiene 2025 (2024: «Total revenue and income» 17.031, «Revenue» 7.425)",
+  "resuelto": "21/12/2026"
+ },
+ "AEG|2023|Ingresos": {
+  "ticker": "AEG",
+  "anio": 2023,
+  "fila": "Ingresos",
+  "moneda": "EUR",
+  "valor_final": 12932000000.0,
+  "estado": "corrección a mano (Stock Analysis, opción B de Guille)",
+  "fuente": "Stock Analysis (decisión de Guille 21/12/2026, opción B): 12.932 millones de EUR; la SEC no tiene una línea de ventas totales desde 2023",
+  "resuelto": "21/12/2026"
+ },
+ "AEG|2024|Ingresos": {
+  "ticker": "AEG",
+  "anio": 2024,
+  "fila": "Ingresos",
+  "moneda": "EUR",
+  "valor_final": 12847000000.0,
+  "estado": "corrección a mano (Stock Analysis, opción B de Guille)",
+  "fuente": "Stock Analysis (decisión de Guille 21/12/2026, opción B): 12.847 millones de EUR; la SEC no tiene una línea de ventas totales desde 2023",
+  "resuelto": "21/12/2026"
+ },
+ "AEG|2025|Ingresos": {
+  "ticker": "AEG",
+  "anio": 2025,
+  "fila": "Ingresos",
+  "moneda": "EUR",
+  "valor_final": 12193000000.0,
+  "estado": "corrección a mano (Stock Analysis, opción B de Guille)",
+  "fuente": "Stock Analysis (decisión de Guille 21/12/2026, opción B): 12.193 millones de EUR; la SEC no tiene una línea de ventas totales desde 2023",
+  "resuelto": "21/12/2026"
+ },
+ "NU|2025|Ingresos": {
+  "ticker": "NU",
+  "anio": 2025,
+  "fila": "Ingresos",
+  "moneda": "USD",
+  "valor_final": 11196100000.0,
+  "estado": "corrección a mano",
+  "resuelto": "21/12/2026"
+ }
 }

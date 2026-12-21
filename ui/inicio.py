@@ -61,7 +61,7 @@ VERDE = "linear-gradient(180deg,#31CE91 0%,#27C98A 30%,#1FC487 60%,#1AC184 85%,#
 
 # Colores de Argentina (21/12/2026)
 ORO_OSCURA = "linear-gradient(180deg,#FFD45C 0%,#FCC63A 30%,#F6B40E 65%,#E5A50A 100%)"
-ORO_CLARA = "linear-gradient(180deg,#E0A30B 0%,#D49A0A 45%,#C8900A 75%,#B8860B 100%)"
+ORO_CLARA = "linear-gradient(180deg,#FFCF4A 0%,#F8BC1E 35%,#F2AE0C 70%,#E09F0A 100%)"  # opción C (Guille 21/12/2026)
 CELESTE_OSCURA = "linear-gradient(180deg,#9CC6EC 0%,#74ACDF 55%,#5E9BD3 100%)"
 CELESTE_CLARA = "linear-gradient(180deg,#4FAEF0 0%,#2A97E6 50%,#1A86D6 100%)"
 FRANJA = "linear-gradient(180deg,#74ACDF 0 33.3%,#FFFFFF 33.3% 66.6%,#74ACDF 66.6% 100%)"
@@ -104,7 +104,7 @@ CLARO = {
     "bg": "#F5F9FD", "glow": ("radial-gradient(620px 460px at 100% 150px,rgba(42,151,230,.26),transparent 70%),radial-gradient(640px 480px at 0% 100%,rgba(246,180,14,.16),transparent 70%),"
              "radial-gradient(420px 320px at 70% 62%,rgba(79,174,240,.10),transparent 70%)"),
     "head": "#FFFFFF", "tick": "#FFFFFF", "bd": "#E5E7EB", "bd2": "#D1D5DB", "tx": "#111827", "tx2": "#6B7280", "acc": "#1A8FE0", "accfill": "linear-gradient(90deg,#167FCC 0%,#2A97E6 100%)", "badgetx": "#0F6FB8",
-    "btn": ORO_CLARA, "btntx": "#1A1206", "btnsh": "0 6px 18px rgba(200,144,10,.28),inset 0 1px 0 rgba(255,255,255,.30)",
+    "btn": ORO_CLARA, "btntx": "#1A1206", "btnsh": "0 6px 18px rgba(224,159,10,.30),inset 0 1px 0 rgba(255,255,255,.35)",
     "pill": "#FFFFFF", "luna": "transparent", "sol": "#F3F4F6", "badgebg": "#E8F4FD", "badgebd": "#A9D3F5",
     "card": "#FFFFFF", "card2": "#FFFFFF", "cardbd": "#E5E7EB", "cardsh": "0 10px 30px rgba(0,0,0,.06)", "mini": "#FFFFFF", "minibd": "#E5E7EB",
     "row": "#F3F4F6", "track": "#F3F4F6", "logobd": "#E5E7EB", "phonebd": "#111827", "phone": "#FFFFFF", "phonesh": "0 10px 30px rgba(0,0,0,.08)",

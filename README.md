@@ -577,6 +577,10 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.131 — botón «Comenzar» del modo claro más luminoso (Guille, 21/12/2026)
+- En el modo claro, el botón «Comenzar» pasa del dorado ocre a un dorado intermedio (opción C): luminoso como el del modo oscuro y un poco más hondo abajo para que se marque sobre el fondo claro; letra oscura igual. El modo oscuro no cambia.
+- Incluye las decisiones de Guille del 21/12 sobre ventas (XP, AEG, NU) y los dos arreglos del control de ventas que se trabajaron en otra charla.
+
 ### v1.5.130 — el inicio llena la pantalla (Guille, 21/12/2026)
 - En la compu, el bloque del inicio (texto y vista previa) se agranda o se achica según la pantalla para ocupar todo el alto libre debajo de la franja, sin pasarse del ancho; el logo y el toro quedan alineados con el bloque. En la versión anterior, en pantallas con escalado de Windows (por ejemplo 125 %) se achicaba de más y quedaba chato. En el celular no cambia.
 

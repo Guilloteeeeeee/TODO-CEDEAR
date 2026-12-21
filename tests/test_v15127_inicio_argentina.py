@@ -13,6 +13,7 @@ def chk(c, m):
 p = I.pagina_html([], {}, None)
 chk("--acc:#1A8FE0" in I.CSS and "--acc:#74ACDF" in I.CSS, "mensaje celeste: vivo en la clara, de la bandera en la oscura")
 chk("--btn:" + I.ORO_CLARA in I.CSS and "--btn:" + I.ORO_OSCURA in I.CSS and "--btntx:#1A1206" in I.CSS, "Comenzar dorado con letra oscura")
+chk("#FFCF4A" in I.ORO_CLARA and "#E09F0A" in I.ORO_CLARA and "#B8860B" not in I.ORO_CLARA, "Comenzar claro con el dorado intermedio (opción C, Guille 21/12)")
 chk("color:var(--btntx)!important" in I.CSS, "el botón toma el color de letra de la paleta")
 chk("--logo:" + I.CELESTE_CLARA in I.CSS and "--logo:" + I.CELESTE_OSCURA in I.CSS and "background:var(--logo)" in I.CSS, "«Cedears» celeste en el logo")
 chk("Todo<span>Cedears</span>" in p and "color:var(--tx)!important" in I.CSS, "«Todo» del color del texto")

@@ -216,7 +216,10 @@ def main(tickers=None):
                     print(f"  {i:3d}/{len(tickers)} {t:6} usa los informes de su registrante anterior ({viejo.get('entityName', '?')})")
             except Exception:  # noqa: BLE001
                 pass
-        alertas_sec += CV.resolver_con_sec(t, S.a_anios(facts), registro_ventas)       # v1.5.125
+        # v1.5.127 (21/12/2026, error evidente informado a Guille): los casos de VALE, PBR y EMBJ quedan rotulados BRL (Yahoo rotula mal la
+        # moneda) y la SEC los trae en USD: sin la etiqueta de lo guardado (v1.5.90) quedaban «pendiente de la SEC» para siempre.
+        _sec_ventas, _ = S.con_etiqueta_de_lo_guardado(S.a_anios(facts), archivo.get(t.upper()))
+        alertas_sec += CV.resolver_con_sec(t, _sec_ventas, registro_ventas)       # v1.5.125
         try:                                              # v1.5.127 (Guille 15/12): medición de la opción C del EBITDA
             _sa = S.a_anios(facts)
             if any((x.get("resultados") or {}).get("Resultado operativo") is not None for x in _sa.values()):

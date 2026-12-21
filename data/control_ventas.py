@@ -272,7 +272,10 @@ def resolver_con_sec(ticker, sec_anios, registro, presenta=True, hoy=None):
             continue                                       # la SEC todavía no tiene ese año (o en otra moneda): sigue pendiente
         cand = [("Stock Analysis (confirmado por la SEC)", c.get("sa")), ("Yahoo (confirmado por la SEC)", c.get("yahoo")),
                 ("dato guardado (confirmado por la SEC)", c.get("guardado"))]
-        ok = next(((e, x) for e, x in cand if x is not None and not _difiere(abs(v), abs(x))), None)
+        # v1.5.127 (21/12/2026, error evidente informado a Guille): en las ventas el signo cuenta (AEG 2022: Yahoo −21.643 quedaba
+        # «confirmado» por la SEC +21.331); en las otras filas sigue la comparación sin signo.
+        _cmp = (lambda q: q) if fila == FILA else abs
+        ok = next(((e, x) for e, x in cand if x is not None and not _difiere(_cmp(v), _cmp(x))), None)
         if ok:
             c.update({"estado": ok[0], "valor_final": ok[1], "sec": v, "resuelto": hoy})
         else:                                              # regla del 14/12: queda Yahoo y mail para revisar a mano
