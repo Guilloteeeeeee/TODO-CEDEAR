@@ -1,5 +1,5 @@
 {
- "_leeme": "Correcciones a mano del archivo histórico (data/historico/estados.json), con fuente. Las aplica control_ventas.aplicar_al_archivo en cada corrida de bajar_sec.bat (leer() las suma al registro de parches). v1.5.127 (Guille 14/12/2026: «NIO 2021, ¿lo podés corregir?»). 21/12/2026 (Guille): XP 2025 y AEG 2023-2025 con Stock Analysis (opción B); NU 2025 cargado a mano (11.196,1 millones = ventas antes de provisiones, su decisión del 15/12), sin fuente por pedido de Guille.",
+ "_leeme": "Correcciones a mano del archivo histórico (data/historico/estados.json), con fuente. Las aplica control_ventas.aplicar_al_archivo en cada corrida de bajar_sec.bat (leer() las suma al registro de parches). v1.5.127 (Guille 14/12/2026: «NIO 2021, ¿lo podés corregir?»). 21/12/2026 (Guille): XP 2025 y AEG 2023-2025 con Stock Analysis (opción B); NU 2025 cargado a mano (11.196,1 millones = ventas antes de provisiones, su decisión del 15/12), sin fuente por pedido de Guille. 21/12/2026 (Guille, segunda tanda): AEG 2022 = Stock Analysis 14.287 (opción A, igual que 2023-2025); PAC 2025 = Yahoo 41.408,54 (opción A: total con las obras de la concesión, igual que la SEC y la empresa).",
  "NIO|2021|Ingresos": {
   "ticker": "NIO",
   "anio": 2021,
@@ -67,6 +67,26 @@
   "moneda": "USD",
   "valor_final": 11196100000.0,
   "estado": "corrección a mano",
+  "resuelto": "21/12/2026"
+ },
+ "AEG|2022|Ingresos": {
+  "ticker": "AEG",
+  "anio": 2022,
+  "fila": "Ingresos",
+  "moneda": "EUR",
+  "valor_final": 14287000000.0,
+  "estado": "corrección a mano (Stock Analysis, opción A de Guille)",
+  "fuente": "Stock Analysis (decisión de Guille 21/12/2026, opción A, igual que 2023-2025): 14.287 millones de EUR; Yahoo daba -21.643 y la SEC 21.331 (norma anterior)",
+  "resuelto": "21/12/2026"
+ },
+ "PAC|2025|Ingresos": {
+  "ticker": "PAC",
+  "anio": 2025,
+  "fila": "Ingresos",
+  "moneda": "MXN",
+  "valor_final": 41408540000.0,
+  "estado": "corrección a mano (Yahoo = SEC = empresa, con las obras de la concesión; opción A de Guille)",
+  "fuente": "PAC, 20-F 2025 (XBRL, https://www.sec.gov/Archives/edgar/data/1347557/000119312526161714/pac-20251231_htm.xml): ingresos totales 41.408.540 miles de MXN, con 8.882.633 de mejoras a bienes concesionados (Stock Analysis los deja afuera: 32.526)",
   "resuelto": "21/12/2026"
  }
 }

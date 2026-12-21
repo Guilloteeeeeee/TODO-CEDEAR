@@ -25,6 +25,43 @@ from data import yahoo_extra as yx  # noqa: E402
 PAUSA_S = 2.0
 
 
+def sec_eps_consulta():
+    """Regla del error grosero, opción A (Guille 21/12/2026): antes de descartar la ganancia por acción anual de Stock Analysis se consulta la
+    SEC. Devuelve una función (ticker) -> {año: (ganancia por acción diluida, moneda)} que baja los informes de la SEC solo de las empresas
+    que lo necesitan (una vez cada una). Usa el contacto de bajar_sec.bat (.sec_contacto); sin contacto, no consulta (queda la regla de antes)."""
+    try:
+        import bajar_sec as BS
+        from data import sec as SEC
+    except Exception:  # noqa: BLE001
+        return None
+    ua = os.environ.get("SEC_CONTACTO")
+    if not ua and os.path.exists(BS.ARCH_CONTACTO):
+        ua = open(BS.ARCH_CONTACTO, encoding="utf-8").read().strip()
+    if not ua:
+        return None
+    try:
+        mapa = {v["ticker"].upper(): str(v["cik_str"]).zfill(10)
+                for v in json.load(open(os.path.join(AQUI, "data", "sec_company_tickers.json"), encoding="utf-8")).values()}
+    except (OSError, ValueError):
+        mapa = {}
+    guardado = {}
+
+    def eps(ticker):
+        t = str(ticker).upper()
+        if t not in guardado:
+            guardado[t] = {}
+            cik = mapa.get(t)
+            if cik:
+                try:
+                    facts = BS._get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json", ua)
+                    guardado[t] = {a: (v[0], v[1]) for a, v in SEC.anuales(facts, "Ganancia por acción (diluida)").items()}
+                except Exception:  # noqa: BLE001
+                    pass
+                time.sleep(0.5)
+        return guardado[t]
+    return eps
+
+
 def _guardar(datos, fecha):
     with open(py.RUTA, "w", encoding="utf-8") as f:
         json.dump({"fecha": fecha, "datos": {t: py.a_json(v) for t, v in datos.items()}}, f, ensure_ascii=False)
@@ -73,6 +110,7 @@ def main(tickers=None):
     from data import control_filas as CF                 # v1.5.127: las 3 capas de control (Guille 13/12)
     from data import historico as hist_
     yx._MEDIR_SA = True                                   # capa 3: bajar también los estados de Stock Analysis (medición)
+    yx.SEC_EPS = sec_eps_consulta()                       # Guille 21/12/2026: opción A del error grosero (la SEC antes de descartar)
     medicion = []
     archivo_est, registro_ventas = hist_.leer("estados.json", {}), CV.leer()
     avisos, seguidos_sin_dato, fallos_foto = [], 0, 0
@@ -98,6 +136,8 @@ def main(tickers=None):
         seguidos_sin_dato = 0
         # v1.5.125: lo que ni Yahoo ni Stock Analysis resolvieron se toma de la bajada anterior (Guille 13/12: «el último dato bueno guardado»)
         det_sa = p.get("eps_sa")
+        if det_sa and "error grosero de Yahoo" in str(det_sa):     # Guille 21/12/2026 (c): entra Stock Analysis, pero se avisa cuál dato estaba mal
+            alertas.append({"ticker": t, "tipo": "ganancia por acción de 12 meses", "detalle": "Yahoo con error grosero; se usa Stock Analysis: " + str(det_sa)})
         if det_sa and (str(det_sa).startswith("no cierra") or str(det_sa).startswith("no está en la tabla de ADR")):   # v1.5.127: no los que salieron bien
             alertas.append({"ticker": t, "tipo": "ganancia por acción de 12 meses", "detalle": str(det_sa)})
         desc = [x for x in (p.get("por_accion_sa") or []) if "descartado" in str(x)]

@@ -27,10 +27,15 @@ BOTON_HTML = ('<button type="button" class="mc-tema" title="Modo claro / oscuro"
 # v1.5.127 (Guille, 21/12/2026): si la persona todavía no eligió, arranca según el celular o la compu (oscuro si el dispositivo está en oscuro;
 # si no, o si no se puede saber, claro). Lo que elija con luna / sol queda guardado y manda sobre el dispositivo. El clic se escucha en todo el documento, así sobrevive a que Streamlit redibuje la franja.
 SCRIPT_TEMA = ("(function(){if(window.__mcTema)return;window.__mcTema=1;var d=document.documentElement,v=null;try{v=localStorage.getItem('mc-tema')}catch(e){}"
-               "if(v===null){try{v=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'1':'0'}catch(e){v='0'}}if(/[?&]tema=(oscuro|dark)/.test(location.search))v='1';if(v==='1')d.classList.add('mc-oscuro');"
+               "if(v===null){v='1';try{if(window.matchMedia){if(window.matchMedia('(prefers-color-scheme: dark)').matches)v='1';else if(window.matchMedia('(prefers-color-scheme: light)').matches)v='0'}}catch(e){v='1'}}if(/[?&]tema=(oscuro|dark)/.test(location.search))v='1';if(v==='1')d.classList.add('mc-oscuro');"
                "document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mc-tema');if(!b)return;var o=!d.classList.contains('mc-oscuro');"
                "d.classList.toggle('mc-oscuro',o);try{localStorage.setItem('mc-tema',o?'1':'0')}catch(x){}});})();")
 
 
 def css_oscuro(activo=True):
-    return f"<style>{CSS_OSCURO}{CSS_BOTON}</style>"
+    try:
+        from ui.inicio import css_fondo_app
+        fondo = css_fondo_app()
+    except Exception:  # noqa: BLE001
+        fondo = ""
+    return f"<style>{CSS_OSCURO}{CSS_BOTON}{fondo}</style>"

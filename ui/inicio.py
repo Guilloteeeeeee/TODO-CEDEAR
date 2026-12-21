@@ -137,6 +137,18 @@ def _vars(p):
 
 _EXCEPCIONES_OSCURO = ("img,picture,video,svg image,[data-testid='stImage'],.mc-band,.mc-fv,.mc-lg,.mc-flag,[class*='bandera'],[style*='background-image']")
 
+# v1.5.132 (Guille 21/12/2026): el fondo del inicio (celeste arriba a la derecha, dorado abajo a la izquierda) en toda la app, en los dos modos.
+# Va en un ::before fijo detrás de todo. En el oscuro el resto de la app todavía usa el filtro que invierte (ui/tema.py); el ::before
+# se vuelve a invertir, como las imágenes, para que se vea el fondo oscuro del inicio. En el inicio no se dibuja (tiene el suyo).
+def css_fondo_app():
+    return (".stApp{isolation:isolate}"
+            ".stApp,[data-testid=\"stAppViewContainer\"],[data-testid=\"stMain\"]{background:transparent!important}"
+            ".stApp::before{content:\"\";position:fixed;inset:0;z-index:-1;pointer-events:none;"
+            f"background-color:{CLARO['bg']};background-image:{CLARO['glow']}}}"
+            f"html.mc-oscuro .stApp::before{{background-color:{OSCURO['bg']};background-image:{OSCURO['glow']};filter:invert(1) hue-rotate(180deg)}}"
+            "html:has(.ti) .stApp::before{display:none}")
+
+
 CSS = ("""
 .ti{__CLARO__;width:100vw;margin-left:calc(50% - 50vw);min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;background-color:var(--bg);background-image:var(--glow);
  font-family:'Inter','Source Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--tx);padding-bottom:56px}

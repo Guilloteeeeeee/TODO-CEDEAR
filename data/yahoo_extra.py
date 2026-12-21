@@ -911,10 +911,24 @@ def _sa_a_dolares(d, fx):
     return {k: _sa_a_dolares(v, fx) for k, v in d.items()}
 
 
+# Decisiones de Guille del 21/12/2026 (ganancia por acción):
+# - (a) BSBR: Stock Analysis ya da la ganancia por unit (= ADR): relación 1 para Stock Analysis (la tabla de 2 sigue para Yahoo y el score).
+UNIDAD_SA_FIJA = {"BSBR": 1.0}
+# - (d) ING y MUFG: la ganancia por acción con Yahoo (la norma que publica la empresa: NIIF-UE en ING, normas japonesas en MUFG); Stock
+#   Analysis y la SEC usan la norma del informe para EE.UU. (NIIF-IASB / US GAAP). ING sin fuente anotada (pedido de Guille): se marca «Yahoo».
+EPS_DE_YAHOO = {"ING", "MUFG"}
+# - Regla del error grosero, opción A: antes de descartar la ganancia anual de Stock Analysis se consulta la SEC. SEC_EPS es una función
+#   (ticker) -> {año: (ganancia por acción diluida, moneda)} que pone bajar_paquetes_yahoo.py (en la app queda en None: sin consulta).
+SEC_EPS = None
+EPS_SEC_TOLERANCIA = 0.05
+
+
 def unidad_sa(ticker, info, sa, usd_por_unidad, pais=None):
     """v1.5.127 (Guille 13/12: «PERFECTO»): acciones por ADR para pasar lo de Stock Analysis a la unidad de Yahoo. Algunas (BABA, BIDU, PDD, JD,
     KOF) Stock Analysis ya las da por ADR: si su número sin multiplicar cierra con la ganancia de Yahoo en dólares y multiplicado por la tabla no
     cierra, se usa 1. Devuelve (n, origen) como unidad_adr."""
+    if str(ticker or "").upper() in UNIDAD_SA_FIJA:        # Guille 21/12/2026 (a)
+        return UNIDAD_SA_FIJA[str(ticker).upper()], "Stock Analysis ya la da por unit = ADR (Guille 21/12/2026)"
     k, origen = unidad_adr(ticker, pais if pais is not None else (info or {}).get("country"))
     if k is None or k == 1:
         return k, origen
@@ -944,6 +958,10 @@ def completar_eps_ttm_sa(estados, info, sa, usd_por_unidad, ticker=None):
     if sa.get("moneda") != mon:
         return False, f"moneda distinta: Stock Analysis {sa.get('moneda')}, Yahoo {mon}"
     eps_usd = _num((info or {}).get("trailingEps"))
+    if ticker and str(ticker).upper() in EPS_DE_YAHOO and eps_usd is not None and usd_por_unidad:   # Guille 21/12/2026 (d)
+        det = "Yahoo"
+        _poner(estados, "resultados", EPS_ROT, ttm, eps_usd / usd_por_unidad, det, "eps")
+        return True, det
     if ticker is None:                                    # sin ticker (pruebas viejas): la cuenta de antes
         k = (1.0 if eps_usd is None else None) if sa["ttm"] <= 0 else acciones_por_adr(eps_usd, sa["ttm"], usd_por_unidad)
         if k is None:
@@ -959,6 +977,11 @@ def completar_eps_ttm_sa(estados, info, sa, usd_por_unidad, ticker=None):
                 return False, (f"no cierra: Stock Analysis {sa['ttm']:g} {mon} por acción × {k:g} = {v_usd:.2f} dólares por ADR y Yahoo "
                                f"{eps_usd:g} dólares (uno es ganancia y el otro pérdida)")
             if eps_usd != 0 and abs(v_usd / eps_usd - 1) > TOLERANCIA_ADR:
+                if max(abs(v_usd), abs(eps_usd)) / max(min(abs(v_usd), abs(eps_usd)), 1e-9) >= EPS_GROSERO:   # Guille 21/12/2026 (c)
+                    det = (f"{FUENTE_EPS_SA} ({sa['ttm']:g} {mon} por acción × {k:g} acciones por ADR, {origen}; error grosero de Yahoo: "
+                           f"{eps_usd:g} dólares contra {v_usd:.2f} de Stock Analysis)")
+                    _poner(estados, "resultados", EPS_ROT, ttm, sa["ttm"] * k, det, "eps")
+                    return True, det
                 return False, (f"no cierra: Stock Analysis {sa['ttm']:g} {mon} por acción × {k:g} acciones por ADR × {usd_por_unidad:.6g} = "
                                f"{v_usd:.2f} dólares y Yahoo {eps_usd:g} dólares (diferencia {(v_usd / eps_usd - 1) * 100:+.0f} %)")
     det = f"{FUENTE_EPS_SA} ({sa['ttm']:g} {mon} por acción × {k:g} acciones por ADR, {origen})"
@@ -993,6 +1016,22 @@ def completar_por_accion_sa(estados, info, sa, ticker, usd_por_unidad=None):
     misma = sa.get("moneda") == mon
     det = f"{FUENTE_EPS_SA} (÷ {k:g} acciones por ADR, {origen})" if k != 1 else FUENTE_EPS_SA
     ttm = _ttm_col(anios)
+    t_up = str(ticker).upper()
+    de_yahoo = t_up in EPS_DE_YAHOO                       # Guille 21/12/2026 (d)
+    k_sec = unidad_adr(ticker, (info or {}).get("country"))[0] or 1.0   # la SEC da por acción común: × acciones por ADR de la tabla
+    sec_cache = {}
+
+    def _sec(a):                                          # opción A (Guille 21/12/2026): la SEC antes de descartar
+        if SEC_EPS is None or de_yahoo:
+            return None
+        if "d" not in sec_cache:
+            try:
+                sec_cache["d"] = SEC_EPS(t_up) or {}
+            except Exception:  # noqa: BLE001
+                sec_cache["d"] = {}
+        x = sec_cache["d"].get(a)
+        return x[0] * k_sec if x and x[1] == mon and x[0] is not None else None
+
     acc_ttm = acc.get("ttm")
     if acc_ttm is None and ttm:                           # v1.5.127: sin columna de 12 meses en Stock Analysis (ADBE, AVGO, DE: el último año
         try:                                              # fiscal acaba de cerrar y los 12 meses son ese año) → el último año fiscal
@@ -1022,16 +1061,27 @@ def completar_por_accion_sa(estados, info, sa, ticker, usd_por_unidad=None):
         if neto is None:
             neto = _celda(estados, "resultados", "Resultado neto", a)
         fuente_eps = det.replace("÷", "×") if k != 1 else det
-        if neto is not None and n_acc:
+        valor = eps * k
+        if de_yahoo:                                      # ING y MUFG: la ganancia de Yahoo (resultado neto ÷ acciones), no la de Stock Analysis
+            if neto is None or not n_acc:
+                continue
+            valor, fuente_eps = neto / (n_acc / k), "Yahoo"
+        elif neto is not None and n_acc:
             por_adr = neto / (n_acc / k)
             v = eps * k
             if por_adr and abs(v - por_adr) > EPS_TOLERANCIA_ABS and abs(v / por_adr - 1) > TOLERANCIA_ADR:
-                if (v > 0) != (por_adr > 0) or max(abs(v), abs(por_adr)) / max(min(abs(v), abs(por_adr)), 1e-9) >= EPS_GROSERO:
-                    hechos.append(f"{a} descartado (error grosero: {v:.2f} contra resultado ÷ acciones {por_adr:.2f})")
-                    continue
-                fuente_eps += f" (a confirmar con la SEC: no cierra con resultado ÷ acciones {por_adr:.2f})"
-                hechos.append(f"{a} a confirmar ({v:.2f} contra resultado ÷ acciones {por_adr:.2f})")
-        _poner(estados, "resultados", EPS_ROT, a, eps * k, fuente_eps, "eps")
+                s_adr = _sec(a)
+                if s_adr is not None and (abs(v - s_adr) <= EPS_TOLERANCIA_ABS or (s_adr and abs(v / s_adr - 1) <= EPS_SEC_TOLERANCIA)):
+                    fuente_eps += f" (confirmado por la SEC: {s_adr:.2f})"
+                    hechos.append(f"{a} confirmado por la SEC ({v:.2f}; resultado ÷ acciones daba {por_adr:.2f})")
+                else:
+                    sec_txt = f"; la SEC da {s_adr:.2f}" if s_adr is not None else ("; la SEC no lo tiene" if SEC_EPS is not None else "")
+                    if (v > 0) != (por_adr > 0) or max(abs(v), abs(por_adr)) / max(min(abs(v), abs(por_adr)), 1e-9) >= EPS_GROSERO:
+                        hechos.append(f"{a} descartado (error grosero: {v:.2f} contra resultado ÷ acciones {por_adr:.2f}{sec_txt})")
+                        continue
+                    fuente_eps += f" (a confirmar con la SEC: no cierra con resultado ÷ acciones {por_adr:.2f}{sec_txt})"
+                    hechos.append(f"{a} a confirmar ({v:.2f} contra resultado ÷ acciones {por_adr:.2f}{sec_txt})")
+        _poner(estados, "resultados", EPS_ROT, a, valor, fuente_eps, "eps")
         _poner(estados, "resultados", ACC_ROT, a, n_acc / k, det, "n")
         hechos.append(str(a))
     return hechos
