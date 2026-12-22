@@ -237,7 +237,17 @@ chk(set(an) <= {"2025", "2024"} and (not an or abs(an.get("2025", 0) - round(200
 from ui import ficha as FI
 sa = {"per": {"2025": 30.0}, "ev_ebitda": {"2025": 15.0}}
 fila_c = {"fuentes": {"per": "Stock Analysis", "ev_ebitda": "Yahoo"}, "historia_anual": {"ev_ebitda": {"2025": 12.0, "2024": 11.0}}}
-chk(FI.anuales_coherentes(fila_c, sa) == {"per": {"2025": 30.0}, "ev_ebitda": {"2025": 12.0, "2024": 11.0}}, "ficha: años de la misma fuente que la mediana")
+chk(FI.anuales_coherentes(fila_c, sa) == {"per": {2025: 30.0}, "ev_ebitda": {2025: 12.0, 2024: 11.0}}, "ficha: años de la misma fuente que la mediana")
+# 22/12/2026: el año venía como texto en el cache y como número en multiplos_anuales.json: la solapa Valuación (y las que siguen) se cortaba en 261 empresas
+import json as _js
+from data import multiplos_anuales as _MA
+_an, _mal = _MA.cargar()[0], []
+for _r in _js.load(open("data/cache_datos.json", encoding="utf-8"))["data"]:
+    try:
+        FI.tab_valuacion(_r, {}, anuales=_an.get(_r["ticker"]))
+    except Exception as _e:  # noqa: BLE001
+        _mal.append((_r["ticker"], str(_e)))
+chk(not _mal, f"la solapa Valuación se dibuja en todas las empresas: {_mal[:3]}")
 
 # prueba de la valuación EV/EBITDA propia (Guille 15/12): mide, no cambia datos
 import datetime as _dtt

@@ -82,16 +82,17 @@ Los colores de las categorías del Score de Seguridad del Dividendo salen de `da
 ## 8. Franja de arriba y cotizaciones (Guille, 21/12/2026; en todas las páginas menos la de «Comenzar»)
 
 - Franja: continuación de la de «Comenzar» (rayita celeste-blanca-celeste, fondo blanco u oscuro según el modo). Ya no es negra. Logo, links, «Evalúa tu Portfolio» en dorado, interruptor luna / sol, toro y menú.
-- Cotizaciones: nombre chico arriba; valor en negrita y porcentaje al lado (en una pastilla de color en el modo claro; suelto en el oscuro). Flecha a la derecha.
+- Cotizaciones: nombre chico arriba; valor en negrita y porcentaje al lado (en una pastilla de color en el modo claro; suelto en el oscuro). Flecha a la derecha: al tocarla corre las cotizaciones; al llegar al final, vuelve al principio. Antes de la flecha, la barra se va difuminando hacia su fondo (90 px), para que ningún valor quede cortado en seco (Guille, 22/12/2026).
 - Orden: Dólar Oficial, MEP, CCL, Merval, S&P 500, Nasdaq, Dow 30, Russell 2000, Bitcoin, Oro, Petróleo Brent, Bono 10 años, VIX, Europa.
 
 ## 9. Tabla de empresas = pantalla de inicio (Guille, 21/12/2026)
 
 - Columnas: Nro. · Empresa · Ticker · Sector e Industria · País · Cap. Bursátil · Precio · Valoración · Calidad de la Empresa · Seguridad del Dividendo. El Dividend Yield queda para elegir en el Filtro.
+- Títulos centrados en su columna, con la flechita de orden por fuera del texto. País también centrado; en Empresa y en Sector e Industria el contenido va a la izquierda.
 - País: solo el nombre, sin bandera. Ticker: solo las letras, sin rectángulo. Nombre de empresa largo: se corta con «…».
 - Precio y capitalización sin signo y con coma decimal. En la ficha el precio sigue con «US$».
-- **Valoración (opción 2):** línea gris de 2 px y 170 px de ancho, con un puntito de 14 px del color de la categoría. Izquierda = barata, derecha = cara. Sin letras; el nombre de la categoría se ve al pasar el mouse. Nunca en celeste.
-- **Calidad y Seguridad del Dividendo:** número y barrita celeste. Guion si no hay dato. No se cambia («eso no lo varíes»).
+- **Valoración (opción 2):** línea gris de 2 px y 170 px de ancho, con un puntito de 14 px del color de la categoría. Izquierda = barata, derecha = cara. Al ordenar por Valoración, los puntitos van en progresión perfecta (se ordena por el mismo puntaje que ubica el puntito). Sin letras; el nombre de la categoría se ve al pasar el mouse. Nunca en celeste.
+- **Calidad y Seguridad del Dividendo:** número y barrita celeste. Guion si no hay dato. No se cambia («eso no lo varíes»); sin cuadraditos de color (Guille, 22/12/2026).
 - Celular: una tarjeta por empresa, con «Barata · Cara» y el nombre de la categoría escrito.
 
 | | Modo claro | Modo oscuro |
@@ -101,13 +102,16 @@ Los colores de las categorías del Score de Seguridad del Dividendo salen de `da
 | Barrita celeste | `#4FAEF0 → #2A97E6 → #1A86D6` sobre `#E5E7EB` | `#5E9BD3 → #74ACDF → #9CC6EC` sobre `rgba(255,255,255,.10)`, con brillo celeste |
 | Interruptor Empresas / ETFs activo | letra `#0F6FB8`, fondo `#E8F4FD`, borde `#A9D3F5` | letra `#9CC6EC`, fondo `rgba(116,172,223,.16)`, borde `rgba(116,172,223,.45)` |
 
-## 10. Solapas de cada empresa (Guille, 21/12/2026)
+### Tabla de ETFs (Guille, 22/12/2026: «todos los cambios estéticos también a ETFs»)
 
-- Con íconos de línea, el mismo juego en los dos modos. La activa, con ícono y subrayado celestes.
+- La misma tabla, con sus columnas: Nro. · ETF · Ticker · Precio · Descripción · Categoría · Gestor · AUM · Comisión · Div. Yield. Mismos títulos, letras, colores, fondo oscuro propio y tarjeta en el celular. Precio y AUM sin signo y con coma decimal.
+
+## 10. Solapas de cada empresa y de cada ETF (Guille, 21 y 22/12/2026)
+
+- Con íconos de línea, el mismo juego en los dos modos. La elegida se ilumina igual que el título elegido de la tabla: letra, ícono y subrayado en `#0F6FB8` (claro) y `#74ACDF` (oscuro). También las solapas de adentro (Estados Financieros).
 - «Análisis Fundamental» pasa a **«Nuestro Análisis»** (lupa con barritas) y «Análisis Técnico y Rendimiento» pasa a **«Técnico»**.
 
 ## 11. Pendiente (no decidido)
 
-- El modo oscuro propio de lo que falta: fichas, tabla de ETFs, mapa, ideas, cartera y los paneles (Filtro, Noticias, Calendario, menú). Hoy se invierten los colores.
-- La tabla de ETFs y los nombres de las solapas de los ETFs con la estética nueva.
+- El modo oscuro propio de lo que falta: fichas, mapa, ideas, cartera y los paneles (Filtro, Noticias, Calendario, menú). Hoy se invierten los colores.
 - El Score de Calidad de la Empresa (hoy la columna muestra el puntaje de precio).

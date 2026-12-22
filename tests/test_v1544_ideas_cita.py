@@ -28,7 +28,7 @@ lh = I.lista_html("altos", m["altos"], L, celda_empresa=lambda r: r["ticker"], c
 chk("id-tab" in lh and "Información con fines educativos" in lh, "lista con tabla y aviso")
 app = open("app.py", encoding="utf-8").read()
 chk("def render_ideas" in app and "Estamos armando esta sección" not in app, "la página Ideas ya no es un aviso")
-chk(("dy", "Div. Yield", 1.0) in UE.COLUMNAS and UE.dy_texto({"rendimiento": 1.0}) == "1,00%" and UE.dy_texto({"rendimiento": 4.0, "precio": 100}, 200) == "2,00%" and "—" in UE.dy_texto({}), "Dividend Yield en la tabla de ETFs")
+chk(("dy", "Div. Yield", 7.2) in UE.COLUMNAS and UE.dy_texto({"rendimiento": 1.0}) == "1,00%" and UE.dy_texto({"rendimiento": 4.0, "precio": 100}, 200) == "2,00%" and "—" in UE.dy_texto({}), "Dividend Yield en la tabla de ETFs")
 D = AF.cargar()[0]
 for t in ("AMGN", "ANET", "SHOP", "PFE", "QCOM", "MCD", "NVO", "COP"):
     ci = D[t].get("cita") or {}

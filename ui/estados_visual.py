@@ -342,7 +342,6 @@ CSS = """
 .ev-ref{position:absolute;left:30px;right:0;border-top:2px dashed #64748b;z-index:1;pointer-events:none}
 .ev-ref span{position:absolute;left:-34px;top:-9px;width:30px;text-align:right;font-size:11.5px;color:#334155;line-height:16px}
 .ev-cero{position:absolute;left:0;right:0;border-top:1px solid #cbd5e1}
-.mc-oscuro .ev-t{background:#111827;border-color:#1f2937}.mc-oscuro .ev-t h4{color:#e5e7eb}.mc-oscuro .ev-t p{color:#9ca3af}.mc-oscuro .ev-ref span{color:#cbd5e1}.mc-oscuro .ev-v{background:#111827}.mc-oscuro .ev-t p b{color:#e5e7eb}
 @media (max-width:1100px){.ev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.ev-grid{grid-template-columns:1fr}}
 """

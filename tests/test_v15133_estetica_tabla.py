@@ -1,5 +1,5 @@
 """Estética nueva de la tabla de empresas (Guille, 21/12/2026, opción 2 de Valoración). Correr: python tests/test_v15133_estetica_tabla.py"""
-import sys, os
+import sys, os, re
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 import pandas as pd
@@ -25,9 +25,9 @@ chk("<b>1.234,50</b>" in h and "US" not in TV._t_precio(base) and "-0,6%" in h, 
 chk(TV._t_precio({"precio_actual": 10}) == '<div class="tn-pr"><b>10,00</b><span></span></div>', "sin variación no se inventa nada")
 chk("399,1B" in h and "&#36;" not in TV._t_mcap(base), "capitalización sin signo y con coma")
 v = TV._t_valoracion(base)
-chk('class="k4"' in v and "left:64%" in v and 'title="Moderadamente Sobrevalorada"' in v, "puntito del color de la categoría, a la derecha lo caro")
+chk('class="k4"' in v and "left:64.0%" in v and 'title="Moderadamente Sobrevalorada"' in v, "puntito del color de la categoría, a la derecha lo caro")
 chk(all(f'class="k{k}"' in TV._t_valoracion({**base, "categoria": c[1]}) for k, c in enumerate(CATEGORIAS, 1)), "las cinco categorías")
-chk("left:3%" in TV._t_valoracion({**base, "score_total": 100}) and "left:97%" in TV._t_valoracion({**base, "score_total": 0}), "el puntito no se sale de la línea")
+chk("left:3.0%" in TV._t_valoracion({**base, "score_total": 100}) and "left:97.0%" in TV._t_valoracion({**base, "score_total": 0}), "el puntito no se sale de la línea")
 chk("tn-li" not in TV._t_valoracion({**base, "categoria": "DATOS INSUFICIENTES", "score_total": None}) and "tn-li" not in TV._t_valoracion({**base, "escision_etapa": 1}), "sin datos: texto, sin línea")
 css = E.css()
 chk(".tn .tn-ex,.tn .tn-no{display:none}" in css, "en la compu la Valoración va sin letras")
@@ -45,5 +45,29 @@ chk('st.container(key="cuerpo")' in app and "html.mc-oscuro{filter" not in T.CSS
 chk("<" not in css, "el CSS no lleva «<»")
 it = M.armar({"BTC-USD": (45000.0, 46000.0)}, {"oficial": 1475.0})
 chk(it[0]["valor"] == "$1.475,00" and it[1]["nombre"] == "Bitcoin" and it[1]["valor"] == "$45.000", "cotizaciones con $ adelante")
+chk("<" not in M.SCRIPT_FLECHA and "SCRIPT_FLECHA}" in app and '<button type="button" class="mk-fl"' in M.barra_html(it), "la flecha de las cotizaciones es un botón que corre la barra")
+# 22/12/2026 (Guille): difuminado, solapa elegida celeste y la misma estética en los ETFs
+from ui import etfs as UE
+chk(".mk-bar::after" in css, "difuminado en el borde derecho de las cotizaciones")
+chk("--sol:#0F6FB8" in css and "--sol:#2B6396" in css, "solapa elegida en el celeste del título elegido de la tabla")
+_te = UE.tabla_html([{"ticker": "SPY", "nombre": "SPDR S&P 500 ETF Trust", "categoria": "USA", "gestor": "State Street"}], {}, {}, {})
+chk('class="tv2 tn te"' in _te and "US$" not in _te and "SPY" in _te, "tabla de ETFs con las piezas de la de empresas, sin signo en el precio")
+chk('"analisis": "Nuestro Análisis"' in app and '"grafico": "Técnico"' in app and len(re.findall("mask", E.css_iconos_etf(["resumen", "composicion", "grafico", "noticias"]))) > 3, "ETF: solapas con los nombres y los íconos de las empresas")
+chk(not any(".mc-oscuro" in open(os.path.join(RAIZ, "ui", f), encoding="utf-8").read() for f in ("estados_visual.py", "precio_vs.py", "ficha.py")), "la ficha no tiene un oscuro propio encima de la inversión (quedaba en claro)")
+# progresión de los puntitos: el orden real de la app, con los datos guardados
+import json, types
+src = app[app.index("def filtrar_ordenar("):]; src = src[:src.index("\ndef ", 5)]
+from ui import criterios as K
+from scoring.seguimiento import CATEGORIAS_ORDEN
+ns = {"pd": pd, "_criterios": K, "_normalizar": str, "st": None, "CATEGORIAS_ORDEN": CATEGORIAS_ORDEN, "COLUMNAS_BASE": TV.COLUMNAS_BASE, "ORDEN_INICIAL": ("market_cap", False), "MIN_METRICAS": 1}
+exec(src, ns)
+df = pd.DataFrame(json.load(open(os.path.join(RAIZ, "data", "cache_datos.json"), encoding="utf-8"))["data"])
+df["sector_macro"] = "x"; df["industria"] = ""
+fil = {"sectores": ["x"], "industrias": [], "categorias": list(df["categoria"].dropna().unique()), "paises": [], "mktcap_minimo": 0}
+for asc in (False, True):
+    ns["st"] = types.SimpleNamespace(session_state={"sort_col": "fv_upside", "sort_asc": asc})
+    r = ns["filtrar_ordenar"](df, fil)
+    con = r[r["categoria"].isin(CATEGORIAS_ORDEN) & (r["categoria"] != "DATOS INSUFICIENTES")]["score_total"].tolist()
+    chk(len(con) > 200 and con == sorted(con, reverse=not asc), f"puntitos en progresión perfecta (asc={asc}, {len(con)} empresas)")
 print(f"OK {ok} MAL {mal}")
 sys.exit(1 if mal else 0)

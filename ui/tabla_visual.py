@@ -971,8 +971,12 @@ def _t_pais(row):
 
 
 def _t_mcap(row):
-    """Sin signo y con coma: «5,0T», «913,4B», «750,2M» (la aclaración de T, B y M está en la ayuda del título)."""
-    v = _n(row.get("market_cap"))
+    return t_monto(row.get("market_cap"))
+
+
+def t_monto(v):
+    """Sin signo y con coma: «5,0T», «913,4B», «750,2M» (la aclaración de T, B y M está en la ayuda del título). También el AUM de los ETFs."""
+    v = _n(v)
     if not v or v <= 0:
         return '<span class="tn-mc">—</span>'
     for lim, suf in ((1e12, "T"), (1e9, "B"), (1e6, "M")):
@@ -1023,7 +1027,7 @@ def _t_valoracion(row):
         return f'<span class="tn-sin">{html.escape(nombre)}</span>'
     n = html.escape(nombre, quote=True)
     return (f'<div class="tn-va" title="{n}"><div class="tn-ex"><span>Barata</span><span>Cara</span></div>'
-            f'<div class="tn-li" role="img" aria-label="{n}"><i class="k{k}" style="left:{_clamp(100 - s, 3, 97):.0f}%"></i></div><div class="tn-no">{n}</div></div>')
+            f'<div class="tn-li" role="img" aria-label="{n}"><i class="k{k}" style="left:{_clamp(100 - s, 3, 97):.1f}%"></i></div><div class="tn-no">{n}</div></div>')
 
 
 def _t_puntaje(v):

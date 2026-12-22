@@ -21,7 +21,7 @@ app = open("app.py", encoding="utf-8").read()
 chk('css_ayuda_solapas("sol_emp"' in app and 'st.container(key="sol_emp")' in app and 'css_ayuda_solapas("sol_est"' in app and 'css_ayuda_solapas("sol_etf"' in app,
     "empresa, subsolapas de Estados y ETF con sus globitos")
 chk(app.index('css_ayuda_solapas("sol_emp"') < app.index('css_ayuda_solapas("sol_est"'), "el CSS de las subsolapas va después (gana a igual especificidad)")
-chk('"analisis": "Análisis Fundamental"' in app and '(["analisis"] if _con_af else [])' in app, "ETF: solapa Análisis Fundamental solo si tiene informe")
+chk('"analisis": "Nuestro Análisis"' in app and '(["analisis"] if _con_af else [])' in app, "ETF: solapa Nuestro Análisis solo si tiene informe")
 src_f = open("ui/ficha.py", encoding="utf-8").read()
 chk(".af-rs>.af-rt{flex:0 1 760px" in src_f and ".af-rs>.af-sc{flex:1 1 190px;align-self:center" in src_f, "score de calidad centrado entre el texto y el borde")
 # ROIC con capital invertido roto (ASML, 12 meses: Yahoo trae solo la deuda)

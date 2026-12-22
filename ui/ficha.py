@@ -1304,10 +1304,10 @@ def anuales_coherentes(row, anuales_sa):
         return v if isinstance(v, dict) else None
     fuentes = _get("fuentes") or {}
     propios = _get("historia_anual") or {}
-    out = dict(anuales_sa or {})
+    out = {m: {int(a): v for a, v in (ys or {}).items()} for m, ys in (anuales_sa or {}).items()}      # el año siempre como número
     for m, ys in propios.items():
         if str(fuentes.get(m, "")).startswith("Yahoo") and ys and "Stock Analysis" not in str(fuentes.get(m, "")):
-            out[m] = dict(ys)
+            out[m] = {int(a): v for a, v in ys.items()}      # 22/12/2026: el JSON del cache guarda el año como texto y multiplos_anuales como número
         elif str(fuentes.get(m, "")) == "Yahoo" and not ys:
             out.pop(m, None)
     for m, f in fuentes.items():                           # mediana de Yahoo sin años propios guardados: no se muestran años de otra fuente

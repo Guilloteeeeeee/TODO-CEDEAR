@@ -184,5 +184,4 @@ CSS = """
 .pv-v{display:none}
 .pv-l{margin:6px 0 0;font-size:14.5px;line-height:1.45;color:#334155;text-align:justify}
 .pv-n{margin-top:10px;font-size:12.5px;line-height:1.45;color:#64748b;text-align:justify}
-.mc-oscuro .pv-w{background:#111827;border-color:#1f2937}.mc-oscuro .pv-w h3{color:#e5e7eb}.mc-oscuro .pv-l{color:#cbd5e1}
 """

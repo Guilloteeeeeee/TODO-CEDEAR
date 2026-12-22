@@ -577,6 +577,13 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.134 — ETFs con la estética nueva y arreglo de la solapa Valuación (Guille, 22/12/2026)
+- Error corregido: en 262 de las 322 empresas la solapa Valuación daba error y las que siguen quedaban sin contenido (el año venía como texto en un archivo y como número en otro). Una prueba dibuja ahora la solapa en todas las empresas.
+- ETFs: la tabla y la página de cada ETF con la misma estética que las empresas (también en el celular); solapas con íconos, «Nuestro Análisis» y «Técnico».
+- La solapa elegida se ilumina en el mismo celeste que el título elegido de la tabla. Las cotizaciones se difuminan antes de la flecha, y la flecha las corre.
+- Tabla de empresas: puntitos de Valoración en progresión perfecta, títulos centrados y logo de Nokia visible.
+- Modo oscuro: los gráficos de Estados Financieros y el de precio contra el negocio quedaban claros; ahora se ven oscuros.
+
 ### v1.5.133 — estética nueva de la tabla de empresas (Guille, 21/12/2026)
 - Franja de arriba y cotizaciones como la pantalla de «Comenzar» (ya no negra), con «Evalúa tu Portfolio» en dorado.
 - Tabla de empresas: Nro., Ticker y País en su columna, precio y capitalización sin signo, Valoración con línea fina y puntito de color (opción 2), Calidad de la Empresa y Seguridad del Dividendo con número y barrita celeste. El Dividend Yield queda para elegir en el Filtro. En el celular, tarjetas con la misma línea y el nombre de la categoría.

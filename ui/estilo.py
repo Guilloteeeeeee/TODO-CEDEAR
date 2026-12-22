@@ -20,7 +20,7 @@ _CLARA = {
     "on": "#E8F4FD", "onbd": "#A9D3F5", "ontx": "#0F6FB8", "card": "#FFFFFF", "cardbd": "#E5E7EB", "cardsh": "0 10px 30px rgba(0,0,0,.06)",
     "th": "#F8FAFC", "row": "#EEF1F5", "hov": "#F5FAFE", "track": "#E5E7EB", "barra": "linear-gradient(90deg,#4FAEF0,#2A97E6 50%,#1A86D6)", "barrash": "none",
     "up": "#1F8A63", "upbg": "#D3F1E5", "down": "#D2553D", "downbg": "#FDE4DE", "ppad": "2px 8px", "linea": "#C3CAD4",
-    "f1": "#15803D", "f2": "#82B93F", "f3": "#EAB308", "f4": "#F97316", "f5": "#DC2626",      # los cinco colores de las categorías (scoring/engine.py)
+    "bk": "#FEF3C7", "bktx": "#92400E", "f1": "#15803D", "f2": "#82B93F", "f3": "#EAB308", "f4": "#F97316", "f5": "#DC2626",      # los cinco colores de las categorías (scoring/engine.py)
 }
 _OSCURA = {
     "bg": OSCURO["bg"], "head": "#0B101B", "tick": "#0E1522", "bd": "rgba(255,255,255,.08)", "bd2": "rgba(255,255,255,.16)", "tx": "#F3F4F6", "tx2": "#9CA3AF",
@@ -31,7 +31,7 @@ _OSCURA = {
     "th": "rgba(255,255,255,.04)", "row": "rgba(255,255,255,.07)", "hov": "rgba(116,172,223,.07)", "track": "rgba(255,255,255,.10)",
     "barra": "linear-gradient(90deg,#5E9BD3,#74ACDF 45%,#9CC6EC)", "barrash": "0 0 8px rgba(116,172,223,.55)",
     "up": "#10B981", "upbg": "transparent", "down": "#F87171", "downbg": "transparent", "ppad": "0", "linea": "rgba(255,255,255,.28)",
-    "f1": "#22C55E", "f2": "#82B93F", "f3": "#EAB308", "f4": "#F97316", "f5": "#EF4444",
+    "bk": "rgba(234,179,8,.16)", "bktx": "#FACC15", "f1": "#22C55E", "f2": "#82B93F", "f3": "#EAB308", "f4": "#F97316", "f5": "#EF4444",
 }
 
 
@@ -108,14 +108,17 @@ _FRANJA = """
 
 _COTIZACIONES = """
 .stApp .mk-bar{background:var(--t-tick);border-bottom:1px solid var(--t-bd);position:relative}
-.stApp .mk-in{padding:0 40px 0 10px;scrollbar-width:none}.stApp .mk-in::-webkit-scrollbar{height:0}
+/* el borde derecho se difumina antes de la flecha, para que no se vea una cotización cortada (Guille 22/12/2026) */
+.stApp .mk-bar::after{content:"";position:absolute;top:0;bottom:0;right:40px;width:90px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--t-tick) 88%)}
+.stApp .mk-in{padding:0 120px 0 10px;scrollbar-width:none}.stApp .mk-in::-webkit-scrollbar{height:0}
 .stApp .mk-it{align-items:flex-start;text-align:left;gap:4px;padding:10px 18px;border-right:1px solid var(--t-bd)}
 .stApp .mk-n{font-size:12px;font-weight:400;color:var(--t-tx2)}
 .stApp .mk-l{display:flex;align-items:center;gap:8px}
 .stApp .mk-v{font-size:14.5px;font-weight:700;color:var(--t-tx)}
 .stApp .mk-c{font-size:12px;font-weight:600;min-height:0;padding:var(--t-ppad);border-radius:999px}
 .stApp .mk-c.mk-sube{color:var(--t-up);background:var(--t-upbg)}.stApp .mk-c.mk-baja{color:var(--t-down);background:var(--t-downbg)}.stApp .mk-c.mk-igual{color:var(--t-tx2)}
-.stApp .mk-fl{position:absolute;top:0;bottom:0;right:0;margin:0;width:40px;justify-content:center;padding:0;background:var(--t-tick);border-left:1px solid var(--t-bd);color:var(--t-acc);font-size:0;pointer-events:none;animation:none}
+.stApp .mk-fl{position:absolute;top:0;bottom:0;right:0;margin:0;width:40px;justify-content:center;padding:0;background:var(--t-tick);border:0;border-left:1px solid var(--t-bd);color:var(--t-acc);font-size:0;pointer-events:auto;cursor:pointer;animation:none}
+.stApp .mk-fl:hover{color:var(--t-tx)}
 .stApp .mk-fl::before{content:"";__MAS__}
 """.replace("__MAS__", _mascara(_svg("<path d='M9 6l6 6-6 6'/>", 2.6), 17, 17))
 
@@ -154,7 +157,7 @@ _HERRAMIENTAS = """
 html.mc-oscuro:has(.tp-emp) .st-key-fila_excel .st-key-descarga_excel button{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 32'%3E%3Cpath d='M11 6v14M5.5 14.5 11 20l5.5-5.5' fill='none' stroke='%23F3F4F6' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='22' y='3' width='21' height='26' rx='3' fill='%231D6F42'/%3E%3Cpath d='M28 10.5l9 11M37 10.5l-9 11' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
 """
 
-_H = '.st-key-tabla_emp div[data-testid="stHorizontalBlock"]:has(.st-key-tvh_nombre)'
+_H = '.st-key-tabla_emp div[data-testid="stHorizontalBlock"]:has(:is(.st-key-tvh_nombre,.st-key-tvh_e_nombre))'
 _MD = '.st-key-tabla_emp [class*="st-key-tvh_"] button [data-testid="stMarkdownContainer"]'
 _TABLA = f"""
 .stApp .st-key-tabla_emp{{gap:0!important;border-radius:16px;background:var(--t-card);border:1px solid var(--t-cardbd);box-shadow:var(--t-cardsh)}}
@@ -163,10 +166,13 @@ _TABLA = f"""
 .stApp .st-key-tabla_emp [class*="st-key-tvh_"] button:hover{{color:var(--t-tx)}}
 .stApp .st-key-tabla_emp [class*="st-key-tvh_"] button p{{font-size:12.5px;font-weight:600;line-height:1.3;color:inherit}}
 .stApp {_MD}::after{{content:"";flex:none;opacity:.6;{_mascara(_FLECHAS, 11, 13)}}}
-.stApp .st-key-tabla_emp :is(.st-key-tvh_nombre,.st-key-tvh_sector_txt,.st-key-tvh_pais) button,.stApp .st-key-tabla_emp :is(.st-key-tvh_nombre,.st-key-tvh_sector_txt,.st-key-tvh_pais) button>*{{justify-content:flex-start;padding-left:0!important}}
-.stApp .st-key-tabla_emp :is(.st-key-tvh_nombre,.st-key-tvh_sector_txt,.st-key-tvh_pais) button{{padding-left:8px!important}}
-.stApp .st-key-tabla_emp :is(.st-key-tvh_nombre,.st-key-tvh_sector_txt,.st-key-tvh_pais) button [data-testid="stMarkdownContainer"]{{justify-content:flex-start}}
-.stApp .st-key-tabla_emp .st-key-tvh_nombre button p::after{{display:none}}
+/* títulos centrados en su columna (Guille 21/12/2026): la flechita va por fuera del texto para que no lo corra */
+.stApp {_MD}{{position:relative;display:inline-flex;gap:0}}
+.stApp .st-key-tabla_emp :is(.st-key-tvh_score_total,.st-key-tvh_seg_div) button [data-testid="stMarkdownContainer"]{{max-width:90px}}
+@media (max-width:1400px){{.stApp .st-key-tabla_emp :is(.st-key-tvh_score_total,.st-key-tvh_seg_div) button [data-testid="stMarkdownContainer"]{{max-width:80px}}.stApp .st-key-tabla_emp :is(.st-key-tvh_score_total,.st-key-tvh_seg_div) button p{{font-size:11.5px}}}}
+.stApp {_MD}::after{{position:absolute;left:calc(100% + 3px);top:50%;margin-top:-6px}}
+.stApp .tn .c-pai{{align-items:center;text-align:center}}
+.stApp .st-key-tabla_emp :is(.st-key-tvh_nombre,.st-key-tvh_e_nombre) button p::after{{display:none}}
 .stApp .tvh-nro{{display:flex;align-items:center;justify-content:center;min-height:54px;font-size:12.5px;font-weight:600;color:var(--t-tx2)}}
 .stApp .st-key-tvh_fv_upside button [data-testid="stMarkdownContainer"]{{transform:translateY(-8px)}}
 .stApp .st-key-tvh_fv_upside button::before,.stApp .st-key-tvh_fv_upside button::after{{position:absolute;bottom:7px;font-size:11px;font-weight:500;line-height:1.2;color:var(--t-tx2);opacity:1}}
@@ -207,6 +213,15 @@ _TABLA = f"""
 .tn .tn-sc i{{display:block;height:6px;border-radius:3px;background:var(--t-barra);box-shadow:var(--t-barrash)}}
 .stApp .tn .c-x :is(.tv2-pr,.tv2-dyn,.tv2-fvc,.b52-hoy){{color:var(--t-tx)}}
 .stApp .tn .c-x :is(.tv2-fvs,.b52-x){{color:var(--t-tx2)}}
+/* tabla de ETFs (.te): mismas piezas, con sus columnas (Guille 22/12/2026) */
+.te .etf-lg{{border:0}}
+.te .te-tg{{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}}.te .etf-tg{{margin:0;font-size:11px;border-radius:7px}}
+.te .etf-et{{background:var(--t-on);color:var(--t-ontx)}}.te .etf-bk{{background:var(--t-bk);color:var(--t-bktx)}}
+.te .c-des{{font-size:13px;line-height:1.45}}
+.te .c-cat,.te .c-ges{{font-size:13.5px;line-height:1.35}}
+.te .etf-nd,.te .etf-vacio{{color:var(--t-tx2)}}
+.stApp .te .tv2-r>div{{padding-top:8px;padding-bottom:8px}}
+@media (min-width:901px){{.stApp:has(.te) .st-key-fila_excel{{margin:-27px 0 4px!important}}}}
 @media (min-width:901px) and (max-width:1279px){{
 .stApp .st-key-tabla_emp{{overflow-x:auto}}
 .stApp {_H},.stApp .st-key-tabla_emp [data-testid="stElementContainer"]:has(>[data-testid="stMarkdown"] .tn){{min-width:1220px;flex:none}}
@@ -236,20 +251,42 @@ _TABLA = f"""
 .stApp .tn .c-pts{{grid-area:pts}}
 .stApp .tn .tv2-lbl{{font-size:11.5px!important;color:var(--t-tx2)!important;margin-bottom:6px;text-align:center!important}}
 .tn .tn-mc{{font-size:16px;font-weight:700;line-height:1}}
+.stApp .tn.te .tv2-r,.stApp .tn.te .tv2-r:first-child,.stApp .tn.te .tv2-r:nth-child(even){{grid-template-areas:"emp emp pre" "des des des" "cat cat cat" "ges ges ges" "aum com dy"!important}}
+.stApp .te .tv2-r>div{{padding:5px 8px}}
+.te .c-des{{grid-area:des}}.te .c-cat{{grid-area:cat}}.te .c-ges{{grid-area:ges}}.te .c-aum{{grid-area:aum}}.te .c-com{{grid-area:com}}.te .c-dy{{grid-area:dy}}
+.stApp .te :is(.c-cat,.c-ges){{align-items:flex-start;text-align:left;font-size:12.5px;color:var(--t-tx2);padding-top:1px;padding-bottom:1px}}
+.stApp .te :is(.c-aum,.c-com,.c-dy){{border-top:1px solid var(--t-row)!important;margin-top:7px;padding-top:11px!important}}
 }}
 """
 
-_T1 = '.st-key-sol_emp [role="tablist"]:not([role="tabpanel"] [role="tablist"])'
+_SOL = ':is(.st-key-sol_emp,.st-key-sol_etf)'
+_T1 = _SOL + ' [role="tablist"]:not([role="tabpanel"] [role="tablist"])'
+
+
+def _iconos(key, dibujos):
+    t = f'.st-key-{key} [role="tablist"]:not([role="tabpanel"] [role="tablist"])'
+    return "".join(f'{t}>[role="tab"]:nth-child({i}) p::before{{-webkit-mask:{_svg(d, 1.9)} center/contain no-repeat;mask:{_svg(d, 1.9)} center/contain no-repeat}}'
+                   for i, d in enumerate(dibujos, 1))
+
+
+def css_iconos_etf(claves):
+    """Íconos de las solapas del ETF (los mismos dibujos que en las empresas); «Nuestro Análisis» está solo en los ETFs con informe, por eso va según las claves."""
+    d = dict(zip(("resumen", "analisis", "grafico", "", "", "", "", "", "composicion", "noticias"), ICONOS_SOLAPAS))
+    return _iconos("sol_etf", [d[c] for c in claves])
+
+
+# Solapa elegida en el mismo celeste que el título de la columna elegida de la tabla (Guille 22/12/2026): letra, ícono y subrayado. En el oscuro el «cuerpo» se invierte
+# (ui/tema.py): #2B6396 invertido da el #74ACDF de la tabla. Vale también para las solapas de adentro (las de Estados Financieros).
 _SOLAPAS = (
+    ":root{--sol:#0F6FB8}html.mc-oscuro{--sol:#2B6396}"
     f'{_T1}{{border-bottom:1px solid #D1D5DB}}'
     f'{_T1} [role="tab"] p{{display:inline-flex;align-items:center;gap:7px;font-size:14px!important;font-weight:500!important;color:#6B7280!important}}'
-    f'{_T1} [role="tab"][aria-selected="true"] p{{font-weight:600!important;color:#111827!important}}'
+    f'{_SOL} [role="tablist"] [role="tab"][aria-selected="true"] p,{_T1} [role="tab"][aria-selected="true"] p{{font-weight:600!important;color:var(--sol)!important}}'
     f'{_T1} [role="tab"] p::before{{content:"";flex:none;width:16px;height:16px;background:currentColor}}'
-    f'{_T1} [role="tab"][aria-selected="true"] p::before{{background:#0F6FB8}}'
-    + "".join(f'{_T1}>[role="tab"]:nth-child({i}) p::before{{-webkit-mask:{_svg(d, 1.9)} center/contain no-repeat;mask:{_svg(d, 1.9)} center/contain no-repeat}}'
-              for i, d in enumerate(ICONOS_SOLAPAS, 1))
-    + _T1 + '>[role="tab"] .react-aria-SelectionIndicator,.st-key-sol_emp [data-testid="stTabsHighlight"],.st-key-sol_emp [data-baseweb="tab-highlight"]{background:linear-gradient(90deg,#4FAEF0,#2A97E6 50%,#1A86D6)!important;height:3px!important;border-radius:3px}'
-    + f'@media (min-width:1200px){{{_T1}{{justify-content:space-between}}}}'
+    + _iconos("sol_emp", ICONOS_SOLAPAS)
+    + f'{_SOL} [role="tab"] .react-aria-SelectionIndicator,{_SOL} [data-testid="stTabsHighlight"],{_SOL} [data-baseweb="tab-highlight"]{{background:var(--sol)!important}}'
+    + f'{_T1}>[role="tab"] .react-aria-SelectionIndicator{{height:3px!important;border-radius:3px}}'
+    + '@media (min-width:1200px){' + _T1.replace(_SOL, ".st-key-sol_emp") + '{justify-content:space-between}}'
     + f'@media (min-width:901px) and (max-width:1199px){{{_T1} [role="tab"] p{{font-size:12px!important;gap:5px}}{_T1} [role="tab"] p::before{{width:14px;height:14px}}}}'
 )
 

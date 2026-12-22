@@ -23,11 +23,12 @@ INTROS = {
 
 TIPS = {
     "ETF": "Presioná en el ETF para información detallada. " + INTRO,
+    "Ticker": "El código con el que el ETF cotiza en su bolsa de origen.",
     "Precio": "Precio de una unidad del ETF en dólares, en su mercado de origen (no en tiempo real).",
     "Descripción": "Qué replica o en qué invierte el ETF.",
     "Categoría": "Grupo al que pertenece (USA, Internacionales, Sectores, Temáticos, Minería, Materias Primas, Monedas, Apalancados, Volatilidad...).",
     "Gestor": "Empresa que administra el ETF (la que lo crea y lo mantiene).",
-    "AUM": "Activos bajo gestión: cuánto dinero tiene invertido el ETF en total. Más grande suele significar más liquidez y más permanencia en el tiempo. B = mil millones, M = millón.",
+    "AUM": "Activos bajo gestión: cuánto dinero tiene invertido el ETF en total. Más grande suele significar más liquidez y más permanencia en el tiempo. En dólares: B = mil millones, M = millón.",
     "Comisión": "Lo que cobra el ETF por año, como porcentaje de lo invertido (expense ratio). Ya está descontada del precio; no se paga aparte.",
     "Div. Yield": "Rendimiento por dividendo: lo que el ETF pagó en el último año como porcentaje del precio. «—» si no reparte (acumula o no paga).",
 }
@@ -204,9 +205,11 @@ def _icono_dibujo(e):
 
 # --- tabla -------------------------------------------------------------------------------------------------------------
 
-COLUMNAS = [("nombre", "ETF", 2.3), ("precio", "Precio", 1.0), ("descripcion", "Descripción", 2.8), ("categoria", "Categoría", 1.4),
-            ("gestor", "Gestor", 1.4), ("aum", "AUM", 1.0), ("comision", "Comisión", 1.0), ("dy", "Div. Yield", 1.0)]     # v1.5.44: Dividend Yield (pedido de Guille)
-TEXTO = ("nombre", "descripcion", "categoria", "gestor")        # al tocar el título por primera vez: de la A a la Z (el resto, de mayor a menor)
+# Guille 22/12/2026: misma estética que la tabla de empresas: Nro. adelante y el Ticker en su columna (anchos en % de la tabla)
+COLUMNAS = [("nombre", "ETF", 19.0), ("ticker", "Ticker", 6.0), ("precio", "Precio", 10.0), ("descripcion", "Descripción", 23.6), ("categoria", "Categoría", 9.6),
+            ("gestor", "Gestor", 10.6), ("aum", "AUM", 6.4), ("comision", "Comisión", 7.2), ("dy", "Div. Yield", 7.2)]     # v1.5.44: Dividend Yield (pedido de Guille)
+ANCHO_NRO = 3.4
+TEXTO = ("nombre", "ticker", "descripcion", "categoria", "gestor")        # al tocar el título por primera vez: de la A a la Z (el resto, de mayor a menor)
 
 
 def logo_chico_html(e, d=None):
@@ -218,9 +221,12 @@ def logo_chico_html(e, d=None):
     return f'<div class="etf-lg">{_icono_dibujo(e)}</div>'
 
 
-def _fila(e, d, precio, var=None):
-    tk = e["ticker"]
-    nombre = html.escape(e.get("nombre") or tk)
+def _fila(e, d, precio, var=None, nro=0):
+    """Una fila, con las mismas piezas que la tabla de empresas (Guille 22/12/2026: «todos los cambios estéticos también a ETFs»; estilo en ui/estilo.py, clase .te)."""
+    from ui import tabla_visual as TV
+    tk = html.escape(e["ticker"])
+    nombre = html.escape(e.get("nombre") or e["ticker"])
+    href = f'?etf={quote(e["ticker"], safe="")}'
     tags = ""
     if e.get("etiqueta"):
         tags += f'<span class="etf-tg etf-et">{html.escape(e["etiqueta"])}</span>'
@@ -228,18 +234,20 @@ def _fila(e, d, precio, var=None):
         tags += (f'<span class="etf-tg etf-bk" title="No tiene CEDEAR: no se puede comprar desde pesos en el mercado local; hay que pedirlo a la mesa del broker.">'
                  f'{html.escape(e["acceso"])}</span>')
     nd = '<span class="etf-nd">—</span>'
-    p = (_usd(precio) + var_html(var)) if _n(precio) else nd
     g = html.escape(e.get("gestor") or (d or {}).get("gestor") or "") or nd
-    lab = lambda t: f'<span class="etf-lab">{t}</span>'   # noqa: E731
-    return (f'<div class="etf-r"><div class="etf-id">{logo_chico_html(e, d)}<div class="etf-tx"><div class="etf-nm"><a href="?etf={quote(tk, safe="")}" target="_self">{nombre}</a></div>'
-            f'<div class="etf-tk">{html.escape(tk)}</div>{tags}</div></div>'
-            f'<div class="etf-pr ctr">{lab("Precio")}{p}</div>'
-            f'<div class="etf-d">{html.escape(e.get("descripcion") or "")}</div>'
-            f'<div class="etf-c ctr">{lab("Categoría")}{html.escape(e.get("categoria") or "")}</div>'
-            f'<div class="etf-g ctr">{lab("Gestor")}{g}</div>'
-            f'<div class="etf-v ctr">{lab("AUM")}{aum_texto((d or {}).get("aum"))}</div>'
-            f'<div class="etf-v ctr">{lab("Comisión")}{comision_texto((d or {}).get("comision"))}</div>'
-            f'<div class="etf-v ctr">{lab("Div. Yield")}{dy_texto(d, precio)}</div></div>')
+    lab = lambda t: f'<span class="tv2-lbl">{t}</span>'   # noqa: E731
+    return (f'<div class="tv2-r"><div class="c-nro">{nro}</div>'
+            f'<div class="c-emp"><div class="tv2-emp"><a class="tv2-lg" href="{href}" target="_self">{logo_chico_html(e, d)}</a><div class="tv2-ec">'
+            f'<a class="tv2-l1" href="{href}" target="_self" title="{nombre}"><span class="tv2-nm">{nombre}</span></a><div class="tn-sub">{tk}</div>'
+            + (f'<div class="te-tg">{tags}</div>' if tags else "") + '</div></div></div>'
+            f'<div class="tv2-c c-tk"><span class="tn-tk">{tk}</span></div>'
+            f'<div class="tv2-c c-pre">{TV._t_precio({"precio_actual": precio, "var_dia": var})}</div>'
+            f'<div class="c-des">{html.escape(e.get("descripcion") or "")}</div>'
+            f'<div class="tv2-c c-cat">{html.escape(e.get("categoria") or "")}</div>'
+            f'<div class="tv2-c c-ges">{g}</div>'
+            f'<div class="tv2-c c-aum">{lab("AUM")}{TV.t_monto((d or {}).get("aum"))}</div>'
+            f'<div class="tv2-c c-com">{lab("Comisión")}<span class="tn-mc">{comision_texto((d or {}).get("comision")).replace(".", ",")}</span></div>'
+            f'<div class="tv2-c c-dy">{lab("Div. Yield")}<span class="tn-mc">{dy_texto(d, precio)}</span></div></div>')
 
 
 def dy_texto(d, precio_hoy=None):
@@ -256,9 +264,9 @@ def tabla_html(etfs, datos=None, precios=None, variaciones=None):
     """Las filas de la tabla (los títulos son botones de Streamlit, ver app.render_tabla_etfs, para que se pueda ordenar)."""
     datos, precios = datos or {}, precios or {}
     if not etfs:
-        return '<div class="etf"><div class="etf-t"><div class="etf-vacio">No hay ETFs que coincidan con el filtro.</div></div></div>'
-    filas = "".join(_fila(e, datos.get(e["ticker"]), precios.get(e["ticker"]) or (datos.get(e["ticker"]) or {}).get("precio"), (variaciones or {}).get(e["ticker"])) for e in etfs)
-    return f'<div class="etf"><div class="etf-t">{filas}</div></div>'
+        return '<div class="tv2 tn te"><div class="etf-vacio">No hay ETFs que coincidan con el filtro.</div></div>'
+    filas = "".join(_fila(e, datos.get(e["ticker"]), precios.get(e["ticker"]) or (datos.get(e["ticker"]) or {}).get("precio"), (variaciones or {}).get(e["ticker"]), k) for k, e in enumerate(etfs, 1))
+    return f'<div class="tv2 tn te">{filas}</div>'
 
 
 def valor_orden(e, d, precio, col):
@@ -267,6 +275,8 @@ def valor_orden(e, d, precio, col):
     d = d or {}
     if col == "nombre":
         return norm(e.get("nombre") or e["ticker"])
+    if col == "ticker":
+        return norm(e["ticker"])
     if col == "descripcion":
         return norm(e.get("descripcion")) or None
     if col == "categoria":
@@ -315,7 +325,10 @@ def css_cabecera(sort_col=None, asc=True):
     """Estilo de la fila de títulos (botones con la clave 'tvh_e_<columna>', los mismos botones grises de la tabla de Empresas, centrados y con flechitas)."""
     from ui import tabla_visual as TV
     base = 'div[data-testid="stHorizontalBlock"]:has(.st-key-tvh_e_nombre)'
+    from ui.estilo import css_orden
+    grilla = " ".join(f"minmax(0,{w}fr)" for w in [ANCHO_NRO] + [w for _, _, w in COLUMNAS])
     return (TV.css_encabezado(f"e_{sort_col}" if sort_col else None, 0, None, asc)
+            + f".te .tv2-r{{grid-template-columns:{grilla}}}" + (css_orden(f"e_{sort_col}", asc) if sort_col else "")
             + f'{base}{{gap:0!important;background:{TV._BARRA};border:1px solid {TV._BARRA};border-radius:14px 14px 0 0;align-items:stretch!important}}'
             f'{base} [data-testid="stColumn"]{{min-width:0!important;padding:0!important}}'
             f'{base} [data-testid="stElementContainer"]{{width:100%}}'

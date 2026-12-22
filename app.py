@@ -6,7 +6,7 @@ y técnicas de Stock Analysis y Yahoo Finance (caché que se actualiza una vez p
 Ejecutar: streamlit run app.py
 """
 
-APP_VERSION = "1.5.133"
+APP_VERSION = "1.5.134"
 
 import re
 import contextlib
@@ -999,16 +999,18 @@ def render_tabla_etfs(etfs, sel):
         st.session_state.pop("etf_orden_movil", None)
     with st.container(key="orden_movil_caja"):
         st.selectbox("Ordenar por", [t for t, _, _ in opciones], index=None, placeholder="Ordenar por…", key="etf_orden_movil", on_change=_cambiar_orden_etfs)
-    cols = st.columns([w for _, _, w in _ui_etfs.COLUMNAS], gap="small")
-    for contenedor, (clave, titulo, _) in zip(cols, _ui_etfs.COLUMNAS):
-        if contenedor.button(titulo, key=f"tvh_e_{clave}", use_container_width=True):
-            if sort_col == clave:
-                st.session_state["etf_sort_asc"] = not sort_asc
-            else:
-                st.session_state["etf_sort_col"] = clave
-                st.session_state["etf_sort_asc"] = clave in _ui_etfs.TEXTO or clave == "comision"
-            st.rerun()
-    st.markdown(_ui_etfs.tabla_html(mostrados, guardados, precios, variaciones), unsafe_allow_html=True)
+    with st.container(key="tabla_emp"):      # Guille 22/12/2026: la misma tarjeta y el mismo estilo que la tabla de empresas (ui/estilo.py)
+        cols = st.columns([_ui_etfs.ANCHO_NRO] + [w for _, _, w in _ui_etfs.COLUMNAS], gap="small")
+        cols[0].markdown('<div class="tvh-nro">Nro.</div>', unsafe_allow_html=True)
+        for contenedor, (clave, titulo, _) in zip(cols[1:], _ui_etfs.COLUMNAS):
+            if contenedor.button(titulo, key=f"tvh_e_{clave}", use_container_width=True):
+                if sort_col == clave:
+                    st.session_state["etf_sort_asc"] = not sort_asc
+                else:
+                    st.session_state["etf_sort_col"] = clave
+                    st.session_state["etf_sort_asc"] = clave in _ui_etfs.TEXTO or clave == "comision"
+                st.rerun()
+        st.markdown(_ui_etfs.tabla_html(mostrados, guardados, precios, variaciones), unsafe_allow_html=True)
 
 
 def render_mapa(df: pd.DataFrame, texto_precios=None):
@@ -1069,8 +1071,10 @@ def render_pagina_etf(df: pd.DataFrame, ticker_sel: str, fecha_datos=None):
     from ui import etf_informe as _ei
     _con_af = _ei.informe(tk) is not None
     _claves = ["resumen"] + (["analisis"] if _con_af else []) + ["composicion", "grafico", "noticias"]
-    _nombres = {"resumen": "Resumen", "analisis": "Análisis Fundamental", "composicion": "Composición", "grafico": "Análisis Técnico y Rendimiento", "noticias": "Noticias"}
-    st.markdown("<style>" + _tv.css_ayuda_solapas("sol_etf", [_ui_etfs.INTROS.get(k) for k in _claves]) + "</style>", unsafe_allow_html=True)
+    _nombres = {"resumen": "Resumen", "analisis": "Nuestro Análisis", "composicion": "Composición", "grafico": "Técnico",      # Guille 22/12/2026: como en las empresas
+                "noticias": "Noticias"}
+    from ui.estilo import css_iconos_etf as _css_iconos_etf
+    st.markdown("<style>" + _tv.css_ayuda_solapas("sol_etf", [_ui_etfs.INTROS.get(k) for k in _claves]) + _css_iconos_etf(_claves) + "</style>", unsafe_allow_html=True)
     with st.container(key="sol_etf"):
         _solapas = dict(zip(_claves, st.tabs([_nombres[k] for k in _claves])))
     t_res, t_com, t_gra, t_not = _solapas["resumen"], _solapas["composicion"], _solapas["grafico"], _solapas["noticias"]
@@ -1190,8 +1194,9 @@ def poner_esc():
     """La tecla ESC cierra el menú y sus paneles (v1.2.84). Usa st.html con JavaScript (Streamlit nuevo) o, si no existe, un componente de 0 px de alto."""
     try:
         from ui.tema import SCRIPT_TEMA
+        from ui.mercados import SCRIPT_FLECHA      # flecha de las cotizaciones (Guille 21/12/2026)
         from ui.inicio import SCRIPT_TAMANIO  # v1.5.130: el inicio llena la pantalla (solo actúa si está el inicio)
-        st.html(f"<script>{SCRIPT_ESC}{SCRIPT_TEMA}{SCRIPT_ATRAS}{SCRIPT_TAMANIO}</script>", unsafe_allow_javascript=True)
+        st.html(f"<script>{SCRIPT_ESC}{SCRIPT_TEMA}{SCRIPT_ATRAS}{SCRIPT_FLECHA}{SCRIPT_TAMANIO}</script>", unsafe_allow_javascript=True)
     except Exception:  # noqa: BLE001
         try:
             import streamlit.components.v1 as _cmp
@@ -1464,15 +1469,15 @@ def filtrar_ordenar(df: pd.DataFrame, filtros: dict, busqueda: str = "") -> pd.D
         df_show["_sort_v"] = df_show["score_total"].fillna(-1)
         df_show = df_show.sort_values("_sort_v", ascending=sort_asc).drop(columns=["_sort_v"])
     elif sort_col == "fv_upside":
-        # v1.2.41: la columna Valoracion ordena primero por categoria (de la mas barata a la mas cara, o al reves) y, adentro
-        # de cada categoria, por cuanto mas (o menos) vale el Fair Value que el precio. Asi las categorias no se mezclan.
-        # Sin tocar el orden (flecha ▼): primero las mas baratas y, adentro de cada categoria, la de mas diferencia. Con la flecha
-        # ▲ se invierte todo. "Datos insuficientes" (sin categoria) va siempre al final.
+        # Guille 21/12/2026: ordena por el mismo puntaje que ubica el puntito en la línea, así la progresión de más barata a más cara es perfecta (antes, dentro de
+        # cada categoría, ordenaba por la distancia al Fair Value y los puntitos quedaban desparejos). Primero la categoría, después el puntaje; con el mismo puntaje,
+        # la de más distancia al Fair Value. Flecha ▼: primero las más baratas; ▲ invierte todo. "Datos insuficientes" va siempre al final.
         rango = {c: i for i, c in enumerate(CATEGORIAS_ORDEN)}
         df_show["_cat"] = df_show["categoria"].map(rango)
         df_show["_up"] = df_show["fv_upside"]
-        df_show = df_show.sort_values(["_cat", "_up"], ascending=[not sort_asc, sort_asc], na_position="last",
-                                      kind="mergesort").drop(columns=["_cat", "_up"])
+        df_show["_pts"] = pd.to_numeric(df_show["score_total"], errors="coerce")
+        df_show = df_show.sort_values(["_cat", "_pts", "_up"], ascending=[not sort_asc, sort_asc, sort_asc], na_position="last",
+                                      kind="mergesort").drop(columns=["_cat", "_pts", "_up"])
     elif sort_col in _criterios.POR_CLAVE or sort_col in ("market_cap", "precio_actual", "posicion_52s", "dividend_yield_actual", "seg_div"):
         # Numericos: las empresas sin dato van siempre al final, sin importar el sentido del orden
         col = _criterios.POR_CLAVE[sort_col]["col"] if sort_col in _criterios.POR_CLAVE else sort_col
@@ -2398,7 +2403,7 @@ def _main(ctx):
     st.markdown(css_oscuro(), unsafe_allow_html=True)      # v1.4.3: modo oscuro (botón sol / luna en la franja negra)
     if not en_landing:      # estética nueva (Guille 21/12/2026): franja, cotizaciones, tabla de empresas y solapas; ver ui/estilo.py
         from ui import estilo as _estilo
-        st.markdown(f"<style>{_estilo.css()}</style>" + (_estilo.MARCA_TABLA if en_inicio and not en_etfs else ""), unsafe_allow_html=True)
+        st.markdown(f"<style>{_estilo.css()}</style>" + (_estilo.MARCA_TABLA if en_inicio else ""), unsafe_allow_html=True)
     poner_flecha()      # v1.2.71: flecha "hay más abajo" en todas las páginas
     # v1.2.83: menu lateral (las 3 rayitas). Fuera del inicio se llena ya; en el inicio se llena mas abajo, cuando estan los datos (Filtro, Noticias, Calendario)
     menu_box = st.container(key="menu_lateral")

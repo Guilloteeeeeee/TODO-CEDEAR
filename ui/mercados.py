@@ -180,6 +180,11 @@ def obtener(esperar=8.0, indices_fn=None, dolares_fn=None):
     return items or []
 
 
+# Flecha de la barra (Guille 21/12/2026): cada toque corre las cotizaciones hacia la derecha; al llegar al final, vuelve al principio. Escucha en todo el documento, así
+# sobrevive a que Streamlit redibuje la barra. Sin el signo «menor que»: Streamlit descarta el script entero si lo tiene.
+SCRIPT_FLECHA = ("(function(){if(window.__mcMk)return;window.__mcMk=1;document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('.mk-fl');if(!f)return;"
+                 "var c=f.closest('.mk-in');if(!c)return;var m=c.scrollWidth-c.clientWidth;c.scrollTo({left:c.scrollLeft+8>=m?0:c.scrollLeft+c.clientWidth*0.7,behavior:'smooth'});});})();")
+
 CSS_BARRA = """
 .mk-bar{width:100vw;margin-left:calc(50% - 50vw);background:#fff;border-bottom:1px solid #e3e8ee;box-sizing:border-box}
 .mk-in{display:flex;gap:0;overflow-x:auto;scrollbar-width:thin;padding:0 clamp(8px,2vw,32px);-webkit-overflow-scrolling:touch}
@@ -207,5 +212,5 @@ def barra_html(items):
                           f'<span class="mk-c {cls}">{html.escape(it["pct"])}</span></span></div>')      # v1.5.34: solo el porcentaje del día, sin la variación en puntos
         else:       # dólares: sin tercera línea; nombre y valor a la misma altura que en los demás casilleros
             celdas.append(f'<div class="mk-it"><span class="mk-n">{html.escape(it["nombre"])}</span><span class="mk-l"><span class="mk-v">{html.escape(it["valor"])}</span></span></div>')
-    flecha = '<div class="mk-fl" aria-hidden="true">&rsaquo;</div>'   # puntita: avisa que se puede deslizar hacia la derecha
+    flecha = '<button type="button" class="mk-fl" title="Ver más cotizaciones" aria-label="Ver más cotizaciones">&rsaquo;</button>'   # al tocarla corre la barra (SCRIPT_FLECHA)
     return f'<style>{CSS_BARRA}</style><div class="mk-bar"><div class="mk-in">{"".join(celdas)}{flecha}</div></div>'

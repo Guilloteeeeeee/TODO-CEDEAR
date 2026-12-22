@@ -36,7 +36,7 @@ MIN_BYTES = 150
 # v1.5.31: tickers que en otras fuentes pertenecen a OTRA cosa (SPCX era un ETF viejo: parqet devolvia el logo de «AXS»). Para estos se usa solo el dominio de la empresa.
 SOLO_POR_DOMINIO = {"SPCX"}
 # v1.5.52: logos puestos a mano (el que mandó Guille). El programa NUNCA los pisa, ni con --todo.
-MANUALES = {"ASML"}
+MANUALES = {"ASML", "NOK"}      # NOK (21/12/2026): el que se baja es blanco y transparente, no se ve sobre fondo blanco; va sobre azul
 
 
 def _fuentes(ticker):
