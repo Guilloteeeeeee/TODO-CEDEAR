@@ -206,8 +206,8 @@ def _icono_dibujo(e):
 # --- tabla -------------------------------------------------------------------------------------------------------------
 
 # Guille 22/12/2026: misma estética que la tabla de empresas: Nro. adelante y el Ticker en su columna (anchos en % de la tabla)
-COLUMNAS = [("nombre", "ETF", 19.0), ("ticker", "Ticker", 6.0), ("precio", "Precio", 10.0), ("descripcion", "Descripción", 23.6), ("categoria", "Categoría", 9.6),
-            ("gestor", "Gestor", 10.6), ("aum", "AUM", 6.4), ("comision", "Comisión", 7.2), ("dy", "Div. Yield", 7.2)]     # v1.5.44: Dividend Yield (pedido de Guille)
+COLUMNAS = [("nombre", "ETF", 17.6), ("ticker", "Ticker", 6.0), ("precio", "Precio", 9.6), ("descripcion", "Descripción", 28.0), ("categoria", "Categoría", 8.4),
+            ("gestor", "Gestor", 9.4), ("aum", "AUM", 6.0), ("comision", "Comisión", 7.2), ("dy", "Div. Yield", 7.4)]     # v1.5.44: Dividend Yield (pedido de Guille)
 ANCHO_NRO = 3.4
 TEXTO = ("nombre", "ticker", "descripcion", "categoria", "gestor")        # al tocar el título por primera vez: de la A a la Z (el resto, de mayor a menor)
 

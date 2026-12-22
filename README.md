@@ -577,6 +577,11 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.136 — pantalla compacta en la compu (Guille, 22/12/2026)
+- Opción C: cotizaciones, interruptor, buscador, filtro y Excel más chicos y renglones de la tabla más bajos, en empresas y en ETFs. En una pantalla de 1366 × 650 se ven 8 empresas enteras (antes 6) y 7 ETFs (antes 5). El celular no cambia.
+- ETFs: columna Descripción más ancha, para que ocupe menos renglones.
+- Botón «Evalúa tu Portfolio» ajustado al texto.
+
 ### v1.5.135 — cotizaciones: flecha y difuminado a los dos lados (Guille, 22/12/2026)
 - Al correr las cotizaciones aparecen también a la izquierda la flecha (para volver) y el difuminado. El difuminado va solo del lado en que hay más para ver.
 - Ninguna cotización queda tapada por la flecha (pasaba con el FTSE después del DAX) ni queda un casillero vacío al final: la barra se acomoda al ancho de la pantalla; si entran todas, no hay flechas.

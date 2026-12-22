@@ -87,7 +87,7 @@ _FRANJA = """
 .stApp .mc-links{gap:26px}
 .stApp .mc-links .mc-lk{color:var(--t-tx)!important;font-size:14px;font-weight:500;border-radius:8px}
 .stApp .mc-links .mc-lk:hover{color:var(--t-acc)!important}
-.stApp .mc-links .mc-lk.mc-eval,.stApp .mc-links .mc-lk.mc-eval:hover{background:var(--t-oro);color:#1A1206!important;font-weight:600;font-size:14px;border-radius:10px;padding:11px 20px;box-shadow:var(--t-orosh)}
+.stApp .mc-links .mc-lk.mc-eval,.stApp .mc-links .mc-lk.mc-eval:hover{background:var(--t-oro);color:#1A1206!important;font-weight:600;font-size:14px;line-height:1.25;border-radius:9px;padding:7px 12px;box-shadow:var(--t-orosh)}
 .stApp .mc-links .mc-lk.mc-eval:hover{filter:brightness(1.06)}
 .stApp .mc-links .mc-lk.mc-eval.mc-on{box-shadow:var(--t-orosh)}
 .stApp .mc-band .mc-tema{gap:2px;padding:3px;border-radius:999px;border:1px solid var(--t-bd);background:var(--t-pill);color:var(--t-tx2)}
@@ -96,8 +96,8 @@ _FRANJA = """
 .stApp .mc-toro{width:36px;height:36px;border:1px solid var(--t-bd);box-sizing:border-box}.stApp .mc-toro img{width:28px}
 .stApp .mc-hb{width:24px}.stApp .mc-hb i{height:2px;background:var(--t-tx)}
 .stApp .mc-hl{color:var(--t-acc)}.stApp .mc-ham:hover .mc-hb i,body:has(#mc-menu:checked) .stApp .mc-hb i{background:var(--t-acc)}
-@media (max-width:1250px){.stApp .mc-links{gap:14px}.stApp .mc-links .mc-lk{font-size:13px}.stApp .mc-links .mc-lk.mc-eval,.stApp .mc-links .mc-lk.mc-eval:hover{font-size:13px;padding:9px 13px}.stApp .mc-in .mc-t{font-size:32px!important}}
-@media (min-width:901px) and (max-width:1050px){.stApp .mc-in{gap:9px!important;padding:0 16px}.stApp .mc-links{gap:9px!important}.stApp .mc-links .mc-lk{font-size:11.5px}.stApp .mc-links .mc-lk.mc-eval,.stApp .mc-links .mc-lk.mc-eval:hover{font-size:11.5px;padding:8px 10px}.stApp .mc-in .mc-t{font-size:27px!important}}
+@media (max-width:1250px){.stApp .mc-links{gap:14px}.stApp .mc-links .mc-lk{font-size:13px}.stApp .mc-links .mc-lk.mc-eval,.stApp .mc-links .mc-lk.mc-eval:hover{font-size:13px;padding:7px 11px}.stApp .mc-in .mc-t{font-size:32px!important}}
+@media (min-width:901px) and (max-width:1050px){.stApp .mc-in{gap:9px!important;padding:0 16px}.stApp .mc-links{gap:9px!important}.stApp .mc-links .mc-lk{font-size:11.5px}.stApp .mc-links .mc-lk.mc-eval,.stApp .mc-links .mc-lk.mc-eval:hover{font-size:11.5px;padding:6px 9px}.stApp .mc-in .mc-t{font-size:27px!important}}
 @media (max-width:900px){
 .stApp .mc-in{height:auto;flex-wrap:wrap;gap:4px 8px;padding:9px 14px 4px}
 .stApp .mc-links .mc-lk{border:1px solid var(--t-bd2);padding:8px 12px;font-size:13px;border-radius:10px}
@@ -121,6 +121,8 @@ _COTIZACIONES = """
 .stApp .mk-c.mk-sube{color:var(--t-up);background:var(--t-upbg)}.stApp .mk-c.mk-baja{color:var(--t-down);background:var(--t-downbg)}.stApp .mk-c.mk-igual{color:var(--t-tx2)}
 .stApp .mk-fl{position:absolute;top:0;bottom:0;right:0;margin:0;width:40px;justify-content:center;padding:0;background:var(--t-tick);border:0;border-left:1px solid var(--t-bd);color:var(--t-acc);font-size:0;pointer-events:auto;cursor:pointer;animation:none}
 .stApp .mk-fl:hover{color:var(--t-tx)}
+/* compacto en la compu, opción C (Guille 22/12/2026): más empresas a la vista; el celular no cambia */
+@media (min-width:901px){.stApp .mk-it{gap:1px;padding-top:5px;padding-bottom:5px}.stApp .mk-n{font-size:11px;line-height:1.2}.stApp .mk-v{font-size:13px;line-height:1.2}.stApp .mk-c{font-size:11px;line-height:1.2}}
 .stApp .mk-fl.mk-fi{display:none;right:auto;left:0;border-left:0;border-right:1px solid var(--t-bd)}.stApp .mk-izq .mk-fl.mk-fi{display:flex}.stApp .mk-fl.mk-fi::before{transform:scaleX(-1)}
 .stApp .mk-todo .mk-in{padding-right:10px}.stApp .mk-todo .mk-fl{display:none}
 .stApp .mk-fl::before{content:"";__MAS__}
@@ -129,17 +131,17 @@ _COTIZACIONES = """
 _HERRAMIENTAS = """
 @media (min-width:901px){
 .stApp [data-testid="stLayoutWrapper"]:has(>.st-key-fila_excel){margin-bottom:0!important}
-.stApp .st-key-fila_excel{height:auto!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap;align-items:center!important;gap:12px!important;margin:-21px 0 -2px!important}
+.stApp .st-key-fila_excel{height:auto!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap;align-items:center!important;gap:10px!important;margin:-27px 0 -8px!important}
 .stApp .st-key-fila_excel>*{width:auto!important;flex:0 0 auto!important;margin:0!important}
 .stApp .st-key-fila_excel>[data-testid="stLayoutWrapper"]:has(.st-key-buscador){flex:0 0 270px!important;width:270px!important}
 .stApp .st-key-fila_excel :is(.st-key-sw_tablas,.st-key-buscador,.st-key-btn_filtro,.st-key-descarga_excel){position:static!important}
 .stApp .st-key-fila_excel .st-key-buscador{width:100%!important}
 .stApp .st-key-fila_excel>[data-testid="stElementContainer"]:has(.st-key-descarga_excel),.stApp .st-key-fila_excel>.st-key-descarga_excel{margin-left:auto!important}
-.stApp .st-key-fila_excel .st-key-buscador input{height:42px;font-size:14px}
-.stApp .st-key-fila_excel .st-key-buscador :has(input){height:42px;min-height:42px}
-.stApp .fl-btn{height:42px;font-size:14px}
-.stApp .st-key-fila_excel .st-key-descarga_excel button{width:62px;min-height:42px;height:42px}
-.stApp .st-key-sw_tablas button{min-height:34px;height:34px}
+.stApp .st-key-fila_excel .st-key-buscador input{height:32px;min-height:32px;font-size:13px}
+.stApp .st-key-fila_excel .st-key-buscador :has(input){height:32px;min-height:32px}
+.stApp .fl-btn{height:32px;font-size:13px;padding:0 11px}
+.stApp .st-key-fila_excel .st-key-descarga_excel button{width:48px;min-height:32px;height:32px;background-size:30px auto}
+.stApp.stApp .st-key-sw_tablas{height:32px;padding:2px}.stApp .st-key-sw_tablas button{min-height:26px;height:26px;padding:0 12px}.stApp.stApp .st-key-sw_tablas button p{font-size:13px}
 }
 @media (max-width:900px){
 .stApp [data-testid="stLayoutWrapper"]:has(>.st-key-fila_excel){margin-top:-18px}
@@ -184,10 +186,10 @@ _TABLA = f"""
 .stApp .st-key-tvh_fv_upside button::after{{content:"Cara";right:calc(50% - 85px)}}
 .stApp .st-key-tabla_emp div[data-testid="stElementContainer"]:has(.tv2){{margin-top:0}}
 .stApp .tn{{background:transparent;box-shadow:none;border-radius:0 0 16px 16px;color:var(--t-tx)}}
-.stApp .tn .tv2-r{{border-top:0;border-bottom:1px solid var(--t-row);min-height:62px}}
+.stApp .tn .tv2-r{{border-top:0;border-bottom:1px solid var(--t-row);min-height:48px}}
 .stApp .tn .tv2-r:last-child{{border-bottom:0}}
 .stApp .tn .tv2-r:nth-child(even){{background:transparent}}
-.stApp .tn .tv2-r>div{{padding:5px 8px}}
+.stApp .tn .tv2-r>div{{padding:2px 8px}}
 .stApp .tn .tv2-r:hover>div,.stApp .tn .tv2-r:hover>.tv2-v{{background:var(--t-hov)}}
 .stApp .tn .tv2-r>.c-pai{{padding-right:0}}
 .tn .c-nro{{align-items:center;font-size:14px;color:var(--t-tx2)}}
@@ -221,11 +223,11 @@ _TABLA = f"""
 .te .etf-lg{{border:0}}
 .te .te-tg{{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}}.te .etf-tg{{margin:0;font-size:11px;border-radius:7px}}
 .te .etf-et{{background:var(--t-on);color:var(--t-ontx)}}.te .etf-bk{{background:var(--t-bk);color:var(--t-bktx)}}
-.te .c-des{{font-size:13px;line-height:1.45}}
-.te .c-cat,.te .c-ges{{font-size:13.5px;line-height:1.35}}
+.te .c-des{{font-size:13px;line-height:1.35}}
+.te .c-cat,.te .c-ges{{font-size:13px;line-height:1.3}}
 .te .etf-nd,.te .etf-vacio{{color:var(--t-tx2)}}
-.stApp .te .tv2-r>div{{padding-top:8px;padding-bottom:8px}}
-@media (min-width:901px){{.stApp:has(.te) .st-key-fila_excel{{margin:-27px 0 4px!important}}}}
+.stApp .te .tv2-r>div{{padding-top:5px;padding-bottom:5px}}
+@media (min-width:901px){{.stApp:has(.te) .st-key-fila_excel{{margin:-30px 0 2px!important}}}}
 @media (min-width:901px) and (max-width:1279px){{
 .stApp .st-key-tabla_emp{{overflow-x:auto}}
 .stApp {_H},.stApp .st-key-tabla_emp [data-testid="stElementContainer"]:has(>[data-testid="stMarkdown"] .tn){{min-width:1220px;flex:none}}

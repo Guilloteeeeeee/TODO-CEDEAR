@@ -55,6 +55,8 @@ _te = UE.tabla_html([{"ticker": "SPY", "nombre": "SPDR S&P 500 ETF Trust", "cate
 chk('class="tv2 tn te"' in _te and "US$" not in _te and "SPY" in _te, "tabla de ETFs con las piezas de la de empresas, sin signo en el precio")
 chk('"analisis": "Nuestro Análisis"' in app and '"grafico": "Técnico"' in app and len(re.findall("mask", E.css_iconos_etf(["resumen", "composicion", "grafico", "noticias"]))) > 3, "ETF: solapas con los nombres y los íconos de las empresas")
 chk(not any(".mc-oscuro" in open(os.path.join(RAIZ, "ui", f), encoding="utf-8").read() for f in ("estados_visual.py", "precio_vs.py", "ficha.py")), "la ficha no tiene un oscuro propio encima de la inversión (quedaba en claro)")
+chk("min-height:48px}" in css and "min-height:62px" not in css and "padding:7px 12px;box-shadow:var(--t-orosh)" in css, "pantalla compacta (opción C) y botón «Evalúa tu Portfolio» ajustado al texto")
+chk(abs(sum(c[2] for c in UE.COLUMNAS) + UE.ANCHO_NRO - 100) < 5, "ETFs: los anchos de las columnas siguen cerrando")
 # progresión de los puntitos: el orden real de la app, con los datos guardados
 import json, types
 src = app[app.index("def filtrar_ordenar("):]; src = src[:src.index("\ndef ", 5)]

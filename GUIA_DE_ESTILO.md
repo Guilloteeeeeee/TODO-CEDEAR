@@ -81,11 +81,13 @@ Los colores de las categorías del Score de Seguridad del Dividendo salen de `da
 
 ## 8. Franja de arriba y cotizaciones (Guille, 21/12/2026; en todas las páginas menos la de «Comenzar»)
 
-- Franja: continuación de la de «Comenzar» (rayita celeste-blanca-celeste, fondo blanco u oscuro según el modo). Ya no es negra. Logo, links, «Evalúa tu Portfolio» en dorado, interruptor luna / sol, toro y menú.
+- Franja: continuación de la de «Comenzar» (rayita celeste-blanca-celeste, fondo blanco u oscuro según el modo). Ya no es negra. Logo, links, «Evalúa tu Portfolio» en dorado, ajustado al texto (7 × 12 px de aire, 32 px de alto; Guille, 22/12/2026: «sino sobra mucho y llama demasiado la atención»), interruptor luna / sol, toro y menú.
 - Cotizaciones: nombre chico arriba; valor en negrita y porcentaje al lado (en una pastilla de color en el modo claro; suelto en el oscuro). Flecha a la derecha: al tocarla corre las cotizaciones; al llegar al final, vuelve al principio. Cuando ya se corrió, aparece otra flecha a la izquierda para volver. Antes de cada flecha la barra se difumina hacia su fondo (70 px), solo del lado en que hay más para ver. La cotización cortada siempre queda asomando y al final no queda un casillero vacío; si entran todas, no hay flechas (Guille, 22/12/2026).
 - Orden: Dólar Oficial, MEP, CCL, Merval, S&P 500, Nasdaq, Dow 30, Russell 2000, Bitcoin, Oro, Petróleo Brent, Bono 10 años, VIX, Europa.
 
 ## 9. Tabla de empresas = pantalla de inicio (Guille, 21/12/2026)
+
+- **Tamaño compacto en la compu (opción C, Guille, 22/12/2026), para ver más empresas y ETFs:** cotizaciones de 42 px de alto (nombre 11 px, valor 13 px); interruptor, buscador, filtro y Excel de 32 px de alto; renglones de la tabla de 48 px (en ETFs, más si la descripción ocupa tres renglones). El celular no cambia.
 
 - Columnas: Nro. · Empresa · Ticker · Sector e Industria · País · Cap. Bursátil · Precio · Valoración · Calidad de la Empresa · Seguridad del Dividendo. El Dividend Yield queda para elegir en el Filtro.
 - Títulos centrados en su columna, con la flechita de orden por fuera del texto. País también centrado; en Empresa y en Sector e Industria el contenido va a la izquierda.
