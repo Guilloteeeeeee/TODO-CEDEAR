@@ -108,10 +108,12 @@ _FRANJA = """
 
 _COTIZACIONES = """
 .stApp .mk-bar{background:var(--t-tick);border-bottom:1px solid var(--t-bd);position:relative}
-/* el borde derecho se difumina antes de la flecha, para que no se vea una cotización cortada (Guille 22/12/2026) */
-.stApp .mk-bar::after{content:"";position:absolute;top:0;bottom:0;right:40px;width:90px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--t-tick) 88%)}
-.stApp .mk-in{padding:0 120px 0 10px;scrollbar-width:none}.stApp .mk-in::-webkit-scrollbar{height:0}
-.stApp .mk-it{align-items:flex-start;text-align:left;gap:4px;padding:10px 18px;border-right:1px solid var(--t-bd)}
+/* se difumina antes de cada flecha, solo del lado en que hay más cotizaciones (Guille 22/12/2026; clases mk-izq / mk-der / mk-todo de mercados.SCRIPT_FLECHA) */
+.stApp .mk-bar::after,.stApp .mk-bar.mk-izq::before{content:"";position:absolute;z-index:1;top:0;bottom:0;right:40px;width:70px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--t-tick))}
+.stApp .mk-bar.mk-izq::before{right:auto;left:40px;transform:scaleX(-1)}.stApp .mk-bar.mk-js:not(.mk-der)::after{display:none}
+.stApp .mk-in{padding:0 40px 0 10px;scrollbar-width:none}.stApp .mk-in::-webkit-scrollbar{height:0}
+.stApp .mk-it{align-items:flex-start;text-align:left;gap:4px;padding:10px var(--mk-p,18px);border-right:1px solid var(--t-bd)}
+.stApp .mk-it:nth-last-child(2){border-right:0}
 .stApp .mk-n{font-size:12px;font-weight:400;color:var(--t-tx2)}
 .stApp .mk-l{display:flex;align-items:center;gap:8px}
 .stApp .mk-v{font-size:14.5px;font-weight:700;color:var(--t-tx)}
@@ -119,6 +121,8 @@ _COTIZACIONES = """
 .stApp .mk-c.mk-sube{color:var(--t-up);background:var(--t-upbg)}.stApp .mk-c.mk-baja{color:var(--t-down);background:var(--t-downbg)}.stApp .mk-c.mk-igual{color:var(--t-tx2)}
 .stApp .mk-fl{position:absolute;top:0;bottom:0;right:0;margin:0;width:40px;justify-content:center;padding:0;background:var(--t-tick);border:0;border-left:1px solid var(--t-bd);color:var(--t-acc);font-size:0;pointer-events:auto;cursor:pointer;animation:none}
 .stApp .mk-fl:hover{color:var(--t-tx)}
+.stApp .mk-fl.mk-fi{display:none;right:auto;left:0;border-left:0;border-right:1px solid var(--t-bd)}.stApp .mk-izq .mk-fl.mk-fi{display:flex}.stApp .mk-fl.mk-fi::before{transform:scaleX(-1)}
+.stApp .mk-todo .mk-in{padding-right:10px}.stApp .mk-todo .mk-fl{display:none}
 .stApp .mk-fl::before{content:"";__MAS__}
 """.replace("__MAS__", _mascara(_svg("<path d='M9 6l6 6-6 6'/>", 2.6), 17, 17))
 

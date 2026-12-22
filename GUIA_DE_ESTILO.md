@@ -82,7 +82,7 @@ Los colores de las categorías del Score de Seguridad del Dividendo salen de `da
 ## 8. Franja de arriba y cotizaciones (Guille, 21/12/2026; en todas las páginas menos la de «Comenzar»)
 
 - Franja: continuación de la de «Comenzar» (rayita celeste-blanca-celeste, fondo blanco u oscuro según el modo). Ya no es negra. Logo, links, «Evalúa tu Portfolio» en dorado, interruptor luna / sol, toro y menú.
-- Cotizaciones: nombre chico arriba; valor en negrita y porcentaje al lado (en una pastilla de color en el modo claro; suelto en el oscuro). Flecha a la derecha: al tocarla corre las cotizaciones; al llegar al final, vuelve al principio. Antes de la flecha, la barra se va difuminando hacia su fondo (90 px), para que ningún valor quede cortado en seco (Guille, 22/12/2026).
+- Cotizaciones: nombre chico arriba; valor en negrita y porcentaje al lado (en una pastilla de color en el modo claro; suelto en el oscuro). Flecha a la derecha: al tocarla corre las cotizaciones; al llegar al final, vuelve al principio. Cuando ya se corrió, aparece otra flecha a la izquierda para volver. Antes de cada flecha la barra se difumina hacia su fondo (70 px), solo del lado en que hay más para ver. La cotización cortada siempre queda asomando y al final no queda un casillero vacío; si entran todas, no hay flechas (Guille, 22/12/2026).
 - Orden: Dólar Oficial, MEP, CCL, Merval, S&P 500, Nasdaq, Dow 30, Russell 2000, Bitcoin, Oro, Petróleo Brent, Bono 10 años, VIX, Europa.
 
 ## 9. Tabla de empresas = pantalla de inicio (Guille, 21/12/2026)

@@ -180,10 +180,26 @@ def obtener(esperar=8.0, indices_fn=None, dolares_fn=None):
     return items or []
 
 
-# Flecha de la barra (Guille 21/12/2026): cada toque corre las cotizaciones hacia la derecha; al llegar al final, vuelve al principio. Escucha en todo el documento, así
-# sobrevive a que Streamlit redibuje la barra. Sin el signo «menor que»: Streamlit descarta el script entero si lo tiene.
-SCRIPT_FLECHA = ("(function(){if(window.__mcMk)return;window.__mcMk=1;document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('.mk-fl');if(!f)return;"
-                 "var c=f.closest('.mk-in');if(!c)return;var m=c.scrollWidth-c.clientWidth;c.scrollTo({left:c.scrollLeft+8>=m?0:c.scrollLeft+c.clientWidth*0.7,behavior:'smooth'});});})();")
+# Flechas de la barra (Guille 21 y 22/12/2026): cada toque corre las cotizaciones; la de la izquierda aparece cuando ya se corrió; la de la derecha, al llegar al final, vuelve
+# al principio. El difuminado va solo del lado en que hay más para ver. La barra se acomoda al ancho: si con menos aire entran todas, entran todas (.mk-todo); si no, elige el aire
+# (--mk-p) y el punto donde frena para que la cotización cortada quede asomando y no tapada por la flecha (el FTSE después del DAX). Escucha en todo el documento, así sobrevive
+# a que Streamlit redibuje la barra. Sin el signo «menor que»: Streamlit descarta el script entero si lo tiene.
+SCRIPT_FLECHA = """(function(){if(window.__mcMk)return;window.__mcMk=1;var F=40,V=70;
+function q(c){return Array.prototype.slice.call(c.querySelectorAll('.mk-it'))}
+function med(c){var x=c.getBoundingClientRect().left-c.scrollLeft;return q(c).map(function(e){var r=e.getBoundingClientRect(),p=parseFloat(getComputedStyle(e).paddingLeft);return [r.left-x+p,r.right-x-p]})}
+function ve(a,b,k,der){var v=der?k-a:b-k,o=(b-a)-v;return v>0&&o>8?Math.min(v,V):0}
+function borde(m,k,der){var i,g=0;for(i=0;m.length>i;i++)g=Math.max(g,ve(m[i][0],m[i][1],k,der));return g}
+function estado(b,c){var m=c.scrollWidth-c.clientWidth;b.classList.add('mk-js');b.classList.toggle('mk-izq',c.scrollLeft>4);b.classList.toggle('mk-der',m-c.scrollLeft>4)}
+function acomodar(b,c){var p,g,mejor=-1,cual=18,s=c.style;b.classList.add('mk-js','mk-todo');
+for(p=18;p>=11;p--){s.setProperty('--mk-p',p+'px');if(c.clientWidth>=c.scrollWidth){estado(b,c);return}}
+b.classList.remove('mk-todo');for(p=12;25>p;p++){s.setProperty('--mk-p',p+'px');g=borde(med(c),c.clientWidth-F,true)-Math.abs(p-18)*0.5;if(g>mejor){mejor=g;cual=p}}
+s.setProperty('--mk-p',cual+'px');estado(b,c)}
+function correr(c,d){var m=c.scrollWidth-c.clientWidth,s=c.scrollLeft,w=c.clientWidth,t=med(c),k,x,g,mejor=-1,cual=s+d*w*0.7;if(d>0&&s+8>=m)return 0;
+for(k=0.5;0.9>k;k+=0.01){x=s+d*w*k;g=Math.min(borde(t,x+F,false),borde(t,x+w-F,true))-Math.abs(k-0.7)*20;if(g>mejor){mejor=g;cual=x}}
+return cual>m-140?m:(140>cual?0:cual)}
+document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('.mk-fl');if(!f)return;var c=f.closest('.mk-in');if(!c)return;c.scrollTo({left:correr(c,f.classList.contains('mk-fi')?-1:1),behavior:'smooth'})});
+document.addEventListener('scroll',function(e){var c=e.target;if(c.classList&&c.classList.contains('mk-in'))estado(c.closest('.mk-bar'),c)},true);
+setInterval(function(){document.querySelectorAll('.mk-bar').forEach(function(b){var c=b.querySelector('.mk-in');if(!c||!c.clientWidth)return;var k=[c.clientWidth,c.textContent,document.documentElement.classList.contains('mc-oscuro'),document.fonts?document.fonts.status:''].join('|');if(b.__k!==k){b.__k=k;acomodar(b,c)}})},300)})();""".replace("\n", "")
 
 CSS_BARRA = """
 .mk-bar{width:100vw;margin-left:calc(50% - 50vw);background:#fff;border-bottom:1px solid #e3e8ee;box-sizing:border-box}
@@ -196,6 +212,7 @@ CSS_BARRA = """
 .mk-fl{position:sticky;right:0;flex:none;align-self:stretch;width:40px;margin-left:-40px;display:flex;align-items:center;justify-content:flex-end;padding-right:4px;box-sizing:border-box;background:linear-gradient(to right,rgba(255,255,255,0),#fff 60%);color:#1d4ed8;font-size:1.7rem;font-weight:700;line-height:1;pointer-events:none}
 @supports (animation-timeline:scroll()){.mk-fl{animation:mk-fl linear both;animation-timeline:scroll(nearest inline)}}
 @keyframes mk-fl{0%,90%{opacity:1}100%{opacity:0}}
+.mk-fi{display:none}
 .mk-sube{color:#15803d}.mk-baja{color:#b91c1c}.mk-igual{color:#6b7280}
 """
 
@@ -213,4 +230,5 @@ def barra_html(items):
         else:       # dólares: sin tercera línea; nombre y valor a la misma altura que en los demás casilleros
             celdas.append(f'<div class="mk-it"><span class="mk-n">{html.escape(it["nombre"])}</span><span class="mk-l"><span class="mk-v">{html.escape(it["valor"])}</span></span></div>')
     flecha = '<button type="button" class="mk-fl" title="Ver más cotizaciones" aria-label="Ver más cotizaciones">&rsaquo;</button>'   # al tocarla corre la barra (SCRIPT_FLECHA)
-    return f'<style>{CSS_BARRA}</style><div class="mk-bar"><div class="mk-in">{"".join(celdas)}{flecha}</div></div>'
+    atras = '<button type="button" class="mk-fl mk-fi" title="Volver" aria-label="Volver a las cotizaciones anteriores">&lsaquo;</button>'
+    return f'<style>{CSS_BARRA}</style><div class="mk-bar"><div class="mk-in">{atras}{"".join(celdas)}{flecha}</div></div>'

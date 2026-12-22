@@ -48,7 +48,8 @@ chk(it[0]["valor"] == "$1.475,00" and it[1]["nombre"] == "Bitcoin" and it[1]["va
 chk("<" not in M.SCRIPT_FLECHA and "SCRIPT_FLECHA}" in app and '<button type="button" class="mk-fl"' in M.barra_html(it), "la flecha de las cotizaciones es un botón que corre la barra")
 # 22/12/2026 (Guille): difuminado, solapa elegida celeste y la misma estética en los ETFs
 from ui import etfs as UE
-chk(".mk-bar::after" in css, "difuminado en el borde derecho de las cotizaciones")
+chk(".mk-bar::after" in css and ".mk-bar.mk-izq::before" in css, "difuminado a los dos lados de las cotizaciones")
+chk("mk-fi" in M.barra_html(it) and "mk-fi" in M.SCRIPT_FLECHA and "\n" not in M.SCRIPT_FLECHA and "mk-todo" in css, "flecha para volver y barra que se acomoda al ancho")
 chk("--sol:#0F6FB8" in css and "--sol:#2B6396" in css, "solapa elegida en el celeste del título elegido de la tabla")
 _te = UE.tabla_html([{"ticker": "SPY", "nombre": "SPDR S&P 500 ETF Trust", "categoria": "USA", "gestor": "State Street"}], {}, {}, {})
 chk('class="tv2 tn te"' in _te and "US$" not in _te and "SPY" in _te, "tabla de ETFs con las piezas de la de empresas, sin signo en el precio")

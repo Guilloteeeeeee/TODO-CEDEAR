@@ -577,6 +577,10 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.135 — cotizaciones: flecha y difuminado a los dos lados (Guille, 22/12/2026)
+- Al correr las cotizaciones aparecen también a la izquierda la flecha (para volver) y el difuminado. El difuminado va solo del lado en que hay más para ver.
+- Ninguna cotización queda tapada por la flecha (pasaba con el FTSE después del DAX) ni queda un casillero vacío al final: la barra se acomoda al ancho de la pantalla; si entran todas, no hay flechas.
+
 ### v1.5.134 — ETFs con la estética nueva y arreglo de la solapa Valuación (Guille, 22/12/2026)
 - Error corregido: en 262 de las 322 empresas la solapa Valuación daba error y las que siguen quedaban sin contenido (el año venía como texto en un archivo y como número en otro). Una prueba dibuja ahora la solapa en todas las empresas.
 - ETFs: la tabla y la página de cada ETF con la misma estética que las empresas (también en el celular); solapas con íconos, «Nuestro Análisis» y «Técnico».
