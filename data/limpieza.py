@@ -17,6 +17,7 @@ mediana. En el EV/EBITDA, lo mismo con el resultado operativo de Stock Analysis 
 Datos: data/limpieza_sa.json (lo renueva generar_cache.py; si una página no responde queda el último dato bueno).
 La fila guarda lo de antes en fila["limpieza"][métrica] = {"hoy", "mediana", "anios_n", "periodos"}: aplicar dos veces da lo mismo.
 """
+import datetime as _dt
 import json
 import os
 import re
@@ -83,7 +84,20 @@ def compacto(inc, rat):
         for d in a.values():
             if d.get(anios[-1]) is not None:
                 d["hoy"] = d[anios[-1]]
-    return {"inc": a, "rat": b}
+    c = {"inc": a, "rat": b}
+    return c
+
+
+def capitalizaciones(rat):
+    """{cierre del año fiscal (y «hoy»): dólares} de la fila «Market Capitalization» (data/capitalizacion.py)."""
+    o = {}
+    for c, v in ((rat or {}).get("Market Capitalization") or {}).items():
+        m, n = re.search(r"([A-Z][a-z]{2} \d{1,2}, \d{4})\s*$", str(((rat or {}).get("Period Ending") or {}).get(c) or "")), _num(v)
+        if str(c).strip() == "Current" and n:
+            o["hoy"] = n * 1e6
+        elif str(c).startswith("FY") and m and n:
+            o[_dt.datetime.strptime(m[1], "%b %d, %Y").date().isoformat()] = n * 1e6
+    return o
 
 
 def bajar(ticker, session=None):
@@ -93,7 +107,10 @@ def bajar(ticker, session=None):
     for p in ("income-statement/", "ratios/"):
         time.sleep(SA.REQUEST_DELAY)
         pags.append(_tablas(SA._fetch_html(base + p, session)))
-    return compacto(*pags)
+    c = compacto(*pags)
+    if c is not None:
+        c["cap"] = capitalizaciones(pags[1])
+    return c
 
 
 def leer(ruta=None):
@@ -258,7 +275,7 @@ def limpiar_ev(fila, x, paquete):
             continue
         ev = base[k] * ye if (base.get(k) and ye > 0) else None
         if ev is None and k == "hoy" and _num(fila.get("ev_sobre_cap")) and _num(fila.get("market_cap")):
-            ev = fila["market_cap"] * fila["ev_sobre_cap"] / fx
+            ev = fila["market_cap"] / (_num(fila.get("fusion_factor")) or 1) * fila["ev_sobre_cap"] / fx
         tocados.append(k)
         dato[k] = limpio
         nuevo.pop(k, None)
@@ -282,9 +299,10 @@ def aplicar(filas, paquetes, sector_config, datos=None, registro=None, hoy=None)
     from data import control_e2 as E2
     datos = datos if datos is not None else (leer().get("datos") or {})
     registro = registro if registro is not None else E2.leer()
-    from data import escisiones as ESC, valor_ventas as VV
+    from data import capitalizacion as CAP, escisiones as ESC, valor_ventas as VV
     hecho = {}
     for r in filas:
+        CAP.deshacer(r)
         ESC.deshacer(r)
         t, x = r.get("ticker"), datos.get(r.get("ticker"))
         # REIT: su ganancia no mide la caja (depreciación de los edificios); no se marcan
@@ -307,9 +325,11 @@ def aplicar(filas, paquetes, sector_config, datos=None, registro=None, hoy=None)
                 r["per_actual"] = None                     # escisión en etapa 2 (LAR): no se limpia, pero con el negocio en pérdida tampoco hay P/E
                 hecho.setdefault(t, {})[m] = ["hoy"]
                 continue
-            if not (x and x.get("inc")) or not w.get(m) or t in NO_LIMPIAR or r.get("escision_etapa") == 2 or (dec and dec["decision"] in ("promedio", "mediana", "corregir")):
+            if not (x and x.get("inc")) or not w.get(m) or t in NO_LIMPIAR or (dec and dec["decision"] in ("promedio", "mediana", "corregir")):
                 continue
             z = cuenta()
+            if z and r.get("escision_etapa") == 2:         # escisión en etapa 2 (WDC): se limpia solo el dato de hoy; se compara con la industria (Guille 23/12/2026)
+                z = (z[0], md, n, h, ["hoy"], z[5]) if "hoy" in z[4] else None
             if not z:
                 continue
             r.setdefault("limpieza", {}) if isinstance(r.get("limpieza"), dict) else r.update({"limpieza": {}})
@@ -320,6 +340,7 @@ def aplicar(filas, paquetes, sector_config, datos=None, registro=None, hoy=None)
                 r["historia_anual"] = dict(r.get("historia_anual") or {}, **{m: z[3]})
             hecho.setdefault(t, {})[m] = z[4]
         ESC.ajustar(r)
+        CAP.ajustar_hoy(r, x)
     return hecho
 
 

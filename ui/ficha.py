@@ -833,6 +833,8 @@ def _tile_estadisticas(row, ficha, anuales=None):
         d = det.get(clave) if isinstance(det.get(clave), dict) else {}
         if d.get("estado") == "descartada":
             continue
+        if d.get("referencia") == "sector" and _n(d.get("mediana")):
+            m = _n(d["mediana"])        # 23/12/2026: el número que acompaña a «de su industria/sector» es el que usa la cuenta, no la mediana propia (WDC, GE)
         if clave in ("p_ffo", "p_affo", "ev_ventas", "rend_total") and clave not in esperados:
             continue            # P/FFO y P/AFFO solo tienen sentido en los REITs; EV/Ventas y Rendimiento total solo se muestran si la empresa los usa
         es_dy = clave in ("dividend_yield", "rend_total")
@@ -914,6 +916,8 @@ def leyenda_menos_confiable(row):
     p, det = row.get("pierde_dinero"), row.get("detalle")
     if p is not None and p == p and p:
         return LEYENDA_PIERDE
+    if row.get("escision_proforma") is True:              # HON, FDX, DD: contra su historia sin el negocio separado (Guille 23/12/2026)
+        return LEYENDA_ESCISION
     usados = [d for d in det.values() if isinstance(d, dict) and d.get("score") is not None] if isinstance(det, dict) else []
     if usados and all(d.get("referencia") == "sector" for d in usados):
         return LEYENDA_ESCISION if _n(row.get("escision_etapa")) else LEYENDA_POCA_HISTORIA

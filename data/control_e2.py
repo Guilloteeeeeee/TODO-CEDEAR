@@ -157,7 +157,7 @@ def controlar(filas, paquetes, sector_config, hoy=None, registro=None):
     for r in filas:
         t = r.get("ticker")
         w = pesos(r, sector_config)
-        if r.get("escision_etapa") in (1, 2):
+        if r.get("escision_etapa") in (1, 2) or r.get("escision_proforma") is True:
             continue                      # etapa 1: «Datos insuficientes por escisión reciente»; etapa 2: sin medianas propias (respaldo)
         try:
             from config.sectors import METRICAS_EXCLUIDAS as _EXC, MIN_ANIOS_MEDIANA_PROPIA as _MIN_ANIOS
@@ -222,7 +222,7 @@ def una_metrica(filas):
     out = []
     nom = dict(NOMBRE, p_b="P/B", peg="PEG", dividend_yield="rendimiento", rend_total="rendimiento total", p_ffo="P/FFO", p_affo="P/AFFO")
     for r in filas:
-        if _num(r.get("score_total")) is None or r.get("metricas_usadas") != 1 or r.get("por_ventas") is True or r.get("valor_especial") is True or not isinstance(r.get("detalle"), dict):
+        if _num(r.get("score_total")) is None or r.get("metricas_usadas") != 1 or r.get("por_ventas") is True or r.get("valor_especial") is True or r.get("escision_proforma") is True or not isinstance(r.get("detalle"), dict):
             continue
         usa = [nom.get(m, m) for m, d in r["detalle"].items() if d.get("score") is not None]
         faltan = [f"{nom.get(m, m)}: {d.get('motivo') or 'sin dato'}" for m, d in r["detalle"].items() if d.get("score") is None]

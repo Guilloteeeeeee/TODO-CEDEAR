@@ -337,8 +337,13 @@ def fetch_ticker_data(ticker: str, modo_sa: Optional[str] = None) -> dict:
 
         # --- Histórico anual para medianas ---
         time.sleep(REQUEST_DELAY)
+        _marcar_fusion(tk, result)
         _enrich_with_history(tk, result, info, modo)
         _marcar_escision(tk, result)
+        from data import capitalizacion as _CAP
+        _av = _CAP.aviso(result["ticker"], list((result.get("cap_corregida") or {}).values()))
+        if _av:
+            result.setdefault("alertas_ev", []).append(_av)
 
         # --- v1.2.12: Stock Analysis como fuente principal (si esta activado) ---
         if modo == "principal":
@@ -383,7 +388,7 @@ def _corregir_actuales_extranjeras(result: dict, info: dict, balance_conv, ctx: 
     moneda de cotizacion: capitalizacion (Yahoo, en dolares) contra montos convertidos.
     Solo reemplaza lo que se puede calcular; lo demas queda como estaba.
     """
-    mc = result.get("market_cap")
+    mc = _mc_valuacion(result)
     fxr = ctx.get("fxr") or 1.0
     if not mc or mc <= 0:
         return
@@ -641,7 +646,7 @@ def _per_continuas(tk, result, income0, ctx) -> Optional[dict]:
         return None
     result["per_continuas"] = True
     fx = (ctx.get("fxr") or 1.0) if ctx.get("activo") else 1.0
-    mc = result.get("market_cap")
+    mc = _mc_valuacion(result)
     cont = det["ttm"][1]
     if cont is None:                                      # sin 4 trimestres: el último año fiscal
         ult = max(det["anios"]) if det["anios"] else None
@@ -668,7 +673,7 @@ def _per_continuas(tk, result, income0, ctx) -> Optional[dict]:
             precio = EV.precio_al_cierre(hist, col)
             fx_y = ((ctx.get("fx_anio") or {}).get(y, fx)) if ctx.get("activo") else 1.0
             if cont_y and cont_y > 0 and acc and precio:
-                v = precio * acc * k / (cont_y * fx_y)
+                v = _cap_del_anio(result, col, precio * acc * k) / (cont_y * fx_y)
                 if 0 < v < 1000:
                     anios[str(y)] = round(float(v), 2)
         result.setdefault("historia_anual", {})["per"] = anios
@@ -760,10 +765,36 @@ def _fcf_app_12m(tk) -> Optional[float]:
         return None
 
 
+def _mc_valuacion(result: dict) -> Optional[float]:
+    """Capitalización que corresponde a los resultados de 12 meses (23/12/2026): si hubo una fusión después del último balance, con las acciones de antes."""
+    mc, c = result.get("market_cap"), result.get("fusion_factor") or 1.0
+    return mc / c if mc else mc
+
+
+def _marcar_fusion(tk, result) -> None:
+    from data import capitalizacion as CAP
+    for df in (getattr(tk, "quarterly_balance_sheet", None), getattr(tk, "balance_sheet", None)):
+        if df is not None and not getattr(df, "empty", True):
+            c = CAP.fusion(result["ticker"], max(df.columns))
+            result["fusion_registrada"] = round(c, 4) if c > 1 else None
+            mc, pr = result.get("market_cap"), result.get("precio_actual")
+            result["fusion_factor"] = round(c, 4) if (mc and pr and CAP.incluye(result["ticker"], c, mc / pr)) else None
+            return
+
+
+def _cap_del_anio(result, fin, cap):
+    """Capitalización al cierre de un año: la de Stock Analysis si la de la app se aleja más de 10 % (data/capitalizacion.py)."""
+    from data import capitalizacion as CAP
+    v, cambio = CAP.del_anio(result.get("ticker"), fin, cap)
+    if cambio:
+        result.setdefault("cap_corregida", {})[str(fin)[:4]] = round(cap / v, 3)
+    return v
+
+
 def _pfcf_app(result: dict, fcf_12m: Optional[float], fxr: float = 1.0) -> None:
     """v1.5.127: P/FCF de hoy con el flujo libre de la app (12 meses). Con flujo libre negativo no hay P/FCF (como en los años de la mediana).
     Sin el dato queda el de Yahoo, marcado en `p_fcf_fuente`."""
-    mc = result.get("market_cap")
+    mc = _mc_valuacion(result)
     if not mc or mc <= 0 or fcf_12m is None:
         if result.get("p_fcf_actual") is not None:
             result["p_fcf_fuente"] = "Yahoo (falta flujo operativo o CAPEX de 12 meses)"
@@ -780,7 +811,7 @@ def _pfcf_app(result: dict, fcf_12m: Optional[float], fxr: float = 1.0) -> None:
 
 def _ev_ebitda_app(result: dict, info: dict, ebitda_12m: Optional[float], fxr: float = 1.0) -> None:
     """v1.5.127: EV/EBITDA de hoy con el EBITDA de la app (12 meses). Sin el dato queda el de Yahoo, marcado en `ev_ebitda_fuente`."""
-    mc = result.get("market_cap")
+    mc = _mc_valuacion(result)
     if not mc or mc <= 0 or not ebitda_12m or ebitda_12m <= 0:
         if result.get("ev_ebitda_actual") is not None:
             result["ev_ebitda_fuente"] = "Yahoo (falta resultado operativo o depreciación de 12 meses)"
@@ -837,9 +868,9 @@ def _ev_ebitda_propio(tk, info, result, ctx, income0, balance0, cashflow0, hist)
     except Exception:  # noqa: BLE001
         pass
     r = EV.valuacion(result["ticker"], income0, balance0, cashflow0, tk.quarterly_income_stmt, tk.quarterly_cashflow, tk.quarterly_balance_sheet,
-                     hist, result.get("market_cap"), sec=_ev_sec(result["ticker"]), fx_anio=ctx.get("fx_anio") if activo else None,
+                     hist, _mc_valuacion(result), sec=_ev_sec(result["ticker"]), fx_anio=ctx.get("fx_anio") if activo else None,
                      fxr=(ctx.get("fxr") or 1.0) if activo else 1.0, n_inv=(ctx.get("n_inv") or 1.0) if activo else 1.0,
-                     precio_hoy=result.get("precio_actual"))
+                     precio_hoy=result.get("precio_actual"), cap_anio=lambda fin, cap: _cap_del_anio(result, fin, cap))
     result["ev_ebitda_familia"] = r["familia"]
     result["ev_ebitda_detalle_familia"] = r["detalle"].get("familia")
     if r["actual"] is not None:
@@ -927,7 +958,7 @@ def _medianas_por_capitalizacion(tk, result, ctx, income0, balance0, cashflow0) 
     -> {"per": {año: v}, "p_fcf": {...}, "p_b": {...}} (vacío si falta algo)."""
     from data import ev_ebitda as EV
     out = {"per": {}, "p_fcf": {}, "p_b": {}}
-    mc = result.get("market_cap")
+    mc = _mc_valuacion(result)
     if not mc or balance0 is None or getattr(balance0, "empty", True):
         return out
     hist = tk.history(period=f"{HISTORY_YEARS + 2}y", interval="1mo", auto_adjust=False)
@@ -947,7 +978,7 @@ def _medianas_por_capitalizacion(tk, result, ctx, income0, balance0, cashflow0) 
         precio = EV.precio_al_cierre(hist, col)
         if not (acc and precio):
             continue
-        cap = precio * acc * k
+        cap = _cap_del_anio(result, col, precio * acc * k)
         fx_y = ((ctx.get("fx_anio") or {}).get(y, fx)) if act else 1.0
         neto = _get_col_value(income0, fn, col) if (fn and income0 is not None and col in income0.columns) else None
         if neto and neto > 0 and 0 < cap / (neto * fx_y) < 1000:

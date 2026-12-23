@@ -99,7 +99,7 @@ chk(all(_filas[t]["score_total"] is not None for t, _, _ in _auto), "exclusiones
 # ------------------------------------------------------------------ escisiones
 from data import escisiones as ESC
 
-chk(len(ESC.leer()["escisiones"]) == 10 and all(v.get("fuente") for v in ESC.leer()["escisiones"].values()), "10 escisiones con su fuente")
+chk(len(ESC.leer()["escisiones"]) == 11 and all(v.get("fuente") for v in ESC.leer()["escisiones"].values()), "11 escisiones con su fuente")
 e, t = ESC.etapa("HON", ["2026-09-30", "2026-06-30", "2026-03-31"], ["2025-12-31"], hoy="2026-12-19")
 chk(e == 1 and "1 de 4 trimestres" in t, f"HON: 1 trimestre limpio → etapa 1 ({t})")
 e, t = ESC.etapa("DD", ["2026-09-30", "2026-03-31", "2025-12-31"], ["2025-12-31"], hoy="2026-12-19")

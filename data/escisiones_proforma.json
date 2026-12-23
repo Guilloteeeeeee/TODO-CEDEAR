@@ -1,0 +1,153 @@
+{
+ "nota": "Escisiones grandes (lo separado vale más de 20 %): números de la empresa SIN el negocio separado, también en los años de antes (idea de Guille, 23/12/2026). Millones de dólares. anios: capitalización al cierre con el precio que ya descuenta el negocio separado × acciones; neto = ganancia sin lo extraordinario; ebitda = resultado operativo + depreciación; deuda_neta incluye participación minoritaria y resta lo que se llevó el negocio separado. hoy: últimos 12 meses. Se renueva cada trimestre; vence a los 200 días. «estimado» dice qué cifra no publica la empresa y cómo se calculó.",
+ "empresas": {
+  "HON": {
+   "cargado": "2026-12-23",
+   "hasta": "2026-09-30",
+   "acciones": 317.36,
+   "hoy": {
+    "neto": 1893,
+    "ebitda": 3583,
+    "deuda_neta": 10644
+   },
+   "anios": {
+    "2023": {
+     "cap": 68330,
+     "neto": 1602,
+     "ebitda": 2799,
+     "deuda_neta": -2900
+    },
+    "2024": {
+     "cap": 72600,
+     "neto": 1659,
+     "ebitda": 3217,
+     "deuda_neta": 4800
+    },
+    "2025": {
+     "cap": 64860,
+     "neto": 1364,
+     "ebitda": 3142,
+     "deuda_neta": 7100
+    }
+   },
+   "cuenta": "resultado operativo continuo: 2023 2.099, 2024 2.392, 2025 2.182 y 12 meses 2.640 (sin deterioros), de los estados pro forma del 8-K del 29/06/2026 y del 3T 2026; ganancia limpia con impuesto de 21 %",
+   "estimado": "depreciación de 2023 (700), 2024 (825) y 4T 2025 (245); otros ingresos recurrentes de 2025 y de los 12 meses; deuda neta de los años viejos = la del grupo menos los 15.846 que tomó Honeywell Aerospace",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/773840/000077384026000084/exhibit993unauditedproform.htm",
+    "https://www.sec.gov/Archives/edgar/data/773840/000077384026000141/exhibit99-q32026earningsre.htm",
+    "https://www.sec.gov/Archives/edgar/data/773840/000077384026000143/hon-20260930.htm"
+   ]
+  },
+  "FDX": {
+   "cargado": "2026-12-23",
+   "hasta": "2026-09-30",
+   "acciones": 234.2,
+   "hoy": {
+    "neto": 4268,
+    "ebitda": 9151,
+    "deuda_neta": 8140
+   },
+   "anios": {
+    "2024": {
+     "cap": 50340,
+     "neto": 3417,
+     "ebitda": 7638,
+     "deuda_neta": 9600
+    },
+    "2025": {
+     "cap": 42110,
+     "neto": 3385,
+     "ebitda": 7606,
+     "deuda_neta": 11000
+    },
+    "2026": {
+     "cap": 79300,
+     "neto": 4218,
+     "ebitda": 8780,
+     "deuda_neta": 8300
+    }
+   },
+   "cuenta": "años a mayo: FedEx menos FedEx Freight, cada uno de su 10-K (resultado operativo 5.559-1.753, 5.217-1.404, 5.463-540; depreciación 4.287-455, 4.264-471, 4.369-512); 12 meses: 4T 2025 vuelto a presentar + 9 meses de 2026; ganancia limpia = antes de impuestos sin extraordinarios menos la de Freight, impuesto de 24 % (12 meses 22,5 %)",
+   "estimado": "deuda neta de los años viejos = la del grupo menos los 4.100 que pagó Freight; costos de una sola vez de los 12 meses (477)",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000108/fedexrecastexhibit991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000128/fdx-earningsreleasety2026q3.htm",
+    "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000105/fdx-20260531.htm",
+    "https://www.sec.gov/Archives/edgar/data/2082247/000162828026053359/fdxf-20260531.htm"
+   ]
+  },
+  "DD": {
+   "cargado": "2026-12-23",
+   "hasta": "2026-09-30",
+   "acciones": 132.53,
+   "hoy": {
+    "neto": 728,
+    "ebitda": 1639,
+    "deuda_neta": 1559
+   },
+   "anios": {
+    "2023": {
+     "cap": 12300,
+     "neto": 372,
+     "ebitda": 1389,
+     "deuda_neta": 2170
+    },
+    "2024": {
+     "cap": 11790,
+     "neto": 269,
+     "ebitda": 1416,
+     "deuda_neta": 2170
+    },
+    "2025": {
+     "cap": 15300,
+     "neto": 499,
+     "ebitda": 1512,
+     "deuda_neta": 2663
+    }
+   },
+   "cuenta": "años vueltos a presentar por la empresa sin Qnity ni el negocio de aramidas (10-K 2025); 12 meses = 9 meses de 2026 + 2025 - 9 meses de 2025; ganancia limpia con impuesto de 25 %; a la capitalización de los años viejos se le restan 1.542 del negocio de aramidas (vendido en 2026)",
+   "estimado": "deuda neta de 2023 y 2024 = la pro forma del 8-K de la escisión",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000013/dd-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000058/exhibit991enrschedules-3q26.htm",
+    "https://www.sec.gov/Archives/edgar/data/1666700/000166670025000056/dupont-proformaelectronics.htm"
+   ]
+  },
+  "IP": {
+   "cargado": "2026-12-23",
+   "hasta": "2026-09-30",
+   "acciones": 529.6,
+   "hoy": {
+    "neto": null,
+    "ebitda": 1945,
+    "deuda_neta": 6783
+   },
+   "anios": {
+    "2023": {
+     "cap": 11189,
+     "neto": null,
+     "ebitda": 1732,
+     "deuda_neta": 4480
+    },
+    "2024": {
+     "cap": 16725,
+     "neto": null,
+     "ebitda": 1298,
+     "deuda_neta": 4391
+    },
+    "2025": {
+     "cap": 18604,
+     "neto": null,
+     "ebitda": 2092,
+     "deuda_neta": 6593
+    }
+   },
+   "cuenta": "estados pro forma del 8-K del 07/12/2026 (Ex. 99.2): ebitda = ventas - costo - gastos de venta y administración - distribución - impuestos que no son a la ganancia (2023 14.635-10.474-1.154-1.154-121; 2024 14.481-10.383-1.598-1.091-111; 2025 15.184-10.379-1.415-1.125-173); deuda neta de hoy = 7.829 de deuda - 432 de caja - 614 de las acciones de DS Smith que conserva; capitalización de cada año ÷ 1,118 (lo que Yahoo descontó por la escisión). Solo EV/EBITDA: la ganancia limpia de 2025 es casi cero y no quedan 3 años de P/E",
+   "estimado": "ebitda de 12 meses = 9 meses de 2026 (1.459) llevados a 12, porque la empresa no publicó el 4T 2025 sin DS Smith; deuda neta de 2025 = la del grupo menos la misma deuda y caja que se fueron en 2026 y las acciones que conserva",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/0000051434/000162828026078650/exhibit992-8k12726.htm",
+    "https://www.sec.gov/Archives/edgar/data/0000051434/000162828026078650/ip-20261207.htm"
+   ]
+  }
+ }
+}

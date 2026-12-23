@@ -72,6 +72,14 @@
    "presenta": "trimestral",
    "fuente": "Lithium Americas, 6-K del 03/10/2023: https://www.sec.gov/Archives/edgar/data/1966983/000119312523251404/d499267dex991.htm",
    "pct_separado": 82.0
+  },
+  "IP": {
+   "fecha": "2026-12-07",
+   "separado": "DS Smith (SMDS), 80,1 %",
+   "presenta": "trimestral",
+   "fuente": "International Paper, 8-K del 07/12/2026: https://www.sec.gov/Archives/edgar/data/0000051434/000162828026078650/ip-20261207.htm",
+   "pct_separado": 11.2,
+   "con_numeros_propios": "Guille 23/12/2026: valía 11 % en la bolsa pero era 38 % de las ventas de los 9 meses de 2026: se valora con los números sin DS Smith (escisiones_proforma.json)"
   }
  }
 }

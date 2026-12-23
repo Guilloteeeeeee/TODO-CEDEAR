@@ -45,7 +45,7 @@ L.aplicar([f3], {}, SECTOR_CONFIG, {"PRUEBA": x}, {"decisiones": {"PRUEBA": {"pe
 chk({k: v for k, v in f3.items() if k in fila} == fila, "lo que decidió Guille a mano no se toca")
 f4 = dict(copy.deepcopy(fila), escision_etapa=2)
 L.aplicar([f4], {}, SECTOR_CONFIG, {"PRUEBA": x}, {"decisiones": {}})
-chk(f4["per_actual"] == 100.0, "escisión en etapa 2: no se toca")
+chk(f4["per_actual"] != 100.0 and all(f4.get(k) == fila.get(k) for k in ("per_mediana", "historia_anual")), "escisión en etapa 2 (Guille 23/12/2026, WDC): se limpia solo el dato de hoy")
 chk(not L.se_aleja(100, 85) and L.se_aleja(100, 70) and L.se_aleja(-1, 10), "umbral de 25 % y signo distinto")
 y = L.compacto({k: {c: v for c, v in d.items() if c != "TTM"} for k, d in INC.items()}, RAT)
 chk(y["inc"]["Net Income"]["hoy"] == 75.0, "sin columna de 12 meses: hoy = último año fiscal")
@@ -74,7 +74,8 @@ chk(ESC.ajuste("SPGI", ["2026-09-30"], hoy="2026-12-22") == 1.0515 and ESC.ajust
 chk(B["SPGI"]["score_total"] and B["UL"]["score_total"] and B["UL"]["rend_total_actual"] is None and "dividend_yield" in B["UL"]["detalle"],
     "UL: la consolidación de acciones no cuenta como recompra")
 chk(all(B[t]["per_actual"] is None for t in ("MOS", "LAR", "MUX", "CRWD")), "resultado operativo negativo: sin P/E")
-chk(TV._nivel(B["JMIA"]) == (None, "No Se Puede Valorar: Pierde Dinero") and "Escisión" in TV._nivel(B["FDX"])[1] and TV._nivel(B["KO"])[0], "texto de las que pierden dinero")
+_sin = {"pierde_dinero": True, "score_total": None, "categoria": "DATOS INSUFICIENTES"}
+chk(TV._nivel(_sin) == (None, "No Se Puede Valorar: Pierde Dinero") and "Escisión" in TV._nivel(dict(B["FDX"], escision_etapa=1))[1] and TV._nivel(B["KO"])[0], "texto de las que pierden dinero")
 sd = json.load(open(os.path.join("data", "score_dividendo.json"), encoding="utf-8"))["datos"]
 chk(sd["VOD"]["score"] == 38 and sd["WELL"]["score"] == 85 and sd["MRK"]["score"] == 79, "dividendo: cambia Vodafone; los REIT y las demás no")
 paq, arch, spl, no = P.cargar()[0], H.leer("estados.json", {}), H.leer("splits.json", {}), []
@@ -91,12 +92,12 @@ from scoring import engine as EN  # noqa: E402
 pv = {t: r["categoria"] for t, r in B.items() if r.get("por_ventas")}
 chk(pv == {"XPEV": "TENDENCIA A INFRAVALORADA", "RBLX": "TENDENCIA A INFRAVALORADA", "BA": "TENDENCIA A INFRAVALORADA",
            "RKLB": "TENDENCIA A SOBREVALORADA"}, f"por ventas: 4 empresas, sin categorías extremas {pv}")
-chk(B["AI"]["ventas_ev"]["motivo"] == "ventas muy chicas" and B["JMIA"]["ventas_ev"]["motivo"] == "ventas muy chicas" and B["JMIA"]["score_total"] is None and "cripto" in B["MSTR"]["ventas_ev"]["motivo"], "los filtros dejan afuera a AI, JMIA (vende menos de 325 millones) y MSTR")
+chk(B["AI"]["ventas_ev"]["motivo"] == "ventas muy chicas" and B["JMIA"]["ventas_ev"]["motivo"] == "ventas muy chicas" and B["JMIA"]["por_ventas"] is not True and "cripto" in B["MSTR"]["ventas_ev"]["motivo"], "los filtros dejan afuera a AI, JMIA (vende menos de 325 millones) y MSTR")
 h = EN.rescorar_fila(dict(B["RBLX"], precio_cache=100.0, precio_actual=130.0))
 chk(h and h["score_total"] < B["RBLX"]["score_total"], "por ventas: sigue al precio de hoy")
 _L = FI.leyenda_menos_confiable
 chk(_L(B["RBLX"]) == _L(B["NIO"]) == FI.LEYENDA_PIERDE and _L(B["GEV"]) == FI.LEYENDA_POCA_HISTORIA and _L(B["GE"]) == FI.LEYENDA_ESCISION
-    and _L(B["CRWV"]) == FI.LEYENDA_PIERDE and _L(B["KO"]) == _L(B["JMIA"]) == "", "leyenda con la causa exacta")
+    and _L(B["CRWV"]) == FI.LEYENDA_PIERDE and _L(B["KO"]) == "" and _L(B["HON"]) == FI.LEYENDA_ESCISION, "leyenda con la causa exacta")
 chk(FI.LEYENDA_PIERDE in FI._tile_valoracion(B["RBLX"]) and "poco confiable" not in FI._tile_valoracion(B["KO"]), "leyenda de menor confiabilidad en pantalla")
 una = E2.una_metrica(list(B.values()))
 chk(len(una) == 29 and all(a["clave"].startswith("UNA|") and "Quedaron afuera" in a["detalle"] for a in una), "aviso de una sola métrica, con el porqué (29 el 23/12)")

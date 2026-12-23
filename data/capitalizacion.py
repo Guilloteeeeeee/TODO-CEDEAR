@@ -1,0 +1,116 @@
+"""
+Capitalización de cada año y fusiones recientes (23/12/2026; salió del control que pidió Guille: «¿el resto de las empresas… también fueron revisadas de
+acuerdo a este último hallazgo?»). Dos errores de lectura que inflaban o achicaban los múltiplos propios de la app:
+
+1) Años de la mediana. La app arma la capitalización de cada año con precio × acciones de Yahoo. Falla si Yahoo descontó un negocio separado del precio
+   viejo (3M), si trae las acciones de un año en otra unidad (Cemex 2023 y 2024 al doble, Televisa 2022 y 2023 a la mitad) o si la empresa emitió o recompró
+   muchas acciones después del último balance (Harley). Si se aleja más de 10 % de la que publica Stock Analysis a esa misma fecha, va la de Stock Analysis.
+   No corre en las escisiones grandes (data/escisiones.json): ahí los años ya vienen sin el negocio separado, precio y resultados.
+
+2) Fusiones recientes (data/fusiones.json, con documento). Mientras el último balance sea anterior a la fusión, los resultados de 12 meses son de la empresa
+   de antes: el valor en bolsa que les corresponde es el de las acciones de antes (Kimberly-Clark: 332,6 millones, no los 613,7 que quedaron al comprar
+   Kenvue). Numerador y denominador, de la misma empresa.
+"""
+import datetime as _dt
+import json
+import os
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RUTA_FUSIONES = os.path.join(AQUI, "fusiones.json")
+TOLERANCIA = 0.10          # más de 10 % de diferencia: error de lectura (redondeos y fechas de cierre mueven hasta 5-8 %)
+TOLERANCIA_ESCISION = 0.02  # escisiones chicas registradas (3M, Danaher, S&P Global, Unilever): se sabe que Yahoo puede haber tocado el precio viejo
+DIAS = 20                  # mismo cierre fiscal
+AVISO = 0.10               # todos los años corridos en la misma proporción: posible fusión o emisión sin registrar
+SIN_CAMBIO = {"TSM": "el ADR cotizó en 2024 y 2025 cerca de 20 % arriba de la acción de Taipéi; la app compara siempre contra el precio del ADR"}
+POR_CAPITALIZACION = ("p_fcf", "p_b", "ps", "ev_ventas")      # múltiplos de hoy de Stock Analysis que usan la capitalización total (su P/E va por acción)
+_CACHE = {}
+
+
+def _json(ruta, clave):
+    if clave not in _CACHE:
+        try:
+            with open(ruta, encoding="utf-8") as f:
+                _CACHE[clave] = json.load(f)
+        except (OSError, ValueError):
+            _CACHE[clave] = {}
+    return _CACHE[clave]
+
+
+def _fecha(x):
+    if isinstance(x, _dt.datetime):
+        return x.date()
+    if isinstance(x, _dt.date):
+        return x
+    try:
+        return _dt.date.fromisoformat(str(x)[:10])
+    except (TypeError, ValueError):
+        return None
+
+
+def fusion(ticker, ultimo_balance, reg=None):
+    """Cuántas veces las acciones de antes son las de hoy (1,845 en KMB) si la fusión es posterior al último balance; si no, 1."""
+    r = ((reg if reg is not None else _json(RUTA_FUSIONES, "f")).get("fusiones") or {}).get(str(ticker or "").upper())
+    fin, fecha = _fecha(ultimo_balance), _fecha((r or {}).get("fecha"))
+    if not r or not fin or not fecha or fin >= fecha:
+        return 1.0
+    return (r["acciones_antes"] + r["acciones_emitidas"]) / r["acciones_antes"]
+
+
+def incluye(ticker, c, acciones_hoy, reg=None):
+    """True si la capitalización de una fuente ya cuenta las acciones nuevas (Yahoo tardó varios días en sumar las de Sysco)."""
+    r = ((reg if reg is not None else _json(RUTA_FUSIONES, "f")).get("fusiones") or {}).get(str(ticker or "").upper())
+    return bool(r and c > 1 and acciones_hoy and acciones_hoy / 1e6 > r["acciones_antes"] * (1 + c) / 2)
+
+
+def anuales(ticker, datos=None):
+    """{fecha de cierre: capitalización en dólares} de Stock Analysis (data/limpieza_sa.json)."""
+    if datos is None:
+        from data import limpieza
+        if "sa" not in _CACHE:
+            _CACHE["sa"] = limpieza.leer().get("datos") or {}
+        datos = _CACHE["sa"]
+    return {k: v for k, v in ((datos.get(ticker) or {}).get("cap") or {}).items() if v and k != "hoy"}
+
+
+def del_anio(ticker, fin, cap_app, datos=None):
+    """(capitalización de ese cierre, True si se reemplazó la de la app)."""
+    from data import escisiones as ESC
+    if (ESC.registro(ticker) and not ESC.chica(ticker)) or ticker in SIN_CAMBIO:
+        return cap_app, False
+    f = _fecha(fin)
+    if not f or not cap_app or cap_app <= 0:
+        return cap_app, False
+    for k, v in anuales(ticker, datos).items():
+        if abs((_fecha(k) - f).days) <= DIAS:
+            return (v, True) if abs(cap_app / v - 1) > (TOLERANCIA_ESCISION if ESC.registro(ticker) else TOLERANCIA) else (cap_app, False)
+    return cap_app, False
+
+
+def ajustar_hoy(fila, x=None):
+    """Fusión reciente: múltiplos de hoy de Stock Analysis que usan la capitalización total, llevados a las acciones de antes. Reversible."""
+    c, antes, t = fila.get("fusion_registrada"), {}, fila.get("ticker")
+    cap, pr = ((x or {}).get("cap") or {}).get("hoy"), fila.get("precio_actual")
+    if isinstance(c, (int, float)) and c == c and c > 1 and cap and pr and incluye(t, c, cap / pr):
+        for m in POR_CAPITALIZACION:
+            y = fila.get(f"{m}_actual")
+            if isinstance(y, (int, float)) and y == y and str((fila.get("fuentes") or {}).get(m, "")).startswith("Stock Analysis"):
+                antes[f"{m}_actual"] = y
+                fila[f"{m}_actual"] = round(y / c, 3)
+    if antes:
+        fila["ajuste_fusion"] = antes
+
+
+def deshacer(fila):
+    for k, v in (fila.get("ajuste_fusion") or {}).items() if isinstance(fila.get("ajuste_fusion"), dict) else ():
+        fila[k] = v
+    if "ajuste_fusion" in fila:
+        fila["ajuste_fusion"] = None
+
+
+def aviso(ticker, razones):
+    """Texto para el mail si TODOS los años quedan corridos en la misma proporción (fusión o emisión reciente sin registrar)."""
+    v = [x for x in razones if x]
+    if len(v) >= 2 and min(v) > 1 + AVISO and max(v) / min(v) < 1.12:
+        return (f"las acciones de hoy son unas {sum(v) / len(v):.2f} veces las del último balance: posible fusión o emisión grande sin registrar en "
+                "data/fusiones.json. Para revisar.")
+    return None

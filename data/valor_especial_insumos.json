@@ -634,6 +634,37 @@
     "https://www.marketscreener.com/quote/stock/KEEL-INFRASTRUCTURE-CORP-120797607/finances/"
    ],
    "nota": "sin contratos de IA firmados; consenso de octubre"
+  },
+  "JMIA": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "margen_industria": 6.08,
+   "costo_capital": 9.19,
+   "ventas_sobre_capital": 2.5,
+   "ventas": [
+    224.0,
+    250.5,
+    271.3
+   ],
+   "resultado_operativo": [
+    -48,
+    -22,
+    -8
+   ],
+   "inversion_neta": [
+    0,
+    0,
+    0
+   ],
+   "caja_neta": 63.3,
+   "acciones": 137,
+   "prob_quiebra": 0.5,
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1756708/000175670826000029/os-jumiaxex991q32026.htm",
+    "https://simplywall.st/stocks/ar/retail/base-jmiad/jumia-technologies-shares/future",
+    "https://www.marketscreener.com/quote/stock/JUMIA-TECHNOLOGIES-AG-57025225/finances/"
+   ],
+   "nota": "industria: comercio minorista de países emergentes (Damodaran); resultado operativo estimado a partir de la pérdida neta del consenso; caja para poco más de un año al ritmo de los últimos 12 meses → quiebra 50 %"
   }
  }
 }

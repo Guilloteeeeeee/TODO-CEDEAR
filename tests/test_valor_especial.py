@@ -1,4 +1,4 @@
-"""Valor estimado de las 19 que pierden dinero y no tenían valoración (Guille, 23/12/2026)."""
+"""Valor estimado de las 20 que pierden dinero y no tenían valoración (Guille, 23/12/2026)."""
 import datetime as dt
 import json
 import os
@@ -23,9 +23,9 @@ def chk(c, t):
 ins = json.load(open("data/valor_especial_insumos.json", encoding="utf-8"))
 D = VE.leer()
 B = {r["ticker"]: r for r in json.load(open("data/cache_datos.json", encoding="utf-8"))["data"]}
-T19 = set("NG LAC LAR BMNR MSTR CRWV TEM ASTS ONDS RGTI SATL MRNA AI SPCE OKLO HUT IREN RIOT KEEL".split())
+T19 = set("NG LAC LAR BMNR MSTR CRWV TEM ASTS ONDS RGTI SATL MRNA AI SPCE OKLO HUT IREN RIOT KEEL JMIA".split())
 calc = CA.calcular(ins)
-chk(set(calc) == set(D["datos"]) == T19 and all(e["fuentes"] for e in ins["empresas"].values()), "las 19, con insumos y fuente")
+chk(set(calc) == set(D["datos"]) == T19 and all(e["fuentes"] for e in ins["empresas"].values()), "las 20, con insumos y fuente")
 chk(all(calc[t]["valor"] == D["datos"][t]["valor"] for t in T19), "lo guardado sale de los insumos")
 esp = {t for t, r in B.items() if r.get("valor_especial") is True}
 chk(esp and esp <= T19 and all(B[t]["pierde_dinero"] for t in esp), f"solo entran empresas de la lista y que pierden ({len(esp)})")

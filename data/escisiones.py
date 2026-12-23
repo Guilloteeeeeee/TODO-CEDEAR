@@ -6,6 +6,8 @@ Etapa 1 — hasta que la empresa publique 4 trimestres completos sin el negocio 
           Un trimestre cuenta si Yahoo lo trae o si la SEC lo tiene publicado (hueco de Yahoo, caso DD; Guille 19/12/2026).
 Etapa 2 — referencia de respaldo (sin medianas propias) hasta tener 3 años fiscales puros de la empresa nueva.
 Después — la regla de siempre (historia propia).
+Escisión grande con números publicados sin el negocio separado (Guille 23/12/2026, data/escisiones_proforma.json): sin etapas, contra su propia historia
+sin ese negocio, con la leyenda «escisión reciente».
 Escisión chica (lo separado vale hasta 20 %, Guille 22/12/2026, norma de la SEC): sin etapas, la empresa sigue con su propia historia.
 """
 import datetime as _dt
@@ -78,9 +80,10 @@ def semestres_publicados(fecha, hoy):
 
 
 def chica(ticker, reg=None):
-    """True si el negocio separado vale hasta LIMITE_SEPARADO % del total."""
-    p = (registro(ticker, reg) or {}).get("pct_separado")
-    return p is not None and float(p) <= LIMITE_SEPARADO
+    """True si el negocio separado vale hasta LIMITE_SEPARADO % del total. IP no (Guille 23/12/2026): 11 % de la bolsa pero 38 % de las ventas."""
+    r = registro(ticker, reg) or {}
+    p = r.get("pct_separado")
+    return p is not None and not r.get("con_numeros_propios") and float(p) <= LIMITE_SEPARADO
 
 
 def ajuste(ticker, fines_trimestre=None, sec_periodos=None, hoy=None, reg=None):
@@ -108,6 +111,59 @@ def deshacer(fila):
         fila["ajuste_escision"] = None
 
 
+RUTA_PROFORMA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "escisiones_proforma.json")
+VIGENCIA_PROFORMA = 200
+
+
+def _med(v):
+    v = sorted(v)
+    n = len(v)
+    return round(v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2, 2)
+
+
+def multiplos_proforma(ticker, precio, hoy=None, datos=None):
+    """Escisión grande con los números sin el negocio separado (data/escisiones_proforma.json; idea de Guille, 23/12/2026): {métrica: (hoy, mediana,
+    {año: múltiplo})} de P/E y EV/EBITDA, o None si no hay, venció o faltan años. P/FCF no: las empresas no publican el flujo de caja viejo separado."""
+    if datos is None:
+        try:
+            with open(RUTA_PROFORMA, encoding="utf-8") as f:
+                datos = json.load(f)
+        except (OSError, ValueError):
+            return None
+    d, hoy = (datos.get("empresas") or {}).get(str(ticker or "").upper()), _fecha(hoy) or _dt.date.today()
+    if not d or not precio or precio != precio or precio <= 0 or len(d["anios"]) < ANIOS_PUROS or (hoy - _fecha(d["cargado"])).days > VIGENCIA_PROFORMA:
+        return None
+    cap = float(precio) * d["acciones"]
+    per = {a: round(x["cap"] / x["neto"], 2) for a, x in d["anios"].items() if x.get("neto")}
+    ev = {a: round((x["cap"] + x["deuda_neta"]) / x["ebitda"], 2) for a, x in d["anios"].items()}
+    h = d["hoy"]
+    con_per = bool(h.get("neto")) and len(per) >= ANIOS_PUROS          # sin 3 años con ganancia (IP): solo EV/EBITDA
+    return {"per": (round(cap / h["neto"], 2), _med(per.values()), per) if con_per else (None, None, {}),
+            "ev_ebitda": (round((cap + h["deuda_neta"]) / h["ebitda"], 2), _med(ev.values()), ev), "ev_sobre_cap": round((cap + h["deuda_neta"]) / cap, 4)}
+
+
+def _proforma(fila, antes):
+    """Pone en la fila los múltiplos de multiplos_proforma() y la saca de las etapas (marca `escision_proforma`)."""
+    if fila.get("escision_etapa") not in (1, 2):
+        return False
+    m = multiplos_proforma(fila.get("ticker"), fila.get("precio_actual"))
+    if not m:
+        return False
+    hist = dict(fila.get("historia_anual") or {})
+    for c in ("escision_etapa", "historia_anual", "anios_historia", "ev_sobre_cap", "escision_proforma"):
+        antes[c] = fila.get(c)
+    anios = dict(fila.get("anios_historia") or {})
+    for x in ("per", "ev_ebitda"):
+        antes[f"{x}_actual"], antes[f"{x}_mediana"] = fila.get(f"{x}_actual"), fila.get(f"{x}_mediana")
+        fila[f"{x}_actual"], fila[f"{x}_mediana"], hist[x] = m[x]
+        anios[x] = len(m[x][2])
+    for c in ("p_fcf_actual", "p_fcf_mediana"):
+        antes[c] = fila.get(c)
+        fila[c] = None
+    fila.update(historia_anual=hist, anios_historia=anios, ev_sobre_cap=m["ev_sobre_cap"], escision_etapa=None, escision_proforma=True)
+    return True
+
+
 def ajustar(fila):
     """Múltiplos de hoy de las escisiones chicas: el factor de ajuste() y, si una consolidación de acciones figura como recompra (UL), sin el rendimiento
     total de hoy (el motor vuelve al rendimiento por dividendo)."""
@@ -121,6 +177,8 @@ def ajustar(fila):
     if r.get("sin_recompra_hoy") and fila.get("rend_total_actual") is not None:
         antes["rend_total_actual"] = fila["rend_total_actual"]
         fila["rend_total_actual"] = None
+    if r:
+        _proforma(fila, antes)           # escisiones chicas: los años de antes salen bien de data/capitalizacion.py (23/12/2026)
     if antes:
         fila["ajuste_escision"] = antes
 

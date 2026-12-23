@@ -577,6 +577,12 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.139 — todas las empresas valoradas, fusiones y escisiones controladas (Guille, 23/12/2026)
+- Honeywell, FedEx, DuPont e International Paper se comparan con su propia historia sin el negocio que separaron; Jumia pasa al valor estimado. Ya no queda ninguna de las 322 sin valoración.
+- Control del valor en bolsa de cada año en las 322: corregidas las fusiones recientes (Kimberly-Clark, Sysco, Skyworks, GeoPark) y los años con acciones mal traídas (Cemex, Televisa y otras). Andina con su mediana corregida.
+- Western Digital: el P/E de hoy sin la ganancia extraordinaria.
+- Ficha: la referencia «de su industria/sector» muestra el número que usa la cuenta (Western Digital, GE).
+
 ### v1.5.138 — valoración de las empresas que pierden dinero y de las escisiones chicas (Guille, 22-23/12/2026)
 - Empresas que pierden dinero: por ventas si pasan los filtros (RBLX, BA, XPEV, RKLB; ventas de más de 325 millones de dólares) y, si no, con un valor estimado que se renueva cada trimestre (19 empresas, entre ellas CRWV, MSTR y MRNA). Como máximo, un escalón de «Razonablemente Valuada». Cuando sus múltiplos vuelven a servir, pasan solas al método común.
 - Leyenda debajo de la valoración con su causa: «Valoración poco confiable: la empresa pierde dinero», «…tiene poca historia» o «…escisión reciente».

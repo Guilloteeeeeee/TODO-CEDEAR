@@ -1,10 +1,20 @@
 # Lista maestra de pendientes para el 01/12/2026 (TodoCedears)
 
+## Para la próxima charla (v1.5.139 publicada en TODO-CEDEAR el 23/12/2026 con el OK de Guille)
+- **Score de Calidad:** próximo paso decidido; falta definir el método con Guille («trampa de valor» se usa ahí). Hoy la columna «Calidad» muestra el puntaje de precio.
+- **P/FCF de CCJ, HIMS y NOK:** la limpieza de lo extraordinario no los arregla; decide Guille.
+- **International Paper:** cuando publique los 4 trimestres sin DS Smith, reemplazar la estimación de 12 meses (hoy 9 meses llevados a 12).
+- **Fusiones** (KMB, SYY, SWKS, GPRK): revisar con el primer balance que ya incluya a la empresa comprada (enero a marzo de 2027).
+- `actualizar_ticker.py` no aplica los dividendos a mano ni las decisiones del control E2 (generar_cache.py sí).
+- **Valor estimado de las 20 y escisiones con números propios:** la primera renovación trimestral corre sola el 02/03/2027; la publicación necesita el OK de Guille.
+
 Esta es la lista de verdad. Los recordatorios programados del 1/12 mandan a leer este archivo. Regla de oro: **no se cambia ningún método sin la decisión explícita de Guille** (primero problema, teoría y pros y contras). Y hay que decirle siempre la verdad cruda; con ~40 días de datos nada es concluyente.
 
 Reglas fijas: español simple con voseo, estilo Dorsey (definición + ejemplo con números), trato de amigo, cerrar con "Conclusión resumen", no inventar datos, no más puntajes en sombra, no mostrar método ni pesos en pantalla. En el tema GuruFocus incluir siempre: "Que nos parezcamos más a GuruFocus no prueba que tengamos razón. El PEG podría estar captando algo que a ellos se les escapa."
 
 ## 🆕 Actualización 04/11/2026 (lo último; manda sobre lo de abajo si se contradice)
+**v1.5.138 (23/12) — Publicada en TODO-CEDEAR con el OK de Guille.** Lo que quedó está arriba, en «Para la próxima charla».
+
 **v1.5.95–v1.5.96 (01/12) — PDF de la evaluación con el diseño de la maqueta de Guille** (pie «Finanzas para Médicos Argentina» aprobado; lo positivo sin rótulo, redacción suya). Aprobado y publicado en TODO-CEDEAR con la v1.5.104 (05/12).
 
 **v1.5.92 (30/11) — Evalúa tu Portfolio (evaluación de Ariel).** Argentina aparte (dentro del 20% Internacional no USA), un solo redondeo, ETFs temáticos por sus tenencias, beta de los ETFs, pasos 1 y 3. Guille aprobó (30/11) la frase de Argentina, el ajuste «Ir llevando parte de lo invertido en Argentina hacia otros países desarrollados», el paso 1 (nombre en negrita, edad no) y redactó la frase de bonos («…sufren menos que los más largos…»). Beta: Guille decidió que las acciones argentinas no entran y que no se muestre el % sobre el que se calculó (hecho). Guille eligió (30/11) la opción A: el beta queda solo sobre la Renta Variable (no sobre toda la cartera: faltan betas de bonos argentinos y cripto, y el número saldría artificialmente bajo).

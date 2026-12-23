@@ -773,7 +773,7 @@ def factor_acciones(mc, precio_hoy, qb, balance0, n_inv=1.0):
 
 
 def valuacion(ticker, income0, balance0, cashflow0, qi, qc, qb, hist, mc, sec=None, fx_anio=None, fxr=1.0, n_inv=1.0, precio_hoy=None,
-              hoy=None):
+              hoy=None, cap_anio=None):
     """Todo el EV/EBITDA propio de una empresa. Montos de Yahoo y de la SEC en la moneda de los estados (sin convertir).
     -> {"actual", "mediana", "anios" {año: valor}, "anios_n", "familia", "fuente_actual", "fuentes_anios", "alertas" [...], "detalle"}"""
     sec = sec or {}
@@ -876,7 +876,11 @@ def valuacion(ticker, income0, balance0, cashflow0, qi, qc, qb, hist, mc, sec=No
         if str(r["fuentes"].get("operativo", "")).startswith(("oficial", "SEC: oficial")) and fam != "oficial":
             resp_anios.append(a)
         fx = fx_anio.get(a, fxr) if fx_anio else fxr
-        v, m = ev_ebitda_anio(r, precio_al_cierre(hist, fin), fx, kf)
+        p_fin, k_anio = precio_al_cierre(hist, fin), kf
+        if cap_anio and p_fin and r.get("acciones") and kf:            # 23/12/2026: capitalización verdadera del año (data/capitalizacion.py)
+            c_app = p_fin * r["acciones"] * kf
+            k_anio = kf * cap_anio(fin, c_app) / c_app
+        v, m = ev_ebitda_anio(r, p_fin, fx, k_anio)
         if v is None:
             motivos[a] = m
         else:
