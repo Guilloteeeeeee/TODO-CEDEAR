@@ -110,9 +110,10 @@ e, t = ESC.etapa("DD", ["2026-12-31", "2026-09-30", "2026-03-31"], ["2025-12-31"
 chk(e == 2, "DD: con el 4.º trimestre de 2026 publicado → 4 de 4 → etapa 2")
 e, t = ESC.etapa("DD", ["2026-09-30", "2026-03-31"], ["2025-12-31"], ["2026-06-30", "2025-12-31"], hoy="2026-12-19")
 chk(e == 1 and "3 de 4" in t, f"DD: Yahoo 2 + SEC junio = 3 de 4 ({t})")
-e, t = ESC.etapa("UL", [], ["2025-12-31"], hoy="2026-12-19")
+SEM = {"escisiones": {"UL": {k: v for k, v in ESC.registro("UL").items() if k != "pct_separado"}}}      # 22/12: UL (6,4 %) ya no usa etapas; se prueba la cuenta semestral
+e, t = ESC.etapa("UL", [], ["2025-12-31"], hoy="2026-12-19", reg=SEM)
 chk(e == 1 and "1 de 2 semestres" in t, f"UL presenta por semestre: 1 de 2 semestres ({t})")
-e, t = ESC.etapa("UL", [], ["2026-12-31"], hoy="2027-03-15")
+e, t = ESC.etapa("UL", [], ["2026-12-31"], hoy="2027-03-15", reg=SEM)
 chk(e == 2, "UL con 2 semestres publicados → etapa 2")
 e, t = ESC.etapa("WDC", ["2026-09-30", "2026-06-30", "2026-03-31", "2025-12-31", "2025-09-30"], ["2026-06-30", "2025-06-30"], hoy="2026-12-19")
 chk(e == 2 and "1 de 3 años" in t, f"WDC: 1 año fiscal propio → etapa 2 ({t})")

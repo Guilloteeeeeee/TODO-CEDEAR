@@ -824,6 +824,7 @@ def _marcar_escision(tk, result) -> None:
     sec = _ev_sec(result["ticker"]) or {}
     et, txt = ESC.etapa(result["ticker"], ft, fa, sec.get("periodos"))
     result["escision_etapa"], result["escision_texto"] = et, txt
+    result["escision_ajuste"] = ESC.ajuste(result["ticker"], ft, sec.get("periodos"))
 
 
 def _ev_ebitda_propio(tk, info, result, ctx, income0, balance0, cashflow0, hist) -> None:

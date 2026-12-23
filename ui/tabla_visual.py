@@ -711,6 +711,15 @@ def _celda_fv(row):
             f'{_money(fv)} <span>({d})</span></span>')
 
 
+TEXTO_PIERDE = "No Se Puede Valorar: Pierde Dinero"      # Guille 22/12/2026: no es falta de datos
+
+
+def pierde_sin_valor(row):
+    """True si la empresa no tiene puntaje de valoración porque pierde dinero (marca `pierde_dinero` de data/limpieza.py)."""
+    p = row.get("pierde_dinero")
+    return _n(row.get("score_total")) is None and p is not None and p == p and bool(p)
+
+
 def _celda_categoria(row, con_aviso=True):
     try:
         esc = int(float(row.get("escision_etapa"))) == 1
@@ -720,6 +729,9 @@ def _celda_categoria(row, con_aviso=True):
         from data.escisiones import TEXTO_TABLA
         return (f'<div class="tv-vl" style="color:{texto_categoria(_txt(row.get("color_hex"), "#6e7781"))}">'
                 f'<span class="tv-vn">{_dos_lineas(_mayusculas(TEXTO_TABLA))}</span></div>')
+    if pierde_sin_valor(row):
+        return (f'<div class="tv-vl" style="color:{texto_categoria(_txt(row.get("color_hex"), "#6e7781"))}">'
+                f'<span class="tv-vn">{_dos_lineas(TEXTO_PIERDE)}</span></div>')
     return _texto_categoria(_txt(row.get("categoria"), "—"), _txt(row.get("color_hex"), "#6e7781"), con_aviso)
 
 
@@ -1010,6 +1022,8 @@ def _nivel(row):
     if esc:
         from data.escisiones import TEXTO_TABLA
         return None, _mayusculas(TEXTO_TABLA)
+    if pierde_sin_valor(row):
+        return None, TEXTO_PIERDE
     cat = _txt(row.get("categoria"), "—")
     nombre = _mayusculas(_partes_nombre(nombre_visible(cat))[1])
     for k, c in enumerate(CATEGORIAS, 1):

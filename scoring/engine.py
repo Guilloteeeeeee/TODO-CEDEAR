@@ -554,6 +554,37 @@ def excluidas_de(ticker) -> dict:
     return out
 
 
+def _por_ventas(datos, resultado, k=1.0):
+    """Valoración por ventas (data/valor_ventas.py) sobre `resultado`. k = precio de hoy ÷ precio del cache."""
+    from data import valor_ventas as _VV
+    d0 = datos.get("ventas_ev")
+    if not isinstance(d0, dict) or not d0.get("mediana"):
+        return resultado
+    d = dict(d0, hoy=d0["hoy"] * factor_metrica("ev_ventas", k, datos.get("ev_sobre_cap")))
+    s, _x = _VV.puntaje({"ventas_ev": d}, _score_metrica)
+    if s is None:
+        return resultado
+    cat = next(c for c in CATEGORIAS if s >= c[0])
+    resultado.update({"score_fundamental": s, "score_total": s, "categoria": cat[1], "color_hex": cat[2], "emoji": cat[3], "metricas_usadas": 1,
+                      "metricas_total": 1, "por_ventas": True,
+                      "detalle": {"ev_ventas": {"actual": round(d["hoy"], 3), "mediana": d["mediana"], "score": s, "estado": "ok", "motivo": None}}})
+    return resultado
+
+
+def _por_valor(datos, resultado, monedas=None):
+    """Valoración con el valor estimado de data/valor_especial.py (Guille 23/12/2026) sobre `resultado`; suma "fair_value". Sin valor vigente, no toca nada."""
+    from data import valor_especial as _VE
+    v = _VE.valor(datos.get("ticker"), monedas)
+    s = _VE.puntaje(datos.get("precio_actual"), v, _score_metrica)
+    if s is None:
+        return resultado
+    cat = next(c for c in CATEGORIAS if s >= c[0])
+    resultado.update({"score_fundamental": s, "score_total": s, "categoria": cat[1], "color_hex": cat[2], "emoji": cat[3], "metricas_usadas": None,
+                      "metricas_total": None, "valor_especial": True, "fair_value": v})
+    resultado.setdefault("detalle", {})
+    return resultado
+
+
 def score_dataframe(df: pd.DataFrame, ticker_to_sector: dict = None,
                     referencia: Optional[pd.DataFrame] = None) -> pd.DataFrame:
     """
@@ -621,6 +652,14 @@ def score_dataframe(df: pd.DataFrame, ticker_to_sector: dict = None,
             resultado.update({"score_fundamental": None, "score_total": None, "categoria": CATEGORIA_GRIS[0], "color_hex": CATEGORIA_GRIS[1],
                               "emoji": CATEGORIA_GRIS[2]})
             fv_resultado = {k: (None if k.startswith("fair_value") else v) for k, v in fv_resultado.items()}
+        elif resultado["score_total"] is None and datos.get("pierde_dinero") is True:
+            _por_ventas(datos, resultado)      # 23/12/2026 (Guille): pierde dinero y ningún múltiplo de su grupo sirve → por ventas, con filtros
+            if resultado["score_total"] is None:
+                r_ve = _por_valor(datos, {})   # 23/12/2026 (Guille): si tampoco sirve por ventas, valor estimado (transitorio, hasta que tenga múltiplos)
+                if r_ve:
+                    fv_resultado["fair_value"] = r_ve.pop("fair_value")
+                    r_ve.pop("detalle", None)
+                    resultado.update(r_ve)
         fuentes = _fuentes_de(row)
         for m, d in resultado["detalle"].items():
             d["fuente"] = fuentes.get(m)
@@ -632,7 +671,9 @@ def score_dataframe(df: pd.DataFrame, ticker_to_sector: dict = None,
             datos_sombra[f"{m}_actual"] = None
             datos_sombra[f"{m}_mediana"] = None
         sombra = puntaje_vs_sector(datos_sombra, sector, ticker, pool_sombra)
-        rows.append({**datos, **resultado, **fv_resultado, "sector": sector_pantalla, "grupo_valuacion": sector,
+        datos.pop("por_ventas", None)
+        datos.pop("valor_especial", None)
+        rows.append({**datos, "por_ventas": False, "valor_especial": False, **resultado, **fv_resultado, "sector": sector_pantalla, "grupo_valuacion": sector,
                      "sin_dividendo_seguridad": ticker in sin_div, "respaldo_sector": usados, **sombra})
 
     return pd.DataFrame(rows)
@@ -666,7 +707,7 @@ def factor_metrica(metrica: str, k: float, ev_sobre_cap=None) -> float:
     return k
 
 
-def rescorar_fila(row: dict) -> Optional[dict]:
+def rescorar_fila(row: dict, monedas: dict = None) -> Optional[dict]:
     """Puntaje de una fila del cache con su precio de hoy (`precio_actual`) en lugar del del cache (`precio_cache`).
     Usa las mismas métricas y las mismas medianas (propias o de respaldo) que el cache; solo mueve los valores actuales.
     Devuelve el resultado de calcular_score o None si no corresponde (sin precio nuevo, sin detalle, o el precio cambiaría
@@ -680,6 +721,12 @@ def rescorar_fila(row: dict) -> Optional[dict]:
     if _num_ok(row.get("escision_etapa")) and int(row.get("escision_etapa")) == 1:
         return None                     # v1.5.127: «Datos insuficientes por escisión reciente» no se rehace con el precio de hoy
     k = p1 / p0
+    if row.get("por_ventas") is True:
+        r = _por_ventas(row, {}, k)
+        return r or None
+    if row.get("valor_especial") is True:
+        r = _por_valor(row, {"detalle": row.get("detalle")}, monedas)
+        return r if r.get("score_total") is not None else None
     gv = row.get("grupo_valuacion")      # v1.5.124: el grupo de cálculo (el de pantalla queda en `sector`)
     sector = (gv if isinstance(gv, str) and gv else None) or row.get("sector") or TICKER_TO_SECTOR.get(row.get("ticker", ""), "")
     det = row.get("detalle")
@@ -709,7 +756,7 @@ def rescorar_fila(row: dict) -> Optional[dict]:
     return r
 
 
-def rescorar_con_precios(df: pd.DataFrame) -> tuple:
+def rescorar_con_precios(df: pd.DataFrame, monedas: dict = None) -> tuple:
     """Copia de `df` (ya pasado por precios_vivos.aplicar_precios) con puntaje y categoría recalculados con el precio de hoy en las filas con
     precio en vivo. El puntaje y la categoría del cache quedan en `score_cache` y `categoria_cache`. Devuelve (df, cantidad_que_cambió_de_categoría)."""
     if df is None or len(df) == 0 or "precio_cache" not in df.columns:
@@ -724,7 +771,7 @@ def rescorar_con_precios(df: pd.DataFrame) -> tuple:
     for i in df.index:
         if not bool(df.at[i, "precio_en_vivo"]):
             continue
-        r = rescorar_fila(df.loc[i].to_dict())
+        r = rescorar_fila(df.loc[i].to_dict(), monedas)
         if r is None:
             continue
         if r["categoria"] != df.at[i, "categoria_cache"]:
@@ -732,6 +779,8 @@ def rescorar_con_precios(df: pd.DataFrame) -> tuple:
         for c in ("score_fundamental", "score_total", "categoria", "color_hex", "emoji", "metricas_usadas"):
             df.at[i, c] = r[c]
         df.at[i, "detalle"] = r["detalle"]
+        if "fair_value" in r:                  # valor estimado de las que valen por sus monedas: sigue al precio de Bitcoin y Ether de hoy
+            df.at[i, "fair_value"] = r["fair_value"]
     return df, cambios
 
 

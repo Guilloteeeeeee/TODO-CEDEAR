@@ -217,6 +217,20 @@ def alertas(casos):
     return out
 
 
+def una_metrica(filas):
+    """Guille 22/12/2026: empresas valoradas con una sola métrica y por qué quedaron las demás afuera (mail de alertas, una vez por empresa)."""
+    out = []
+    nom = dict(NOMBRE, p_b="P/B", peg="PEG", dividend_yield="rendimiento", rend_total="rendimiento total", p_ffo="P/FFO", p_affo="P/AFFO")
+    for r in filas:
+        if _num(r.get("score_total")) is None or r.get("metricas_usadas") != 1 or r.get("por_ventas") is True or r.get("valor_especial") is True or not isinstance(r.get("detalle"), dict):
+            continue
+        usa = [nom.get(m, m) for m, d in r["detalle"].items() if d.get("score") is not None]
+        faltan = [f"{nom.get(m, m)}: {d.get('motivo') or 'sin dato'}" for m, d in r["detalle"].items() if d.get("score") is None]
+        out.append({"ticker": r.get("ticker"), "tipo": "una sola métrica", "clave": f"UNA|{r.get('ticker')}",
+                    "detalle": f"se valora solo con {usa[0] if usa else '?'}. Quedaron afuera: " + "; ".join(faltan)})
+    return out
+
+
 # ----------------------------------------------------------------------------------------------------------------- efecto de las decisiones
 def _usd_por_moneda(fila):
     """Dólares por unidad de la moneda de los estados: 1 si son en dólares; si no, el «fx spot» que la bajada anotó en moneda_nota; None si falta."""

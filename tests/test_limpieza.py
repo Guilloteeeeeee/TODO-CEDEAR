@@ -42,7 +42,7 @@ L.aplicar([f2], {}, SECTOR_CONFIG, {}, {"decisiones": {}})
 chk(f2["per_actual"] == 100.0, "sin los datos de Stock Analysis vuelve al dato de siempre")
 f3 = copy.deepcopy(fila)
 L.aplicar([f3], {}, SECTOR_CONFIG, {"PRUEBA": x}, {"decisiones": {"PRUEBA": {"per": {"decision": "promedio", "fecha": "2026-12-22"}}}}, hoy="2026-12-22")
-chk(f3 == fila, "lo que decidió Guille a mano no se toca")
+chk({k: v for k, v in f3.items() if k in fila} == fila, "lo que decidió Guille a mano no se toca")
 f4 = dict(copy.deepcopy(fila), escision_etapa=2)
 L.aplicar([f4], {}, SECTOR_CONFIG, {"PRUEBA": x}, {"decisiones": {}})
 chk(f4["per_actual"] == 100.0, "escisión en etapa 2: no se toca")
@@ -57,12 +57,51 @@ with open(os.path.join("data", "cache_datos.json"), encoding="utf-8") as fh:
 chk("limpieza" not in B["TCOM"] or not B["TCOM"]["limpieza"], "TCOM queda como está (Guille)")
 for t, tope in (("VALE", 10), ("MRK", 25), ("PFE", 12), ("GM", 12)):
     chk((B[t]["per_actual"] or 0) < tope and "hoy" in B[t]["limpieza"]["per"]["periodos"], f"{t}: P/E de hoy sin los cargos ({B[t]['per_actual']})")
-chk(B["LAC"]["score_total"] is None, "LAC sin puntaje (planilla aprobada)")
+chk(B["LAC"]["per_actual"] is None and (B["LAC"]["score_total"] is None or B["LAC"]["valor_especial"] is True), "LAC: sin P/E; solo valor estimado (Guille 23/12)")
 c2 = copy.deepcopy(list(B.values()))
 L.aplicar(c2, P.cargar()[0] or {}, SECTOR_CONFIG)
 chk(all(a["per_actual"] == b["per_actual"] and a["per_mediana"] == b["per_mediana"] and a["ev_ebitda_actual"] == b["ev_ebitda_actual"]
         for a, b in zip(c2, B.values())), "el cache guardado ya está limpio (rehacerlo no cambia nada)")
 an = FI.anuales_coherentes(B["MRK"], {"per": {2023: 999.0}})
 chk(an["per"].get(2023) != 999.0, "ficha: los años que se muestran son los que armaron la mediana limpia")
+# Guille 22/12/2026: escisiones con 80 %, negocio en pérdida sin P/E, texto de la tabla, dividendo solo si cambia la categoría, ficha que cierra
+from data import escisiones as ESC, historico as H, yahoo_extra as Y  # noqa: E402
+from ui import tabla_visual as TV  # noqa: E402
+chk({t for t in ESC.leer()["escisiones"] if ESC.chica(t)} == {"SPGI", "UL", "DHR", "MMM"}, "escisiones de hasta 20 %: SPGI, UL, DHR y MMM con su propia historia")
+chk(ESC.etapa("UL", hoy="2026-12-22") == (None, None) and ESC.etapa("GE", ["2024-09-30"], [], hoy="2026-12-22")[0] == 1, "GE (20,7 %) sigue con las etapas")
+chk(ESC.ajuste("SPGI", ["2026-09-30"], hoy="2026-12-22") == 1.0515 and ESC.ajuste("UL", hoy="2026-12-22") is None
+    and ESC.ajuste("MMM", ["2024-09-30", "2024-12-31", "2025-03-31", "2025-06-30"], hoy="2026-12-22") is None, "corrección solo en SPGI hasta tener 4 trimestres propios")
+chk(B["SPGI"]["score_total"] and B["UL"]["score_total"] and B["UL"]["rend_total_actual"] is None and "dividend_yield" in B["UL"]["detalle"],
+    "UL: la consolidación de acciones no cuenta como recompra")
+chk(all(B[t]["per_actual"] is None for t in ("MOS", "LAR", "MUX", "CRWD")), "resultado operativo negativo: sin P/E")
+chk(TV._nivel(B["JMIA"]) == (None, "No Se Puede Valorar: Pierde Dinero") and "Escisión" in TV._nivel(B["FDX"])[1] and TV._nivel(B["KO"])[0], "texto de las que pierden dinero")
+sd = json.load(open(os.path.join("data", "score_dividendo.json"), encoding="utf-8"))["datos"]
+chk(sd["VOD"]["score"] == 38 and sd["WELL"]["score"] == 85 and sd["MRK"]["score"] == 79, "dividendo: cambia Vodafone; los REIT y las demás no")
+paq, arch, spl, no = P.cargar()[0], H.leer("estados.json", {}), H.leer("splits.json", {}), []
+for t in B:
+    pe = (paq.get(t) or {}).get("estados")
+    e = Y.operativo_unico(H.estados_completos(t, pe, archivo=arch, splits=spl.get(t, [])), ((pe or {}).get("fuentes") or {}).get("familia_ebitda"))
+    a, d, b = (E2.serie({"estados": e}, p, f)[0] for p, f in (("resultados", "Resultado operativo"), ("flujo", "Depreciación y amortización"), ("resultados", "EBITDA")))
+    if a is not None and d and b and abs(a + abs(d) - b) > 0.05 * abs(b):
+        no.append(t)
+chk(not no, f"ficha: resultado operativo + depreciación = EBITDA en todas {no}")
+# Guille 23/12/2026: valoración por ventas de las que pierden, con filtros, y leyenda
+from data import valor_ventas as VV  # noqa: E402
+from scoring import engine as EN  # noqa: E402
+pv = {t: r["categoria"] for t, r in B.items() if r.get("por_ventas")}
+chk(pv == {"XPEV": "TENDENCIA A INFRAVALORADA", "RBLX": "TENDENCIA A INFRAVALORADA", "BA": "TENDENCIA A INFRAVALORADA",
+           "RKLB": "TENDENCIA A SOBREVALORADA"}, f"por ventas: 4 empresas, sin categorías extremas {pv}")
+chk(B["AI"]["ventas_ev"]["motivo"] == "ventas muy chicas" and B["JMIA"]["ventas_ev"]["motivo"] == "ventas muy chicas" and B["JMIA"]["score_total"] is None and "cripto" in B["MSTR"]["ventas_ev"]["motivo"], "los filtros dejan afuera a AI, JMIA (vende menos de 325 millones) y MSTR")
+h = EN.rescorar_fila(dict(B["RBLX"], precio_cache=100.0, precio_actual=130.0))
+chk(h and h["score_total"] < B["RBLX"]["score_total"], "por ventas: sigue al precio de hoy")
+_L = FI.leyenda_menos_confiable
+chk(_L(B["RBLX"]) == _L(B["NIO"]) == FI.LEYENDA_PIERDE and _L(B["GEV"]) == FI.LEYENDA_POCA_HISTORIA and _L(B["GE"]) == FI.LEYENDA_ESCISION
+    and _L(B["CRWV"]) == FI.LEYENDA_PIERDE and _L(B["KO"]) == _L(B["JMIA"]) == "", "leyenda con la causa exacta")
+chk(FI.LEYENDA_PIERDE in FI._tile_valoracion(B["RBLX"]) and "poco confiable" not in FI._tile_valoracion(B["KO"]), "leyenda de menor confiabilidad en pantalla")
+una = E2.una_metrica(list(B.values()))
+chk(len(una) == 29 and all(a["clave"].startswith("UNA|") and "Quedaron afuera" in a["detalle"] for a in una), "aviso de una sola métrica, con el porqué (29 el 23/12)")
+from scoring import dividendo as SD  # noqa: E402
+chk(SD._per_informado(B["MRK"]) == B["MRK"]["limpieza"]["per"]["hoy"] and SD._per_informado(B["KO"]) == B["KO"]["per_actual"],
+    "score de dividendos: reconoce la unidad del ADR con el P/E informado, no con el limpio")
 print(f"\nOK {ok} MAL {mal}")
 sys.exit(1 if mal else 0)

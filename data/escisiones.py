@@ -6,12 +6,14 @@ Etapa 1 — hasta que la empresa publique 4 trimestres completos sin el negocio 
           Un trimestre cuenta si Yahoo lo trae o si la SEC lo tiene publicado (hueco de Yahoo, caso DD; Guille 19/12/2026).
 Etapa 2 — referencia de respaldo (sin medianas propias) hasta tener 3 años fiscales puros de la empresa nueva.
 Después — la regla de siempre (historia propia).
+Escisión chica (lo separado vale hasta 20 %, Guille 22/12/2026, norma de la SEC): sin etapas, la empresa sigue con su propia historia.
 """
 import datetime as _dt
 import json
 import os
 
 RUTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "escisiones.json")
+LIMITE_SEPARADO = 20.0      # Guille 22/12/2026 («80, ok»): si lo separado vale hasta 20 % (SEC, Rule 11-01(b)), la empresa sigue con su propia historia
 TRIMESTRES = 4
 SEMESTRES = 2
 ANIOS_PUROS = 3
@@ -75,11 +77,61 @@ def semestres_publicados(fecha, hoy):
             return out
 
 
+def chica(ticker, reg=None):
+    """True si el negocio separado vale hasta LIMITE_SEPARADO % del total."""
+    p = (registro(ticker, reg) or {}).get("pct_separado")
+    return p is not None and float(p) <= LIMITE_SEPARADO
+
+
+def ajuste(ticker, fines_trimestre=None, sec_periodos=None, hoy=None, reg=None):
+    """Escisión chica con menos de 4 trimestres propios y estados sin re-presentar (SPGI): los 12 meses todavía suman la ganancia de lo separado y el
+    precio ya no lo incluye. Factor para los múltiplos de hoy = 1 ÷ (1 − separado); None si no hace falta."""
+    r = registro(ticker, reg)
+    fecha, hoy = _fecha((r or {}).get("fecha")), _fecha(hoy) or _dt.date.today()
+    if not r or not chica(ticker, reg) or r.get("reexpresada") or not fecha or fecha > hoy:
+        return None
+    yah = _limpios(fines_trimestre, fecha, DIAS_TRIMESTRE)
+    sec = [f for f in _limpios(sec_periodos, fecha, DIAS_TRIMESTRE) if not any(abs((f - y).days) <= TOL_SEC for y in yah)]
+    return None if len(yah) + len(sec) >= TRIMESTRES else round(1 / (1 - float(r["pct_separado"]) / 100), 4)
+
+
+METRICAS_AJUSTE = ("per", "p_fcf", "ev_ebitda")
+
+
+def deshacer(fila):
+    """Vuelve la fila a lo de antes de ajustar() (para rehacer la cuenta sin acumular)."""
+    g = fila.get("ajuste_escision")
+    if isinstance(g, dict):
+        for c, v in g.items():
+            fila[c] = v
+    if "ajuste_escision" in fila:
+        fila["ajuste_escision"] = None
+
+
+def ajustar(fila):
+    """Múltiplos de hoy de las escisiones chicas: el factor de ajuste() y, si una consolidación de acciones figura como recompra (UL), sin el rendimiento
+    total de hoy (el motor vuelve al rendimiento por dividendo)."""
+    r, k, antes = registro(fila.get("ticker")) or {}, fila.get("escision_ajuste"), {}
+    if isinstance(k, (int, float)) and k == k and k > 1:
+        for m in METRICAS_AJUSTE:
+            v = fila.get(f"{m}_actual")
+            if isinstance(v, (int, float)) and v == v:
+                antes[f"{m}_actual"] = v
+                fila[f"{m}_actual"] = round(v * k, 3)
+    if r.get("sin_recompra_hoy") and fila.get("rend_total_actual") is not None:
+        antes["rend_total_actual"] = fila["rend_total_actual"]
+        fila["rend_total_actual"] = None
+    if antes:
+        fila["ajuste_escision"] = antes
+
+
 def etapa(ticker, fines_trimestre=None, fines_anuales=None, sec_periodos=None, hoy=None, reg=None):
     """(etapa, texto) — etapa 1, 2 o None (sin escisión vigente). `fines_trimestre`: cierres de los trimestres que trae Yahoo; `sec_periodos`:
     cierres de los períodos publicados en la SEC (completa los huecos de Yahoo); `fines_anuales`: cierres de los años fiscales."""
     r = registro(ticker, reg)
     if not r:
+        return None, None
+    if chica(ticker, reg):
         return None, None
     fecha = _fecha(r.get("fecha"))
     hoy = _fecha(hoy) or _dt.date.today()

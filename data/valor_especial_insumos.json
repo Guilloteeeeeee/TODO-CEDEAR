@@ -1,0 +1,639 @@
+{
+ "nota": "Insumos del valor estimado de las empresas que pierden dinero (valorar_especiales.py). Renovación trimestral. Uso interno.",
+ "generales": {
+  "fecha": "2026-12-23",
+  "bono_10_anios": 5.0,
+  "monedas": {
+   "BTC": 46922.07,
+   "ETH": 1511.18
+  },
+  "oro": 3620,
+  "oro_promedio_3_anios": 3411,
+  "litio": [
+   12325,
+   15000,
+   18000
+  ],
+  "nota": "Cifras en millones de dólares y de acciones, salvo precios. litio: precio de hoy sin IVA (SMM), medio y alto. Oro: promedio de los últimos 3 años (criterio habitual en los estudios S-K 1300).",
+  "fuentes": [
+   "Yahoo (GC=F, BTC-USD, ETH-USD, ^TNX)",
+   "https://www-old.metal.com/Lithium/201102250059",
+   "https://sprott.com/media/5625/220826-pnav.pdf",
+   "https://maalot.co.il/Publications/FTS20250331162126.pdf",
+   "Damodaran, enero de 2026 (data/damodaran)"
+  ]
+ },
+ "empresas": {
+  "MSTR": {
+   "metodo": "monedas",
+   "fecha": "2026-12-23",
+   "monedas": {
+    "BTC": 855000
+   },
+   "neto": -13217,
+   "acciones": 453.8,
+   "nota": "caja 4.738 (reserva + efectivo), convertibles 6.714 nominal, preferidas 11.241 nominal; acciones 450,7 + 3,1 en opciones y STRK (cuenta)",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/mstr-20261221.htm",
+    "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm",
+    "https://www.strategy.com/en"
+   ]
+  },
+  "BMNR": {
+   "metodo": "monedas",
+   "fecha": "2026-12-23",
+   "monedas": {
+    "ETH": 6115953,
+    "BTC": 216
+   },
+   "neto": 147,
+   "acciones": 621,
+   "nota": "caja 211, otras inversiones 285, preferidas 349 a valor de liquidación (cuenta); acciones entre 616,2 y 626,5 (recompras de diciembre)",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1829311/000149315226057580/ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1829311/000162828026072846/bmnr-20260831.htm"
+   ]
+  },
+  "NG": {
+   "metodo": "mina",
+   "fecha": "2026-12-23",
+   "van": [
+    [
+     2100,
+     5058
+    ],
+    [
+     2500,
+     8500
+    ],
+    [
+     3000,
+     12300
+    ],
+    [
+     3500,
+     16100
+    ],
+    [
+     4000,
+     19900
+    ]
+   ],
+   "p_nav": [
+    0.2,
+    0.3,
+    0.4
+   ],
+   "caja": 317,
+   "acciones": 719.16,
+   "nota": "100 % de Donlin desde el 01/12/2026; VAN al 5 % después de impuestos por precio del oro (estudio de prefactibilidad y presentación de octubre); caja 243 + 74 del ejercicio de warrants a 3,00",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1173420/000110465926133121/tm2630730d9_8k12b.htm",
+    "https://www.sec.gov/Archives/edgar/data/1173420/000117184326000374/ex_909308.htm",
+    "https://www.sec.gov/Archives/edgar/data/1173420/000110465926114560/tm2627258d2_defa14a.htm",
+    "https://www.sec.gov/Archives/edgar/data/1173420/000110465926113697/tm2624608-2_defm14a.htm"
+   ]
+  },
+  "LAC": {
+   "metodo": "mina",
+   "fecha": "2026-12-23",
+   "toneladas": 40000,
+   "costo": 7000,
+   "sostenimiento": 25,
+   "arranque": 1.75,
+   "parte": 0.6,
+   "inversion_pendiente": 1569,
+   "deuda_proyecto": 1448,
+   "caja_proyecto": 360,
+   "caja_matriz": 685,
+   "acciones": 435.6,
+   "nota": "Fase 1 de Thacker Pass sola; parte propia entre 59 y 62 %; caja de la matriz 900 menos convertibles 215; acciones 377,3 + 18,3 del DOE + 40 de convertibles",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1966983/000119312526456750/lac-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/1966983/000119312526456875/lac-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1966983/000119312525002534/d909276dex961.htm"
+   ]
+  },
+  "LAR": {
+   "metodo": "mina",
+   "fecha": "2026-12-23",
+   "toneladas": 37500,
+   "costo": 6300,
+   "sostenimiento": 15,
+   "parte": 0.448,
+   "parte_ppg": 0.33,
+   "deuda_operadora": 76,
+   "caja_matriz": -66,
+   "van_etapa_2": [
+    [
+     14400,
+     2008
+    ],
+    [
+     15300,
+     2272
+    ],
+    [
+     18000,
+     3064
+    ],
+    [
+     20700,
+     3856
+    ]
+   ],
+   "van_ppg": [
+    [
+     12000,
+     2381
+    ],
+    [
+     16000,
+     4638
+    ],
+    [
+     18000,
+     5766
+    ],
+    [
+     20000,
+     6895
+    ]
+   ],
+   "p_nav": [
+    0.9,
+    0.4,
+    0.25
+   ],
+   "acciones": 173.1,
+   "nota": "tasa de 11 % por Argentina; caja 312 menos recompra 198 menos Ganfeng 180",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1440972/000162828026072491/lar-20260930xexx992mda.htm",
+    "https://www.sec.gov/Archives/edgar/data/1440972/000106299326005797/exhibit99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1440972/000119312526118478/lar-20251231.htm"
+   ]
+  },
+  "HUT": {
+   "metodo": "contratos",
+   "fecha": "2026-12-23",
+   "tramos": [
+    [
+     454,
+     0.5,
+     15
+    ],
+    [
+     655,
+     0.75,
+     15
+    ],
+    [
+     655,
+     1.5,
+     15
+    ],
+    [
+     400,
+     0.5,
+     18
+    ]
+   ],
+   "inversion_pendiente": 11600,
+   "caja_neta": -1366,
+   "btc": 10731,
+   "acciones": 132,
+   "gastos_centrales": 90,
+   "prob_quiebra": 0.22,
+   "nota": "tramos: alquiler neto anual, arranque en años desde la fecha, años de contrato; BTC propios y su parte de ABTC",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1964789/000110465926084862/tm2620835d1_ex99-1.htm"
+   ]
+  },
+  "RIOT": {
+   "metodo": "contratos",
+   "fecha": "2026-12-23",
+   "tramos": [
+    [
+     50,
+     0.4,
+     10
+    ],
+    [
+     383,
+     1.5,
+     20
+    ],
+    [
+     1800,
+     1.55,
+     15
+    ]
+   ],
+   "inversion_pendiente": 7600,
+   "caja_neta": 133,
+   "btc": 2418,
+   "acciones": 390.2,
+   "gastos_centrales": 120,
+   "prob_quiebra": 0.22,
+   "nota": "Rockdale y Corsicana todavía sin financiación cerrada",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm",
+    "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122368/riot-ex99d1.htm"
+   ]
+  },
+  "CRWV": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "margen_industria": 25,
+   "costo_capital": 9.34,
+   "ventas_sobre_capital": 0.6,
+   "ventas": [
+    13112,
+    27175,
+    45321
+   ],
+   "resultado_operativo": [
+    424,
+    3507,
+    7789
+   ],
+   "inversion_neta": [
+    0,
+    32742,
+    32211
+   ],
+   "caja_neta": -38012,
+   "acciones": 636,
+   "prob_quiebra": 0.22,
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+    "https://www.marketscreener.com/quote/stock/COREWEAVE-INC-185380761/finances/"
+   ],
+   "nota": "resultado operativo del consenso menos compensación en acciones; deuda sin alquileres operativos (ya restan en el resultado)",
+   "grande": true
+  },
+  "IREN": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "margen_industria": 25,
+   "costo_capital": 9.34,
+   "ventas_sobre_capital": 0.6,
+   "ventas": [
+    707,
+    2325,
+    7236
+   ],
+   "resultado_operativo": [
+    -150,
+    50,
+    1100
+   ],
+   "inversion_neta": [
+    0,
+    13714,
+    4883
+   ],
+   "caja_neta": -4260,
+   "acciones": 449,
+   "prob_quiebra": 0.22,
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm",
+    "https://www.marketscreener.com/quote/stock/IREN-LIMITED-129472358/finances/"
+   ],
+   "nota": "ejercicio a junio; resultado operativo estimado a partir del EBITDA del consenso",
+   "grande": true
+  },
+  "TEM": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "margen_industria": 14.7,
+   "costo_capital": 8.22,
+   "ventas_sobre_capital": 1.25,
+   "ventas": [
+    1601,
+    1992,
+    2414
+   ],
+   "resultado_operativo": [
+    -121,
+    -93,
+    11
+   ],
+   "inversion_neta": [
+    0,
+    0,
+    0
+   ],
+   "caja_neta": -997,
+   "acciones": 190,
+   "prob_quiebra": 0.22,
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm",
+    "https://www.marketscreener.com/quote/stock/TEMPUS-AI-INC-188581884/finances/"
+   ],
+   "nota": ""
+  },
+  "ASTS": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "margen_industria": 20.5,
+   "costo_capital": 7.72,
+   "ventas_sobre_capital": 0.6,
+   "ventas": [
+    164,
+    561,
+    1668,
+    2300,
+    3200
+   ],
+   "resultado_operativo": [
+    -723,
+    -418,
+    96,
+    500,
+    900
+   ],
+   "inversion_neta": [
+    0,
+    1297,
+    98
+   ],
+   "caja_neta": -961,
+   "acciones": 401,
+   "prob_quiebra": 0.22,
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453759/asts-20260930.htm",
+    "https://www.marketscreener.com/quote/stock/AST-SPACEMOBILE-INC-181155317/finances/",
+    "https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/12/analysts-see-ast-spacemobile-revenue-ramp-as-satellite-buildout-expands"
+   ],
+   "nota": "2029 interpolado"
+  },
+  "ONDS": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "margen_industria": 20.7,
+   "costo_capital": 7.72,
+   "ventas_sobre_capital": 2.57,
+   "ventas": [
+    556,
+    1098,
+    1500
+   ],
+   "resultado_operativo": [
+    -361,
+    -231,
+    -91
+   ],
+   "inversion_neta": [
+    0,
+    20,
+    20
+   ],
+   "caja_neta": 757,
+   "acciones": 651,
+   "prob_quiebra": 0.22,
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1646188/000119312526457088/onds-ex99_1.htm",
+    "https://www.marketscreener.com/quote/stock/ONDAS-INC-118501066/finances/"
+   ],
+   "nota": "el resultado operativo es del consenso de octubre"
+  },
+  "RGTI": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "margen_industria": 22.5,
+   "costo_capital": 9.71,
+   "ventas_sobre_capital": 3.62,
+   "ventas": [
+    20.2,
+    40.2,
+    74.4,
+    240,
+    786
+   ],
+   "resultado_operativo": [
+    -89,
+    -94,
+    -94,
+    -20,
+    80
+   ],
+   "inversion_neta": [
+    0,
+    45,
+    40
+   ],
+   "caja_neta": 490,
+   "acciones": 358,
+   "prob_quiebra": 0.22,
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1838359/000110465926125152/rgti-ex99d1.htm",
+    "https://www.marketscreener.com/quote/stock/RIGETTI-COMPUTING-INC-180723629/finances/"
+   ],
+   "nota": "2030 del consenso de mayo (viejo); 2029 interpolado; resultado 2029-2030 estimado"
+  },
+  "SATL": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "margen_industria": 11.9,
+   "costo_capital": 7.0,
+   "ventas_sobre_capital": 2.51,
+   "ventas": [
+    50.6,
+    69.2,
+    103.4
+   ],
+   "resultado_operativo": [
+    -20,
+    -8,
+    5
+   ],
+   "inversion_neta": [
+    0,
+    20,
+    20
+   ],
+   "caja_neta": 29,
+   "acciones": 166,
+   "prob_quiebra": 0.22,
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1874315/000187431526000058/satl-20260930.htm",
+    "https://simplywall.st/stocks/us/capital-goods/nasdaq-satl/satellogic/future"
+   ],
+   "nota": "resultado operativo estimado (sin consenso)"
+  },
+  "MRNA": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "margen_industria": 29.5,
+   "costo_capital": 8.49,
+   "ventas_sobre_capital": 1.11,
+   "ventas": [
+    2420,
+    2717,
+    3767,
+    4750,
+    5800
+   ],
+   "resultado_operativo": [
+    -3021,
+    -1848,
+    -1110,
+    0,
+    1100
+   ],
+   "inversion_neta": [
+    0,
+    0,
+    0,
+    50,
+    50
+   ],
+   "caja_neta": 4451,
+   "acciones": 424.6,
+   "prob_quiebra": 0.1,
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm",
+    "https://es.marketscreener.com/cotizacion/accion/MODERNA-INC-47437573/finanzas/"
+   ],
+   "nota": "consenso anterior al dato de vejiga del 17/12/2026; decisión de la FDA sobre intismeran el 28/06/2027"
+  },
+  "AI": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "margen_industria": 33.0,
+   "costo_capital": 9.34,
+   "ventas_sobre_capital": 1.54,
+   "ventas": [
+    209.6,
+    218.4,
+    240
+   ],
+   "resultado_operativo": [
+    -291,
+    -259,
+    -230
+   ],
+   "inversion_neta": [
+    0,
+    0,
+    0
+   ],
+   "caja_neta": 581,
+   "acciones": 168,
+   "prob_quiebra": 0.5,
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1577526/000157752626000186/ex991-fy27xq2earnings.htm",
+    "https://www.marketscreener.com/quote/stock/C3-AI-INC-116373777/finances/"
+   ],
+   "nota": "ejercicio a abril"
+  },
+  "SPCE": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "margen_industria": 9.7,
+   "costo_capital": 7.6,
+   "ventas_sobre_capital": 1.24,
+   "ventas": [
+    1,
+    184.7,
+    451.1
+   ],
+   "resultado_operativo": [
+    -258,
+    -163,
+    13
+   ],
+   "inversion_neta": [
+    0,
+    51,
+    13
+   ],
+   "caja_neta": -93,
+   "acciones": 302,
+   "prob_quiebra": 0.5,
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1706946/000119312526458580/d183696dex991.htm",
+    "https://www.marketscreener.com/quote/stock/VIRGIN-GALACTIC-HOLDINGS--137964423/finances/"
+   ],
+   "nota": "acciones con la emisión en curso"
+  },
+  "OKLO": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "margen_industria": 21.5,
+   "costo_capital": 7.6,
+   "ventas_sobre_capital": 0.37,
+   "ventas": [
+    4.4,
+    12,
+    35.2,
+    130,
+    434,
+    900,
+    1600,
+    2600,
+    3700,
+    4700
+   ],
+   "resultado_operativo": [
+    -280,
+    -308,
+    -332,
+    -320,
+    -250,
+    -90,
+    130,
+    400,
+    680,
+    940
+   ],
+   "inversion_neta": [
+    0,
+    560,
+    680
+   ],
+   "caja_neta": 3127,
+   "acciones": 205.3,
+   "prob_quiebra": 0.22,
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1849056/000162828026071319/oklo-20260930.htm",
+    "https://www.marketscreener.com/quote/stock/OKLO-INC-124598202/finances/",
+    "https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/07/analysts-see-oklo-generating-first-commercial-revenue-in-2026"
+   ],
+   "nota": "2030 y 2035 del consenso; años intermedios interpolados"
+  },
+  "KEEL": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "margen_industria": 25,
+   "costo_capital": 9.34,
+   "ventas_sobre_capital": 0.6,
+   "ventas": [
+    115,
+    94,
+    517
+   ],
+   "resultado_operativo": [
+    -120,
+    -120,
+    130
+   ],
+   "inversion_neta": [
+    0,
+    600,
+    600
+   ],
+   "caja_neta": -266,
+   "acciones": 646.6,
+   "prob_quiebra": 0.5,
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1812477/000181247726000040/keel-20260930.htm",
+    "https://www.marketscreener.com/quote/stock/KEEL-INFRASTRUCTURE-CORP-120797607/finances/"
+   ],
+   "nota": "sin contratos de IA firmados; consenso de octubre"
+  }
+ }
+}

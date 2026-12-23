@@ -78,13 +78,15 @@ def columnas_excel(extras=(), visibles=None):
 def filas(df, extras=(), visibles=None):
     """Lista de filas (una por empresa, en el orden de `df`) con los valores que van al Excel."""
     from scoring.engine import nombre_visible
-    from ui.tabla_visual import sector_industria
+    from ui.tabla_visual import TEXTO_PIERDE, pierde_sin_valor, sector_industria
     out = []
     for _, r in df.iterrows():
         sector, industria = sector_industria(r)
         precio = _n(r.get("precio_actual"))
         cat = r.get("categoria")
         cat_txt = nombre_visible(cat) if isinstance(cat, str) and cat else ""
+        if pierde_sin_valor(r):
+            cat_txt = TEXTO_PIERDE
         nombre = r.get("nombre")
         fila = [
             nombre if isinstance(nombre, str) and nombre.strip() else str(r.get("ticker", "")),

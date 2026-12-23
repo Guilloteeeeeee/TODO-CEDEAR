@@ -505,6 +505,35 @@ def capital_invertido(cap, deuda, patrimonio):
     return cap
 
 
+def operativo_unico(est, familia=None):
+    """Guille 22/12/2026 («ficha, ok»): la ficha muestra el mismo resultado operativo con el que se hace el EBITDA (ebitda_propio: el oficial, o el de
+    Yahoo según la familia de la valuación y E1), así resultado operativo + depreciación = EBITDA, y rehace con él margen operativo y cobertura de
+    intereses (el ROIC lo rehace reparar_roic). Devuelve una copia; los datos guardados no cambian (los usan el score y los controles)."""
+    import copy
+    from data import ev_ebitda as EV
+    try:
+        fam = familia or ((est or {}).get("fuentes") or {}).get("familia_ebitda")      # estados_completos no conserva `fuentes`
+        t = (est or {}).get("resultados") or {}
+        fof, fya = _fila_res(est, OFICIAL_ROT), _fila_res(est, "Resultado operativo")
+        if fam not in ("oficial", "yahoo") or not fof or not fya:
+            return est
+        an = t["anios"]
+        serie, _x, _r = EV.resultado_operativo(dict(zip(an, fya[1])), dict(zip(an, fof[1])), fam)
+        nuevo = {a: (serie.get(a) if serie.get(a) is not None else y) for a, y in zip(an, fya[1])}
+        if nuevo == dict(zip(an, fya[1])):
+            return est
+        e = copy.deepcopy(est)
+        e["resultados"]["filas"] = [(f[0], [nuevo[a] for a in an], *f[2:]) if f[0] == "Resultado operativo" else f for f in e["resultados"]["filas"]]
+        ing, inte = (dict(zip(an, (_fila_res(e, r) or [None, []])[1])) for r in ("Ingresos", "Gasto por intereses"))
+        rat = e.get("ratios") or {}
+        den = {"Margen operativo": ing, "Cobertura de intereses (resultado operativo / intereses)": {k: abs(v) if v is not None else None for k, v in inte.items()}}
+        rat["filas"] = [(f[0], [(_ratio(nuevo.get(a), den[f[0]].get(a)) if _ratio(nuevo.get(a), den[f[0]].get(a)) is not None else v)
+                                for a, v in zip(rat["anios"], f[1])], *f[2:]) if f[0] in den else f for f in rat.get("filas") or []]
+        return e
+    except (AttributeError, KeyError, TypeError, ValueError, IndexError):
+        return est
+
+
 def reparar_roic(est):
     """Rehace la fila de ROIC de unos estados ya guardados (los de data/paquetes_yahoo.json se armaron antes de este arreglo). Devuelve una copia."""
     try:

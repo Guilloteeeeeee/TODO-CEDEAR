@@ -33,7 +33,7 @@ r = T._serie(YX.reparar_roic(P["ASML"]["estados"]), "ratios", "Retorno sobre el 
 chk(r.get("2026 (TTM)") is not None and r["2026 (TTM)"] < 1, f"ASML: ROIC de 12 meses razonable ({r.get('2026 (TTM)')})")
 chk(T._serie(YX.reparar_roic(P["AAPL"]["estados"]), "ratios", "Retorno sobre el capital invertido (ROIC)") == T._serie(P["AAPL"]["estados"], "ratios", "Retorno sobre el capital invertido (ROIC)"),
     "AAPL: sin cambios")
-chk("res[\"estados\"] = _yx.reparar_roic(res[\"estados\"])" in app and "_yx.reparar_roic(estados)" in src_f, "se aplica en la ficha y en Competidores")
+chk("res[\"estados\"] = _yx.reparar_roic(_yx.operativo_unico(res[\"estados\"], _fam))" in app and "_yx.reparar_roic(_yx.operativo_unico(estados))" in src_f, "se aplica en la ficha y en Competidores")
 # rapidez
 chk("def _precios_ars(items: tuple, esperar: float = 4.0)" in app and '_swr.obtener(("ars", items)' in app, "precios en pesos: sin esperar la bajada (segundo plano)")
 chk("esperar=(1.0 if hay_guardado else 40.0)" in app and '_swr.obtener(k_hist, lambda: _hp.bajar(ticker), 1800, esperar=8.0' in app, "empresa: no espera a Yahoo si tiene su paquete guardado")

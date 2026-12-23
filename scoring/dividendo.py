@@ -489,6 +489,14 @@ def estimacion_vigente(e):
     return est
 
 
+def _per_informado(row):
+    """P/E de hoy con la ganancia informada. Desde el 22/12/2026 la valuación puede ir sin lo extraordinario (data/limpieza.py); acá el P/E solo sirve
+    para reconocer la unidad de la ganancia por ADR (precio ÷ P/E), así que va el de antes de la limpieza."""
+    li = row.get("limpieza")
+    p = li.get("per") if isinstance(li, dict) else None
+    return p.get("hoy") if isinstance(p, dict) else row.get("per_actual")
+
+
 def entrada(row, estados, historial=None, estimacion=None, grupo=None, dividendo_variable=None):
     """Arma la entrada de calcular() con una fila del cache (data/cache_datos.json) y los estados de la empresa."""
     if grupo is None:
@@ -497,7 +505,7 @@ def entrada(row, estados, historial=None, estimacion=None, grupo=None, dividendo
     return {"ticker": row.get("ticker"), "grupo": grupo, "pais": row.get("pais"), "dividendo_anual": row.get("annual_dividend"),
             "precio": row.get("precio_actual"), "p_ffo": row.get("p_ffo_actual"), "dy": row.get("dividend_yield_actual"),
             "dy_mediana": row.get("dividend_yield_mediana"), "market_cap": row.get("market_cap"), "moneda_estados": row.get("moneda_estados"),
-            "per": row.get("per_actual"),
+            "per": _per_informado(row),
             "ajuste_adr": "equivalentes del ADR" in (row.get("moneda_nota") or ""), "fx": _num_nota(row.get("moneda_nota"), r"fx spot ([0-9.]+)"),
             "n_inv": _num_nota(row.get("moneda_nota"), r"equivalentes del ADR \(x([0-9.]+)"), "estados": estados, "historial": historial,
             "estimacion": estimacion, "ffo_empresa": ffo_empresa(row.get("ticker")), "dividendo_variable": dividendo_variable}

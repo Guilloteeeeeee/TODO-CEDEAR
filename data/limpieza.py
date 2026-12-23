@@ -10,6 +10,7 @@ mediana. En el EV/EBITDA, lo mismo con el resultado operativo de Stock Analysis 
   Tasa habitual = mediana de sus tasas de cada período (entre 0 y 85 %, por las petroleras noruegas y británicas); con menos de 2, 21 %.
 - P/E limpio = capitalización del período (Stock Analysis) ÷ ganancia limpia. Pérdida limpia = sin P/E ese período.
 - La empresa que acaba de cerrar su año no trae columna de 12 meses: hoy = su último año fiscal.
+- Resultado operativo negativo con ganancia positiva: sin P/E ese período (el negocio pierde; la ganancia viene de otra cosa). Guille 22/12/2026.
 - P/FCF: no se limpia (Stock Analysis no separa lo extraordinario de la caja).
 - No se toca lo que decidió Guille a mano para ese múltiplo (promedio, mediana, corregir en data/revision_e2.json), las escisiones en etapa 2 ni NO_LIMPIAR.
 
@@ -27,10 +28,9 @@ UMBRAL = 0.25
 TASA_RESPALDO, TASA_MAX = 0.21, 0.85
 MIN_ANIOS, ULTIMOS = 3, 5
 NO_LIMPIAR = {"TCOM": "Stock Analysis reparte la ganancia de sus inversiones en dos renglones y la limpia da pérdida (Guille, 22/12/2026)"}
-SIN_PER = {"LAC": "la ganancia de 12 meses viene de sus inversiones; el negocio todavía no vende y pierde (planilla aprobada por Guille, 22/12/2026)"}
 FILAS_INC = ("Revenue", "Operating Income", "EBT Excluding Unusual Items", "Pretax Income", "Income Tax Expense", "Minority Interest in Earnings",
-             "Preferred Dividends & Other Adjustments", "Net Income to Common", "Net Income")
-FILAS_RAT = ("PE Ratio", "PS Ratio")
+             "Preferred Dividends & Other Adjustments", "Net Income to Common", "Net Income", "Gross Margin", "Revenue Growth")
+FILAS_RAT = ("PE Ratio", "PS Ratio", "EV/Sales Ratio")
 
 
 # ------------------------------------------------------------------------------------------------------------------------- lectura
@@ -151,6 +151,15 @@ def ganancias(x):
             for c, v in i["EBT Excluding Unusual Items"].items() if v is not None}
 
 
+def pierde(x, con_limpia=True):
+    """True si la empresa pierde dinero hoy: resultado operativo negativo o ganancia de 12 meses negativa sin lo extraordinario. None sin datos."""
+    if not (x and x.get("inc")):
+        return None
+    op, g = (x["inc"].get("Operating Income") or {}).get("hoy"), ganancias(x).get("hoy")
+    g = g[1 if con_limpia else 0] if g else None          # TCOM: la limpia no sirve, va la informada
+    return bool((op is not None and op < 0) or (g is not None and g < 0))
+
+
 def se_aleja(informado, limpio, umbral=UMBRAL):
     if informado is None or limpio is None:
         return False
@@ -191,16 +200,9 @@ def _salida(nuevo, tocados, dato, med, n, propia):
 
 
 def limpiar_per(fila, x):
-    z = _limpiar_per(fila, x)
-    if fila.get("ticker") in SIN_PER and _original(fila, "per")[0]:
-        _h, med, n, propia = _original(fila, "per")
-        z = (None, med, n, propia, sorted({"hoy", *(z[4] if z else [])}, reverse=True), z[5] if z else {"ttm": None, "prom": None, "dif": None, "anios": []})
-    return z
-
-
-def _limpiar_per(fila, x):
     g = ganancias(x)
     hoy, med, n, propia = _original(fila, "per")
+    op = x["inc"].get("Operating Income") or {}
     pe, ps, v = x["rat"].get("PE Ratio") or {}, x["rat"].get("PS Ratio") or {}, x["inc"].get("Revenue") or {}
     base = dict(propia) if (propia and fila.get("per_continuas")) else {k: y for k, y in pe.items() if k != "hoy" and y}
     if hoy:
@@ -217,6 +219,8 @@ def _limpiar_per(fila, x):
             raro = False                       # la ganancia del negocio que sigue ya lo había limpiado
         if k == "hoy" and not raro and base.get(k) and not fila.get("per_continuas") and inf is not None and inf < 0:
             raro = True                        # pérdida, también sin lo extraordinario: sin P/E de hoy (Guille 21/12/2026)
+        if op.get(k) is not None and op[k] < 0 and base.get(k):
+            raro, limpio = True, None          # el negocio pierde y la ganancia viene de otra cosa: sin P/E (Guille 22/12/2026)
         if raro:
             tocados.append(k)
         dato[k] = lim if raro else inf
@@ -278,9 +282,14 @@ def aplicar(filas, paquetes, sector_config, datos=None, registro=None, hoy=None)
     from data import control_e2 as E2
     datos = datos if datos is not None else (leer().get("datos") or {})
     registro = registro if registro is not None else E2.leer()
+    from data import escisiones as ESC, valor_ventas as VV
     hecho = {}
     for r in filas:
+        ESC.deshacer(r)
         t, x = r.get("ticker"), datos.get(r.get("ticker"))
+        # REIT: su ganancia no mide la caja (depreciación de los edificios); no se marcan
+        r["pierde_dinero"] = False if "REITs" in (r.get("grupo_valuacion"), r.get("sector")) else pierde(x, t not in NO_LIMPIAR)
+        r["ventas_ev"] = VV.datos(r, x) if r["pierde_dinero"] else None
         w = _pesos(r, sector_config)
         for m, cuenta in (("per", lambda: limpiar_per(r, x)), ("ev_ebitda", lambda: limpiar_ev(r, x, (paquetes or {}).get(t)))):
             a, md, n, h = _original(r, m)
@@ -291,6 +300,13 @@ def aplicar(filas, paquetes, sector_config, datos=None, registro=None, hoy=None)
                 if h or (r.get("historia_anual") or {}).get(m):
                     r["historia_anual"] = {k: y for k, y in dict(r.get("historia_anual") or {}, **{m: h}).items() if y}
             dec = E2.vigente(t, m, hoy, registro)
+            op_hoy = ((x or {}).get("inc") or {}).get("Operating Income", {}).get("hoy")
+            if m == "per" and w.get(m) and r.get("escision_etapa") == 2 and a and op_hoy is not None and op_hoy < 0:
+                r["limpieza"] = dict(r.get("limpieza") or {}, per={"hoy": a, "mediana": md, "anios_n": n, "historia": h, "periodos": ["hoy"],
+                                                                 "dato": None, "fuente": "resultado operativo negativo: sin P/E de hoy"})
+                r["per_actual"] = None                     # escisión en etapa 2 (LAR): no se limpia, pero con el negocio en pérdida tampoco hay P/E
+                hecho.setdefault(t, {})[m] = ["hoy"]
+                continue
             if not (x and x.get("inc")) or not w.get(m) or t in NO_LIMPIAR or r.get("escision_etapa") == 2 or (dec and dec["decision"] in ("promedio", "mediana", "corregir")):
                 continue
             z = cuenta()
@@ -303,4 +319,40 @@ def aplicar(filas, paquetes, sector_config, datos=None, registro=None, hoy=None)
             if z[3]:
                 r["historia_anual"] = dict(r.get("historia_anual") or {}, **{m: z[3]})
             hecho.setdefault(t, {})[m] = z[4]
+        ESC.ajustar(r)
     return hecho
+
+
+def estados_limpios(ticker, estados, x=None):
+    """(estados con la ganancia sin lo extraordinario, períodos tocados) para el Score de Seguridad del Dividendo. La misma regla de 25 %, medida con las
+    dos cifras de Stock Analysis (informada contra limpia: así no se confunde con otra definición de ventas o de ganancia de los bancos) y llevada a
+    la unidad de los estados de la app con su propio resultado neto. Resultado neto, ganancia por acción y operaciones continuas; las vendidas, 0."""
+    import copy
+    x = x if x is not None else (leer().get("datos") or {}).get(ticker)
+    if not (x and x.get("inc")) or ticker in NO_LIMPIAR or not estados:
+        return estados, []
+    e = copy.deepcopy(estados)
+    res = e.get("resultados") or {}
+    filas = {f[0]: f[1] for f in res.get("filas") or []}
+    neto, eps = filas.get("Resultado neto"), filas.get("Ganancia por acción (diluida)")
+    cont, disc = filas.get("Resultado de operaciones continuas"), filas.get("Resultado de operaciones discontinuadas")
+    g, tocados = ganancias(x), []
+    for i, a in enumerate(res.get("anios") or []):
+        p = "hoy" if isinstance(a, str) else str(a)
+        inf, lim = g.get(p, (None, None))
+        if not neto or neto[i] is None or not inf or not se_aleja(inf, lim):
+            continue
+        k = neto[i] / inf
+        base = cont[i] if (cont and disc and cont[i] and disc[i] and abs(disc[i]) > 0.05 * abs(cont[i])) else neto[i]
+        nuevo = lim * k
+        if k <= 0 or not se_aleja(base, nuevo):          # la ganancia del negocio que sigue ya estaba limpia
+            continue
+        if eps and eps[i] is not None and base:
+            eps[i] = eps[i] * nuevo / base
+        neto[i] = nuevo
+        if cont and cont[i] is not None:
+            cont[i] = nuevo
+        if disc and disc[i] is not None:
+            disc[i] = 0
+        tocados.append(p)
+    return e, tocados

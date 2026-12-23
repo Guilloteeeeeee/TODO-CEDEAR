@@ -118,6 +118,17 @@ except Exception as _ex:  # noqa: BLE001
     _paq = {}
     _alertas_cache.append({"ticker": "-", "tipo": "error", "detalle": f"no se pudieron aplicar las decisiones del control E2: {_ex}"})
 
+# 23/12/2026: precio de Bitcoin y Ether para el valor estimado de MSTR y BMNR (data/valor_especial.py); si no responde, queda el guardado
+try:
+    from data import valor_especial as _VE
+    _mon, _ve = _VE.bajar_monedas(), _VE.leer()
+    if _mon and _ve:
+        _ve["monedas"] = {**(_ve.get("monedas") or {}), **_mon}
+        with open(_VE.RUTA, "w", encoding="utf-8") as _f:
+            json.dump(_ve, _f, ensure_ascii=False, indent=1)
+except Exception as _ex:  # noqa: BLE001
+    _alertas_cache.append({"ticker": "-", "tipo": "error", "detalle": f"no se pudo renovar el precio de Bitcoin y Ether: {_ex}"})
+
 print("Calculando scores...")
 scored = score_dataframe(df)
 
@@ -143,6 +154,11 @@ try:
           f"({sum(1 for c in _casos_e2 if c['resultado'] == 'a revisión' and c['decision'])} con decisión vigente)")
 except Exception as _ex:  # noqa: BLE001
     _alertas_cache.append({"ticker": "-", "tipo": "error", "detalle": f"no se pudo correr el control E2: {_ex}"})
+# 22/12/2026 (Guille: «una sola métrica sí, pero avisame qué casos y por qué»): cada caso se avisa una sola vez
+try:
+    _alertas_cache.extend(_E2.una_metrica(scored.to_dict(orient="records")))
+except Exception:  # noqa: BLE001
+    pass
 try:
     from data import alertas_datos as _AD
     _AD.escribir("cache", datetime.now().strftime("%d/%m/%Y"), _alertas_cache)

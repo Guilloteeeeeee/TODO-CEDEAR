@@ -127,6 +127,7 @@ def _cat_ssd_n(s):
 
 def calcular_todo(tickers, cache, paquetes, archivo, splits, divs, precios, estimaciones, locales=None, monedas=None):
     from data import moneda_dividendo as MD
+    from data import limpieza as LI
     if locales is None:
         locales = H.leer("dividendos_locales.json", {}).get("datos", {})
     if monedas is None:
@@ -191,7 +192,19 @@ def calcular_todo(tickers, cache, paquetes, archivo, splits, divs, precios, esti
             # v1.5.91: versión 2 (el Word puro con lo definido el 16/11), con la misma entrada, para la auditoría de Guille
             r["v2"] = V1.calcular(e1, version=2)
             # v1.5.118: versión 4.0 del Método final (Guille 07/12/2026), el cálculo principal
-            r["v4"] = V1.calcular(dict(e1, **extras_v4(t, row, divs, precios, monedas, hist)))
+            e4 = dict(e1, **extras_v4(t, row, divs, precios, monedas, hist))
+            r["v4"] = V1.calcular(e4)
+            # Guille 22/12/2026: la limpieza de lo extraordinario entra en el dividendo solo si cambia la categoría de la empresa (Vodafone)
+            # REIT: no (su ganancia no mide la caja, por la depreciación de los edificios; ya se miden con FFO y AFFO)
+            es_reit = "REITs" in (row.get("grupo_valuacion"), row.get("sector"))
+            est_l, tocados = (est, []) if es_reit else LI.estados_limpios(t, est)
+            if tocados:
+                ent_l = SD.entrada(row, est_l, hist, estimaciones.get(t), dividendo_variable=(fuente == "variable"))
+                v4l = V1.calcular(dict(e4, **{k: v for k, v in ent_l.items() if v != ent.get(k)}))
+                if v4l.get("score") is not None and r["v4"].get("score") is not None and v4l.get("categoria") != r["v4"].get("categoria"):
+                    v4l.setdefault("notas", []).append(f"ganancia sin lo extraordinario ({', '.join(tocados)}): sin limpiar daba {r['v4']['score']}")
+                    v4l["sin_limpiar"] = r["v4"]["score"]
+                    r["v4"] = v4l
         except Exception as ex:  # noqa: BLE001
             r["v1"] = {"score": None, "error": f"{type(ex).__name__}: {ex}"}
         res[t] = r

@@ -577,6 +577,13 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.138 — valoración de las empresas que pierden dinero y de las escisiones chicas (Guille, 22-23/12/2026)
+- Empresas que pierden dinero: por ventas si pasan los filtros (RBLX, BA, XPEV, RKLB; ventas de más de 325 millones de dólares) y, si no, con un valor estimado que se renueva cada trimestre (19 empresas, entre ellas CRWV, MSTR y MRNA). Como máximo, un escalón de «Razonablemente Valuada». Cuando sus múltiplos vuelven a servir, pasan solas al método común.
+- Leyenda debajo de la valoración con su causa: «Valoración poco confiable: la empresa pierde dinero», «…tiene poca historia» o «…escisión reciente».
+- Escisiones: si la empresa conservó el 80 % o más del negocio, sigue con su propia historia (SPGI, UL, DHR, MMM).
+- Sin P/E cuando el negocio pierde dinero. En la tabla, las que siguen sin valoración dicen «No Se Puede Valorar: Pierde Dinero».
+- Ficha: el resultado operativo es el mismo con el que se calcula el EBITDA. Score de Seguridad del Dividendo: la ganancia limpia entra solo si cambia la categoría (Vodafone pasa a 38).
+
 ### v1.5.137 — valuación sin lo extraordinario y datos corregidos (Guille, 22/12/2026)
 - Limpieza de lo extraordinario: en el P/E y el EV/EBITDA, los períodos en que lo que pasa una sola vez (cargos, juicios, ventas de activos, inversiones) pesa más de 25 % van con la ganancia limpia, en el dato de hoy y en los años de la mediana. TCOM queda como está. Con pérdida no hay P/E.
 - Datos: capitalización de BSBR corregida, dividendos de SWKS (suspendido) y CAAP, Eni con la ganancia del negocio que sigue, exclusiones y medianas decididas en la revisión de múltiplos (HMC, XYZ, ARCO, STNE).

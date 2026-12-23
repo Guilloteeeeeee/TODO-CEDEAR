@@ -33,7 +33,7 @@ from config.sectors import metricas_de, partes_sector
 from data import cedears as _cedears
 from data import fichas as _fichas
 from ui.banderas import bandera_html
-from ui.tabla_visual import (_TEXTO_EN_RELLENO, _celda_dy, _clamp, _dy_datos, _mcap, _money, _n, _svg_dy, _texto_categoria, _txt, barra_52s_html, texto_categoria, var_html)
+from ui.tabla_visual import (_TEXTO_EN_RELLENO, _celda_categoria, pierde_sin_valor, _celda_dy, _clamp, _dy_datos, _mcap, _money, _n, _svg_dy, _texto_categoria, _txt, barra_52s_html, texto_categoria, var_html)
 
 ETIQUETAS_METODO = {"ev_ebitda": "EV/EBITDA", "per": "P/E", "p_fcf": "P/FCF", "p_b": "P/Book", "dividend_yield": "Dividend Yield",
                     "peg": "PEG", "p_ffo": "P/FFO", "p_affo": "P/AFFO", "ps": "P/S", "ev_ventas": "EV/Ventas",
@@ -376,6 +376,8 @@ def linea_precios_html(row):
     precio, fv = _n(row.get("precio_actual")), _n(row.get("fair_value"))
     color = _txt(row.get("color_hex"), "#6e7781")
     titulo = "Precio contra el Fair Value de cada método"
+    if row.get("valor_especial") is True:                 # 23/12/2026: su valor no sale de múltiplos, no hay métodos para dibujar
+        return ""
     if not precio or precio <= 0:
         return _plegable("linea", titulo, '<div class="fch-sub">Sin precio para dibujar la línea.</div>', ac=AZUL, cls="s12 fch-pl")
     metodos, peg_info, peg_nota = metodos_fair_value(row)
@@ -899,21 +901,43 @@ def _tile_score(row):
     return _tile("s6", "Score de calidad", cuerpo, ac=color)
 
 
+LEYENDA_PIERDE = "Valoración poco confiable: la empresa pierde dinero."
+LEYENDA_POCA_HISTORIA = "Valoración poco confiable: la empresa tiene poca historia."
+LEYENDA_ESCISION = "Valoración poco confiable: escisión reciente."
+
+
+def leyenda_menos_confiable(row):
+    """La leyenda con SU causa (Guille 23/12/2026: «o pierde dinero o tiene poca historia»), o "" si no lleva. Pierde dinero manda; poca historia = todos sus
+    múltiplos se comparan con la industria porque no llega a 3 años de historia propia (GE y WDC: por la escisión; texto de Guille)."""
+    if _n(row.get("score_total")) is None:
+        return ""
+    p, det = row.get("pierde_dinero"), row.get("detalle")
+    if p is not None and p == p and p:
+        return LEYENDA_PIERDE
+    usados = [d for d in det.values() if isinstance(d, dict) and d.get("score") is not None] if isinstance(det, dict) else []
+    if usados and all(d.get("referencia") == "sector" for d in usados):
+        return LEYENDA_ESCISION if _n(row.get("escision_etapa")) else LEYENDA_POCA_HISTORIA
+    return ""
+
+
 def _tile_valoracion(row):
     """v1.2.56: numeros grandes (precio de hoy, Fair Value, distancia y categoria con su "?") y, debajo, dos barras a la misma escala: el precio y el Fair Value."""
     color = _txt(row.get("color_hex"), "#6e7781")
     precio, fv = _n(row.get("precio_actual")), _n(row.get("fair_value"))
-    cat = _texto_categoria(_txt(row.get("categoria"), "—"), color, True)
-    bloque_cat = f'<div><div class="l">Valoración por Múltiplos {_ayuda(TEXTO_VALORACION)}</div><div class="v c">{cat}</div></div>'
+    cat = _celda_categoria(row) if pierde_sin_valor(row) else _texto_categoria(_txt(row.get("categoria"), "—"), color, True)
+    especial = row.get("valor_especial") is True          # valor estimado de las que pierden (data/valor_especial.py): no sale de múltiplos
+    bloque_cat = f'<div><div class="l">{"Valoración" if especial else f"Valoración por Múltiplos {_ayuda(TEXTO_VALORACION)}"}</div><div class="v c">{cat}</div></div>'
+    ley = f'<div class="fch-sub" style="margin:10px 0 0;text-align:justify">{_ley}</div>' if (_ley := leyenda_menos_confiable(row)) else ""
+    pierde = pierde_sin_valor(row) or row.get("por_ventas") is True
     if not (precio and fv and precio > 0 and fv > 0):
-        cuerpo = f'<div class="stats">{bloque_cat}</div><div class="fch-sub" style="margin:10px 0 0">Sin Fair Value: faltan datos para calcularlo.</div>'
+        cuerpo = f'<div class="stats">{bloque_cat}</div>{ley}<div class="fch-sub" style="margin:10px 0 0">Sin Fair Value: {"la empresa pierde dinero" if pierde else "faltan datos para calcularlo"}.</div>'
         return f'<div class="fch-t s12" style="--ac:{color}"><div class="fch-b">{cuerpo}</div></div>'
     dif = (fv - precio) / precio
     dif_cls = "pos" if dif > 0.0005 else "neg" if dif < -0.0005 else ""
     dif_txt = f"{dif * 100:+.0f}%" if round(dif * 100) != 0 else "0%"
     stats = ('<div class="stats">'
              f'<div><div class="l">Precio de hoy</div><div class="v">{_money(precio)}</div><div class="n">Cotización actual</div></div>'
-             f'<div><div class="l">Fair Value</div><div class="v">{_money(fv)}</div><div class="n">Precio estimado según múltiplos históricos</div></div>'
+             f'<div><div class="l">Fair Value</div><div class="v">{_money(fv)}</div><div class="n">Precio estimado{"" if especial else " según múltiplos históricos"}</div></div>'
              f'<div><div class="l">Fair Value vs. precio</div><div class="v {dif_cls}">{dif_txt}</div></div>'
              + bloque_cat + '</div>')
     M = max(precio, fv) * 1.12
@@ -923,7 +947,7 @@ def _tile_valoracion(row):
     barras = (f'<div class="vbar"><div class="br" style="left:{lo:.2f}%;width:{hi - lo:.2f}%"><b style="color:{col_dif}">{dif_txt}</b></div>'
               f'<div class="bb" style="width:{wp:.2f}%;background:#4b5563">Precio de hoy · {_money(precio)}</div>'
               f'<div class="bb" style="width:{wf:.2f}%;background:#2563eb">Fair Value · {_money(fv)}</div></div>')
-    return f'<div class="fch-t s12" style="--ac:{color}"><div class="fch-b">{stats}{barras}</div></div>'
+    return f'<div class="fch-t s12" style="--ac:{color}"><div class="fch-b">{stats}{barras}{ley}</div></div>'
 
 
 def ficha_html(row, cedears=None, ficha=None, mercado_codigo=None, fecha_datos=None, historial=None):
@@ -1521,7 +1545,7 @@ def metricas_competidor(estados):
         return {}
     try:      # v1.5.52: ROIC con el capital invertido arreglado (ASML 12 meses daba 642%)
         from data import yahoo_extra as _yx
-        estados = _yx.reparar_roic(estados)
+        estados = _yx.reparar_roic(_yx.operativo_unico(estados))
     except Exception:  # noqa: BLE001
         pass
     fy, ttm = _T._anios(estados)

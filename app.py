@@ -6,7 +6,7 @@ y técnicas de Stock Analysis y Yahoo Finance (caché que se actualiza una vez p
 Ejecutar: streamlit run app.py
 """
 
-APP_VERSION = "1.5.137"
+APP_VERSION = "1.5.138"
 
 import re
 import contextlib
@@ -233,7 +233,9 @@ def _con_precios_de_hoy(df_p):
     if not VALORACION_CON_PRECIO_DE_HOY:
         return df_p
     try:
-        return _rescorar_con_precios(df_p)[0]
+        from data import valor_especial as _ve
+        monedas = _swr.obtener(("cripto",), _ve.bajar_monedas, 900, esperar=0, valido=lambda r: bool(r), vacio={})      # MSTR y BMNR siguen a sus monedas
+        return _rescorar_con_precios(df_p, monedas)[0]
     except Exception:  # noqa: BLE001
         return df_p
 
@@ -342,13 +344,14 @@ def _extras_empresa(ticker: str) -> dict:
     # v1.2.59: lo que Yahoo no contesto desde la nube se completa con el archivo data/paquetes_yahoo.json (lo baja bajar_paquetes_yahoo.bat)
     res, usadas = _py.completar(res, guardado.get(ticker.upper()))
     # v1.5.48: archivo histórico propio: se suman los años fiscales guardados que Yahoo ya no trae (ajustados por splits); si Yahoo no trajo nada, salen de ahí
+    _fam = ((res.get("estados") or {}).get("fuentes") or {}).get("familia_ebitda") if isinstance(res.get("estados"), dict) else None
     try:
         _arch_est, _arch_sp = _historico_estados()
         res["estados"] = _hist.estados_completos(ticker, res.get("estados"), archivo=_arch_est, splits=_arch_sp.get(ticker.upper(), []))
     except Exception:  # noqa: BLE001
         pass
     if isinstance(res.get("estados"), dict) and res["estados"]:       # v1.5.52: ROIC con el capital invertido arreglado (ASML 12 meses daba 642%)
-        res["estados"] = _yx.reparar_roic(res["estados"])
+        res["estados"] = _yx.reparar_roic(_yx.operativo_unico(res["estados"], _fam))      # 22/12/2026: el mismo resultado operativo que el EBITDA
     if isinstance(res.get("estados"), dict) and res["estados"]:       # v1.4.2: Yahoo rotula mal la moneda de algunas (VALE: dice reales y está en dólares)
         from data import moneda as _mon
         res["estados"] = {**res["estados"], "moneda": _mon.moneda_estados(ticker, res["estados"].get("moneda"))}

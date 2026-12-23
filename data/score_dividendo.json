@@ -1,5 +1,5 @@
 {
- "fecha": "22/12/2026",
+ "fecha": "23/12/2026",
  "metodo": "4.0",
  "datos": {
   "AAP": {
@@ -1495,11 +1495,11 @@
    "riesgo": "Recortó el dividendo en 2025. Con la ganancia que esperan los analistas, el dividendo sería más grande que lo que gane (113 %)."
   },
   "VOD": {
-   "score": 19,
-   "categoria": "Muy inseguro",
+   "score": 38,
+   "categoria": "Inseguro",
    "clasificable": true,
    "protege": null,
-   "riesgo": "Perdió plata en 2 de los últimos 3 años. Recortó el dividendo en 2025."
+   "riesgo": "Recortó el dividendo en 2025. Su ganancia operativa cubre solo 2,9 veces los intereses de su deuda."
   },
   "VRSN": {
    "score": 79,

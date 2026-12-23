@@ -1,0 +1,287 @@
+{
+ "nota": "Lo escribe valorar_especiales.py. Uso interno: los supuestos no se muestran en pantalla.",
+ "calculado": "2026-12-23",
+ "monedas": {
+  "BTC": 46922.07,
+  "ETH": 1511.18
+ },
+ "datos": {
+  "MSTR": {
+   "metodo": "monedas",
+   "fecha": "2026-12-23",
+   "monedas": {
+    "BTC": 855000
+   },
+   "neto": -13217,
+   "acciones": 453.8,
+   "valor": 59.28,
+   "escenarios": [
+    50.44,
+    59.28,
+    68.12
+   ],
+   "rango": [
+    50.44,
+    68.12
+   ]
+  },
+  "BMNR": {
+   "metodo": "monedas",
+   "fecha": "2026-12-23",
+   "monedas": {
+    "ETH": 6115953,
+    "BTC": 216
+   },
+   "neto": 147,
+   "acciones": 621,
+   "valor": 15.14,
+   "escenarios": [
+    13.65,
+    15.14,
+    16.63
+   ],
+   "rango": [
+    13.65,
+    16.63
+   ]
+  },
+  "NG": {
+   "metodo": "mina",
+   "fecha": "2026-12-23",
+   "valor": 6.87,
+   "escenarios": [
+    4.73,
+    6.87,
+    9.02
+   ],
+   "rango": [
+    4.73,
+    9.02
+   ]
+  },
+  "LAC": {
+   "metodo": "mina",
+   "fecha": "2026-12-23",
+   "valor": 1.15,
+   "escenarios": [
+    0,
+    1.09,
+    2.4
+   ],
+   "rango": [
+    0,
+    2.4
+   ]
+  },
+  "LAR": {
+   "metodo": "mina",
+   "fecha": "2026-12-23",
+   "valor": 6.89,
+   "escenarios": [
+    4.15,
+    6.81,
+    9.8
+   ],
+   "rango": [
+    4.15,
+    9.8
+   ]
+  },
+  "HUT": {
+   "metodo": "contratos",
+   "fecha": "2026-12-23",
+   "valor": 39.82,
+   "escenarios": [
+    0.09,
+    49.63,
+    104.83
+   ],
+   "rango": [
+    30.36,
+    53.25
+   ]
+  },
+  "RIOT": {
+   "metodo": "contratos",
+   "fecha": "2026-12-23",
+   "valor": 22.29,
+   "escenarios": [
+    12.26,
+    27.7,
+    46.65
+   ],
+   "rango": [
+    18.48,
+    27.07
+   ]
+  },
+  "CRWV": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "valor": 65.55,
+   "escenarios": [
+    0,
+    39.82,
+    256.52
+   ],
+   "rango": [
+    27.58,
+    121.53
+   ]
+  },
+  "IREN": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "valor": 8.86,
+   "escenarios": [
+    0,
+    0,
+    45.41
+   ],
+   "rango": [
+    3.69,
+    19.6
+   ]
+  },
+  "TEM": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "valor": 12.24,
+   "escenarios": [
+    1.38,
+    15.51,
+    30.35
+   ],
+   "rango": [
+    8.04,
+    19.38
+   ]
+  },
+  "ASTS": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "valor": 13.2,
+   "escenarios": [
+    0,
+    14.77,
+    38.16
+   ],
+   "rango": [
+    7.56,
+    23.65
+   ]
+  },
+  "ONDS": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "valor": 8.83,
+   "escenarios": [
+    3.21,
+    9.99,
+    21.47
+   ],
+   "rango": [
+    6.72,
+    12.55
+   ]
+  },
+  "RGTI": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "valor": 6.92,
+   "escenarios": [
+    2.27,
+    7.08,
+    18.29
+   ],
+   "rango": [
+    5.59,
+    8.96
+   ]
+  },
+  "SATL": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "valor": 2.05,
+   "escenarios": [
+    0.49,
+    2.0,
+    5.92
+   ],
+   "rango": [
+    1.42,
+    3.33
+   ]
+  },
+  "MRNA": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "valor": 45.48,
+   "escenarios": [
+    22.36,
+    50.1,
+    77.26
+   ],
+   "rango": [
+    36.66,
+    59.54
+   ]
+  },
+  "AI": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "valor": 2.23,
+   "escenarios": [
+    0.57,
+    2.9,
+    4.54
+   ],
+   "rango": [
+    1.77,
+    2.77
+   ]
+  },
+  "SPCE": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "valor": 1.24,
+   "escenarios": [
+    0,
+    1.49,
+    6.95
+   ],
+   "rango": [
+    0.68,
+    2.27
+   ]
+  },
+  "OKLO": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "valor": 12.22,
+   "escenarios": [
+    0,
+    13.76,
+    26.55
+   ],
+   "rango": [
+    5.79,
+    25.39
+   ]
+  },
+  "KEEL": {
+   "metodo": "flujos",
+   "fecha": "2026-12-23",
+   "valor": 0.75,
+   "escenarios": [
+    0,
+    0.41,
+    5.17
+   ],
+   "rango": [
+    0.37,
+    1.37
+   ]
+  }
+ }
+}
