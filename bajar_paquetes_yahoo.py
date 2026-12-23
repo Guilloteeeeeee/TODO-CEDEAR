@@ -159,6 +159,11 @@ def main(tickers=None):
         tomados = yx.ultimo_dato_bueno(util.get("estados"), viejo, fecha_vieja or "bajada anterior") if util.get("estados") else []
         if tomados:
             alertas.append({"ticker": t, "tipo": "dato anterior", "detalle": "no se resolvió en esta bajada; queda el último dato bueno: " + ", ".join(tomados)})
+        if util.get("estados"):                           # Guille 21/12/2026, opción 2: también sobre lo que vino de la bajada anterior
+            cont_hechos = (p.get("eps_continuas") or []) + yx.eps_continuas(util["estados"])
+            if cont_hechos:
+                alertas.append({"ticker": t, "tipo": "ganancia del negocio que sigue", "detalle": "vendió o separó un negocio (discontinuadas "
+                                "de más de 5 %): se usa la ganancia de las operaciones continuas en " + "; ".join(cont_hechos)})
         _anotar_eps(t, util.get("estados") or {}, det_sa, eps_rep)     # v1.5.122
         if util.get("estados"):                           # v1.5.125: control de las ventas de cada año (Guille 13/12)
             sa = p.get("sa") or {}

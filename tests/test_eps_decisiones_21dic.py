@@ -82,5 +82,39 @@ r = CV.leer()
 chk(r["AEG|2022|Ingresos"]["valor_final"] == 14287000000.0 and r["PAC|2025|Ingresos"]["valor_final"] == 41408540000.0, "correcciones de AEG 2022 y PAC 2025")
 chk(r["XP|2025|Ingresos"]["valor_final"] == 17773000000.0 and r["NU|2025|Ingresos"]["valor_final"] == 11196100000.0, "XP y NU 2025 siguen")
 
+# PAC: Stock Analysis usa otra definición de ventas → no se compara (Guille 21/12)
+est_pac = {"moneda": "MXN", "resultados": {"anios": [2025, 2024], "filas": [("Ingresos", [41408540000.0, 33614374000.0], "m")]}}
+sa_v = {"anios": {2025: 32526e6, 2024: 26782e6}}
+chk(CV.revisar("PAC", est_pac, {}, sa_v, "MXN", {}) == [], "PAC no avisa por Stock Analysis")
+chk(len(CV.revisar("ASR", est_pac, {}, sa_v, "MXN", {})) == 2, "otra empresa sigue comparando con Stock Analysis")
+
+# BSBR: Yahoo × 2 solo para el control; entra Stock Analysis × 1 (3,42 reales por ADR)
+e = est("BRL")
+ok, det = yx.completar_eps_ttm_sa(e, {"trailingEps": 0.31, "country": "Brazil"}, {"ttm": 3.42, "moneda": "BRL"}, 0.176112, ticker="BSBR")
+chk(ok and abs(yx._celda(e, "resultados", yx.EPS_ROT, "2026 (TTM)") - 3.42) < 1e-9, f"BSBR cierra con Yahoo × 2 y entra 3,42 ({det})")
+
+# opción 2 (umbral B): ganancia de las operaciones continuas
+chk(yx.discontinuadas_pesan(-1386183e6, 1252205e6) and not yx.discontinuadas_pesan(10e6, 11160e6) and not yx.discontinuadas_pesan(None, 5e9),
+    "umbral de 5 % (SONY sí, IBM no)")
+e = {"moneda": "JPY", "resultados": {"anios": ["2026 (TTM)", 2026, 2025], "filas": [
+    (yx.EPS_ROT, [-22.67, -54.36, 187.92], "eps"), (yx.ACC_ROT, [5.95e9, 6.0e9, 6.07e9], "n"),
+    (yx.CONT_ROT, [1252205e6, 1030893e6, 1067431e6], "m"), (yx.DISC_ROT, [-1386183e6, -1357758e6, 74169e6], "m")]}}
+h = yx.eps_continuas(e)
+chk(abs(yx._celda(e, "resultados", yx.EPS_ROT, "2026 (TTM)") - 1252205e6 / 5.95e9) < 1e-6, f"SONY 12 meses = continuas ÷ acciones ({h})")
+chk(abs(yx._celda(e, "resultados", yx.EPS_ROT, 2025) - 1067431e6 / 6.07e9) < 1e-6, "2025: discontinuadas de 7 % → continuas")
+chk("con discontinuadas era -22.67" in str(e["fuentes"][yx.EPS_ROT]["2026 (TTM)"]), "la total queda escrita en la fuente")
+chk(yx.eps_continuas(e) == [], "no se hace dos veces")
+e2 = {"moneda": "USD", "resultados": {"anios": [2025], "filas": [(yx.EPS_ROT, [5.0], "eps"), (yx.ACC_ROT, [100e6], "n"),
+      (yx.CONT_ROT, [500e6], "m"), (yx.DISC_ROT, [10e6], "m")]}}
+chk(yx.eps_continuas(e2) == [] and yx._celda(e2, "resultados", yx.EPS_ROT, 2025) == 5.0, "discontinuadas de 2 %: queda la total")
+
+# 21/12/2026 (error de lectura, OK de Guille): BSBR, el control anual se hace con el resultado neto total ÷ units (1 común + 1 preferida)
+eb = {"moneda": "BRL", "resultados": {"anios": ["2026 (TTM)", 2025], "filas": [
+      ["Resultado neto", [12797015000.0, 12766035000.0], "t"],
+      ["Resultado neto para accionistas comunes", [6228547000.0, 6197567000.0], "m"]]}}
+sab = {"moneda": "BRL", "ttm": 3.42, "anios": {2025: 3.42}, "acciones": {"ttm": 3744e6, "anios": {2025: 3804e6}}}
+yx.completar_por_accion_sa(eb, {"trailingEps": 0.31, "country": "Brazil"}, sab, "BSBR", usd_por_unidad=0.176112)
+chk(yx._celda(eb, "resultados", yx.EPS_ROT, 2025) == 3.42, f"BSBR 2025: entra la de Stock Analysis por unit ({yx._celda(eb, 'resultados', yx.EPS_ROT, 2025)})")
+
 print(f"OK {OK} MAL {MAL}")
 sys.exit(1 if MAL else 0)

@@ -1008,6 +1008,8 @@ def aplicar_stockanalysis(result: dict, datos_sa: Optional[dict] = None, session
         actual, serie = d.get("actual"), d.get("historia") or []
         if metrica in SIN_STOCK_ANALYSIS:
             continue
+        if metrica == "per" and result.get("per_continuas"):   # Guille 21/12/2026, opción 2: el P/E de Stock Analysis usa la ganancia total
+            continue
         if actual is None or len(serie) < SA_MIN_PUNTOS:
             continue
         dec = 4 if metrica in ("dividend_yield", "rend_total") else 2

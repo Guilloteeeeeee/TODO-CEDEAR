@@ -1,5 +1,5 @@
 {
- "fecha": "20/12/2026",
+ "fecha": "22/12/2026",
  "metodo": "4.0",
  "datos": {
   "AAP": {
@@ -59,11 +59,11 @@
    "riesgo": "Nada relevante con los datos de hoy."
   },
   "AEG": {
-   "score": 43,
-   "categoria": "Límite",
+   "score": 35,
+   "categoria": "Inseguro",
    "clasificable": true,
-   "protege": "Su capital es el 169 % de lo que le exige el regulador de seguros.",
-   "riesgo": "Recortó el dividendo en 2020. Con la ganancia que esperan los analistas, el dividendo sería más grande que lo que gane (149 %)."
+   "protege": null,
+   "riesgo": "Recortó el dividendo en 2020. Con la ganancia que esperan los analistas, el dividendo sería más grande que lo que gane (148 %)."
   },
   "AEM": {
    "score": 75,
@@ -83,7 +83,7 @@
    "score": 76,
    "categoria": "Seguro",
    "clasificable": true,
-   "protege": "Su deuda tiene una calificación alta (AA-, de S&P). Reparte el 33 % de lo que gana.",
+   "protege": "Su deuda tiene una calificación alta (AA-, de S&P). Reparte el 32 % de lo que gana.",
    "riesgo": "Estuvo 6 años sin subir el dividendo. Sus ventas caen 3,7 % por año (últimos 3 años)."
   },
   "AKO-B": {
@@ -195,7 +195,7 @@
    "score": 60,
    "categoria": "Seguro",
    "clasificable": true,
-   "protege": "Tiene capital de sobra: 12,2 % contra el 9 % que le exige el regulador. Reparte el 50 % de lo que gana.",
+   "protege": "Tiene capital de sobra: 12,2 % contra el 9 % que le exige el regulador. Reparte el 49 % de lo que gana.",
    "riesgo": "Recortó el dividendo en 2021. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "BCS": {
@@ -700,7 +700,7 @@
    "score": 59,
    "categoria": "Límite",
    "clasificable": true,
-   "protege": "Reparte el 14 % de lo que gana. Con la ganancia que esperan los analistas, el dividendo usaría el 11 %.",
+   "protege": "Reparte el 13 % de lo que gana. Con la ganancia que esperan los analistas, el dividendo usaría el 11 %.",
    "riesgo": "Su deuda tiene una calificación buena pero no de las más altas (A-, de S&P). Estuvo 8 años sin subir el dividendo."
   },
   "IBM": {
@@ -736,7 +736,7 @@
    "categoria": "Límite",
    "clasificable": true,
    "protege": "Tiene capital de sobra: 13,3 % contra el 11,1 % que le exige el regulador. Con la ganancia que esperan los analistas, el dividendo usaría el 42 %.",
-   "riesgo": "Recortó el dividendo en 2020. Reparte el 56 % de lo que gana."
+   "riesgo": "Recortó el dividendo en 2020. Reparte el 51 % de lo que gana."
   },
   "IP": {
    "score": 0,
@@ -1001,7 +1001,7 @@
    "score": 90,
    "categoria": "Muy seguro",
    "clasificable": true,
-   "protege": "Tiene capital de sobra: 12,7 % contra el 8,7 % que le exige el regulador. Reparte el 41 % de lo que gana.",
+   "protege": "Tiene capital de sobra: 12,7 % contra el 8,7 % que le exige el regulador. Reparte el 40 % de lo que gana.",
    "riesgo": "Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "NEE": {
@@ -1246,7 +1246,7 @@
    "score": 75,
    "categoria": "Seguro",
    "clasificable": true,
-   "protege": "Tiene capital de sobra: 12,7 % contra el 9,8 % que le exige el regulador. Reparte el 24 % de lo que gana.",
+   "protege": "Tiene capital de sobra: 12,7 % contra el 9,8 % que le exige el regulador. Reparte el 28 % de lo que gana.",
    "riesgo": "Recortó el dividendo en 2020. Su industria es cíclica: sus ganancias suben y bajan con la economía."
   },
   "SAP": {
@@ -1260,7 +1260,7 @@
    "score": 52,
    "categoria": "Límite",
    "clasificable": true,
-   "protege": "Reparte el 66 % de lo que gana. Con la ganancia que esperan los analistas, el dividendo usaría el 56 %.",
+   "protege": "Reparte el 65 % de lo que gana. Con la ganancia que esperan los analistas, el dividendo usaría el 56 %.",
    "riesgo": "Recortó el dividendo en 2025. Su ganancia operativa cubre solo 2,4 veces los intereses de su deuda."
   },
   "SBUX": {
@@ -1340,18 +1340,11 @@
    "protege": null,
    "riesgo": "Su ganancia operativa cubre solo 1,5 veces los intereses de su deuda. Está recortando el dividendo."
   },
-  "SWKS": {
-   "score": 68,
-   "categoria": "Seguro",
-   "clasificable": true,
-   "protege": "Su ganancia operativa cubre 8,3 veces los intereses de su deuda. Con la ganancia que esperan los analistas, el dividendo usaría el 39 %.",
-   "riesgo": "El dividendo es más grande que el efectivo libre que genera (161 %). Sus ventas caen 6 % por año (últimos 3 años)."
-  },
   "SYY": {
    "score": 79,
    "categoria": "Seguro",
    "clasificable": true,
-   "protege": "El dividendo usa solo el 48 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 38 %.",
+   "protege": "El dividendo usa solo el 48 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 39 %.",
    "riesgo": "Su ganancia operativa cubre solo 3,7 veces los intereses de su deuda. Su deuda equivale a 2,6 años de lo que genera el negocio (EBITDA)."
   },
   "T": {
@@ -1446,10 +1439,10 @@
    "riesgo": "El dividendo se lleva el 71 % del efectivo libre que genera. Sus ventas caen 4,1 % por año (últimos 3 años)."
   },
   "UGP": {
-   "score": 56,
+   "score": 46,
    "categoria": "Límite",
    "clasificable": true,
-   "protege": "El dividendo usa solo el 36 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 55 %.",
+   "protege": "El dividendo usa solo el 36 % del efectivo libre que genera. Su deuda es baja: equivale a 1 años de lo que genera el negocio (EBITDA).",
    "riesgo": "Recortó el dividendo en 2020. Su ganancia operativa cubre solo 3,4 veces los intereses de su deuda."
   },
   "UL": {
@@ -1499,7 +1492,7 @@
    "categoria": "Límite",
    "clasificable": true,
    "protege": "Su ganancia operativa cubre 7,4 veces los intereses de su deuda. El dividendo usa solo el 10 % del efectivo libre que genera.",
-   "riesgo": "Recortó el dividendo en 2025. Con la ganancia que esperan los analistas, el dividendo sería más grande que lo que gane (114 %)."
+   "riesgo": "Recortó el dividendo en 2025. Con la ganancia que esperan los analistas, el dividendo sería más grande que lo que gane (113 %)."
   },
   "VOD": {
    "score": 19,

@@ -346,6 +346,7 @@ ESTADOS = {
         ("Tasa de impuesto", ["Tax Rate For Calcs"], "pct"),
         ("Resultado neto", ["Net Income", "Net Income Common Stockholders"], "t"),
         ("Resultado de operaciones continuas", ["Net Income From Continuing Operation Net Minority Interest", "Net Income Continuous Operations"], "m"),   # v1.5.88: score de dividendos v1 (freno por pérdida)
+        ("Resultado de operaciones discontinuadas", ["Net Income Discontinuous Operations"], "m"),   # Guille 21/12/2026 (opción 2): negocios vendidos o separados, oculta
         ("Resultado neto para accionistas comunes", ["Net Income Common Stockholders", "Diluted NI Availto Com Stockholders"], "m"),   # v1.5.127: control de la ganancia por acción (Guille 14/12)
         ("Ganancia por acción (diluida)", ["Diluted EPS"], "eps"),
         ("Acciones promedio (diluidas)", ["Diluted Average Shares"], "n")]),
@@ -390,6 +391,7 @@ _MARCA_TTM = "TTM|"
 # v1.5.127 (Guille 16/12/2026, caso GOOGL): la depreciación también va celda por celda. Yahoo a veces manda «Depreciation And Amortization»
 # con un solo año (GOOGL: solo 2022) y «Depreciation Amortization Depletion» completa; las dos dan el mismo número en 1.145 de 1.156 años.
 POR_CELDA = {"Gasto por intereses", "Intereses pagados", "Depreciación y amortización"}
+SUMA_PARCIAL = {"Net Income Discontinuous Operations"}
 
 
 def _col_ttm(q, flujo):
@@ -406,6 +408,8 @@ def _col_ttm(q, flujo):
             return None, None
         c4 = q.iloc[:, :4]
         res = c4.sum(axis=1, min_count=4)
+        for r in [r for r in c4.index if str(r) in SUMA_PARCIAL]:   # Guille 21/12/2026: trimestre sin negocio vendido = vacío (= 0)
+            res[r] = c4.loc[r].astype(float).sum(min_count=1)
         prom = [r for r in c4.index if str(r) in ("Diluted Average Shares", "Basic Average Shares", "Tax Rate For Calcs")]
         for r in prom:
             res[r] = c4.loc[r].astype(float).mean(skipna=False)
@@ -447,7 +451,9 @@ def _con_ttm(anual, trimestral, flujo, ttm_yahoo=None):
             return anual
         df = anual.copy()
         # filas de intereses que solo vienen en los trimestres o en el dato de 12 meses (otra clave de Yahoo): se agregan para la columna TTM
-        extra = [k for k in _CLAVES_POR_CELDA() if k in serie.index and k not in df.index]
+        # 22/12/2026 (Eni, error de lectura informado): lo mismo con el resultado de los negocios vendidos si la primera venta es de este año
+        # (los años fiscales no traen la fila y se perdía: la ganancia de 12 meses quedaba con las discontinuadas adentro)
+        extra = [k for k in dict.fromkeys(_CLAVES_POR_CELDA() + sorted(SUMA_PARCIAL)) if k in serie.index and k not in df.index]
         if extra:
             df = df.reindex(list(df.index) + extra)
         df.insert(0, _MARCA_TTM + fecha.strftime("%Y-%m-%d"), serie.reindex(df.index))
@@ -921,6 +927,13 @@ EPS_DE_YAHOO = {"ING", "MUFG"}
 #   (ticker) -> {año: (ganancia por acción diluida, moneda)} que pone bajar_paquetes_yahoo.py (en la app queda en None: sin consulta).
 SEC_EPS = None
 EPS_SEC_TOLERANCIA = 0.05
+# - BSBR (Guille 21/12/2026): el trailingEps de Yahoo viene por acción y el ADR tiene 2: para el CONTROL de los 12 meses se lo multiplica por 2
+#   (el número que entra es el de Stock Analysis).
+CONTROL_YAHOO_X = {"BSBR": 2.0}
+# Error de lectura corregido (21/12/2026, OK de Guille): en BSBR cada unit (= 1 ADR) es 1 acción común + 1 preferida y el «resultado neto para
+# accionistas comunes» de Yahoo deja afuera a las preferidas (la mitad). El control de la ganancia anual de Stock Analysis (por unit) se hace
+# contra el resultado neto total ÷ units; si no, la daba como error grosero (3,42 contra 1,66) y descartaba los años.
+NETO_TOTAL_POR_UNIT = {"BSBR"}
 
 
 def unidad_sa(ticker, info, sa, usd_por_unidad, pais=None):
@@ -971,6 +984,8 @@ def completar_eps_ttm_sa(estados, info, sa, usd_por_unidad, ticker=None):
         k, origen = unidad_sa(ticker, info, sa, usd_por_unidad, pais=(info or {}).get("country") or "extranjera")
         if k is None:
             return False, origen
+        if eps_usd is not None:
+            eps_usd = eps_usd * CONTROL_YAHOO_X.get(str(ticker).upper(), 1.0)   # Guille 21/12/2026 (BSBR)
         if eps_usd is not None and usd_por_unidad:
             v_usd = sa["ttm"] * k * usd_por_unidad
             if (v_usd > 0) != (eps_usd > 0):
@@ -1057,7 +1072,7 @@ def completar_por_accion_sa(estados, info, sa, ticker, usd_por_unidad=None):
         # v1.5.127 (Guille 14/12, blindaje): Yahoo ya no manda la ganancia por acción (cambió el nombre) → entra Stock Analysis hasta que confirme
         # la SEC. Nuestra cuenta (resultado de los accionistas comunes ÷ acciones) ya no descarta: si no cierra, el dato entra «a confirmar»
         # y va al mail. Solo se descarta un error grosero (el doble o más, o signo distinto: unidad o moneda) → último dato bueno.
-        neto = _celda(estados, "resultados", "Resultado neto para accionistas comunes", a)
+        neto = None if t_up in NETO_TOTAL_POR_UNIT else _celda(estados, "resultados", "Resultado neto para accionistas comunes", a)
         if neto is None:
             neto = _celda(estados, "resultados", "Resultado neto", a)
         fuente_eps = det.replace("÷", "×") if k != 1 else det
@@ -1084,6 +1099,51 @@ def completar_por_accion_sa(estados, info, sa, ticker, usd_por_unidad=None):
         _poner(estados, "resultados", EPS_ROT, a, valor, fuente_eps, "eps")
         _poner(estados, "resultados", ACC_ROT, a, n_acc / k, det, "n")
         hechos.append(str(a))
+    return hechos
+
+
+# Guille 21/12/2026, opción 2 (umbral B): cuando una empresa vende o separa un negocio, la app usa la ganancia del negocio que sigue (operaciones
+# continuas), en toda la app (regla del 15/12). Cuenta como «vendió un negocio» el período en que el resultado de las discontinuadas pasa el 5 %
+# de la ganancia de las continuas.
+DISC_ROT = "Resultado de operaciones discontinuadas"
+CONT_ROT = "Resultado de operaciones continuas"
+DISC_UMBRAL = 0.05
+FUENTE_CONT = "operaciones continuas (Guille 21/12/2026, opción 2)"
+
+
+def discontinuadas_pesan(disc, cont):
+    """True si el resultado de negocios vendidos o separados pasa el 5 % de la ganancia de las continuas (umbral B de Guille)."""
+    if disc is None or cont is None or disc == 0:
+        return False
+    return abs(disc) > DISC_UMBRAL * abs(cont)
+
+
+def eps_continuas(estados):
+    """En cada columna (12 meses y años) donde las discontinuadas pesan, la ganancia por acción pasa a ser la de las continuas: resultado de las
+    continuas ÷ acciones diluidas de la misma columna (por ADR, en la moneda de los estados). La de antes (con discontinuadas) queda escrita en
+    la fuente. No se vuelve a hacer sobre una columna ya pasada. Devuelve la lista de lo hecho."""
+    hechos = []
+    res = (estados or {}).get("resultados") or {}
+    for col in res.get("anios") or []:
+        disc, cont = _celda(estados, "resultados", DISC_ROT, col), _celda(estados, "resultados", CONT_ROT, col)
+        if not discontinuadas_pesan(disc, cont):
+            continue
+        fu = _fuente_de((estados.get("fuentes") or {}), EPS_ROT, col)
+        if FUENTE_CONT in fu:
+            continue
+        eps, acc = _celda(estados, "resultados", EPS_ROT, col), _celda(estados, "resultados", ACC_ROT, col)
+        if not acc:                                       # sin acciones: las que salen de la ganancia total y el resultado para los accionistas
+            neto = _celda(estados, "resultados", "Resultado neto para accionistas comunes", col)
+            if neto is None:
+                neto = _celda(estados, "resultados", "Resultado neto", col)
+            acc = neto / eps if (neto and eps and (neto > 0) == (eps > 0)) else None
+        if not acc or acc <= 0:
+            hechos.append(f"{col}: sin acciones para la ganancia de las continuas (queda la total)")
+            continue
+        nuevo = cont / acc
+        antes = f"; con discontinuadas era {eps:.2f}" if eps is not None else ""
+        _poner(estados, "resultados", EPS_ROT, col, nuevo, f"{FUENTE_CONT}: continuas ÷ acciones{antes}", "eps")
+        hechos.append(f"{col} {nuevo:.2f}" + (f" (con discontinuadas {eps:.2f})" if eps is not None else ""))
     return hechos
 
 
@@ -1217,6 +1277,8 @@ def bajar_paquete(ticker, timeout=25.0, ticker_obj=None):
             fx = 1.0
         if not en_dolares:
             out["por_accion_sa"] = completar_por_accion_sa(out["estados"], info, sa, str(ticker), usd_por_unidad=fx)    # v1.5.125 / v1.5.127
+        if out.get("estados"):
+            out["eps_continuas"] = eps_continuas(out["estados"])         # Guille 21/12/2026, opción 2
         html_res = (sa or {}).pop("_html", None)
         if en_dolares and fx:                             # los controles comparan contra Stock Analysis pasado a dólares
             sa = dict(sa, ingresos=_sa_a_dolares(sa.get("ingresos"), fx), provisiones=_sa_a_dolares(sa.get("provisiones"), fx), moneda=mon)

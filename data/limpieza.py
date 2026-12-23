@@ -1,0 +1,306 @@
+"""
+Limpieza de lo extraordinario (Guille, 22/12/2026: «limpieza de lo extraordinario, todo OK»).
+
+La misma regla que el resultado operativo del EBITDA (E1, 19/12/2026), llevada a la ganancia del P/E: en un período (12 meses o año fiscal) en que la
+ganancia informada se aleja más de 25 % de la ganancia sin lo que pasa una sola vez (ventas de activos, pérdidas de valor, juicios, reestructuraciones,
+inversiones), ese período va con la limpia. Los períodos sin extraordinarios quedan con el dato de siempre. Igual en el dato de hoy y en los años de la
+mediana. En el EV/EBITDA, lo mismo con el resultado operativo de Stock Analysis (sin cargos) cuando el que usa la app se aleja más de 25 %.
+
+- Ganancia limpia = «EBT Excluding Unusual Items» (Stock Analysis) × (1 − tasa de impuestos habitual de la empresa) + minoritarios − preferidas.
+  Tasa habitual = mediana de sus tasas de cada período (entre 0 y 85 %, por las petroleras noruegas y británicas); con menos de 2, 21 %.
+- P/E limpio = capitalización del período (Stock Analysis) ÷ ganancia limpia. Pérdida limpia = sin P/E ese período.
+- La empresa que acaba de cerrar su año no trae columna de 12 meses: hoy = su último año fiscal.
+- P/FCF: no se limpia (Stock Analysis no separa lo extraordinario de la caja).
+- No se toca lo que decidió Guille a mano para ese múltiplo (promedio, mediana, corregir en data/revision_e2.json), las escisiones en etapa 2 ni NO_LIMPIAR.
+
+Datos: data/limpieza_sa.json (lo renueva generar_cache.py; si una página no responde queda el último dato bueno).
+La fila guarda lo de antes en fila["limpieza"][métrica] = {"hoy", "mediana", "anios_n", "periodos"}: aplicar dos veces da lo mismo.
+"""
+import json
+import os
+import re
+import statistics as _st
+import time
+
+RUTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "limpieza_sa.json")
+UMBRAL = 0.25
+TASA_RESPALDO, TASA_MAX = 0.21, 0.85
+MIN_ANIOS, ULTIMOS = 3, 5
+NO_LIMPIAR = {"TCOM": "Stock Analysis reparte la ganancia de sus inversiones en dos renglones y la limpia da pérdida (Guille, 22/12/2026)"}
+SIN_PER = {"LAC": "la ganancia de 12 meses viene de sus inversiones; el negocio todavía no vende y pierde (planilla aprobada por Guille, 22/12/2026)"}
+FILAS_INC = ("Revenue", "Operating Income", "EBT Excluding Unusual Items", "Pretax Income", "Income Tax Expense", "Minority Interest in Earnings",
+             "Preferred Dividends & Other Adjustments", "Net Income to Common", "Net Income")
+FILAS_RAT = ("PE Ratio", "PS Ratio")
+
+
+# ------------------------------------------------------------------------------------------------------------------------- lectura
+def _num(x):
+    if x is None:
+        return None
+    try:
+        v = float(str(x).replace(",", "").replace("%", "").strip())
+    except ValueError:
+        return None
+    return v if v == v else None
+
+
+def _periodo(c):
+    """«TTM» / «Current» → «hoy»; «FY 2025» → «2025»; el resto, None."""
+    c = str(c).strip()
+    if c in ("TTM", "Current"):
+        return "hoy"
+    m = re.match(r"FY\s*(20\d\d)", c)
+    return m.group(1) if m else None
+
+
+def _tablas(html_pagina):
+    import html as _h
+    out = {}
+    for tb in re.findall(r"<table.*?</table>", html_pagina or "", re.S):
+        filas = [[re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", x))).strip() for x in re.findall(r"<t[hd].*?</t[hd]>", tr, re.S)]
+                 for tr in re.findall(r"<tr.*?</tr>", tb, re.S)]
+        filas = [f for f in filas if f]
+        if filas:
+            for f in filas[1:]:
+                out.setdefault(f[0], dict(zip(filas[0][1:], f[1:])))
+    return out
+
+
+def compacto(inc, rat):
+    """{"inc": {fila: {"hoy": v, "2025": v}}, "rat": {...}} con solo las filas que usa la cuenta. None si falta la fila principal."""
+    def corto(tabla, filas):
+        o = {}
+        for f in filas:
+            d = {_periodo(c): _num(v) for c, v in (tabla.get(f) or {}).items() if _periodo(c)}
+            if any(v is not None for v in d.values()):
+                o[f] = d
+        return o
+    a, b = corto(inc or {}, FILAS_INC), corto(rat or {}, FILAS_RAT)
+    if not a.get("EBT Excluding Unusual Items"):      # sin la fila: la empresa no tuvo extraordinarios (AAPL, NFLX) o la página no respondió
+        return {"inc": {}, "rat": {}} if a.get("Revenue") else None
+    anios = sorted(k for k in a["EBT Excluding Unusual Items"] if k != "hoy")
+    if "hoy" not in a["EBT Excluding Unusual Items"] and anios:        # cerró el año hace poco: hoy = último año fiscal
+        for d in a.values():
+            if d.get(anios[-1]) is not None:
+                d["hoy"] = d[anios[-1]]
+    return {"inc": a, "rat": b}
+
+
+def bajar(ticker, session=None):
+    from data import stockanalysis as SA
+    base = f"https://stockanalysis.com/stocks/{ticker.lower().replace('-', '.')}/financials/"
+    pags = []
+    for p in ("income-statement/", "ratios/"):
+        time.sleep(SA.REQUEST_DELAY)
+        pags.append(_tablas(SA._fetch_html(base + p, session)))
+    return compacto(*pags)
+
+
+def leer(ruta=None):
+    try:
+        with open(ruta or RUTA, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {"datos": {}}
+
+
+def renovar(tickers, fecha, ruta=None, session=None, bajar_uno=bajar, dias=0):
+    """Baja lo de cada empresa y guarda el archivo; la que no responde conserva su último dato bueno. Las que se bajaron hace menos de `dias` días no
+    se vuelven a pedir. Devuelve (bajadas, sin respuesta)."""
+    import datetime as _dt
+    d = leer(ruta)
+    datos, bien, mal = d.setdefault("datos", {}), [], []
+    for t in tickers:
+        f = (datos.get(t) or {}).get("fecha")
+        if f and dias and (_dt.date.fromisoformat(fecha) - _dt.date.fromisoformat(f)).days < dias:
+            continue
+        try:
+            x = bajar_uno(t, session)
+        except Exception:  # noqa: BLE001
+            x = None
+        if x:
+            x["fecha"] = fecha
+            datos[t] = x
+            bien.append(t)
+        else:
+            mal.append(t)
+            if len(mal) >= 15 and not bien:       # Stock Analysis no responde: queda todo lo anterior
+                break
+    if bien:
+        d["_leeme"] = "Datos de Stock Analysis para la limpieza de lo extraordinario (data/limpieza.py)."
+        tmp = (ruta or RUTA) + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+        os.replace(tmp, ruta or RUTA)
+    return bien, mal
+
+
+# ------------------------------------------------------------------------------------------------------------------------- la cuenta
+def tasa(x):
+    pt, tx = x["inc"].get("Pretax Income") or {}, x["inc"].get("Income Tax Expense") or {}
+    v = [tx[c] / a for c, a in pt.items() if a and a > 0 and tx.get(c) is not None and 0 <= tx[c] / a <= TASA_MAX]
+    return _st.median(v) if len(v) >= 2 else TASA_RESPALDO
+
+
+def ganancias(x):
+    """{período: (informada, limpia)} en millones de la moneda de los estados."""
+    i, k = x["inc"], tasa(x)
+    n = i.get("Net Income to Common") or i.get("Net Income") or {}
+    mi, pf = i.get("Minority Interest in Earnings") or {}, i.get("Preferred Dividends & Other Adjustments") or {}
+    return {c: (n.get(c), v * (1 - k) + (mi.get(c) or 0) - (pf.get(c) or 0))
+            for c, v in i["EBT Excluding Unusual Items"].items() if v is not None}
+
+
+def se_aleja(informado, limpio, umbral=UMBRAL):
+    if informado is None or limpio is None:
+        return False
+    return (informado > 0) != (limpio > 0) or abs(informado - limpio) > umbral * abs(limpio)
+
+
+def _mediana(d):
+    v = [d[k] for k in sorted((k for k in d if k != "hoy"), reverse=True)[:ULTIMOS] if d[k] and 0 < d[k] < 2000]
+    return (_st.median(v), len(v)) if len(v) >= MIN_ANIOS else (None, len(v))
+
+
+def _original(fila, metrica):
+    """Lo que tenía la fila antes de la limpieza (si ya se había aplicado, lo guardado)."""
+    g = (fila.get("limpieza") or {}).get(metrica) if isinstance(fila.get("limpieza"), dict) else None
+    if g:
+        return g["hoy"], g["mediana"], g["anios_n"], dict(g.get("historia") or {})
+    h = (fila.get("historia_anual") or {}).get(metrica) if isinstance(fila.get("historia_anual"), dict) else None
+    n = (fila.get("anios_historia") or {}).get(metrica) if isinstance(fila.get("anios_historia"), dict) else None
+    return _num(fila.get(f"{metrica}_actual")), _num(fila.get(f"{metrica}_mediana")), n, {str(k): v for k, v in (h or {}).items()}
+
+
+def _salida(nuevo, tocados, dato, med, n, propia):
+    """(hoy, mediana, años, {año: múltiplo}, períodos limpiados, dato de abajo) o None si no hay nada extraordinario. Si lo extraordinario está
+    solo en los 12 meses, la mediana queda la de siempre."""
+    if not tocados:
+        return None
+    if tocados == ["hoy"]:
+        anios, m, cuantos = propia, med, n
+    else:
+        anios = {k: y for k, y in nuevo.items() if k != "hoy"}
+        m, cuantos = _mediana(nuevo)
+    ult = [dato[k] for k in sorted((k for k in dato if k != "hoy" and dato[k] is not None), reverse=True)[:3]]
+    prom = sum(ult) / 3 if len(ult) == 3 else None
+    ttm = dato.get("hoy")
+    abajo = {"ttm": ttm, "prom": prom, "mediana": sorted(ult)[1] if prom is not None else None,
+             "dif": ttm / prom - 1 if (ttm is not None and prom and prom > 0) else None, "anios": []}
+    return nuevo.get("hoy"), m, cuantos, anios, sorted(tocados, reverse=True), abajo
+
+
+def limpiar_per(fila, x):
+    z = _limpiar_per(fila, x)
+    if fila.get("ticker") in SIN_PER and _original(fila, "per")[0]:
+        _h, med, n, propia = _original(fila, "per")
+        z = (None, med, n, propia, sorted({"hoy", *(z[4] if z else [])}, reverse=True), z[5] if z else {"ttm": None, "prom": None, "dif": None, "anios": []})
+    return z
+
+
+def _limpiar_per(fila, x):
+    g = ganancias(x)
+    hoy, med, n, propia = _original(fila, "per")
+    pe, ps, v = x["rat"].get("PE Ratio") or {}, x["rat"].get("PS Ratio") or {}, x["inc"].get("Revenue") or {}
+    base = dict(propia) if (propia and fila.get("per_continuas")) else {k: y for k, y in pe.items() if k != "hoy" and y}
+    if hoy:
+        base["hoy"] = hoy
+    nuevo, tocados, dato = {}, [], {}
+    for k in set(g) | set(base):
+        inf, lim = g.get(k, (None, None))
+        cap = pe[k] * inf if (pe.get(k) and inf and inf > 0) else (ps[k] * v[k] if (ps.get(k) and v.get(k)) else None)
+        limpio = cap / lim if (cap and lim and lim > 0) else None
+        raro = se_aleja(inf, lim)
+        if raro and base.get(k) and lim and lim > 0 and not cap:
+            raro = False                       # falta la capitalización de ese año: queda el dato de siempre
+        if raro and fila.get("per_continuas") and base.get(k) and limpio and abs(limpio / base[k] - 1) <= UMBRAL:
+            raro = False                       # la ganancia del negocio que sigue ya lo había limpiado
+        if k == "hoy" and not raro and base.get(k) and not fila.get("per_continuas") and inf is not None and inf < 0:
+            raro = True                        # pérdida, también sin lo extraordinario: sin P/E de hoy (Guille 21/12/2026)
+        if raro:
+            tocados.append(k)
+        dato[k] = lim if raro else inf
+        y = limpio if raro else base.get(k)
+        if y:
+            nuevo[k] = round(y, 2)
+    return _salida(nuevo, tocados, dato, med, n, propia)
+
+
+def limpiar_ev(fila, x, paquete):
+    from data import control_e2 as E2
+    hoy, med, n, propia = _original(fila, "ev_ebitda")
+    op, v = x["inc"].get("Operating Income") or {}, x["inc"].get("Revenue") or {}
+
+    def ser(parte, f):
+        a, b = E2.serie(paquete, parte, f)
+        d = {str(k): y for k, y in b}
+        d["hoy"] = a
+        return d
+    eb, da, vt = ser("resultados", "EBITDA"), ser("flujo", "Depreciación y amortización"), ser("resultados", "Ingresos")
+    if not any(da.values()):
+        da = ser("resultados", "Depreciación y amortización")
+    base = {k: y for k, y in propia.items() if y}
+    if hoy:
+        base["hoy"] = hoy
+    fx = E2._usd_por_moneda(fila) or 1.0
+    nuevo, tocados, dato = dict(base), [], dict(eb)
+    for k in op:
+        ye = (_num(fila.get("ebitda_12m")) or eb.get("hoy")) if k == "hoy" else eb.get(k)
+        if op[k] is None or not v.get(k) or da.get(k) is None or not vt.get(k) or ye is None:
+            continue
+        f = vt[k] / (v[k] * 1e6)                     # Stock Analysis (millones de su moneda) → moneda y unidad de los estados de la app
+        limpio = op[k] * 1e6 * f + da[k]
+        if not se_aleja(ye, limpio):
+            continue
+        ev = base[k] * ye if (base.get(k) and ye > 0) else None
+        if ev is None and k == "hoy" and _num(fila.get("ev_sobre_cap")) and _num(fila.get("market_cap")):
+            ev = fila["market_cap"] * fila["ev_sobre_cap"] / fx
+        tocados.append(k)
+        dato[k] = limpio
+        nuevo.pop(k, None)
+        if ev and limpio > 0 and ev / limpio <= 500:      # más de 500 no es creíble (RANGOS_PLAUSIBLES)
+            nuevo[k] = round(ev / limpio, 3)
+    return _salida(nuevo, tocados, dato, med, n, propia)
+
+
+def _pesos(fila, sector_config):
+    """Métricas del grupo de la empresa. Una fila recién bajada todavía no trae `grupo_valuacion`: va el grupo de pantalla (los que se dividen por
+    dentro usan P/E en todas sus partes y EV/EBITDA en todas o en ninguna)."""
+    from config.sectors import TICKER_TO_SECTOR
+    for g in (fila.get("grupo_valuacion"), fila.get("sector"), TICKER_TO_SECTOR.get(fila.get("ticker"))):
+        if isinstance(g, str) and g in sector_config:
+            return sector_config[g]["metrics"]
+    return {"per": 1.0}
+
+
+def aplicar(filas, paquetes, sector_config, datos=None, registro=None, hoy=None):
+    """Limpia el P/E y el EV/EBITDA de las filas (antes de las decisiones del control E2 y del puntaje). Devuelve {ticker: {métrica: períodos}}."""
+    from data import control_e2 as E2
+    datos = datos if datos is not None else (leer().get("datos") or {})
+    registro = registro if registro is not None else E2.leer()
+    hecho = {}
+    for r in filas:
+        t, x = r.get("ticker"), datos.get(r.get("ticker"))
+        w = _pesos(r, sector_config)
+        for m, cuenta in (("per", lambda: limpiar_per(r, x)), ("ev_ebitda", lambda: limpiar_ev(r, x, (paquetes or {}).get(t)))):
+            a, md, n, h = _original(r, m)
+            previo = isinstance(r.get("limpieza"), dict) and r["limpieza"].pop(m, None)
+            if previo:                                             # vuelve a lo de antes de limpiar y cuenta de nuevo
+                r[f"{m}_actual"], r[f"{m}_mediana"] = a, md
+                r["anios_historia"] = dict(r.get("anios_historia") or {}, **{m: n})
+                if h or (r.get("historia_anual") or {}).get(m):
+                    r["historia_anual"] = {k: y for k, y in dict(r.get("historia_anual") or {}, **{m: h}).items() if y}
+            dec = E2.vigente(t, m, hoy, registro)
+            if not (x and x.get("inc")) or not w.get(m) or t in NO_LIMPIAR or r.get("escision_etapa") == 2 or (dec and dec["decision"] in ("promedio", "mediana", "corregir")):
+                continue
+            z = cuenta()
+            if not z:
+                continue
+            r.setdefault("limpieza", {}) if isinstance(r.get("limpieza"), dict) else r.update({"limpieza": {}})
+            r["limpieza"][m] = {"hoy": a, "mediana": md, "anios_n": n, "historia": h, "periodos": z[4], "dato": z[5], "fuente": "Stock Analysis (sin extraordinarios)"}
+            r[f"{m}_actual"], r[f"{m}_mediana"] = z[0], z[1]
+            r["anios_historia"] = dict(r.get("anios_historia") or {}, **{m: z[2]})
+            if z[3]:
+                r["historia_anual"] = dict(r.get("historia_anual") or {}, **{m: z[3]})
+            hecho.setdefault(t, {})[m] = z[4]
+    return hecho

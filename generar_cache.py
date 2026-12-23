@@ -87,6 +87,24 @@ try:
                                    f"de {_v} a {_n} ({(_r.get('ev_ebitda_detalle_familia') or '').strip()})"})
 except Exception:  # noqa: BLE001
     pass
+# 22/12/2026 (Guille: «limpieza de lo extraordinario, todo OK»): P/E y EV/EBITDA sin lo que pasa una sola vez (data/limpieza.py)
+try:
+    import pandas as pd
+    from config.sectors import SECTOR_CONFIG as _SC
+    from data import limpieza as _LI
+    from data import paquetes_yahoo as _PQ
+    from data import stockanalysis as _SAl
+    if _SAl.sa_disponible():
+        print("  Ganancia sin lo extraordinario (Stock Analysis, unos 12 minutos)...")
+        _bien, _mal = _LI.renovar(tickers, datetime.now().date().isoformat(), dias=5)
+        if _mal:
+            print(f"  {len(_mal)} empresas quedaron con su dato anterior: {', '.join(_mal[:20])}")
+    _filas = _limpiar(df.to_dict(orient="records"))
+    _hecho = _LI.aplicar(_filas, _PQ.cargar()[0] or {}, _SC)
+    df = pd.DataFrame(_filas)
+    print(f"  Limpieza de lo extraordinario: {len(_hecho)} empresas")
+except Exception as _ex:  # noqa: BLE001
+    _alertas_cache.append({"ticker": "-", "tipo": "error", "detalle": f"no se pudo aplicar la limpieza de lo extraordinario: {_ex}"})
 # v1.5.127 (Guille 19/12/2026): decisiones vigentes de la revisión del control E2 («promedio» y «corregir»; las exclusiones las aplica el motor)
 try:
     from data import control_e2 as _E2

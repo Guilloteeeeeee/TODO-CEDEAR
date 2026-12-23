@@ -216,7 +216,8 @@ try:
                           H.leer("precios_mensuales.json", {}), estim)
     s4 = {t: (res[t].get("v4") or {}).get("score") for t in tks}
     # con los datos del 19/12/2026 da 43 (payout futuro con 1 analista y sin ventas; para revisar con Guille): antes, con los del 08/12, 63
-    chk(s4["AEG"] == 43, f"Aegon con el payout en euros: 43 con los datos del 19/12 ({s4['AEG']})")
+    # 21/12/2026: 35 (con las ventas de 2022-2025 que decidió Guille el 21/12 entra la variable de ventas: −5,1 % → 0 puntos)
+    chk(s4["AEG"] == 35, f"Aegon con el payout en euros: 35 con los datos del 21/12 ({s4['AEG']})")
     chk(v(res["JNJ"]["v4"], "re_ta")["pts"] == 10, "J&J: ganancias retenidas con el renglón combinado, segura")
     chk(all(s4[t] is not None and s4[t] <= 19 for t in ("HMC", "F", "HOG")), f"Honda, Ford y Harley con resultado industrial negativo: 19 o menos ({s4})")
     chk(res["TJX"]["v4"]["historial"]["ultimo_corte"] == 2020, "TJX: suspensión de 2020")
@@ -233,9 +234,15 @@ try:
     chk(v(res["LYG"]["v4"], "cet1")["pts"] == 10 and s4["BSBR"] is not None, "Lloyds en la zona gris del CET1; Santander Brasil con requisito")
     chk(s4["XP"] is None, "XP sin requisito: No clasificable (Guille 08/12/2026)")
     # 20/12/2026: Yahoo da la capitalización de BSBR al doble (acciones × precio del ADR, que son 2 acciones) → acciones por ADR de la tabla
+    # 22/12/2026: la capitalización de BSBR ya viene corregida (opción A de Guille); el respaldo de la tabla se prueba con la de Yahoo al doble
     ep = v(res["BSBR"]["v4"], "eps_payout")
-    chk(ep and 60 < ep["valor"] < 80 and any("tabla" in n for n in res["BSBR"]["v4"]["notas"]),
-        f"Santander Brasil: payout con 2 acciones por ADR de la tabla (≈70 %, no 139 %) ({ep})")
+    chk(ep and 60 < ep["valor"] < 80, f"Santander Brasil: payout con la capitalización corregida (60 a 80 %, no 139 %) ({ep})")
+    doble = dict(cache, BSBR=dict(cache["BSBR"], market_cap=35080511488.0))
+    r2 = C.calcular_todo(["BSBR"], doble, PY.cargar()[0], H.leer("estados.json", {}), H.leer("splits.json", {}), H.leer("dividendos.json", {}),
+                         H.leer("precios_mensuales.json", {}), estim)["BSBR"]["v4"]
+    ep2 = v(r2, "eps_payout")
+    chk(ep2 and 60 < ep2["valor"] < 80 and any("tabla" in n for n in r2["notas"]) and r2["score"] == s4["BSBR"],
+        f"Santander Brasil: con la capitalización de Yahoo al doble, 2 acciones por ADR de la tabla y el mismo puntaje ({ep2})")
     c1 = json.load(open("data/cet1_bancos.json", encoding="utf-8"))["datos"]
     chk(all(c1[t].get("requisito") for t in ("HSBC", "BCS", "LYG", "SAN", "BBVA", "MUFG", "MFG", "NMR", "KB", "HDB", "ITUB", "BBD", "BSBR")),
         "requisito de CET1 de los 13 bancos")

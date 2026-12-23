@@ -15,6 +15,7 @@ v1.5.127 — Control E2 de los múltiplos (paquete de valuación de Guille, 13 a
 import datetime as _dt
 import json
 import os
+import re as _re
 
 RUTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "revision_e2.json")
 
@@ -30,7 +31,7 @@ DATO = {"per": ("resultados", "Ganancia por acción (diluida)", "ganancia por ac
 PISTA = {"per": ("resultados", "Resultado operativo", "resultado operativo"),
          "p_fcf": ("resultados", "Resultado neto", "resultado neto"),
          "ev_ebitda": ("resultados", "Ingresos", "ventas")}
-DECISIONES = ("mantener", "promedio", "excluir", "corregir", "escision")
+DECISIONES = ("mantener", "promedio", "mediana", "excluir", "corregir", "escision")   # «mediana» de 3 años: Guille 22/12/2026 (STNE)
 
 
 # ----------------------------------------------------------------------------------------------------------------- registro de decisiones
@@ -63,7 +64,7 @@ def vencimiento(dec):
     """Hasta cuándo vale una decisión: la fecha fijada, o 6 meses desde la decisión (mantener, promedio, corregir)."""
     if dec.get("hasta"):
         return str(dec["hasta"])[:10]
-    if dec.get("decision") in ("mantener", "promedio", "corregir") and dec.get("fecha"):
+    if dec.get("decision") in ("mantener", "promedio", "mediana", "corregir") and dec.get("fecha"):
         return mas_meses(dec["fecha"])
     return None
 
@@ -118,11 +119,12 @@ def comparar_dato(paquete, parte, fila):
     promedio no es positivo (no se puede saber si se movió el precio)."""
     ttm, anu = serie(paquete, parte, fila)
     anu = anu[:ANIOS]
-    out = {"ttm": ttm, "prom": None, "dif": None, "anios": [a for a, _ in anu]}
+    out = {"ttm": ttm, "prom": None, "mediana": None, "dif": None, "anios": [a for a, _ in anu]}
     if ttm is None or len(anu) < ANIOS:
         return out
     prom = sum(v for _, v in anu) / ANIOS
     out["prom"] = prom
+    out["mediana"] = sorted(v for _, v in anu)[ANIOS // 2]
     if prom > 0:
         out["dif"] = ttm / prom - 1
     return out
@@ -155,19 +157,29 @@ def controlar(filas, paquetes, sector_config, hoy=None, registro=None):
     for r in filas:
         t = r.get("ticker")
         w = pesos(r, sector_config)
-        if r.get("escision_etapa") == 1:
-            continue                      # «Datos insuficientes por escisión reciente»: no se valúa
+        if r.get("escision_etapa") in (1, 2):
+            continue                      # etapa 1: «Datos insuficientes por escisión reciente»; etapa 2: sin medianas propias (respaldo)
+        try:
+            from config.sectors import METRICAS_EXCLUIDAS as _EXC, MIN_ANIOS_MEDIANA_PROPIA as _MIN_ANIOS
+        except Exception:  # noqa: BLE001
+            _EXC, _MIN_ANIOS = {}, 3
         for m in METODOS:
-            if not w.get(m):
-                continue
+            if not w.get(m) or m in (_EXC.get(t) or {}):
+                continue                  # 21/12/2026: lo excluido a mano (BA, GEV) no se vuelve a mandar a revisión
             a, md = _num(r.get(f"{m}_actual")), _num(r.get(f"{m}_mediana"))
             if not a or not md or a <= 0 or md <= 0:
                 continue
+            n_anios = (r.get("anios_historia") or {}).get(m) if isinstance(r.get("anios_historia"), dict) else None
+            if n_anios is not None and n_anios < _MIN_ANIOS:
+                continue                  # 21/12/2026: el motor no usa esa mediana propia (menos de 3 años → referencia de respaldo)
             q = a / md
             if BAJO < q < ALTO:
                 continue
             pq = (paquetes or {}).get(t) or {}
             dato = comparar_dato(pq, *DATO[m][:2])
+            limpio = ((r.get("limpieza") or {}).get(m) or {}).get("dato") if isinstance(r.get("limpieza"), dict) else None
+            if limpio:                        # 22/12/2026: el múltiplo va sin lo extraordinario (data/limpieza.py): se compara el dato limpio
+                dato = limpio
             pista = comparar_dato(pq, *PISTA[m][:2])
             precio = dato["dif"] is not None and dato["ttm"] is not None and dato["ttm"] > 0 and abs(dato["dif"]) <= PRECIO
             fuente = (r.get("fuentes") or {}).get(m) if isinstance(r.get("fuentes"), dict) else None
@@ -206,6 +218,14 @@ def alertas(casos):
 
 
 # ----------------------------------------------------------------------------------------------------------------- efecto de las decisiones
+def _usd_por_moneda(fila):
+    """Dólares por unidad de la moneda de los estados: 1 si son en dólares; si no, el «fx spot» que la bajada anotó en moneda_nota; None si falta."""
+    if (fila.get("moneda_estados") or "USD").upper() == "USD":
+        return 1.0
+    x = _re.search(r"fx spot ([0-9.]+)", str(fila.get("moneda_nota") or ""))
+    return _num(x.group(1).rstrip(".")) if x else None
+
+
 def aplicar(filas, paquetes, hoy=None, registro=None):
     """Aplica en las filas (antes del puntaje) las decisiones vigentes de «promedio» y «corregir»: el múltiplo de hoy se rehace con el promedio de
     3 años o con el dato de la empresa (múltiplo × dato de 12 meses ÷ dato nuevo). Las exclusiones las aplica el motor (exclusiones()).
@@ -215,17 +235,33 @@ def aplicar(filas, paquetes, hoy=None, registro=None):
         t = r.get("ticker")
         for m in METODOS:
             dec = vigente(t, m, hoy, registro)
-            if not dec or dec["decision"] not in ("promedio", "corregir"):
+            if not dec or dec["decision"] not in ("promedio", "mediana", "corregir"):
                 if dec:
                     r.setdefault("revision_e2", {})[m] = f"{dec['decision']} (revisado el {_ddmmaaaa(dec.get('fecha'))})"
                 continue
             a = _num(r.get(f"{m}_actual"))
             dato = comparar_dato((paquetes or {}).get(t) or {}, *DATO[m][:2])
-            nuevo = dato["prom"] if dec["decision"] == "promedio" else _num(dec.get("valor"))
-            if not a or not dato["ttm"] or not nuevo or nuevo <= 0 or dato["ttm"] <= 0:
+            nuevo = {"promedio": dato["prom"], "mediana": dato["mediana"]}.get(dec["decision"], _num(dec.get("valor")))
+            # 21/12/2026 (error de cuenta corregido): «múltiplo × dato de 12 meses ÷ dato nuevo» solo vale si el múltiplo de hoy sale del mismo
+            # dato de 12 meses que tiene la app. Si sale de Stock Analysis (con su propio dato), se rehace directo: precio ÷ ganancia (P/E) o
+            # capitalización ÷ flujo libre (P/FCF), en las que presentan en dólares; en las demás no se aplica y queda anotado.
+            # 22/12/2026 (error de cuenta corregido): en el P/FCF la fuente real es fuentes["p_fcf"] (p_fcf_fuente describe la cuenta de la app aunque
+            # después la pise Stock Analysis: HIMS daba 8,1 en vez de 31,4). Las que no presentan en dólares usan el tipo de cambio de la fila.
+            fuente_hoy = ((r.get("fuentes") or {}).get(m) if m in ("per", "p_fcf") else "la app") or ""
+            directo = m in ("per", "p_fcf") and "stock analysis" in str(fuente_hoy).lower()
+            if directo:
+                base = _num(r.get("precio_actual")) if m == "per" else _num(r.get("market_cap"))
+                fx = _usd_por_moneda(r)
+                if not fx or not base or not nuevo or nuevo <= 0:
+                    r.setdefault("revision_e2", {})[m] = (f"{dec['decision']}: no se pudo aplicar (el múltiplo sale de Stock Analysis y falta el "
+                                                         f"tipo de cambio de los estados o el dato nuevo)")
+                    continue
+                r[f"{m}_actual"] = round(base / (nuevo * fx), 3)
+            elif not a or not dato["ttm"] or not nuevo or nuevo <= 0 or dato["ttm"] <= 0:
                 r.setdefault("revision_e2", {})[m] = f"{dec['decision']}: no se pudo aplicar (falta el dato de 12 meses o el dato nuevo)"
                 continue
-            r[f"{m}_actual"] = round(a * dato["ttm"] / nuevo, 3)
+            else:
+                r[f"{m}_actual"] = round(a * dato["ttm"] / nuevo, 3)
             r.setdefault("revision_e2", {})[m] = (f"{dec['decision']} (revisado el {_ddmmaaaa(dec.get('fecha'))}, hasta el "
                                                  f"{_ddmmaaaa(vencimiento(dec))}): {NOMBRE[m]} {_n(a)} → {_n(r[f'{m}_actual'])}")
             n += 1

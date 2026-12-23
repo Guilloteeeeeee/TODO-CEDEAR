@@ -1,5 +1,5 @@
 {
-"fecha": "20/12/2026",
+"fecha": "21/12/2026",
 "comparaciones": [
 {
 "ticker": "AAL",
@@ -8598,8 +8598,8 @@
 "fila": "Gasto por intereses",
 "anio": 2025,
 "yahoo": 3210000000.0,
-"sa": -3210000000.0,
-"dif": 0.0,
+"sa": -3072000000.0,
+"dif": 0.043,
 "coincide": true
 },
 {
@@ -8607,8 +8607,8 @@
 "fila": "Gasto por intereses",
 "anio": 2024,
 "yahoo": 3953000000.0,
-"sa": -3953000000.0,
-"dif": 0.0,
+"sa": -3796000000.0,
+"dif": 0.0397,
 "coincide": true
 },
 {
@@ -26331,8 +26331,8 @@
 "fila": "Resultado operativo",
 "anio": 2025,
 "yahoo": 608500000.0,
-"sa": 601423026.6958475,
-"dif": 0.0116,
+"sa": 603143735.4534864,
+"dif": 0.0088,
 "coincide": true
 },
 {
@@ -26340,8 +26340,8 @@
 "fila": "Resultado operativo",
 "anio": 2024,
 "yahoo": 667200000.0,
-"sa": 534852630.1831007,
-"dif": 0.1984,
+"sa": 536382876.8879175,
+"dif": 0.1961,
 "coincide": false
 },
 {
@@ -26349,8 +26349,8 @@
 "fila": "Resultado operativo",
 "anio": 2023,
 "yahoo": 262100000.0,
-"sa": 262054894.20890808,
-"dif": 0.0002,
+"sa": 262804649.59144592,
+"dif": 0.0027,
 "coincide": true
 },
 {
@@ -26358,8 +26358,8 @@
 "fila": "Resultado operativo",
 "anio": 2022,
 "yahoo": 220400000.0,
-"sa": -42492341.985702515,
-"dif": 0.8072,
+"sa": -42613915.22407532,
+"dif": 0.8067,
 "coincide": false
 },
 {
@@ -26367,8 +26367,8 @@
 "fila": "Resultado neto",
 "anio": 2025,
 "yahoo": 351900000.0,
-"sa": 350815422.8925705,
-"dif": 0.0031,
+"sa": 351819127.67887115,
+"dif": 0.0002,
 "coincide": true
 },
 {
@@ -26376,8 +26376,8 @@
 "fila": "Resultado neto",
 "anio": 2024,
 "yahoo": 352500000.0,
-"sa": 338839796.00667953,
-"dif": 0.0388,
+"sa": 339809237.7781868,
+"dif": 0.036,
 "coincide": true
 },
 {
@@ -26385,8 +26385,8 @@
 "fila": "Resultado neto",
 "anio": 2023,
 "yahoo": 164000000.0,
-"sa": 138135333.8855505,
-"dif": 0.1577,
+"sa": 138530547.68383503,
+"dif": 0.1553,
 "coincide": false
 },
 {
@@ -26394,8 +26394,8 @@
 "fila": "Resultado neto",
 "anio": 2022,
 "yahoo": -185400000.0,
-"sa": -184389431.61070347,
-"dif": 0.0055,
+"sa": -184916981.26494884,
+"dif": 0.0026,
 "coincide": true
 },
 {
@@ -26403,8 +26403,8 @@
 "fila": "EBITDA",
 "anio": 2025,
 "yahoo": 867153000.0,
-"sa": 737557726.4428139,
-"dif": 0.1494,
+"sa": 739667925.0597954,
+"dif": 0.147,
 "coincide": false
 },
 {
@@ -26412,8 +26412,8 @@
 "fila": "EBITDA",
 "anio": 2024,
 "yahoo": 911100000.0,
-"sa": 646331627.5179386,
-"dif": 0.2906,
+"sa": 648180822.5810528,
+"dif": 0.2886,
 "coincide": false
 },
 {
@@ -26421,8 +26421,8 @@
 "fila": "EBITDA",
 "anio": 2023,
 "yahoo": 556200000.0,
-"sa": 473741710.6330395,
-"dif": 0.1483,
+"sa": 475097115.18883705,
+"dif": 0.1458,
 "coincide": false
 },
 {
@@ -26430,8 +26430,8 @@
 "fila": "EBITDA",
 "anio": 2022,
 "yahoo": 430700000.0,
-"sa": 55028005.540668964,
-"dif": 0.8722,
+"sa": 55185444.09364462,
+"dif": 0.8719,
 "coincide": false
 },
 {
@@ -26439,8 +26439,8 @@
 "fila": "Gasto por intereses",
 "anio": 2025,
 "yahoo": 197000000.0,
-"sa": -193723376.09529495,
-"dif": 0.0166,
+"sa": -194277630.7463646,
+"dif": 0.0138,
 "coincide": true
 },
 {
@@ -26448,8 +26448,8 @@
 "fila": "Gasto por intereses",
 "anio": 2024,
 "yahoo": 212500000.0,
-"sa": -202176759.77945328,
-"dif": 0.0486,
+"sa": -202755200.08802414,
+"dif": 0.0459,
 "coincide": true
 },
 {
@@ -26457,8 +26457,8 @@
 "fila": "Gasto por intereses",
 "anio": 2023,
 "yahoo": 235800000.0,
-"sa": -206931788.10179234,
-"dif": 0.1224,
+"sa": -207523832.84270763,
+"dif": 0.1199,
 "coincide": false
 },
 {
@@ -26466,8 +26466,8 @@
 "fila": "Gasto por intereses",
 "anio": 2022,
 "yahoo": 223900000.0,
-"sa": -192138366.65451527,
-"dif": 0.1419,
+"sa": -192688086.49480343,
+"dif": 0.1394,
 "coincide": false
 },
 {
@@ -26475,8 +26475,8 @@
 "fila": "Caja e inversiones de corto plazo",
 "anio": 2025,
 "yahoo": 2625900000.0,
-"sa": 2544644601.0917425,
-"dif": 0.0309,
+"sa": 2551924987.8674746,
+"dif": 0.0282,
 "coincide": true
 },
 {
@@ -26484,8 +26484,8 @@
 "fila": "Caja e inversiones de corto plazo",
 "anio": 2024,
 "yahoo": 2202700000.0,
-"sa": 2402169863.5816574,
-"dif": 0.083,
+"sa": 2409042621.254921,
+"dif": 0.0857,
 "coincide": false
 },
 {
@@ -26493,8 +26493,8 @@
 "fila": "Caja e inversiones de corto plazo",
 "anio": 2023,
 "yahoo": 2150900000.0,
-"sa": 1833855922.9820967,
-"dif": 0.1474,
+"sa": 1839102699.0562677,
+"dif": 0.145,
 "coincide": false
 },
 {
@@ -26502,8 +26502,8 @@
 "fila": "Caja e inversiones de corto plazo",
 "anio": 2022,
 "yahoo": 2311300000.0,
-"sa": 2123736538.4846926,
-"dif": 0.0812,
+"sa": 2129812681.0640097,
+"dif": 0.0785,
 "coincide": false
 },
 {
@@ -26511,8 +26511,8 @@
 "fila": "Deuda total",
 "anio": 2025,
 "yahoo": 2711900000.0,
-"sa": 2689056572.3627806,
-"dif": 0.0084,
+"sa": 2696750130.787492,
+"dif": 0.0056,
 "coincide": true
 },
 {
@@ -26520,8 +26520,8 @@
 "fila": "Deuda total",
 "anio": 2024,
 "yahoo": 2602900000.0,
-"sa": 2885773855.1795483,
-"dif": 0.098,
+"sa": 2894030234.0090275,
+"dif": 0.1006,
 "coincide": false
 },
 {
@@ -26529,8 +26529,8 @@
 "fila": "Deuda total",
 "anio": 2023,
 "yahoo": 2982400000.0,
-"sa": 2542707367.3307896,
-"dif": 0.1474,
+"sa": 2549982211.560011,
+"dif": 0.145,
 "coincide": false
 },
 {
@@ -26538,8 +26538,8 @@
 "fila": "Deuda total",
 "anio": 2022,
 "yahoo": 3274200000.0,
-"sa": 3008700142.9200172,
-"dif": 0.0811,
+"sa": 3017308221.5189934,
+"dif": 0.0785,
 "coincide": false
 },
 {
@@ -26547,8 +26547,8 @@
 "fila": "Flujo de efectivo operativo",
 "anio": 2025,
 "yahoo": 870000000.0,
-"sa": 789686925.8284569,
-"dif": 0.0923,
+"sa": 791946269.3333626,
+"dif": 0.0897,
 "coincide": false
 },
 {
@@ -26556,8 +26556,8 @@
 "fila": "Flujo de efectivo operativo",
 "anio": 2024,
 "yahoo": 871200000.0,
-"sa": 974252469.599247,
-"dif": 0.1058,
+"sa": 977039866.6262627,
+"dif": 0.1083,
 "coincide": false
 },
 {
@@ -26565,8 +26565,8 @@
 "fila": "Flujo de efectivo operativo",
 "anio": 2023,
 "yahoo": 617000000.0,
-"sa": 497869076.564908,
-"dif": 0.1931,
+"sa": 499293511.018157,
+"dif": 0.1908,
 "coincide": false
 },
 {
@@ -26574,8 +26574,8 @@
 "fila": "Flujo de efectivo operativo",
 "anio": 2022,
 "yahoo": 751300000.0,
-"sa": 676446806.8927526,
-"dif": 0.0996,
+"sa": 678382163.3607149,
+"dif": 0.0971,
 "coincide": false
 },
 {
@@ -26583,8 +26583,8 @@
 "fila": "Inversión en activos fijos (CAPEX)",
 "anio": 2025,
 "yahoo": -483900000.0,
-"sa": -184037207.2905302,
-"dif": 0.6197,
+"sa": -184563749.20904636,
+"dif": 0.6186,
 "coincide": false
 },
 {
@@ -26592,8 +26592,8 @@
 "fila": "Inversión en activos fijos (CAPEX)",
 "anio": 2024,
 "yahoo": -466200000.0,
-"sa": -188263899.13260937,
-"dif": 0.5962,
+"sa": -188802533.87987614,
+"dif": 0.595,
 "coincide": false
 },
 {
@@ -26601,8 +26601,8 @@
 "fila": "Inversión en activos fijos (CAPEX)",
 "anio": 2023,
 "yahoo": -430800000.0,
-"sa": -209221246.18291855,
-"dif": 0.5143,
+"sa": -209819841.20607376,
+"dif": 0.513,
 "coincide": false
 },
 {
@@ -26610,8 +26610,8 @@
 "fila": "Inversión en activos fijos (CAPEX)",
 "anio": 2022,
 "yahoo": -256000000.0,
-"sa": -123607841.80000424,
-"dif": 0.5172,
+"sa": -123961491.5381372,
+"dif": 0.5158,
 "coincide": false
 },
 {
@@ -26619,8 +26619,8 @@
 "fila": "Dividendos pagados",
 "anio": 2025,
 "yahoo": -23600000.0,
-"sa": -23037231.660932302,
-"dif": 0.0238,
+"sa": -23103142.616301775,
+"dif": 0.0211,
 "coincide": true
 },
 {
@@ -26628,8 +26628,8 @@
 "fila": "Dividendos pagados",
 "anio": 2023,
 "yahoo": -13400000.0,
-"sa": -11737875.46977401,
-"dif": 0.124,
+"sa": -11771458.262950184,
+"dif": 0.1215,
 "coincide": false
 },
 {
@@ -40175,6 +40175,78 @@
 "yahoo": 403000000.0,
 "sa": -403000000.0,
 "dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "IP",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 1145000000.0,
+"sa": 1145000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "IP",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 1062000000.0,
+"sa": 1062000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "IP",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 1113000000.0,
+"sa": 1113000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "IP",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2022,
+"yahoo": 804000000.0,
+"sa": 804000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "IP",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 10317000000.0,
+"sa": 10538000000.0,
+"dif": 0.021,
+"coincide": true
+},
+{
+"ticker": "IP",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 5822000000.0,
+"sa": 5966000000.0,
+"dif": 0.0241,
+"coincide": true
+},
+{
+"ticker": "IP",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 5905000000.0,
+"sa": 6058000000.0,
+"dif": 0.0253,
+"coincide": true
+},
+{
+"ticker": "IP",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 5862000000.0,
+"sa": 6009000000.0,
+"dif": 0.0245,
 "coincide": true
 },
 {
@@ -63048,8 +63120,8 @@
 "fila": "Resultado operativo",
 "anio": 2025,
 "yahoo": 27758000000.0,
-"sa": 28493714716.896416,
-"dif": 0.0258,
+"sa": 28588366791.173817,
+"dif": 0.029,
 "coincide": true
 },
 {
@@ -63057,8 +63129,8 @@
 "fila": "Resultado operativo",
 "anio": 2024,
 "yahoo": 25691000000.0,
-"sa": 27451835177.823902,
-"dif": 0.0641,
+"sa": 27543026276.21591,
+"dif": 0.0672,
 "coincide": false
 },
 {
@@ -63066,8 +63138,8 @@
 "fila": "Resultado operativo",
 "anio": 2023,
 "yahoo": 39473000000.0,
-"sa": 35915961703.74751,
-"dif": 0.0901,
+"sa": 36035269428.581,
+"dif": 0.0871,
 "coincide": false
 },
 {
@@ -63075,8 +63147,8 @@
 "fila": "Resultado operativo",
 "anio": 2022,
 "yahoo": 53265000000.0,
-"sa": 53454971726.77517,
-"dif": 0.0036,
+"sa": 53632541552.42443,
+"dif": 0.0069,
 "coincide": true
 },
 {
@@ -63084,8 +63156,8 @@
 "fila": "Resultado neto",
 "anio": 2025,
 "yahoo": 19634000000.0,
-"sa": 19478885466.38191,
-"dif": 0.0079,
+"sa": 19543591557.964684,
+"dif": 0.0046,
 "coincide": true
 },
 {
@@ -63093,8 +63165,8 @@
 "fila": "Resultado neto",
 "anio": 2024,
 "yahoo": 7528000000.0,
-"sa": 6517734932.646155,
-"dif": 0.1342,
+"sa": 6539385922.595859,
+"dif": 0.1313,
 "coincide": false
 },
 {
@@ -63102,8 +63174,8 @@
 "fila": "Resultado neto",
 "anio": 2023,
 "yahoo": 24884000000.0,
-"sa": 22043254629.40335,
-"dif": 0.1142,
+"sa": 22116479191.213844,
+"dif": 0.1112,
 "coincide": false
 },
 {
@@ -63111,8 +63183,8 @@
 "fila": "Resultado neto",
 "anio": 2022,
 "yahoo": 36623000000.0,
-"sa": 33286078817.17384,
-"dif": 0.0911,
+"sa": 33396650444.4927,
+"dif": 0.0881,
 "coincide": false
 },
 {
@@ -63120,8 +63192,8 @@
 "fila": "EBITDA",
 "anio": 2025,
 "yahoo": 42905000000.0,
-"sa": 36656689449.071884,
-"dif": 0.1456,
+"sa": 36778457766.29448,
+"dif": 0.1428,
 "coincide": false
 },
 {
@@ -63129,8 +63201,8 @@
 "fila": "EBITDA",
 "anio": 2024,
 "yahoo": 38170000000.0,
-"sa": 34764716513.2612,
-"dif": 0.0892,
+"sa": 34880199965.04485,
+"dif": 0.0862,
 "coincide": false
 },
 {
@@ -63138,8 +63210,8 @@
 "fila": "EBITDA",
 "anio": 2023,
 "yahoo": 52753000000.0,
-"sa": 43500584102.19848,
-"dif": 0.1754,
+"sa": 43645086865.64863,
+"dif": 0.1727,
 "coincide": false
 },
 {
@@ -63147,8 +63219,8 @@
 "fila": "EBITDA",
 "anio": 2022,
 "yahoo": 66483000000.0,
-"sa": 62046955680.92168,
-"dif": 0.0667,
+"sa": 62253066857.23364,
+"dif": 0.0636,
 "coincide": false
 },
 {
@@ -63156,8 +63228,8 @@
 "fila": "Gasto por intereses",
 "anio": 2025,
 "yahoo": 4096000000.0,
-"sa": -124687409.3413353,
-"dif": 0.9696,
+"sa": -125101603.20997238,
+"dif": 0.9695,
 "coincide": false
 },
 {
@@ -63165,8 +63237,8 @@
 "fila": "Gasto por intereses",
 "anio": 2024,
 "yahoo": 3841000000.0,
-"sa": -542777677.3869991,
-"dif": 0.8587,
+"sa": -544580707.7586651,
+"dif": 0.8582,
 "coincide": false
 },
 {
@@ -63174,8 +63246,8 @@
 "fila": "Gasto por intereses",
 "anio": 2023,
 "yahoo": 3616000000.0,
-"sa": -859075116.9025898,
-"dif": 0.7624,
+"sa": -861928842.4551487,
+"dif": 0.7616,
 "coincide": false
 },
 {
@@ -63183,8 +63255,8 @@
 "fila": "Gasto por intereses",
 "anio": 2022,
 "yahoo": 3190000000.0,
-"sa": -2428586687.594652,
-"dif": 0.2387,
+"sa": -2436654107.71966,
+"dif": 0.2362,
 "coincide": false
 },
 {
@@ -63192,8 +63264,8 @@
 "fila": "Caja e inversiones de corto plazo",
 "anio": 2025,
 "yahoo": 9197000000.0,
-"sa": 8912684197.66426,
-"dif": 0.0309,
+"sa": 8942290868.997574,
+"dif": 0.0277,
 "coincide": true
 },
 {
@@ -63201,8 +63273,8 @@
 "fila": "Caja e inversiones de corto plazo",
 "anio": 2024,
 "yahoo": 7534000000.0,
-"sa": 8215808380.201459,
-"dif": 0.083,
+"sa": 8243100129.023194,
+"dif": 0.086,
 "coincide": false
 },
 {
@@ -63210,8 +63282,8 @@
 "fila": "Caja e inversiones de corto plazo",
 "anio": 2023,
 "yahoo": 15546000000.0,
-"sa": 13254729504.600166,
-"dif": 0.1474,
+"sa": 13298759833.887218,
+"dif": 0.1446,
 "coincide": false
 },
 {
@@ -63219,8 +63291,8 @@
 "fila": "Caja e inversiones de corto plazo",
 "anio": 2022,
 "yahoo": 10769000000.0,
-"sa": 9896270611.7481,
-"dif": 0.081,
+"sa": 9929144617.48302,
+"dif": 0.078,
 "coincide": false
 },
 {
@@ -63228,8 +63300,8 @@
 "fila": "Deuda total",
 "anio": 2025,
 "yahoo": 69793000000.0,
-"sa": 67631472277.26877,
-"dif": 0.031,
+"sa": 67856134424.73113,
+"dif": 0.0278,
 "coincide": true
 },
 {
@@ -63237,8 +63309,8 @@
 "fila": "Deuda total",
 "anio": 2024,
 "yahoo": 60311000000.0,
-"sa": 65772080091.07411,
-"dif": 0.083,
+"sa": 65990565601.721405,
+"dif": 0.0861,
 "coincide": false
 },
 {
@@ -63246,8 +63318,8 @@
 "fila": "Deuda total",
 "anio": 2023,
 "yahoo": 62600000000.0,
-"sa": 53372903460.1748,
-"dif": 0.1474,
+"sa": 53550200666.69583,
+"dif": 0.1446,
 "coincide": false
 },
 {
@@ -63255,8 +63327,8 @@
 "fila": "Deuda total",
 "anio": 2022,
 "yahoo": 53799000000.0,
-"sa": 49435211672.7978,
-"dif": 0.0811,
+"sa": 49599428426.340225,
+"dif": 0.0781,
 "coincide": false
 },
 {
@@ -63264,8 +63336,8 @@
 "fila": "Flujo de efectivo operativo",
 "anio": 2025,
 "yahoo": 36047000000.0,
-"sa": 35281077366.6352,
-"dif": 0.0212,
+"sa": 35398276095.85226,
+"dif": 0.018,
 "coincide": true
 },
 {
@@ -63273,8 +63345,8 @@
 "fila": "Flujo de efectivo operativo",
 "anio": 2024,
 "yahoo": 37984000000.0,
-"sa": 35933396807.596085,
-"dif": 0.054,
+"sa": 36052762449.368835,
+"dif": 0.0508,
 "coincide": false
 },
 {
@@ -63282,8 +63354,8 @@
 "fila": "Flujo de efectivo operativo",
 "anio": 2023,
 "yahoo": 43212000000.0,
-"sa": 37986688482.04613,
-"dif": 0.1209,
+"sa": 38112874867.20085,
+"dif": 0.118,
 "coincide": false
 },
 {
@@ -63291,8 +63363,8 @@
 "fila": "Flujo de efectivo operativo",
 "anio": 2022,
 "yahoo": 49717000000.0,
-"sa": 44980806807.72662,
-"dif": 0.0953,
+"sa": 45130226660.81786,
+"dif": 0.0923,
 "coincide": false
 },
 {
@@ -63300,8 +63372,8 @@
 "fila": "Inversión en activos fijos (CAPEX)",
 "anio": 2025,
 "yahoo": -19521000000.0,
-"sa": -19145857371.65809,
-"dif": 0.0192,
+"sa": -19209457191.199066,
+"dif": 0.016,
 "coincide": true
 },
 {
@@ -63309,8 +63381,8 @@
 "fila": "Inversión en activos fijos (CAPEX)",
 "anio": 2024,
 "yahoo": -14644000000.0,
-"sa": -14063612655.878067,
-"dif": 0.0396,
+"sa": -14110329980.134964,
+"dif": 0.0364,
 "coincide": true
 },
 {
@@ -63318,8 +63390,8 @@
 "fila": "Inversión en activos fijos (CAPEX)",
 "anio": 2023,
 "yahoo": -12114000000.0,
-"sa": -10622204935.625195,
-"dif": 0.1231,
+"sa": -10657490392.10379,
+"dif": 0.1202,
 "coincide": false
 },
 {
@@ -63327,8 +63399,8 @@
 "fila": "Inversión en activos fijos (CAPEX)",
 "anio": 2022,
 "yahoo": -9581000000.0,
-"sa": -8745025421.261787,
-"dif": 0.0873,
+"sa": -8774075153.946877,
+"dif": 0.0842,
 "coincide": false
 },
 {
@@ -63336,8 +63408,8 @@
 "fila": "Dividendos pagados",
 "anio": 2025,
 "yahoo": -8114000000.0,
-"sa": -6279455180.048943,
-"dif": 0.2261,
+"sa": -6300314638.495445,
+"dif": 0.2235,
 "coincide": false
 },
 {
@@ -63345,8 +63417,8 @@
 "fila": "Dividendos pagados",
 "anio": 2024,
 "yahoo": -18327000000.0,
-"sa": -7565073948.6813545,
-"dif": 0.5872,
+"sa": -7590204050.123692,
+"dif": 0.5858,
 "coincide": false
 },
 {
@@ -63354,8 +63426,8 @@
 "fila": "Dividendos pagados",
 "anio": 2023,
 "yahoo": -19670000000.0,
-"sa": -17245783276.483418,
-"dif": 0.1232,
+"sa": -17303071319.684387,
+"dif": 0.1203,
 "coincide": false
 },
 {
@@ -63363,8 +63435,8 @@
 "fila": "Dividendos pagados",
 "anio": 2022,
 "yahoo": -37701000000.0,
-"sa": -34200981488.82389,
-"dif": 0.0928,
+"sa": -34314592292.904854,
+"dif": 0.0898,
 "coincide": false
 },
 {
@@ -87627,8 +87699,8 @@
 "fila": "Resultado operativo",
 "anio": 2025,
 "yahoo": 11343000000.0,
-"sa": 10667994097.247719,
-"dif": 0.0595,
+"sa": 10708918794.244528,
+"dif": 0.0559,
 "coincide": false
 },
 {
@@ -87636,8 +87708,8 @@
 "fila": "Resultado operativo",
 "anio": 2024,
 "yahoo": 11101000000.0,
-"sa": 10223134780.868889,
-"dif": 0.0791,
+"sa": 10262352902.799845,
+"dif": 0.0755,
 "coincide": false
 },
 {
@@ -87645,8 +87717,8 @@
 "fila": "Resultado operativo",
 "anio": 2023,
 "yahoo": 15859000000.0,
-"sa": 13625973938.062786,
-"dif": 0.1408,
+"sa": 13678246075.600386,
+"dif": 0.1375,
 "coincide": false
 },
 {
@@ -87654,8 +87726,8 @@
 "fila": "Resultado operativo",
 "anio": 2022,
 "yahoo": 17795000000.0,
-"sa": 15083478174.93975,
-"dif": 0.1524,
+"sa": 15141341609.090567,
+"dif": 0.1491,
 "coincide": false
 },
 {
@@ -87663,8 +87735,8 @@
 "fila": "Resultado neto",
 "anio": 2025,
 "yahoo": 2352000000.0,
-"sa": 2080060722.783208,
-"dif": 0.1156,
+"sa": 2088040278.6433697,
+"dif": 0.1122,
 "coincide": false
 },
 {
@@ -87672,8 +87744,8 @@
 "fila": "Resultado neto",
 "anio": 2024,
 "yahoo": 6166000000.0,
-"sa": 5359269143.596292,
-"dif": 0.1308,
+"sa": 5379828441.232443,
+"dif": 0.1275,
 "coincide": false
 },
 {
@@ -87681,8 +87753,8 @@
 "fila": "Resultado neto",
 "anio": 2023,
 "yahoo": 7983000000.0,
-"sa": 7142052540.153265,
-"dif": 0.1053,
+"sa": 7169450974.524021,
+"dif": 0.1019,
 "coincide": false
 },
 {
@@ -87690,8 +87762,8 @@
 "fila": "Resultado neto",
 "anio": 2022,
 "yahoo": 18788000000.0,
-"sa": 16966117166.265846,
-"dif": 0.097,
+"sa": 17031202804.476023,
+"dif": 0.0935,
 "coincide": false
 },
 {
@@ -87699,8 +87771,8 @@
 "fila": "EBITDA",
 "anio": 2025,
 "yahoo": 14448000000.0,
-"sa": 13536685072.898865,
-"dif": 0.0631,
+"sa": 13588614679.336548,
+"dif": 0.0595,
 "coincide": false
 },
 {
@@ -87708,8 +87780,8 @@
 "fila": "EBITDA",
 "anio": 2024,
 "yahoo": 13845000000.0,
-"sa": 12903385745.227337,
-"dif": 0.068,
+"sa": 12952885880.589485,
+"dif": 0.0644,
 "coincide": false
 },
 {
@@ -87717,8 +87789,8 @@
 "fila": "EBITDA",
 "anio": 2023,
 "yahoo": 17275000000.0,
-"sa": 16320489987.388252,
-"dif": 0.0553,
+"sa": 16383098862.26058,
+"dif": 0.0516,
 "coincide": false
 },
 {
@@ -87726,8 +87798,8 @@
 "fila": "EBITDA",
 "anio": 2022,
 "yahoo": 20379000000.0,
-"sa": 17969252030.1193,
-"dif": 0.1182,
+"sa": 18038185907.274483,
+"dif": 0.1149,
 "coincide": false
 },
 {
@@ -87735,8 +87807,8 @@
 "fila": "Gasto por intereses",
 "anio": 2025,
 "yahoo": 2041000000.0,
-"sa": -2703145545.169711,
-"dif": 0.245,
+"sa": -2713515387.0880604,
+"dif": 0.2478,
 "coincide": false
 },
 {
@@ -87744,8 +87816,8 @@
 "fila": "Gasto por intereses",
 "anio": 2024,
 "yahoo": 1337000000.0,
-"sa": -2598182697.7580786,
-"dif": 0.4854,
+"sa": -2608149879.8429966,
+"dif": 0.4874,
 "coincide": false
 },
 {
@@ -87753,8 +87825,8 @@
 "fila": "Gasto por intereses",
 "anio": 2023,
 "yahoo": 1369000000.0,
-"sa": -2621429502.889514,
-"dif": 0.4778,
+"sa": -2631485864.6690845,
+"dif": 0.4798,
 "coincide": false
 },
 {
@@ -87762,8 +87834,8 @@
 "fila": "Gasto por intereses",
 "anio": 2022,
 "yahoo": 945000000.0,
-"sa": -756577839.7321701,
-"dif": 0.1994,
+"sa": -759480233.4308624,
+"dif": 0.1963,
 "coincide": false
 },
 {
@@ -87771,8 +87843,8 @@
 "fila": "Caja e inversiones de corto plazo",
 "anio": 2025,
 "yahoo": 7566000000.0,
-"sa": 7331373112.246394,
-"dif": 0.031,
+"sa": 7359497820.645571,
+"dif": 0.0273,
 "coincide": true
 },
 {
@@ -87780,8 +87852,8 @@
 "fila": "Caja e inversiones de corto plazo",
 "anio": 2024,
 "yahoo": 5006000000.0,
-"sa": 5459829187.005758,
-"dif": 0.0831,
+"sa": 5480774254.381657,
+"dif": 0.0866,
 "coincide": false
 },
 {
@@ -87789,8 +87861,8 @@
 "fila": "Caja e inversiones de corto plazo",
 "anio": 2023,
 "yahoo": 3660000000.0,
-"sa": 3121411925.3754616,
-"dif": 0.1472,
+"sa": 3133386326.1938095,
+"dif": 0.1439,
 "coincide": false
 },
 {
@@ -87798,8 +87870,8 @@
 "fila": "Caja e inversiones de corto plazo",
 "anio": 2022,
 "yahoo": 4797000000.0,
-"sa": 4408263479.12848,
-"dif": 0.081,
+"sa": 4425174516.528845,
+"dif": 0.0775,
 "coincide": false
 },
 {
@@ -87807,8 +87879,8 @@
 "fila": "Deuda total",
 "anio": 2025,
 "yahoo": 21801000000.0,
-"sa": 20404354867.637157,
-"dif": 0.0641,
+"sa": 20482630317.807198,
+"dif": 0.0605,
 "coincide": false
 },
 {
@@ -87816,8 +87888,8 @@
 "fila": "Deuda total",
 "anio": 2024,
 "yahoo": 17722000000.0,
-"sa": 19326372335.746883,
-"dif": 0.083,
+"sa": 19400512415.379288,
+"dif": 0.0865,
 "coincide": false
 },
 {
@@ -87825,8 +87897,8 @@
 "fila": "Deuda total",
 "anio": 2023,
 "yahoo": 16797000000.0,
-"sa": 14320736409.60455,
-"dif": 0.1474,
+"sa": 14375673803.925514,
+"dif": 0.1442,
 "coincide": false
 },
 {
@@ -87834,8 +87906,8 @@
 "fila": "Deuda total",
 "anio": 2022,
 "yahoo": 15437000000.0,
-"sa": 14185482270.658016,
-"dif": 0.0811,
+"sa": 14239900801.301003,
+"dif": 0.0775,
 "coincide": false
 },
 {
@@ -87843,8 +87915,8 @@
 "fila": "Flujo de efectivo operativo",
 "anio": 2025,
 "yahoo": 8801000000.0,
-"sa": 8588109486.6245985,
-"dif": 0.0242,
+"sa": 8621055303.364992,
+"dif": 0.0204,
 "coincide": true
 },
 {
@@ -87852,8 +87924,8 @@
 "fila": "Flujo de efectivo operativo",
 "anio": 2024,
 "yahoo": 9366000000.0,
-"sa": 8840654324.188828,
-"dif": 0.0561,
+"sa": 8874568956.702948,
+"dif": 0.0525,
 "coincide": false
 },
 {
@@ -87861,8 +87933,8 @@
 "fila": "Flujo de efectivo operativo",
 "anio": 2023,
 "yahoo": 13165000000.0,
-"sa": 11606671910.509468,
-"dif": 0.1184,
+"sa": 11651197575.479746,
+"dif": 0.115,
 "coincide": false
 },
 {
@@ -87870,8 +87942,8 @@
 "fila": "Flujo de efectivo operativo",
 "anio": 2022,
 "yahoo": 11485000000.0,
-"sa": 10249903829.202057,
-"dif": 0.1075,
+"sa": 10289224642.902613,
+"dif": 0.1041,
 "coincide": false
 },
 {
@@ -87879,8 +87951,8 @@
 "fila": "Inversión en activos fijos (CAPEX)",
 "anio": 2025,
 "yahoo": -6006000000.0,
-"sa": -5880385025.292635,
-"dif": 0.0209,
+"sa": -5902943434.417248,
+"dif": 0.0172,
 "coincide": true
 },
 {
@@ -87888,8 +87960,8 @@
 "fila": "Inversión en activos fijos (CAPEX)",
 "anio": 2024,
 "yahoo": -6447000000.0,
-"sa": -6181184594.720602,
-"dif": 0.0412,
+"sa": -6204896935.045719,
+"dif": 0.0376,
 "coincide": true
 },
 {
@@ -87897,8 +87969,8 @@
 "fila": "Inversión en activos fijos (CAPEX)",
 "anio": 2023,
 "yahoo": -5920000000.0,
-"sa": -5185798665.910959,
-"dif": 0.124,
+"sa": -5205692493.855953,
+"dif": 0.1207,
 "coincide": false
 },
 {
@@ -87906,8 +87978,8 @@
 "fila": "Inversión en activos fijos (CAPEX)",
 "anio": 2022,
 "yahoo": -5446000000.0,
-"sa": -4963545119.88163,
-"dif": 0.0886,
+"sa": -4982586335.897446,
+"dif": 0.0851,
 "coincide": false
 },
 {
@@ -87915,8 +87987,8 @@
 "fila": "Dividendos pagados",
 "anio": 2025,
 "yahoo": -3561000000.0,
-"sa": -3517135949.090123,
-"dif": 0.0123,
+"sa": -3530628431.5288067,
+"dif": 0.0085,
 "coincide": true
 },
 {
@@ -87924,8 +87996,8 @@
 "fila": "Dividendos pagados",
 "anio": 2024,
 "yahoo": -3914000000.0,
-"sa": -3639005563.8700724,
-"dif": 0.0703,
+"sa": -3652965564.1019344,
+"dif": 0.0667,
 "coincide": false
 },
 {
@@ -87933,8 +88005,8 @@
 "fila": "Dividendos pagados",
 "anio": 2023,
 "yahoo": -5513000000.0,
-"sa": -4925328781.142831,
-"dif": 0.1066,
+"sa": -4944223391.145468,
+"dif": 0.1032,
 "coincide": false
 },
 {
@@ -87942,8 +88014,8 @@
 "fila": "Dividendos pagados",
 "anio": 2022,
 "yahoo": -6603000000.0,
-"sa": -6004015761.67345,
-"dif": 0.0907,
+"sa": -6027048444.6287155,
+"dif": 0.0872,
 "coincide": false
 },
 {

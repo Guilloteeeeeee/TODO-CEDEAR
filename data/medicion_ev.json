@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-20",
+ "fecha": "2026-12-21",
  "usan_ev": [
   "AAL",
   "AAP",
@@ -5959,8 +5959,8 @@
    "acciones": {
     "concepto": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding",
     "comparacion": [
-     3,
-     3
+     4,
+     4
     ]
    },
    "minoritaria": {
@@ -15840,150 +15840,6 @@
     },
     "depreciacion_sin_comparar": false,
     "sec_depreciacion": true,
-    "sec_deuda": false,
-    "sin_deuda": false
-   }
-  },
-  "TCOM": {
-   "norma": "US GAAP",
-   "depreciacion": {
-    "concepto": "us-gaap:Depreciation",
-    "comun": 4,
-    "coinciden": 0,
-    "anios_sec": [
-     2009,
-     2010,
-     2011,
-     2012,
-     2013,
-     2014,
-     2015,
-     2016,
-     2017,
-     2018,
-     2019,
-     2020,
-     2021,
-     2022,
-     2023,
-     2024,
-     2025
-    ],
-    "anios_yahoo": [
-     2022,
-     2023,
-     2024,
-     2025
-    ]
-   },
-   "caja": {
-    "caja + inversiones de corto plazo": [
-     4,
-     4
-    ],
-    "solo caja": [
-     4,
-     0
-    ]
-   },
-   "caja_usa": "caja + inversiones de corto plazo",
-   "deuda": {
-    "concepto": "us-gaap:LongTermDebt",
-    "yahoo_incluye": "no coincide con ninguna",
-    "anio": 2025,
-    "comparacion": {
-     "sin alquileres": [
-      3,
-      0
-     ],
-     "con todos los alquileres": [
-      3,
-      0
-     ]
-    },
-    "yahoo_ultimo": 31614000000.0,
-    "sec_ultimo": {},
-    "alq_yahoo_vs_sec": {
-     "alquileres operativos": [
-      4,
-      4
-     ],
-     "financieros + operativos": [
-      4,
-      4
-     ]
-    }
-   },
-   "deuda_anual": {
-    "con_prestamos_cp": false,
-    "comparacion_financiera": [
-     4,
-     1
-    ],
-    "coincide_todos": false,
-    "sin_deuda": false,
-    "sin_deuda_motivo": null,
-    "anios_sec": [
-     2012,
-     2013,
-     2014,
-     2015,
-     2016,
-     2017,
-     2018,
-     2019,
-     2020,
-     2021,
-     2022,
-     2023,
-     2024,
-     2025
-    ]
-   },
-   "acciones": {
-    "concepto": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding",
-    "comparacion": [
-     4,
-     4
-    ]
-   },
-   "minoritaria": {
-    "concepto": "us-gaap:MinorityInterest",
-    "anio": 2025,
-    "valor": 1651000000.0,
-    "moneda": "CNY",
-    "pct_cap": null,
-    "yahoo": [
-     4,
-     4
-    ]
-   },
-   "preferidas": {
-    "concepto": null,
-    "anio": null,
-    "valor": null,
-    "pct_cap": null
-   },
-   "mediana": {
-    "desde": 2016,
-    "completos": [
-     2022,
-     2023,
-     2024,
-     2025
-    ],
-    "solo_yahoo": [
-     2022,
-     2023,
-     2024,
-     2025
-    ],
-    "faltan": {
-     "depreciación": 6,
-     "deuda": 6
-    },
-    "depreciacion_sin_comparar": false,
-    "sec_depreciacion": false,
     "sec_deuda": false,
     "sin_deuda": false
    }

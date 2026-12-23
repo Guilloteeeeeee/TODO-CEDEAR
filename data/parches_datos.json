@@ -4,51 +4,40 @@
   "anio": 2022,
   "fila": "Ingresos",
   "moneda": "EUR",
-  "guardado": -21643000000.0,
-  "yahoo": -21643000000.0,
-  "sa": 14287000000.0,
-  "nombre_cambio": false,
-  "fecha": "19/12/2026",
-  "estado": "Yahoo (confirmado por la SEC)",
-  "valor_final": -21643000000.0,
-  "sec": 21331000000.0,
-  "resuelto": "19/12/2026"
+  "valor_final": 14287000000.0,
+  "estado": "corrección a mano (Stock Analysis, opción A de Guille)",
+  "fuente": "Stock Analysis (decisión de Guille 21/12/2026, opción A, igual que 2023-2025): 14.287 millones de EUR; Yahoo daba -21.643 y la SEC 21.331 (norma anterior)",
+  "resuelto": "21/12/2026"
  },
  "AEG|2023|Ingresos": {
   "ticker": "AEG",
   "anio": 2023,
   "fila": "Ingresos",
   "moneda": "EUR",
-  "guardado": 20056000000.0,
-  "yahoo": 20056000000.0,
-  "sa": 12932000000.0,
-  "nombre_cambio": false,
-  "fecha": "19/12/2026",
-  "estado": "pendiente de la SEC"
+  "valor_final": 12932000000.0,
+  "estado": "corrección a mano (Stock Analysis, opción B de Guille)",
+  "fuente": "Stock Analysis (decisión de Guille 21/12/2026, opción B): 12.932 millones de EUR; la SEC no tiene una línea de ventas totales desde 2023",
+  "resuelto": "21/12/2026"
  },
  "AEG|2024|Ingresos": {
   "ticker": "AEG",
   "anio": 2024,
   "fila": "Ingresos",
   "moneda": "EUR",
-  "guardado": 19519000000.0,
-  "yahoo": 19519000000.0,
-  "sa": 12847000000.0,
-  "nombre_cambio": false,
-  "fecha": "19/12/2026",
-  "estado": "pendiente de la SEC"
+  "valor_final": 12847000000.0,
+  "estado": "corrección a mano (Stock Analysis, opción B de Guille)",
+  "fuente": "Stock Analysis (decisión de Guille 21/12/2026, opción B): 12.847 millones de EUR; la SEC no tiene una línea de ventas totales desde 2023",
+  "resuelto": "21/12/2026"
  },
  "AEG|2025|Ingresos": {
   "ticker": "AEG",
   "anio": 2025,
   "fila": "Ingresos",
   "moneda": "EUR",
-  "guardado": 26864000000.0,
-  "yahoo": 26864000000.0,
-  "sa": 12193000000.0,
-  "nombre_cambio": false,
-  "fecha": "19/12/2026",
-  "estado": "pendiente de la SEC"
+  "valor_final": 12193000000.0,
+  "estado": "corrección a mano (Stock Analysis, opción B de Guille)",
+  "fuente": "Stock Analysis (decisión de Guille 21/12/2026, opción B): 12.193 millones de EUR; la SEC no tiene una línea de ventas totales desde 2023",
+  "resuelto": "21/12/2026"
  },
  "AXP|2023|Ingresos": {
   "ticker": "AXP",
@@ -60,7 +49,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 65438000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "AXP|2024|Ingresos": {
@@ -73,7 +62,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 71134000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "AXP|2025|Ingresos": {
@@ -86,7 +75,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 77485000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "BAC|2024|Ingresos": {
@@ -99,7 +88,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 111677000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "BBD|2022|Ingresos": {
@@ -112,7 +101,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 135856000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "BBD|2023|Ingresos": {
@@ -125,7 +114,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 128705000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "BBD|2024|Ingresos": {
@@ -138,7 +127,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 132159000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "BBD|2025|Ingresos": {
@@ -151,7 +140,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 146622000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "BBVA|2022|Ingresos": {
@@ -164,7 +153,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 29581000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "BBVA|2023|Ingresos": {
@@ -177,7 +166,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 35905000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "BBVA|2024|Ingresos": {
@@ -190,7 +179,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 42931000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "BBVA|2025|Ingresos": {
@@ -203,7 +192,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 43850000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "BCS|2023|Ingresos": {
@@ -216,7 +205,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 27259000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "BCS|2024|Ingresos": {
@@ -229,7 +218,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 28214000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "BCS|2025|Ingresos": {
@@ -242,7 +231,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 31376000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "BRK-B|2022|Ingresos": {
@@ -315,7 +304,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 91435000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "BSBR|2023|Ingresos": {
@@ -328,7 +317,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 94916000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "BSBR|2024|Ingresos": {
@@ -341,7 +330,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 104154000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "BSBR|2025|Ingresos": {
@@ -354,7 +343,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 104749000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "BX|2022|Ingresos": {
@@ -486,7 +475,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 80050000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "C|2023|Ingresos": {
@@ -499,7 +488,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 85876000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "C|2024|Ingresos": {
@@ -512,7 +501,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 90398000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "C|2025|Ingresos": {
@@ -525,7 +514,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 94710000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "EMBJ|2022|Ingresos": {
@@ -535,10 +524,13 @@
   "moneda": "BRL",
   "guardado": 4540400000.0,
   "yahoo": 4540400000.0,
-  "sa": 4129654041.8714285,
+  "sa": 4141469239.4286394,
   "nombre_cambio": false,
-  "fecha": "19/12/2026",
-  "estado": "pendiente de la SEC"
+  "fecha": "21/12/2026",
+  "estado": "Yahoo (confirmado por la SEC)",
+  "valor_final": 4540400000.0,
+  "sec": 4540400000.0,
+  "resuelto": "21/12/2026"
  },
  "EMBJ|2023|Ingresos": {
   "ticker": "EMBJ",
@@ -547,10 +539,13 @@
   "moneda": "BRL",
   "guardado": 5268500000.0,
   "yahoo": 5268500000.0,
-  "sa": 4598464612.022042,
+  "sa": 4611621105.834842,
   "nombre_cambio": false,
-  "fecha": "19/12/2026",
-  "estado": "pendiente de la SEC"
+  "fecha": "21/12/2026",
+  "estado": "Yahoo (confirmado por la SEC)",
+  "valor_final": 5268500000.0,
+  "sec": 5268500000.0,
+  "resuelto": "21/12/2026"
  },
  "GS|2022|Ingresos": {
   "ticker": "GS",
@@ -562,7 +557,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 50080000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "HDB|2023|Ingresos": {
@@ -575,7 +570,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 1407403000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "HDB|2024|Ingresos": {
@@ -588,7 +583,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 2788745000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "HDB|2025|Ingresos": {
@@ -601,7 +596,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 3011963000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "HDB|2026|Ingresos": {
@@ -614,7 +609,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 3366278000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "HUT|2022|Ingresos": {
@@ -717,7 +712,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 1543688000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "IBN|2024|Ingresos": {
@@ -730,7 +725,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 1810696000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "IBN|2025|Ingresos": {
@@ -743,7 +738,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 2288999000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "IBN|2026|Ingresos": {
@@ -756,7 +751,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 2481126000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "ING|2022|Ingresos": {
@@ -769,7 +764,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 32079000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "ING|2023|Ingresos": {
@@ -782,7 +777,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 19103000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "ING|2025|Ingresos": {
@@ -795,7 +790,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 27067000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "ITUB|2022|Ingresos": {
@@ -808,7 +803,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 170842000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "ITUB|2023|Ingresos": {
@@ -821,7 +816,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 187652000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "ITUB|2024|Ingresos": {
@@ -834,7 +829,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 194675000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "ITUB|2025|Ingresos": {
@@ -847,7 +842,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 204181000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "JPM|2022|Ingresos": {
@@ -860,7 +855,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 135084000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "JPM|2023|Ingresos": {
@@ -873,7 +868,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 164310000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "JPM|2024|Ingresos": {
@@ -886,7 +881,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 188131000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "JPM|2025|Ingresos": {
@@ -899,7 +894,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 196659000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "KB|2024|Ingresos": {
@@ -912,7 +907,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 19096892000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "LYG|2022|Ingresos": {
@@ -925,7 +920,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 17574000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "MFG|2023|Ingresos": {
@@ -938,7 +933,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 2895152000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "MFG|2024|Ingresos": {
@@ -951,7 +946,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 3268427000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "MFG|2025|Ingresos": {
@@ -964,7 +959,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 3971168000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "MFG|2026|Ingresos": {
@@ -977,7 +972,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 4610928000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "MP|2025|Ingresos": {
@@ -1005,7 +1000,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 53948000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "MS|2023|Ingresos": {
@@ -1018,7 +1013,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 54675000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "MS|2024|Ingresos": {
@@ -1031,7 +1026,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 62025000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "MS|2025|Ingresos": {
@@ -1044,7 +1039,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 70994000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "MUFG|2023|Ingresos": {
@@ -1057,7 +1052,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 4048542000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "MUFG|2025|Ingresos": {
@@ -1070,7 +1065,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 5780522000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "NIO|2021|Ingresos": {
@@ -1249,12 +1244,9 @@
   "anio": 2025,
   "fila": "Ingresos",
   "moneda": "USD",
-  "guardado": 10626855000.0,
-  "yahoo": 10626855000.0,
-  "sa": 6991000000.0,
-  "nombre_cambio": false,
-  "fecha": "19/12/2026",
-  "estado": "pendiente de la SEC"
+  "valor_final": 11196100000.0,
+  "estado": "corrección a mano",
+  "resuelto": "21/12/2026"
  },
  "PAC|2022|Ingresos": {
   "ticker": "PAC",
@@ -1306,12 +1298,10 @@
   "anio": 2025,
   "fila": "Ingresos",
   "moneda": "MXN",
-  "guardado": 41408540000.0,
-  "yahoo": 41408540000.0,
-  "sa": 32526000000.0,
-  "nombre_cambio": false,
-  "fecha": "19/12/2026",
-  "estado": "pendiente de la SEC"
+  "valor_final": 41408540000.0,
+  "estado": "corrección a mano (Yahoo = SEC = empresa, con las obras de la concesión; opción A de Guille)",
+  "fuente": "PAC, 20-F 2025 (XBRL, https://www.sec.gov/Archives/edgar/data/1347557/000119312526161714/pac-20251231_htm.xml): ingresos totales 41.408.540 miles de MXN, con 8.882.633 de mejoras a bienes concesionados (Stock Analysis los deja afuera: 32.526)",
+  "resuelto": "21/12/2026"
  },
  "PBR|2022|Ingresos": {
   "ticker": "PBR",
@@ -1320,10 +1310,13 @@
   "moneda": "BRL",
   "guardado": 124474000000.0,
   "yahoo": 124474000000.0,
-  "sa": 112932979328.51315,
+  "sa": 113308126649.73737,
   "nombre_cambio": false,
-  "fecha": "19/12/2026",
-  "estado": "pendiente de la SEC"
+  "fecha": "21/12/2026",
+  "estado": "Yahoo (confirmado por la SEC)",
+  "valor_final": 124474000000.0,
+  "sec": 124474000000.0,
+  "resuelto": "21/12/2026"
  },
  "PBR|2023|Ingresos": {
   "ticker": "PBR",
@@ -1332,10 +1325,13 @@
   "moneda": "BRL",
   "guardado": 102409000000.0,
   "yahoo": 102409000000.0,
-  "sa": 90168369291.39494,
+  "sa": 90467895810.5743,
   "nombre_cambio": false,
-  "fecha": "19/12/2026",
-  "estado": "pendiente de la SEC"
+  "fecha": "21/12/2026",
+  "estado": "Yahoo (confirmado por la SEC)",
+  "valor_final": 102409000000.0,
+  "sec": 102409000000.0,
+  "resuelto": "21/12/2026"
  },
  "PBR|2024|Ingresos": {
   "ticker": "PBR",
@@ -1344,10 +1340,13 @@
   "moneda": "BRL",
   "guardado": 91416000000.0,
   "yahoo": 91416000000.0,
-  "sa": 86440955423.16139,
+  "sa": 86728100002.75075,
   "nombre_cambio": false,
-  "fecha": "19/12/2026",
-  "estado": "pendiente de la SEC"
+  "fecha": "21/12/2026",
+  "estado": "Yahoo (confirmado por la SEC)",
+  "valor_final": 91416000000.0,
+  "sec": 91416000000.0,
+  "resuelto": "21/12/2026"
  },
  "SAN|2022|Ingresos": {
   "ticker": "SAN",
@@ -1359,7 +1358,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 63659000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "SAN|2023|Ingresos": {
@@ -1372,7 +1371,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 67809000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "SAN|2024|Ingresos": {
@@ -1385,7 +1384,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 72084000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "SAN|2025|Ingresos": {
@@ -1398,7 +1397,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 71870000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "UPST|2023|Ingresos": {
@@ -1441,7 +1440,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 26161000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "USB|2023|Ingresos": {
@@ -1454,7 +1453,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 30288000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "USB|2024|Ingresos": {
@@ -1467,7 +1466,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 29573000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "USB|2025|Ingresos": {
@@ -1480,7 +1479,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 30726000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "VALE|2022|Ingresos": {
@@ -1490,10 +1489,13 @@
   "moneda": "BRL",
   "guardado": 43839000000.0,
   "yahoo": 43839000000.0,
-  "sa": 39890813156.90279,
+  "sa": 40043842810.51159,
   "nombre_cambio": false,
-  "fecha": "19/12/2026",
-  "estado": "pendiente de la SEC"
+  "fecha": "21/12/2026",
+  "estado": "Yahoo (confirmado por la SEC)",
+  "valor_final": 43839000000.0,
+  "sec": 43839000000.0,
+  "resuelto": "21/12/2026"
  },
  "VALE|2023|Ingresos": {
   "ticker": "VALE",
@@ -1502,10 +1504,13 @@
   "moneda": "BRL",
   "guardado": 41784000000.0,
   "yahoo": 41784000000.0,
-  "sa": 36642952700.58513,
+  "sa": 36783522869.884964,
   "nombre_cambio": false,
-  "fecha": "19/12/2026",
-  "estado": "pendiente de la SEC"
+  "fecha": "21/12/2026",
+  "estado": "Yahoo (confirmado por la SEC)",
+  "valor_final": 41784000000.0,
+  "sec": 41784000000.0,
+  "resuelto": "21/12/2026"
  },
  "WFC|2023|Ingresos": {
   "ticker": "WFC",
@@ -1517,7 +1522,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 87996000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "WFC|2024|Ingresos": {
@@ -1530,7 +1535,7 @@
   "banco": true,
   "estado": "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)",
   "valor_final": 86630000000.0,
-  "resuelto": "20/12/2026",
+  "resuelto": "21/12/2026",
   "fecha": "19/12/2026"
  },
  "XP|2022|Ingresos": {
@@ -1583,12 +1588,10 @@
   "anio": 2025,
   "fila": "Ingresos",
   "moneda": "BRL",
-  "guardado": 7966733000.0,
-  "yahoo": 7966733000.0,
-  "sa": 17773000000.0,
-  "nombre_cambio": false,
-  "fecha": "19/12/2026",
-  "estado": "pendiente de la SEC"
+  "valor_final": 17773000000.0,
+  "estado": "corrección a mano (Stock Analysis: ingresos totales, opción B de Guille)",
+  "fuente": "Stock Analysis (decisión de Guille 21/12/2026, opción B): 17.773 millones de BRL; la SEC no tiene 2025 (2024: «Total revenue and income» 17.031, «Revenue» 7.425)",
+  "resuelto": "21/12/2026"
  },
  "XRX|2018|Ingresos": {
   "ticker": "XRX",

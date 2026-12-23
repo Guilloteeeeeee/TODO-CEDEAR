@@ -40,7 +40,9 @@ N_INV_MIN, N_INV_MAX = 0.02, 5.0   # factores fuera de este rango se consideran 
 
 _RE_ACCIONES = re.compile(r"(shares?\b|shares number|share issued)", re.I)
 _RE_EPS = re.compile(r"\beps\b", re.I)
-_RE_SIN_CONVERTIR = re.compile(r"(rate|ratio|percent|%)", re.I)
+# 21/12/2026 (error evidente, informado a Guille): con palabras enteras. Antes «Operation» (contiene «ratio») y «Corporate» (contiene «rate»)
+# quedaban sin convertir: «Net Income From Continuing Operation…» seguía en la moneda de origen.
+_RE_SIN_CONVERTIR = re.compile(r"(\b(rate|ratio|percent)\b|%)", re.I)
 
 
 def _f(x) -> Optional[float]:

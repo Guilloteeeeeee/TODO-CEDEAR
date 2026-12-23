@@ -1,0 +1,17 @@
+{
+ "_leeme": "Dividendo anual por ADR/acción confirmado a mano con documento (Guille, 22/12/2026). Manda sobre Yahoo y Stock Analysis hasta la fecha «hasta» (inclusive); después vuelve el control automático de data/control_dividendo.py. 0 = suspendido.",
+ "datos": {
+  "SWKS": {
+   "dividendo": 0,
+   "hasta": "2027-06-22",
+   "motivo": "suspendió el dividendo trimestral (anuncio del 28/07/2026, por la fusión con Qorvo); el último fue el de 0,71 de mayo de 2026",
+   "fuente": "10-Q al 03/07/2026: https://www.sec.gov/Archives/edgar/data/0000004127/000000412726000049/swks-20260703.htm; Guille (Fiscal AI) 22/12/2026"
+  },
+  "CAAP": {
+   "dividendo": 0.9079,
+   "hasta": "2027-08-31",
+   "motivo": "un solo pago (corte 31/08/2026, pago 10/09/2026; 150 millones de dólares en total); Stock Analysis lo duplica (1,82) y no hay un segundo pago anunciado",
+   "fuente": "6-K del 18/08/2026: https://www.sec.gov/Archives/edgar/data/0001717393/000110465926098141/tm2623166d2_ex99-1.htm; Guille 22/12/2026"
+  }
+ }
+}

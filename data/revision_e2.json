@@ -1,4 +1,577 @@
 {
- "_leeme": "Decisiones de la revisión del control E2 (data/control_e2.py). Formato: {\"decisiones\": {\"TICKER\": {\"per\"|\"p_fcf\"|\"ev_ebitda\": {\"decision\": \"mantener|promedio|excluir|corregir|escision\", \"fecha\": \"aaaa-mm-dd\", \"hasta\": \"aaaa-mm-dd (obligatorio en excluir; en las demás, 6 meses desde la fecha)\", \"valor\": \"dato de la empresa (solo corregir)\", \"motivo\": \"…\", \"fuente\": \"documento o página\"}}}. Cada decisión la toma Guille.",
- "decisiones": {}
+ "_leeme": "Decisiones de la revisión del control E2 (data/control_e2.py). Formato: {\"decisiones\": {\"TICKER\": {\"per\"|\"p_fcf\"|\"ev_ebitda\": {\"decision\": \"mantener|promedio|mediana|excluir|corregir|escision\", \"fecha\": \"aaaa-mm-dd\", \"hasta\": \"aaaa-mm-dd (obligatorio en excluir; en las demás, 6 meses desde la fecha)\", \"valor\": \"dato de la empresa (solo corregir)\", \"motivo\": \"…\", \"fuente\": \"documento o página\"}}}. Cada decisión la toma Guille, salvo las exclusiones que permiten armar el puntaje y duran 4 meses o más: esas se cargan solas (Guille 22/12/2026); si duran menos de 4 meses o dejan a la empresa sin puntaje, se le avisa y decide él.",
+ "decisiones": {
+  "AAP": {
+   "ev_ebitda": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "El promedio de 3 años queda tirado abajo por 2024 (−112 millones, probable cargo de una sola vez); el EBITDA de 12 meses (615) se parece más a un año normal (2022: 773) y las ventas están estables. La SEC da 508 porque usa el resultado operativo oficial; AAP va con el de Yahoo por la regla de «otra definición» del 19/12.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "ADBE": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre confirmado por la SEC (10.592 millones) y creciendo con el negocio: lo que se movió es el precio.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Ganancia de 12 meses confirmada por la SEC (17,91 contra 18,51) y en línea con el resultado operativo (+36 % y +20 %): ganó más y el precio bajó.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "AMD": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre confirmado por la SEC (7.056 millones, +106 % contra el promedio): el negocio creció pero el precio subió más.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "AMZN": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Ganancia confirmada por la SEC (12,37). Sube más que el resultado operativo (+138 % contra +69 %), probablemente por ganancias de inversiones, pero el negocio también creció fuerte.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "ARCO": {
+   "p_fcf": {
+    "decision": "excluir",
+    "fecha": "2026-12-22",
+    "hasta": "2027-04-30",
+    "motivo": "la mediana (58,4) sale de años con flujo libre casi cero (15, −61 y 22 millones) y no sirve de referencia",
+    "fuente": "exclusión automática por la regla de Guille del 22/12/2026 (permite el puntaje; 4 meses también va sola: «¿cómo que no? si duran 4 meses»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "CLS": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre confirmado por la SEC (545 millones, +70 %) y ganancia en alza (+148 %): el precio subió más que el negocio.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "CRM": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre confirmado por la SEC (14.443 contra 15.154, dentro del 5 %) y creciendo: lo que se movió es el precio.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "DE": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Ganancia confirmada por la SEC (17,95) y resultado operativo que baja parecido (−31 % y −28 %): baja real del ciclo del campo con el precio en alza.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "EFX": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre confirmado por la SEC (1.104 millones) y en línea con la ganancia (+34 % y +23 %).",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "EMBJ": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "La ganancia sube (+42 %) acompañada por el resultado operativo (+62 %): mejora real del negocio.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "ETSY": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "la ganancia del negocio que sigue es pareja en los 4 trimestres (111, 105, 114 y 114 millones): es real",
+    "fuente": "Guille 22/12/2026; planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "FISV": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre confirmado por la SEC (3.158 millones, −28 %): baja real, y el precio cayó mucho más.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "FSLR": {
+   "ev_ebitda": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "EBITDA confirmado por la SEC (2.482 contra 2.474) y creciendo con las ventas (+45 % y +18 %).",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Ganancia confirmada por la SEC (17,29) y acompañada por el resultado operativo (+54 % y +46 %).",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "GFI": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre y ganancia suben juntos (+188 % y +139 %): minera de oro con resultados que subieron de verdad. Ojo dato: Stock Analysis usa un flujo de 4.347 millones y la app 2.823.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "GGB": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "La ganancia de 12 meses (1,37 reales) duplica la del último año (0,69); queda abajo del promedio porque 2023 fue un año pico del acero. La mediana (5,3) es de los años del boom.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "GLOB": {
+   "ev_ebitda": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Con la familia Yahoo (extraordinario en el oficial) el EBITDA de hoy y el de la mediana usan la misma definición; lo que cayó es el precio.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre estable (la SEC da 282 en 2025; Stock Analysis 279): lo que se movió es el precio. La app no tiene el dato de 12 meses.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "HL": {
+   "ev_ebitda": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "EBITDA y ventas suben juntos (+116 % y +55 %): minera de plata con resultados que subieron de verdad. La SEC da 999 contra 914 porque HL va con el resultado operativo de Yahoo (regla de «otra definición»).",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre en alza real (la SEC da 532 millones; la app 577) acompañado por la ganancia.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "HMC": {
+   "p_fcf": {
+    "decision": "excluir",
+    "fecha": "2026-12-22",
+    "hasta": "2027-06-30",
+    "motivo": "el flujo libre de 12 meses es negativo (−56.336 millones de yenes) y el múltiplo que quedaba era el de Stock Analysis, que da uno positivo: no coinciden",
+    "fuente": "exclusión automática por la regla de Guille del 22/12/2026 (permite el puntaje y dura 2 trimestres o más); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "ev_ebitda": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "ISRG": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre confirmado por la SEC (3.598 millones). Sube más que la ganancia (+138 % y +27 %), probable baja de inversiones; es dato real.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "KGC": {
+   "ev_ebitda": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "EBITDA y ventas suben juntos (+86 % y +54 %): minera de oro con resultados que subieron de verdad.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre y ganancia suben juntos (+79 % y +154 %): suba real.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Ganancia y resultado operativo suben juntos (+157 % y +141 %): suba real.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "LND": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "La ganancia baja fuerte (−59 %) y el flujo también: baja real. Ojo dato: al flujo de la app le falta el año fiscal 2025.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Ganancia y resultado operativo bajan juntos (−39 % y −73 %): baja real del negocio.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "LVS": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre confirmado por la SEC (2.406 contra 2.401) y en línea con la ganancia.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "MU": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre de 12 meses confirmado por la SEC (90.979 millones, igual al que usa Stock Analysis): suba real por el ciclo de memorias. La app no tiene el dato de 12 meses.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Ganancia de 12 meses confirmada por la SEC (110,9 por acción; 790,9 ÷ 110,9 = 7,1): suba real por el ciclo de memorias.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "NFLX": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Ganancia confirmada por la SEC (3,46) y acompañada por el resultado operativo (+85 % y +52 %).",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "NOK": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "La ganancia de 12 meses (0,14, negocio que sigue) está cerca de la de 2025 (0,11); lo que más pesa es la suba del precio: aun con el promedio quedaría al doble de la mediana.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "NOW": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre confirmado por la SEC (4.750 millones, +34 %): lo que se movió es el precio.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "NUE": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre confirmado por la SEC (2.658 millones). La mediana (7,7) es de los años pico del acero (2021-2022): el precio subió más que el flujo.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "NVDA": {
+   "ev_ebitda": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "EBITDA y ventas suben juntos (+141 % y +123 %). Ojo dato: a la app le falta el último trimestre (la SEC ya da 243.280 millones contra 201.266).",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre en alza real (Stock Analysis y la SEC dan 148.700 millones; a la app le falta el último trimestre: 127.006).",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Ganancia confirmada por la SEC (9,31) y acompañada por el resultado operativo (+217 % y +142 %).",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "NVO": {
+   "ev_ebitda": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "EBITDA y ventas suben (+29 % y +20 %): lo que bajó fue el precio.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "La caída es del precio. Ojo dato: el flujo libre 2025 de la app (28.989 millones de coronas) no coincide con la SEC (58.962).",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "PAAS": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre y ganancia suben juntos (+168 % y +377 %): minera de plata con suba real.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Ganancia y resultado operativo suben juntos (+348 % y +241 %): suba real.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "PBI": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre confirmado por la SEC (505 millones): mejora real del negocio.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "PDD": {
+   "ev_ebitda": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "EBITDA y ventas suben juntos (+46 % y +26 %): lo que bajó fue el precio.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "SE": {
+   "ev_ebitda": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "EBITDA y ventas suben juntos (+96 % y +72 %): crecimiento real.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Ganancia y resultado operativo suben juntos (+138 % y +148 %): crecimiento real.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "STNE": {
+   "p_fcf": {
+    "decision": "excluir",
+    "fecha": "2026-12-22",
+    "hasta": "2027-04-30",
+    "motivo": "flujo libre muy irregular (−4.893 millones en 2024, −512 en 2025, +1.985 en 12 meses)",
+    "fuente": "Guille 22/12/2026; planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "per": {
+    "decision": "mediana",
+    "fecha": "2026-12-22",
+    "motivo": "la ganancia de 12 meses está inflada por un crédito de impuestos de 1.153 millones de reales en el trimestre a marzo de 2026: se usa la mediana de los 3 últimos años fiscales",
+    "fuente": "Guille 22/12/2026; planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "SWKS": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "El flujo libre baja en el año fiscal 2026 (la SEC da 229 millones) en plena fusión con Qorvo: el dato es real.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "La ganancia baja a 1,14 en el año fiscal 2026 (la SEC lo confirma) en plena fusión con Qorvo: el dato es real.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "TMUS": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre confirmado por la SEC (18.652 contra 17.755, dentro del 5 %) y creciendo: dato real.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "TSLA": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre confirmado por la SEC (3.303 millones) y baja real (−30 %, ganancia −63 %); el precio no bajó.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Ganancia confirmada por la SEC (0,91) y resultado operativo que baja parecido (−62 % y −49 %): baja real.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "UAL": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre confirmado por la SEC (1.116 millones). Cae con la ganancia en alza (+18 %), probable por más inversión en aviones: es real.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "UBER": {
+   "ev_ebitda": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "EBITDA confirmado por la SEC (7.803 contra 7.831) y acompañado por las ventas.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre confirmado por la SEC (10.421 millones, +56 %): lo que se movió es el precio.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "La ganancia de 12 meses (1,70, confirmada por la SEC) es la limpia: el promedio y la mediana están inflados por ganancias impositivas y de inversiones de 2024-2025, mientras el resultado operativo sube 123 %.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "XYZ": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-21",
+    "motivo": "Flujo libre confirmado por la SEC (3.453 millones): mejora real. La mediana (69) es de años con flujo casi cero.",
+    "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "per": {
+    "decision": "excluir",
+    "fecha": "2026-12-22",
+    "hasta": "2027-06-30",
+    "motivo": "la mediana (239) sale de años con ganancia casi cero: no sirve de referencia",
+    "fuente": "exclusión automática por la regla de Guille del 22/12/2026 (permite el puntaje y dura 2 trimestres o más); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   }
+  },
+  "MOS": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "B": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "TX": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "TRIP": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "SPOT": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "INTC": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "PANW": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "SHOP": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "DOCU": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "BB": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "GLNG": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "PHG": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "NEE": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "CEG": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "CDE": {
+   "ev_ebitda": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "STLA": {
+   "ev_ebitda": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "BAK": {
+   "ev_ebitda": {
+    "decision": "mantener",
+    "fecha": "2026-12-22",
+    "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  }
+ }
 }

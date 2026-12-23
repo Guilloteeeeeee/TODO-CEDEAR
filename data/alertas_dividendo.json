@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-20",
+ "fecha": "2026-12-21",
  "pueden_cambiar_la_categoria": [
   {
    "ticker": "ADP",
@@ -10,13 +10,13 @@
   {
    "ticker": "AEG",
    "codigo": "dos_lecturas_payout de ganancias",
-   "detalle": "payout de ganancias: en su moneda 69.6 % y con el dividendo de Yahoo en dólares 74.1 % caen en zonas distintas: revisar",
+   "detalle": "payout de ganancias: en su moneda 69.4 % y con el dividendo de Yahoo en dólares 73.9 % caen en zonas distintas: revisar",
    "puede_cambiar_categoria": true
   },
   {
    "ticker": "BBVA",
    "codigo": "dos_lecturas_payout de ganancias",
-   "detalle": "payout de ganancias: en su moneda 49.6 % y con el dividendo de Yahoo en dólares 52.7 % caen en zonas distintas: revisar",
+   "detalle": "payout de ganancias: en su moneda 49.5 % y con el dividendo de Yahoo en dólares 52.5 % caen en zonas distintas: revisar",
    "puede_cambiar_categoria": true
   },
   {
@@ -38,6 +38,12 @@
    "puede_cambiar_categoria": true
   },
   {
+   "ticker": "ING",
+   "codigo": "dos_lecturas_payout de ganancias",
+   "detalle": "payout de ganancias: en su moneda 50.6 % y con el dividendo de Yahoo en dólares 48.4 % caen en zonas distintas: revisar",
+   "puede_cambiar_categoria": true
+  },
+  {
    "ticker": "MCD",
    "codigo": "dos_lecturas_payout futuro",
    "detalle": "payout futuro: en su moneda 55.0 % y con el dividendo de Yahoo en dólares 57.0 % caen en zonas distintas: revisar",
@@ -46,25 +52,19 @@
   {
    "ticker": "NMR",
    "codigo": "dos_lecturas_payout de ganancias",
-   "detalle": "payout de ganancias: en su moneda 43.7 % y con el dividendo de Yahoo en dólares 51.9 % caen en zonas distintas: revisar",
+   "detalle": "payout de ganancias: en su moneda 43.6 % y con el dividendo de Yahoo en dólares 51.8 % caen en zonas distintas: revisar",
    "puede_cambiar_categoria": true
   },
   {
    "ticker": "PAGS",
    "codigo": "dos_lecturas_payout futuro",
-   "detalle": "payout futuro: en su moneda 34.2 % y con el dividendo de Yahoo en dólares 66.0 % caen en zonas distintas: revisar",
+   "detalle": "payout futuro: en su moneda 34.1 % y con el dividendo de Yahoo en dólares 65.7 % caen en zonas distintas: revisar",
    "puede_cambiar_categoria": true
   },
   {
    "ticker": "SBS",
    "codigo": "dos_lecturas_payout de ganancias",
-   "detalle": "payout de ganancias: en su moneda 65.7 % y con el dividendo de Yahoo en dólares 78.7 % caen en zonas distintas: revisar",
-   "puede_cambiar_categoria": true
-  },
-  {
-   "ticker": "UGP",
-   "codigo": "dos_lecturas_payout futuro",
-   "detalle": "payout futuro: en su moneda 54.8 % y con el dividendo de Yahoo en dólares 60.3 % caen en zonas distintas: revisar",
+   "detalle": "payout de ganancias: en su moneda 65.3 % y con el dividendo de Yahoo en dólares 78.3 % caen en zonas distintas: revisar",
    "puede_cambiar_categoria": true
   },
   {
@@ -85,12 +85,6 @@
    "ticker": "ABEV",
    "codigo": "falta_re_ta",
    "detalle": "falta re_ta: techo 79 hasta conseguir el dato",
-   "puede_cambiar_categoria": false
-  },
-  {
-   "ticker": "AEG",
-   "codigo": "falta_ventas",
-   "detalle": "falta ventas: techo 79 hasta conseguir el dato",
    "puede_cambiar_categoria": false
   },
   {
@@ -247,6 +241,12 @@
    "ticker": "VIV",
    "codigo": "falta_re_ta",
    "detalle": "falta re_ta: techo 79 hasta conseguir el dato",
+   "puede_cambiar_categoria": false
+  },
+  {
+   "ticker": "XP",
+   "codigo": "ingresos_12m",
+   "detalle": "los ingresos de 12 meses caen más de 20 % contra 2025: revisar (el dato no se reemplaza)",
    "puede_cambiar_categoria": false
   }
  ]

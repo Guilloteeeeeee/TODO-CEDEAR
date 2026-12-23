@@ -308,6 +308,11 @@ def calcular(e):
     corto, largo = S("Deuda de corto plazo"), S("Deuda de largo plazo")
     rr, tes, at, recomp = S("Ganancias retenidas"), S("Acciones en tesorería"), S("Activo total"), S("Recompra de acciones")
     cont = S("Resultado de operaciones continuas")
+    disc = S("Resultado de operaciones discontinuadas")
+    # Guille 21/12/2026, opción 2: en los períodos con negocios vendidos o separados (más de 5 %) la ganancia por acción es la de las continuas;
+    # el resultado que la acompaña en la cuenta de acciones por ADR también.
+    neto_eps = {p_: (cont.get(p_) if (disc.get(p_) and cont.get(p_) is not None and abs(disc[p_]) > 0.05 * abs(cont[p_])) else v_)
+                for p_, v_ in neto.items()}
     h = e.get("historial") or {}
 
     def var(clave, pts, mx, valor, principal, **extra):
@@ -362,7 +367,7 @@ def calcular(e):
         return r if (r and r > 0 and not (1 / 1.5 <= r <= 1.5)) else 1.0
 
     def k_cap(per):
-        n_, g_ = neto.get(per), eps.get(per)
+        n_, g_ = neto_eps.get(per), eps.get(per)
         return _k((n_ / g_) / (mc_e / pr_e)) if (n_ and g_ and mc_e and pr_e) else None
 
     if otra and fx_e and ancla and abs(math.log(fx_e)) > math.log(3):
@@ -379,20 +384,31 @@ def calcular(e):
     # la ganancia cierra con la de Yahoo por ADR (precio ÷ PER, 15 %) y con la cuenta no (más de 50 % de diferencia).
     n_tab = ADR.relacion(t) if otra else None
     usar_tabla = False
+
+    # 21/12/2026 (error de lectura, OK de Guille): con la capitalización de Yahoo multiplicada por la relación de la tabla, cada período se lleva
+    # a ADR según la unidad en que viene su ganancia: por acción común (× la tabla) o ya por ADR (× 1; BSBR: Stock Analysis da por unit).
+    def k_tabla(per):
+        n_, g_ = neto_eps.get(per), eps.get(per)
+        if not (n_ and g_ and mc_e and pr_e) or (n_ / g_) <= 0:
+            return n_tab
+        r = (n_ / g_) / (mc_e / pr_e) * n_tab
+        return min((1.0, n_tab), key=lambda c: abs(math.log(r / c)))
+
     if n_tab and ancla and fx_e:
         p0, g0 = _primero(eps)
         if g0 and g0 > 0:
             k0 = k_cap(p0)
             if k0 is None:
                 k0 = _k(ancla / (g0 * fx_e))
-            if (k0 != n_tab and abs(math.log(g0 * fx_e * n_tab / ancla)) < math.log(1.15)
+            kt = k_tabla(p0)
+            if (k0 != kt and abs(math.log(g0 * fx_e * kt / ancla)) < math.log(1.15)
                     and abs(math.log(g0 * fx_e * k0 / ancla)) > math.log(1.5)):
                 usar_tabla = True
                 notas.append(f"acciones por ADR de la tabla ({n_tab:g}): la capitalización de Yahoo no cierra")
 
     def acc_adr(per):
         if usar_tabla:
-            return n_tab
+            return k_tabla(per)
         k = k_cap(per)
         if k is not None:
             return k

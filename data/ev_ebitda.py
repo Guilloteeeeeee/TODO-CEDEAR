@@ -528,10 +528,16 @@ def _ultimo_anual_da(cashflow0):
     return None, None
 
 
-def _da_12m(qi, qc, q, cashflow0, sec, control):
+def _da_12m(qi, qc, q, cashflow0, sec, control, fin=None):
     """Depreciación de los últimos 12 meses -> (valor, fuente). Orden: flujo trimestral de Yahoo → «Reconciled Depreciation» trimestral del
     estado de resultados (misma cifra que la del flujo por año; solo si 4 trimestres suman ±25 % del último año) → 12 meses de la SEC →
-    la del último año fiscal (Guille 16/12, grupo 2 opción A: la depreciación cambia poco de un año a otro)."""
+    la del último año fiscal (Guille 16/12, grupo 2 opción A: la depreciación cambia poco de un año a otro).
+    fin (21/12/2026): el resultado operativo salió de la SEC porque Yahoo está atrasado → primero la depreciación de la SEC del mismo período."""
+    if fin:
+        nom = (control or {}).get("da", (False, None, {}))
+        t_da = ((sec or {}).get("ttm_depreciacion") or {}).get(nom[1]) if nom[0] else None
+        if t_da and t_da.get("valor") is not None and _cerca(t_da["fin"], fin):
+            return t_da["valor"], "SEC (12 meses)"
     if len(q) == 4:
         da4 = [celda(qc, DA_Y, c) for c in q]
         if all(v is not None for v in da4):
@@ -550,8 +556,24 @@ def _da_12m(qi, qc, q, cashflow0, sec, control):
     return None, None
 
 
+ATRASO_DIAS = 45
+
+
+def _sec_mas_nueva(t, q):
+    """21/12/2026 (regla de fuentes de Guille del 12/12: si a Yahoo le falta un dato, la SEC): los 12 meses de la SEC terminan más de 45 días
+    después del último trimestre de Yahoo = Yahoo todavía no cargó el último trimestre (NVDA y MU el 21/12)."""
+    try:
+        return (t.get("valor") is not None and bool(q) and
+                (_dt.date.fromisoformat(str(t["fin"])[:10]) - _dt.date.fromisoformat(str(q[0])[:10])).days > ATRASO_DIAS)
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def _op_12m(fam, qi, q, sec):
     fila = OFICIAL_Y if fam == "oficial" else OPERATIVO_Y
+    t0 = (sec or {}).get("ttm_oficial") or {}
+    if fam == "oficial" and _sec_mas_nueva(t0, q):
+        return t0["valor"], "SEC (12 meses; Yahoo sin el último trimestre)"
     if len(q) == 4:
         op4 = [celda(qi, fila, c) for c in q]
         if all(v is not None for v in op4):
@@ -655,7 +677,8 @@ def doce_meses(fam, qi, qc, income0, cashflow0, sec, control=None, info=None):
     info = info if info is not None else {}
     op, fo = _op_12m(fam, qi, q, sec)
     if op is not None:
-        da, fd = _da_12m(qi, qc, q, cashflow0, sec, control)
+        atrasado = bool(fo and "sin el último trimestre" in fo)
+        da, fd = _da_12m(qi, qc, q, cashflow0, sec, control, fin=((sec.get("ttm_oficial") or {}).get("fin") if atrasado else None))
         info.update(op=op, da=da, fuente_op=fo)
         if da is not None:
             if fo == fd == "Yahoo":
@@ -721,6 +744,21 @@ def control_capitalizacion(mc, precio_hoy, qb, balance0, n_adr=1.0):
                 cuenta = precio_hoy * acc / n_adr
                 return cuenta, (abs(mc - cuenta) / cuenta if mc else None)
     return None, None
+
+
+def capitalizacion_por_adr(mc, precio_hoy, qb, balance0, n_adr, cap_sa=None):
+    """Guille 22/12/2026 («BSBR, opción A»): Yahoo multiplica el precio del ADR por todas las acciones sin dividir por las acciones por ADR
+    (BSBR: 1 ADR = 2 acciones → el doble). Devuelve precio × acciones ÷ acciones por ADR SOLO si se cumplen las tres cosas:
+    1) la tabla de ADR dice que el ADR no es 1 acción; 2) la capitalización de Yahoo es precio × acciones SIN dividir (±5 %);
+    3) la cuenta coincide con Stock Analysis (±5 %; `cap_sa`: función que la pide, se llama solo si se cumplen 1 y 2). Si no, None (queda Yahoo).
+    La condición 2 deja afuera a las que no cierran por otro motivo (IBKR: solo cuenta la clase A; CX y TV: CPO; LVS, TEM, XRX)."""
+    if not (mc and precio_hoy and n_adr) or abs(n_adr - 1) < 1e-9:
+        return None
+    cuenta, _ = control_capitalizacion(mc, precio_hoy, qb, balance0, n_adr)
+    if not cuenta or abs(mc / (cuenta * n_adr) - 1) > CAP_TOLERANCIA or abs(mc / cuenta - 1) <= CAP_TOLERANCIA:
+        return None
+    sa = cap_sa() if callable(cap_sa) else cap_sa
+    return cuenta if sa and abs(cuenta / sa - 1) <= CAP_TOLERANCIA else None
 
 
 def factor_acciones(mc, precio_hoy, qb, balance0, n_inv=1.0):

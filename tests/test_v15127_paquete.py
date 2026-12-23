@@ -70,11 +70,31 @@ chk(E2.vigente("AAA", "p_fcf", "2027-03-31", reg) and not E2.vigente("AAA", "p_f
 chk(list(E2.exclusiones("AAA", "2027-01-10", reg)) == ["p_fcf"], "exclusión vigente para el motor")
 casos2 = E2.controlar(filas, {"AAA": pq}, SC, hoy="2027-01-10", registro=reg)
 chk(E2.alertas(casos2) == [], "con decisión vigente no se vuelve a avisar")
-f2 = [dict(filas[0])]
+f2 = [dict(filas[0], fuentes={"per": "Yahoo"})]
 chk(E2.aplicar(f2, {"AAA": pq}, "2027-01-10", reg) == 1 and abs(f2[0]["per_actual"] - 20.0) < 1e-9,
     "«promedio»: P/E 10 × ganancia de 12 meses 2 ÷ promedio de 3 años 1 = 20")
+# 21/12/2026: si el P/E sale de Stock Analysis con otra ganancia (precio 30 ÷ P/E 10 = 3, la app tiene 2), se rehace directo: precio ÷ promedio
+f3 = [dict(filas[0], precio_actual=30.0, moneda_estados="USD")]
+chk(E2.aplicar(f3, {"AAA": pq}, "2027-01-10", reg) == 1 and abs(f3[0]["per_actual"] - 30.0) < 1e-9,
+    f"«promedio» con el P/E de Stock Analysis: precio 30 ÷ promedio 1 = 30, no 15 ({f3[0]['per_actual']})")
+f4 = [dict(filas[0], precio_actual=30.0, moneda_estados="EUR")]
+chk(E2.aplicar(f4, {"AAA": pq}, "2027-01-10", reg) == 0 and "no se pudo aplicar" in f4[0]["revision_e2"]["per"],
+    "«promedio» con el P/E de Stock Analysis en otra moneda: no se aplica y queda anotado")
+# 21/12/2026: lo excluido a mano y las escisiones en etapa 2 no se mandan a revisión
+import config.sectors as _CS
+_CS.METRICAS_EXCLUIDAS["AAA"] = {"per": "prueba"}
+chk(not [x for x in E2.controlar(filas, {"AAA": pq}, SC, hoy="2026-12-19") if x["metodo"] == "per"], "P/E excluido a mano: sin caso E2")
+del _CS.METRICAS_EXCLUIDAS["AAA"]
+chk(E2.controlar([dict(filas[0], escision_etapa=2)], {"AAA": pq}, SC, hoy="2026-12-19") == [], "escisión en etapa 2: sin casos E2")
 chk("revision_e2" in f2[0] and "promedio" in f2[0]["revision_e2"]["per"], "la fila anota la decisión aplicada")
-chk(json.load(open("data/revision_e2.json", encoding="utf-8"))["decisiones"] == {}, "registro de decisiones vacío: decide Guille caso por caso")
+# 21/12/2026: Guille delegó lo datístico; el registro tiene solo «mantener» (veredicto sobre el dato); promedio y excluir los decide él
+# 22/12/2026 (Guille): la exclusión se carga sola si permite armar el puntaje y dura 4 meses o más («¿cómo que no? si duran 4 meses»); si no, decide él
+_dec = [(t, m, d) for t, x in json.load(open("data/revision_e2.json", encoding="utf-8"))["decisiones"].items() for m, d in x.items()]
+chk(all(d["decision"] in ("mantener", "excluir", "mediana") for _, _, d in _dec), "registro de decisiones: «mantener» y exclusiones (los «promedio» los decide Guille)")
+_auto = [(t, m, d) for t, m, d in _dec if d["decision"] == "excluir" and "automática" in d["fuente"]]
+chk(_auto and all(d["hasta"] >= E2.mas_meses(d["fecha"], 4) for _, _, d in _auto), "exclusiones automáticas: duran 4 meses o más")
+_filas = {r["ticker"]: r for r in json.load(open("data/cache_datos.json", encoding="utf-8"))["data"]}
+chk(all(_filas[t]["score_total"] is not None for t, _, _ in _auto), "exclusiones automáticas: la empresa conserva su puntaje")
 
 # ------------------------------------------------------------------ escisiones
 from data import escisiones as ESC

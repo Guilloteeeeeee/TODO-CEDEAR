@@ -143,6 +143,11 @@ BANCO = "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guill
 
 MANUAL = "Yahoo (la SEC no tiene este dato: revisar a mano)"
 
+# Guille 21/12/2026: empresas en las que Stock Analysis usa otra definición de ventas y el control de 5 % contra Stock Analysis no sirve
+# (avisaría todos los años). PAC: Yahoo, la SEC y la empresa dan el total con las obras de la concesión (IFRIC 12); Stock Analysis las deja
+# afuera. Para estas, las ventas no se comparan con Stock Analysis (el control de cambios contra el archivo histórico sigue).
+SA_OTRA_DEFINICION = {"PAC"}
+
 
 def revisar(ticker, estados, reg_archivo, sa_ingresos, sa_moneda, registro, hoy=None, sa_provisiones=None, fila=FILA, nombre_cambio=False,
             comparar_sa=None, minimo=None, sec_tiene=True):
@@ -165,6 +170,8 @@ def revisar(ticker, estados, reg_archivo, sa_ingresos, sa_moneda, registro, hoy=
     sa_anios = dict((sa_ingresos or {}).get("anios") or {})
     prov = (sa_provisiones or {}).get("anios") or {}
     misma_moneda = (sa_moneda or "USD") == mon
+    if fila == FILA and str(ticker).upper() in SA_OTRA_DEFINICION:   # Guille 21/12/2026 (PAC)
+        sa_anios, misma_moneda = {}, False
     for i, a in enumerate(anios):
         if a in sa_anios and fila == FILA:
             sa_anios[a] = _sa_comparable(f[1][i], sa_anios[a], prov.get(a))

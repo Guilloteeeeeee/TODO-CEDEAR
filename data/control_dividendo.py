@@ -5,7 +5,32 @@ Regla de Guille: se calcula dividendo anual ÷ precio y se compara con el rendim
 («2,00 contra 2,50 = 0,5 puntos: cierra; recién no cierra si se separan más de medio punto»), el dividendo de Yahoo no cierra: lo reemplaza
 el de Stock Analysis y se avisa por mail. Si Stock Analysis no lo trae, queda el último dato bueno (el del cache anterior), también con aviso.
 """
+import datetime as _dt
+import json as _json
+import os as _os
+
 TOLERANCIA_PUNTOS = 0.5
+RUTA_MANUALES = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "dividendos_manuales.json")
+
+
+def manuales(hoy=None, ruta=None):
+    """{ticker: {"dividendo", "hasta", "motivo", "fuente"}} de los dividendos confirmados a mano que siguen vigentes (Guille 22/12/2026)."""
+    try:
+        with open(ruta or RUTA_MANUALES, encoding="utf-8") as f:
+            d = _json.load(f).get("datos") or {}
+    except (OSError, ValueError):
+        return {}
+    h = str(hoy or _dt.date.today().isoformat())[:10]
+    return {t: x for t, x in d.items() if x.get("dividendo") is not None and h <= str(x.get("hasta") or "")}
+
+
+def aplicar_manual(fila, x):
+    """Pone el dividendo confirmado a mano y su rendimiento con el precio de la fila (0 = suspendido: sin rendimiento)."""
+    fila["annual_dividend"] = x["dividendo"]
+    p = fila.get("precio_actual")
+    fila["dividend_yield_actual"] = round(x["dividendo"] / p, 4) if (x["dividendo"] and p and p > 0) else None
+    if isinstance(fila.setdefault("fuentes", {}), dict):
+        fila["fuentes"]["annual_dividend"] = fila["fuentes"]["dividend_yield"] = "a mano: " + str(x.get("fuente", ""))
 
 
 def no_cierra(dividendo, precio, rend_yahoo_pct):
@@ -20,7 +45,11 @@ def revisar(filas, fetch_sa, anterior=None):
     """`filas`: lista de dicts del cache (se modifican). `fetch_sa(ticker)` → {"dividendo"} o {"error"}. `anterior`: {ticker: fila del cache
     anterior}. Devuelve las alertas ({ticker, tipo, detalle})."""
     alertas = []
+    a_mano = manuales()
     for r in filas:
+        if r.get("ticker") in a_mano:
+            aplicar_manual(r, a_mano[r["ticker"]])
+            continue
         t, d, p, y = r.get("ticker"), r.get("annual_dividend"), r.get("precio_actual"), r.get("dy_yahoo_publicado")
         malo, calc = no_cierra(d, p, y)
         if not malo:

@@ -1,7 +1,7 @@
 {
  "_leeme": "Escisiones (paquete de valuación de Guille, 13 al 19/12/2026). Etapa 1: hasta 4 trimestres publicados sin el negocio separado (2 semestres si la empresa presenta por semestre) → «Datos insuficientes por escisión reciente». Etapa 2: referencia de respaldo hasta 3 años fiscales puros. Después, la historia propia de siempre. Cada escisión lleva su fuente. Guille 19/12/2026: HON decidida; las otras 9, confirmadas con documento el 19/12/2026.",
  "escisiones": {
-  "HON": {"fecha": "2026-06-29", "separado": "Solstice Advanced Materials", "presenta": "trimestral", "fuente": "decidida por Guille (13-19/12/2026); Honeywell, separación de Solstice"},
+  "HON": {"fecha": "2026-06-29", "separado": "Honeywell Aerospace (HONA), 100 %; antes, el 30/10/2025, Solstice (SOLS)", "presenta": "trimestral", "fuente": "decidida por Guille (13-19/12/2026); nombre corregido el 22/12/2026: https://honeywell.com/us/en/news/press-releases/2026/06/honeywell-aerospace-completes-spin-off-from-honeywell-technologies-and-begins-trading-on-nasdaq"},
   "FDX": {"fecha": "2026-06-01", "separado": "FedEx Freight (FDXF), 80,1 %", "presenta": "trimestral", "fuente": "FedEx, 8-K y comunicado del 01/06/2026: https://www.sec.gov/Archives/edgar/data/0002082247/000110465926060223/tm2520565d14_ex99-1.htm"},
   "SPGI": {"fecha": "2026-07-01", "separado": "Mobility Global (MBGL), 100 %", "presenta": "trimestral", "fuente": "S&P Global, 8-K del 01/07/2026: https://www.sec.gov/Archives/edgar/data/0000064040/000110465926080005/tm2619099d1_8k.htm"},
   "DD": {"fecha": "2025-11-01", "separado": "Qnity Electronics (Q), 100 %", "presenta": "trimestral", "fuente": "Qnity, 10-Q del 3.er trimestre de 2025: https://www.sec.gov/Archives/edgar/data/2058873/000205887325000023/q-20250930.htm"},

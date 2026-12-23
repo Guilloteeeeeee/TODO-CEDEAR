@@ -185,6 +185,8 @@ _TABLA = f"""
 .stApp .st-key-tvh_fv_upside button::before{{content:"Barata";left:calc(50% - 85px)}}
 .stApp .st-key-tvh_fv_upside button::after{{content:"Cara";right:calc(50% - 85px)}}
 .stApp .st-key-tabla_emp div[data-testid="stElementContainer"]:has(.tv2){{margin-top:0}}
+/* Streamlit le resta 16 px abajo a cada bloque de texto: la tarjeta terminaba antes que el último renglón (Guille 22/12/2026, Bioceres cortada) */
+.stApp .st-key-tabla_emp [data-testid="stMarkdownContainer"]:has(>.tn){{margin-bottom:0!important}}
 .stApp .tn{{background:transparent;box-shadow:none;border-radius:0 0 16px 16px;color:var(--t-tx)}}
 .stApp .tn .tv2-r{{border-top:0;border-bottom:1px solid var(--t-row);min-height:48px}}
 .stApp .tn .tv2-r:last-child{{border-bottom:0}}

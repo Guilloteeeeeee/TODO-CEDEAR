@@ -245,6 +245,18 @@ def fetch_ticker_data(ticker: str, modo_sa: Optional[str] = None) -> dict:
         result["market_cap"] = _safe_float(info.get("marketCap"))
         if result["market_cap"]:
             result["market_cap_fuente"] = "Yahoo"
+            # Guille 22/12/2026 (BSBR, opción A): Yahoo no divide por las acciones por ADR → precio × acciones ÷ tabla de ADR, confirmado con Stock Analysis
+            try:
+                from data import adr as _ADR, ev_ebitda as _EV, stockanalysis as _SA
+                _n_adr = _ADR.relacion(ticker) or 1.0
+                if _n_adr != 1.0:
+                    _cap = _EV.capitalizacion_por_adr(result["market_cap"], precio, tk.quarterly_balance_sheet, tk.balance_sheet, _n_adr,
+                                                      lambda: _SA.fetch_capitalizacion(ticker).get("capitalizacion"))
+                    if _cap:
+                        result["market_cap"] = _cap
+                        result["market_cap_fuente"] = f"cuenta de la app: precio × acciones ÷ {_n_adr:g} acciones por ADR (Yahoo no divide por el ADR)"
+            except Exception:  # noqa: BLE001
+                pass
         else:
             # v1.5.127 (Guille 19/12/2026, «1A»): sin capitalización de Yahoo → la de Stock Analysis (regla del 12/12); el control con
             # precio × acciones ÷ ADR está en _ev_ebitda_propio (ev_ebitda.control_capitalizacion)
@@ -275,11 +287,10 @@ def fetch_ticker_data(ticker: str, modo_sa: Optional[str] = None) -> dict:
         # EV/EBITDA
         result["ev_ebitda_actual"] = _safe_float(info.get("enterpriseToEbitda"), min_val=0, max_val=500)
 
-        # PER: trailing primero, luego forward
-        result["per_actual"] = (
-            _safe_float(info.get("trailingPE"), min_val=0, max_val=2000) or
-            _safe_float(info.get("forwardPE"), min_val=0, max_val=2000)
-        )
+        # PER: solo el de los últimos 12 meses. Error de lectura corregido (21/12/2026, Guille: «lo datístico resolvelo vos»): con pérdida
+        # Yahoo no da trailingPE y la app tomaba el forwardPE (estimado de los analistas) y lo comparaba con una mediana de P/E reales
+        # (AAL, CAR, FISV, INTC, IREN, MSTR, TRIP). Con pérdida no hay P/E, igual que con las continuas (Guille 21/12) y el P/FCF negativo.
+        result["per_actual"] = _safe_float(info.get("trailingPE"), min_val=0, max_val=2000)
 
         # P/B
         result["p_b_actual"] = _safe_float(info.get("priceToBook"), min_val=0, max_val=200)
@@ -483,27 +494,27 @@ def _enrich_with_history(tk: yf.Ticker, result: dict, info: dict, modo: str = "r
             logger.debug(f"EV/EBITDA propio fallo para {result['ticker']}: {e}")
             result.setdefault("alertas_ev", []).append(f"no se pudo calcular el EV/EBITDA propio: {type(e).__name__} {e}")
 
-        # --- PER histórico ---
-        if not (income is None or income.empty) and not hist.empty:
-            vals = _calc_per_history(income, balance, hist, shares, info, anios=result.setdefault("historia_anual", {}).setdefault("per", {}))
-            if vals:
-                result["per_mediana"] = round(float(np.median(vals)), 2)
-                result.setdefault("anios_historia", {})["per"] = len(vals)
+        # --- Guille 21/12/2026, opción 2: empresas que vendieron o separaron un negocio → P/E con la ganancia de las continuas ---
+        cont_det = None
+        try:
+            cont_det = _per_continuas(tk, result, income0, ctx)
+        except Exception as e:  # noqa: BLE001
+            logger.debug(f"P/E de las continuas fallo para {result['ticker']}: {e}")
 
-        # --- P/FCF histórico ---
-        if (not (cashflow is None or cashflow.empty) and
-                not (balance is None or balance.empty) and not hist.empty):
-            vals = _calc_pfcf_history(cashflow, balance, hist, shares, info, anios=result.setdefault("historia_anual", {}).setdefault("p_fcf", {}))
-            if vals:
-                result["p_fcf_mediana"] = round(float(np.median(vals)), 2)
-                result.setdefault("anios_historia", {})["p_fcf"] = len(vals)
-
-        # --- P/B histórico ---
-        if not (balance is None or balance.empty) and not hist.empty:
-            vals = _calc_pb_history(balance, hist, shares, info, anios=result.setdefault("historia_anual", {}).setdefault("p_b", {}))
-            if vals:
-                result["p_b_mediana"] = round(float(np.median(vals)), 2)
-                result.setdefault("anios_historia", {})["p_b"] = len(vals)
+        # --- PER, P/FCF y P/B históricos de la app (21/12/2026: capitalización al cierre fiscal ÷ dato total del año, como el EV/EBITDA
+        # propio; las que vendieron o separaron un negocio ya tienen su mediana del P/E de las continuas) ---
+        try:
+            med = _medianas_por_capitalizacion(tk, result, ctx, income0, balance0, cashflow0)
+        except Exception as e:  # noqa: BLE001
+            logger.debug(f"medianas por capitalización fallaron para {result['ticker']}: {e}")
+            med = {"per": {}, "p_fcf": {}, "p_b": {}}
+        for m in ("per", "p_fcf", "p_b"):
+            if m == "per" and cont_det:
+                continue
+            result.setdefault("historia_anual", {})[m] = med[m]
+            if med[m]:
+                result[f"{m}_mediana"] = round(float(np.median(list(med[m].values()))), 2)
+                result.setdefault("anios_historia", {})[m] = len(med[m])
 
         # --- Dividend Yield histórico ---
         if not hist.empty:
@@ -572,7 +583,7 @@ def _enrich_with_stockanalysis_fallback(result: dict, precio_hist: dict) -> None
     """
     # Verificar si hay algo que necesite fallback
     needs_fallback = (
-        (result.get("per_mediana") is None and result.get("per_actual") is not None) or
+        (result.get("per_mediana") is None and result.get("per_actual") is not None and not result.get("per_continuas")) or
         (result.get("p_b_mediana") is None and result.get("p_b_actual") is not None) or
         (result.get("p_fcf_mediana") is None and result.get("p_fcf_actual") is not None) or
         (result.get("dividend_yield_mediana") is None and result.get("dividend_yield_actual") is not None)
@@ -590,6 +601,83 @@ def _enrich_with_stockanalysis_fallback(result: dict, precio_hist: dict) -> None
 
 
 OPERATIVO_FILAS = ("Operating Income", "Total Operating Income As Reported")          # mismas claves que yahoo_extra.ESTADOS
+CONTINUAS_FILAS = ("Net Income From Continuing Operation Net Minority Interest", "Net Income Continuous Operations")
+DISCONTINUADAS_FILAS = ("Net Income Discontinuous Operations",)
+
+
+def _discontinuadas(income0, qinc, anios_mediana):
+    """Guille 21/12/2026, opción 2 (umbral B): {"ttm": (disc, cont), "anios": {año: (disc, cont)}, "pesan": bool} con los estados de Yahoo sin
+    convertir. «Pesan» = en los 12 meses o en algún año de la mediana el resultado de las discontinuadas pasa el 5 % de las continuas."""
+    from data.yahoo_extra import discontinuadas_pesan
+    out = {"ttm": (None, None), "anios": {}, "pesan": False}
+    fd, fc = _fila_exacta(income0, DISCONTINUADAS_FILAS), _fila_exacta(income0, CONTINUAS_FILAS)
+    if fc is not None:
+        for col in list(income0.columns)[:anios_mediana]:
+            y = col.year if hasattr(col, "year") else pd.Timestamp(col).year
+            d = _get_col_value(income0, fd, col) if fd else None
+            out["anios"][y] = (d, _get_col_value(income0, fc, col))
+    if qinc is not None and not qinc.empty:
+        qd, qc = _fila_exacta(qinc, DISCONTINUADAS_FILAS), _fila_exacta(qinc, CONTINUAS_FILAS)
+        cols = list(qinc.columns)[:4]
+        if qc is not None and len(cols) == 4:
+            vc = [_get_col_value(qinc, qc, c) for c in cols]
+            vd = [_get_col_value(qinc, qd, c) for c in cols] if qd else []
+            vd = [x for x in vd if x is not None]
+            out["ttm"] = (sum(vd) if vd else None, sum(vc) if all(x is not None for x in vc) else None)
+    out["pesan"] = discontinuadas_pesan(*out["ttm"]) or any(discontinuadas_pesan(d, c) for d, c in out["anios"].values())
+    return out
+
+
+def _per_continuas(tk, result, income0, ctx) -> Optional[dict]:
+    """Guille 21/12/2026, opción 2: si la empresa vendió o separó un negocio (discontinuadas de más de 5 % en los 12 meses o en algún año de la
+    mediana), el P/E de hoy es capitalización ÷ ganancia de las continuas de 12 meses (a dólares) y Stock Analysis no lo pisa (su P/E usa la
+    ganancia total). Devuelve el detalle o None si no corresponde."""
+    try:
+        qinc = tk.quarterly_income_stmt
+    except Exception:  # noqa: BLE001
+        qinc = None
+    det = _discontinuadas(income0, qinc, HISTORY_YEARS)
+    if not det["pesan"]:
+        return None
+    result["per_continuas"] = True
+    fx = (ctx.get("fxr") or 1.0) if ctx.get("activo") else 1.0
+    mc = result.get("market_cap")
+    cont = det["ttm"][1]
+    if cont is None:                                      # sin 4 trimestres: el último año fiscal
+        ult = max(det["anios"]) if det["anios"] else None
+        cont = det["anios"][ult][1] if ult is not None else None
+    if mc and cont is not None:
+        if cont > 0 and 0 < mc / (cont * fx) < 2000:
+            result["per_actual"] = round(mc / (cont * fx), 2)
+        else:
+            result["per_actual"] = None                   # pérdida en las continuas: sin P/E (como Yahoo con pérdida)
+    # mediana: P/E de cada año fiscal = capitalización al cierre (precio sin ajustar × acciones del balance × k, como el EV/EBITDA propio) ÷
+    # ganancia de las continuas del año (a dólares con el tipo de cambio del año). Así la unidad del ADR no importa.
+    try:
+        from data import ev_ebitda as EV
+        hist = tk.history(period=f"{HISTORY_YEARS + 2}y", interval="1mo", auto_adjust=False)
+        qb = tk.quarterly_balance_sheet
+        balance0 = tk.balance_sheet
+        k = EV.factor_acciones(mc, result.get("precio_actual"), qb, balance0, (ctx.get("n_inv") or 1.0) if ctx.get("activo") else 1.0)
+        fc = _fila_exacta(income0, CONTINUAS_FILAS)
+        anios = {}
+        for col in list(income0.columns)[:HISTORY_YEARS]:
+            y = col.year if hasattr(col, "year") else pd.Timestamp(col).year
+            cont_y = _get_col_value(income0, fc, col) if fc else None
+            acc = EV.celda(balance0, EV.ACC_Y, col)
+            precio = EV.precio_al_cierre(hist, col)
+            fx_y = ((ctx.get("fx_anio") or {}).get(y, fx)) if ctx.get("activo") else 1.0
+            if cont_y and cont_y > 0 and acc and precio:
+                v = precio * acc * k / (cont_y * fx_y)
+                if 0 < v < 1000:
+                    anios[str(y)] = round(float(v), 2)
+        result.setdefault("historia_anual", {})["per"] = anios
+        result["per_mediana"] = round(float(np.median(list(anios.values()))), 2) if anios else None
+        result.setdefault("anios_historia", {})["per"] = len(anios)
+    except Exception as e:  # noqa: BLE001
+        logger.debug(f"mediana del P/E de las continuas fallo para {result['ticker']}: {e}")
+    result.setdefault("fuentes", {})["per"] = "la app (ganancia de las operaciones continuas)"
+    return det
 DA_FILAS = ("Depreciation And Amortization", "Depreciation Amortization Depletion")
 
 
@@ -820,6 +908,60 @@ def _calc_ev_ebitda_history(income, balance, hist, shares: float, cashflow=None,
     except Exception as e:
         logger.debug(f"EV/EBITDA history error: {e}")
     return values
+
+
+PER_NETO_FILAS = ("Net Income Common Stockholders", "Net Income", "Net Income Including Noncontrolling Interests")
+PB_PATRIMONIO_FILAS = ("Stockholders Equity", "Total Equity Gross Minority Interest", "Common Stock Equity")
+OPCF_FILAS = ("Operating Cash Flow", "Cash Flow From Continuing Operating Activities")
+CAPEX_FILAS = ("Capital Expenditure",)
+
+
+def _medianas_por_capitalizacion(tk, result, ctx, income0, balance0, cashflow0) -> dict:
+    """Error de lectura corregido (21/12/2026, Guille: «lo datístico resolvelo vos»). Las medianas de P/E, P/FCF y P/B que arma la app
+    cuando no vienen de Stock Analysis se calculaban precio ÷ dato por acción, con el precio de fin de año calendario ajustado por dividendos
+    y la ganancia por acción sin llevar a la unidad del ADR ni ajustar por splits recientes (SNDK 1,17 por el split 8 a 1; AKO-B 136 y KEP
+    1,7 por la unidad del ADR). Ahora, igual que el EV/EBITDA propio y el P/E de las continuas: capitalización al cierre del año fiscal
+    (precio sin ajustar × acciones del balance × k de ev_ebitda.factor_acciones) ÷ dato total del año (resultado neto, flujo operativo −
+    CAPEX, patrimonio), a dólares con el tipo de cambio del año. Misma definición del múltiplo; la unidad de la acción o del ADR ya no importa.
+    -> {"per": {año: v}, "p_fcf": {...}, "p_b": {...}} (vacío si falta algo)."""
+    from data import ev_ebitda as EV
+    out = {"per": {}, "p_fcf": {}, "p_b": {}}
+    mc = result.get("market_cap")
+    if not mc or balance0 is None or getattr(balance0, "empty", True):
+        return out
+    hist = tk.history(period=f"{HISTORY_YEARS + 2}y", interval="1mo", auto_adjust=False)
+    try:
+        qb = tk.quarterly_balance_sheet
+    except Exception:  # noqa: BLE001
+        qb = None
+    act = bool(ctx.get("activo"))
+    fx = (ctx.get("fxr") or 1.0) if act else 1.0
+    k = EV.factor_acciones(mc, result.get("precio_actual"), qb, balance0, (ctx.get("n_inv") or 1.0) if act else 1.0)
+    fn = _fila_exacta(income0, PER_NETO_FILAS)
+    fo, fcx = _fila_exacta(cashflow0, OPCF_FILAS), _fila_exacta(cashflow0, CAPEX_FILAS)
+    fp = _fila_exacta(balance0, PB_PATRIMONIO_FILAS)
+    for col in list(balance0.columns)[:HISTORY_YEARS]:
+        y = col.year if hasattr(col, "year") else pd.Timestamp(col).year
+        acc = EV.celda(balance0, EV.ACC_Y, col)
+        precio = EV.precio_al_cierre(hist, col)
+        if not (acc and precio):
+            continue
+        cap = precio * acc * k
+        fx_y = ((ctx.get("fx_anio") or {}).get(y, fx)) if act else 1.0
+        neto = _get_col_value(income0, fn, col) if (fn and income0 is not None and col in income0.columns) else None
+        if neto and neto > 0 and 0 < cap / (neto * fx_y) < 1000:
+            out["per"][str(y)] = round(float(cap / (neto * fx_y)), 2)
+        if fo and cashflow0 is not None and col in cashflow0.columns:
+            opcf = _get_col_value(cashflow0, fo, col)
+            capex = (_get_col_value(cashflow0, fcx, col) if fcx else None) or 0
+            if opcf is not None:
+                fcf = opcf - abs(capex)
+                if fcf > 0 and 0 < cap / (fcf * fx_y) < 1000:
+                    out["p_fcf"][str(y)] = round(float(cap / (fcf * fx_y)), 2)
+        pat = _get_col_value(balance0, fp, col) if fp else None
+        if pat and pat > 0 and 0 < cap / (pat * fx_y) < 200:
+            out["p_b"][str(y)] = round(float(cap / (pat * fx_y)), 2)
+    return out
 
 
 def _calc_per_history(income, balance, hist, shares: Optional[float], info: dict, anios=None) -> list:

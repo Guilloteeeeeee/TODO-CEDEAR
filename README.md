@@ -577,6 +577,11 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.137 — valuación sin lo extraordinario y datos corregidos (Guille, 22/12/2026)
+- Limpieza de lo extraordinario: en el P/E y el EV/EBITDA, los períodos en que lo que pasa una sola vez (cargos, juicios, ventas de activos, inversiones) pesa más de 25 % van con la ganancia limpia, en el dato de hoy y en los años de la mediana. TCOM queda como está. Con pérdida no hay P/E.
+- Datos: capitalización de BSBR corregida, dividendos de SWKS (suspendido) y CAAP, Eni con la ganancia del negocio que sigue, exclusiones y medianas decididas en la revisión de múltiplos (HMC, XYZ, ARCO, STNE).
+- El último renglón de las tablas de empresas y ETFs ya no se ve cortado.
+
 ### v1.5.136 — pantalla compacta en la compu (Guille, 22/12/2026)
 - Opción C: cotizaciones, interruptor, buscador, filtro y Excel más chicos y renglones de la tabla más bajos, en empresas y en ETFs. En una pantalla de 1366 × 650 se ven 8 empresas enteras (antes 6) y 7 ETFs (antes 5). El celular no cambia.
 - ETFs: columna Descripción más ancha, para que ocupe menos renglones.

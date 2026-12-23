@@ -1310,6 +1310,9 @@ def anuales_coherentes(row, anuales_sa):
             out[m] = {int(a): v for a, v in ys.items()}      # 22/12/2026: el JSON del cache guarda el año como texto y multiplos_anuales como número
         elif str(fuentes.get(m, "")) == "Yahoo" and not ys:
             out.pop(m, None)
+    for m in (_get("limpieza") or {}):                     # 22/12/2026: sin lo extraordinario → los años que armaron esa mediana
+        if propios.get(m):
+            out[m] = {int(a): v for a, v in propios[m].items()}
     for m, f in fuentes.items():                           # mediana de Yahoo sin años propios guardados: no se muestran años de otra fuente
         if f == "Yahoo" and not propios.get(m):
             out.pop(m, None)
@@ -1750,7 +1753,7 @@ AYUDA_ESTADOS = {
 }
 
 
-SOLO_SCORE = {"Resultado operativo oficial", "Resultado neto para accionistas comunes", "Ganancias retenidas", "Acciones en tesorería", "Intereses pagados", "Deuda por arrendamientos", "Resultado de operaciones continuas",
+SOLO_SCORE = {"Resultado operativo oficial", "Resultado neto para accionistas comunes", "Ganancias retenidas", "Acciones en tesorería", "Intereses pagados", "Deuda por arrendamientos", "Resultado de operaciones continuas", "Resultado de operaciones discontinuadas",
               "Depreciación y amortización",
               "Participación minoritaria", "Acciones preferidas"}   # filas que se bajan para el score de dividendos v1
 

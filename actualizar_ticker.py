@@ -77,6 +77,17 @@ def main(tickers):
         print("No se descargo ningun ticker, no se modifica el cache.")
         return 1
 
+    # 22/12/2026 (Guille): sin lo extraordinario, igual que en generar_cache.py
+    try:
+        from config.sectors import SECTOR_CONFIG
+        from data import limpieza, paquetes_yahoo
+        limpieza.renovar(list(ok["ticker"]), datetime.now().date().isoformat())
+        _f = _limpiar(ok.to_dict(orient="records"))
+        limpieza.aplicar(_f, paquetes_yahoo.cargar()[0] or {}, SECTOR_CONFIG)
+        ok = pd.DataFrame(_f)
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! No se pudo aplicar la limpieza de lo extraordinario ({e}).")
+
     # Referencia para el PEG del sector: las filas que ya estan guardadas
     referencia = pd.DataFrame(filas) if filas else None
     nuevas = _limpiar(score_dataframe(ok, referencia=referencia).replace({float("nan"): None}).to_dict(orient="records"))
