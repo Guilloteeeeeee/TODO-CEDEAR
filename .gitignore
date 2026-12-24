@@ -32,3 +32,5 @@ data/cache_parcial.json
 
 .sec_contacto
 resultados_piloto_sec.txt
+control_publicacion/
+resultados_control.txt

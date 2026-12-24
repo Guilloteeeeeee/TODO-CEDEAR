@@ -42,5 +42,12 @@ chk("lectura de la página", L.capitalizaciones(r) == {"hoy": 62104e6, "2025-12-
 # cache
 b = {x["ticker"]: x for x in json.load(open(os.path.join(os.path.dirname(CAP.AQUI), "data", "cache_datos.json"), encoding="utf-8"))["data"]}
 chk("KMB: mediana del P/E sin las acciones de Kenvue", 20 < b["KMB"]["per_mediana"] < 24)
+# P/E de hoy contra su propia cuenta (caso Embraer, 23/12/2026)
+_f = {"ticker": "EMBJ", "per_actual": 9.63, "fuentes": {"per": "Stock Analysis"}, "moneda_estados": "BRL", "moneda_nota": "Estados en BRL convertidos a USD (fx spot 0.17686)."}
+_x = {"inc": {"Net Income to Common": {"hoy": 2073.0}}, "cap": {"hoy": 14029e6}}
+chk("Embraer: la cuenta, no el dato", abs(CAP.per_de_hoy(_f, _x)[0] - 38.26) < 0.1)
+chk("si cierra, no se toca", CAP.per_de_hoy(dict(_f, per_actual=37.0), _x) == (None, None))
+chk("Blackstone (varias clases) no se toca", CAP.per_de_hoy(dict(_f, ticker="BX"), _x) == (None, None))
+chk("Embraer en el cache", 34 < b["EMBJ"]["per_actual"] < 42)
 print("OK", ok, "MAL", mal)
 sys.exit(1 if mal else 0)

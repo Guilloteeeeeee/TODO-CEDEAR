@@ -2,8 +2,8 @@
 
 ## Para la próxima charla (v1.5.139 publicada en TODO-CEDEAR el 23/12/2026 con el OK de Guille)
 - **Score de Calidad:** próximo paso decidido; falta definir el método con Guille («trampa de valor» se usa ahí). Hoy la columna «Calidad» muestra el puntaje de precio.
-- **P/FCF de CCJ, HIMS y NOK:** la limpieza de lo extraordinario no los arregla; decide Guille.
 - **International Paper:** cuando publique los 4 trimestres sin DS Smith, reemplazar la estimación de 12 meses (hoy 9 meses llevados a 12).
+- **EBITDA de 12 meses en la solapa Estados** (y en la deuda ÷ EBITDA del Score de Seguridad del Dividendo): cuando Yahoo no trae la depreciación de 12 meses queda el EBITDA de Yahoo, distinto del que usa la valuación (BABA 206.700 contra 101.200 millones de yuanes). Encontrado el 23/12; falta medir a cuántas les cambia el score y consultarlo con Guille.
 - **Fusiones** (KMB, SYY, SWKS, GPRK): revisar con el primer balance que ya incluya a la empresa comprada (enero a marzo de 2027).
 - `actualizar_ticker.py` no aplica los dividendos a mano ni las decisiones del control E2 (generar_cache.py sí).
 - **Valor estimado de las 20 y escisiones con números propios:** la primera renovación trimestral corre sola el 02/03/2027; la publicación necesita el OK de Guille.

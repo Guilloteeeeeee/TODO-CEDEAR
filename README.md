@@ -577,6 +577,11 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.140 — Embraer corregida y control antes de publicar (Guille, 23/12/2026)
+- Embraer: el P/E de hoy salía con la relación vieja de su ADR (9,6 en lugar de 38). El control queda fijo para todas las empresas.
+- P/FCF de Cameco, Hims y Nokia revisado: el dato es correcto y queda como está.
+- `control_antes_de_publicar.py`: compara la valoración con la SEC y con Stock Analysis; obligatorio antes de cada publicación.
+
 ### v1.5.139 — todas las empresas valoradas, fusiones y escisiones controladas (Guille, 23/12/2026)
 - Honeywell, FedEx, DuPont e International Paper se comparan con su propia historia sin el negocio que separaron; Jumia pasa al valor estimado. Ya no queda ninguna de las 322 sin valoración.
 - Control del valor en bolsa de cada año en las 322: corregidas las fusiones recientes (Kimberly-Clark, Sysco, Skyworks, GeoPark) y los años con acciones mal traídas (Cemex, Televisa y otras). Andina con su mediana corregida.

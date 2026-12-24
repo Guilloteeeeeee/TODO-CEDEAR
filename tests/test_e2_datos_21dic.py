@@ -75,7 +75,7 @@ chk(len(E2.controlar([dict(fila, anios_historia={"per": 3})], {}, SC)) == 1, "me
 r = E2.leer()
 dec = [(t, mm, d) for t, x in r["decisiones"].items() for mm, d in x.items()]
 _mant = [d for _, _, d in dec if d["decision"] == "mantener" and d["fecha"] == "2026-12-21"]     # 22/12/2026: además hay exclusiones por la regla de Guille (test_v15127_paquete.py)
-chk(len(_mant) == 53, f"53 «mantener» cargados ({len(_mant)})")
+chk(len(_mant) == 52, f"52 «mantener» del 21/12 (53 menos Embraer, corregido el 23/12) ({len(_mant)})")
 chk(E2.vigente("MU", "per", "2027-06-20", r) and not E2.vigente("MU", "per", "2027-06-22", r), "duran 6 meses (hasta el 21/06/2027)")
 
 print(f"OK {OK} MAL {MAL}")

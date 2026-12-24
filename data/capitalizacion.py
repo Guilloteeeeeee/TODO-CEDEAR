@@ -107,6 +107,30 @@ def deshacer(fila):
         fila["ajuste_fusion"] = None
 
 
+VARIAS_CLASES = {"BX": "su ganancia es solo la de la clase que cotiza y la capitalización suma todas"}
+IDENTIDAD = (0.75, 1.33)
+
+
+def per_de_hoy(fila, x):
+    """Control del 23/12/2026 (caso Embraer): el P/E de Stock Analysis tiene que dar lo mismo que capitalización ÷ ganancia de 12 meses de esa misma
+    fuente. Si se aleja más de un tercio (ADR con relación vieja), va la cuenta. Devuelve (P/E corregido, texto del aviso) o (None, None)."""
+    lim = (fila.get("limpieza") or {}).get("per") if isinstance(fila.get("limpieza"), dict) else None
+    v = lim.get("hoy") if lim else fila.get("per_actual")
+    n, cap = (((x or {}).get("inc") or {}).get("Net Income to Common") or {}).get("hoy"), ((x or {}).get("cap") or {}).get("hoy")
+    if fila.get("ticker") in VARIAS_CLASES or fila.get("per_continuas") is True or fila.get("fusion_registrada") or not str(
+            (fila.get("fuentes") or {}).get("per", "")).startswith("Stock Analysis") or not isinstance(v, (int, float)) or v != v or not n or n <= 0 or not cap:
+        return None, None
+    from data import control_e2 as E2
+    fx = E2._usd_por_moneda(fila)
+    if not fx:
+        return None, None
+    cuenta = cap / (n * 1e6 * fx)
+    if IDENTIDAD[0] <= v / cuenta <= IDENTIDAD[1]:
+        return None, None
+    return round(cuenta, 2), (f"P/E de hoy corregido: Stock Analysis daba {v:.1f} y su propia capitalización ÷ ganancia da {cuenta:.1f}. Revisar si cambió la "
+                              "relación del ADR (data/adr_relaciones.json) y el ratio del CEDEAR.")
+
+
 def aviso(ticker, razones):
     """Texto para el mail si TODOS los años quedan corridos en la misma proporción (fusión o emisión reciente sin registrar)."""
     v = [x for x in razones if x]

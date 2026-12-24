@@ -83,8 +83,8 @@
   "EMBJ": {
    "per": {
     "decision": "mantener",
-    "fecha": "2026-12-21",
-    "motivo": "La ganancia sube (+42 %) acompañada por el resultado operativo (+62 %): mejora real del negocio.",
+    "fecha": "2026-12-23",
+    "motivo": "Corregido: el P/E de 9,6 era un error de Stock Analysis (relación vieja del ADR, 4 a 1); el verdadero es 38. El motivo del 21/12 («mejora real del negocio») estaba equivocado.",
     "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
    }
   },
@@ -259,6 +259,12 @@
     "fecha": "2026-12-21",
     "motivo": "La ganancia de 12 meses (0,14, negocio que sigue) está cerca de la de 2025 (0,11); lo que más pesa es la suba del precio: aun con el promedio quedaría al doble de la mediana.",
     "fuente": "revisión de datos de Claude del 21/12/2026 (Guille: «lo datístico resolvelo vos»); planilla https://claude.ai/artifact/4K4RQY35Q6GVfumRZZEBcn"
+   },
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-23",
+    "motivo": "El motor ya descarta el 8.827 por absurdo. Con el capital de trabajo normal daría 33 contra una mediana de 21 y la categoría no cambia.",
+    "fuente": "control del 23/12/2026 (Guille: «P/FCF de esas empresas resolvelo»)"
    }
   },
   "NOW": {
@@ -571,6 +577,22 @@
     "decision": "mantener",
     "fecha": "2026-12-22",
     "motivo": "dato verificado: el múltiplo ya va sin lo extraordinario (limpieza aprobada por Guille el 22/12/2026); la diferencia con la mediana es del negocio o del precio"
+   }
+  },
+  "CCJ": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-23",
+    "motivo": "El flujo de 12 meses cayó de 1.075 a 359 millones CAD. Con el capital de trabajo normal el P/FCF da 84 en lugar de 118 y la categoría no cambia.",
+    "fuente": "control del 23/12/2026 (Guille: «P/FCF de esas empresas resolvelo»)"
+   }
+  },
+  "HIMS": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-23",
+    "motivo": "No es capital de trabajo: el negocio pasó a perder dinero e invierte más. El promedio de 3 años (28) la mostraría barata con años que ya no se repiten.",
+    "fuente": "control del 23/12/2026 (Guille: «P/FCF de esas empresas resolvelo»)"
    }
   }
  }

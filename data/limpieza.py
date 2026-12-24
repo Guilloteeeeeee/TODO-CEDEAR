@@ -305,6 +305,13 @@ def aplicar(filas, paquetes, sector_config, datos=None, registro=None, hoy=None)
         CAP.deshacer(r)
         ESC.deshacer(r)
         t, x = r.get("ticker"), datos.get(r.get("ticker"))
+        _pe, _av = CAP.per_de_hoy(r, x)
+        if _pe:
+            if isinstance(r.get("limpieza"), dict) and r["limpieza"].get("per"):
+                r["limpieza"]["per"]["hoy"] = _pe
+            else:
+                r["per_actual"] = _pe
+            r["alertas_ev"] = list(r.get("alertas_ev") or []) + [_av]
         # REIT: su ganancia no mide la caja (depreciación de los edificios); no se marcan
         r["pierde_dinero"] = False if "REITs" in (r.get("grupo_valuacion"), r.get("sector")) else pierde(x, t not in NO_LIMPIAR)
         r["ventas_ev"] = VV.datos(r, x) if r["pierde_dinero"] else None
