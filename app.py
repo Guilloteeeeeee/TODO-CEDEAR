@@ -6,7 +6,7 @@ y técnicas de Stock Analysis y Yahoo Finance (caché que se actualiza una vez p
 Ejecutar: streamlit run app.py
 """
 
-APP_VERSION = "1.5.140"
+APP_VERSION = "1.5.141"
 
 import re
 import contextlib
@@ -26,8 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # Importaciones del proyecto
 from data.fetcher import fetch_all_tickers
 from scoring.engine import score_dataframe, leyenda_categorias, COLOR_POR_CATEGORIA, nombre_visible, nombre_corto
-from scoring.seguimiento import (cargar_copias, evaluar_copias, proxima_medicion, CATEGORIAS_ORDEN,
-                                 MIN_DIAS_ENTRE_COPIAS)
+from scoring.seguimiento import CATEGORIAS_ORDEN
 from config.sectors import TICKER_UNIVERSE, TICKER_TO_SECTOR, SECTOR_CONFIG, etiqueta_sector, PAIS_MANUAL, partes_sector
 from config.industrias import industria_de
 from ui.banderas import css_banderas, bandera_html
@@ -41,6 +40,7 @@ from ui.cajas import CSS as CSS_CAJAS
 from ui.exportar import excel_bytes
 from ui import estado as estado_url
 from ui.logos import logo_html
+from ui.numeros import ar
 try:
     from config.ajustes import NOMBRE_APP
 except ImportError:      # ajustes.py viejo
@@ -330,31 +330,46 @@ def _extras_empresa(ticker: str) -> dict:
     # paquete guardado (data/paquetes_yahoo.json), la página NO espera al de Yahoo (que desde la nube tardaba de 5 a 20 segundos): sale con el guardado
     # y lo nuevo queda listo para la visita siguiente. El historial de precios (gráfico y análisis técnico) sí se espera, pero con tope.
     hay_guardado = bool(guardado.get(ticker.upper()))
+    # 24/12/2026 (error corregido): los estados financieros salen SIEMPRE del archivo guardado, que pasó por los controles y las correcciones de Guille.
+    # Antes, si Yahoo contestaba, la ficha mostraba los de Yahoo en crudo (sin las ventas corregidas de XP, Aegon, Nu o PAC ni las de los bancos): la
+    # misma ficha podía decir una cosa en la primera visita y otra en la segunda. Yahoo en vivo queda solo para la empresa que no esté en el archivo.
+    con_estados = not (guardado.get(ticker.upper()) or {}).get("estados")
     k_paq, k_hist = ("paq", ticker), ("hist", ticker)
     paq_ok = lambda r: bool(r and (r.get("info_ok") or r.get("estados") or r.get("dividendos") or r.get("gobierno")))  # noqa: E731
     try:
-        _swr.obtener(k_paq, lambda: _yx.bajar_paquete(ticker), 1800, esperar=0, valido=paq_ok, vacio=None)      # solo la arranca
+        _swr.obtener(k_paq, lambda: _yx.bajar_paquete(ticker, estados=con_estados), 1800, esperar=0, valido=paq_ok, vacio=None)      # solo la arranca
         hist = _swr.obtener(k_hist, lambda: _hp.bajar(ticker), 1800, esperar=8.0, valido=bool, vacio=None)
-        paq = _swr.obtener(k_paq, lambda: _yx.bajar_paquete(ticker), 1800, esperar=(1.0 if hay_guardado else 40.0), valido=paq_ok, vacio=None) or {}
+        paq = _swr.obtener(k_paq, lambda: _yx.bajar_paquete(ticker, estados=con_estados), 1800, esperar=(1.0 if hay_guardado else 40.0), valido=paq_ok, vacio=None) or {}
         res = {"historial": hist, "sp": None}
         res.update({k: paq.get(k) or vacio[k] for k in ("dividendos", "gobierno", "noticias", "agenda", "estados")})
     except Exception:  # noqa: BLE001
         res = dict(vacio)
         paq = {}
     # v1.2.59: lo que Yahoo no contesto desde la nube se completa con el archivo data/paquetes_yahoo.json (lo baja bajar_paquetes_yahoo.bat)
+    if not con_estados:
+        res["estados"] = {}                       # (una visita que quedó en memoria de antes de este cambio)
     res, usadas = _py.completar(res, guardado.get(ticker.upper()))
+    if not con_estados:
+        usadas = [u for u in usadas if u != "estados"]      # no es que Yahoo no respondió: es de donde tienen que salir
     # v1.5.48: archivo histórico propio: se suman los años fiscales guardados que Yahoo ya no trae (ajustados por splits); si Yahoo no trajo nada, salen de ahí
     _fam = ((res.get("estados") or {}).get("fuentes") or {}).get("familia_ebitda") if isinstance(res.get("estados"), dict) else None
     try:
         _arch_est, _arch_sp = _historico_estados()
-        res["estados"] = _hist.estados_completos(ticker, res.get("estados"), archivo=_arch_est, splits=_arch_sp.get(ticker.upper(), []))
+        res["estados"] = _hist.estados_completos(ticker, res.get("estados"), archivo=_arch_est, splits=_arch_sp.get(ticker.upper(), []), misma_definicion=True)
     except Exception:  # noqa: BLE001
         pass
+    _est_escrito = res.get("estados")                                 # los de antes de unificar el resultado operativo y la deuda neta: con esos se escribieron los informes
     if isinstance(res.get("estados"), dict) and res["estados"]:       # v1.5.52: ROIC con el capital invertido arreglado (ASML 12 meses daba 642%)
-        res["estados"] = _yx.reparar_roic(_yx.operativo_unico(res["estados"], _fam))      # 22/12/2026: el mismo resultado operativo que el EBITDA
+        res["estados"] = _yx.reparar_roic(_yx.ratios_completos(_yx.operativo_unico(res["estados"], _fam)))      # 22/12/2026: el mismo resultado operativo que el EBITDA
+        from ui import estados_visual as _evis
+        if _evis.familia(ticker, res["estados"]) != "financiera":     # 24/12/2026: la misma deuda neta que el Score de Seguridad del Dividendo (en bancos y aseguradoras no va)
+            res["estados"] = _yx.deuda_neta_unica(res["estados"])
+        res["estados"] = _yx.tasa_efectiva(res["estados"])            # 24/12/2026: «impuesto ÷ resultado antes de impuestos», como dice la explicación (después del ROIC)
     if isinstance(res.get("estados"), dict) and res["estados"]:       # v1.4.2: Yahoo rotula mal la moneda de algunas (VALE: dice reales y está en dólares)
         from data import moneda as _mon
         res["estados"] = {**res["estados"], "moneda": _mon.moneda_estados(ticker, res["estados"].get("moneda"))}
+    from data import af_v4 as _afv4
+    res["estados_informe"] = _afv4.estados_del_informe(res.get("estados"), _est_escrito)
     res["archivo"] = {"fecha": fecha_g, "claves": usadas, "foto": (guardado.get(ticker.upper()) or {}).get("foto_ceo")} if usadas or guardado.get(ticker.upper()) else None
     if res["historial"] and paq_ok(paq):      # v1.5.52: se guarda el resultado armado solo cuando llegó lo de Yahoo (si no, la próxima vez se usa lo nuevo)
         if len(m) > 300:
@@ -429,6 +444,12 @@ def _af_para_ficha(ticker: str):
         return None
 
 
+def _estados_af(af, extra):
+    """Los estados que van en los gráficos de un informe (ver data/af_v4.estados_del_informe)."""
+    from data import af_v4 as _afv4
+    return extra.get("estados_informe") if _afv4.escrito_antes(af) and extra.get("estados_informe") else extra.get("estados")
+
+
 def _boton_pdf_analisis(tk, af, rd, extra, pares):
     """v1.4.1: botón para bajar el Análisis Fundamental (formato v4) en PDF, con los números del día. Se arma en memoria y se guarda un rato por empresa y por precio.
     v1.4.2: va en la misma fila que la fecha ("Escrito el ..."), con el ícono de PDF y el texto "Descargar en PDF". Devuelve True si mostró la fila (entonces la fecha
@@ -443,7 +464,7 @@ def _boton_pdf_analisis(tk, af, rd, extra, pares):
             datos = hit[1]
         else:
             from ui import af_pdf as _afpdf
-            datos = _afpdf.pdf_analisis(af, extra.get("estados"), rd, pares, extra.get("dividendos"), _bono10_hoy(), str(rd.get("nombre") or ""))
+            datos = _afpdf.pdf_analisis(af, _estados_af(af, extra), rd, pares, extra.get("dividendos"), _bono10_hoy(), str(rd.get("nombre") or ""))
             if len(m) > 300:
                 m.clear()
             m[clave] = (time.time(), datos)
@@ -593,6 +614,8 @@ def _extras_etf(e: dict) -> dict:
         pass
     guardado, fecha_g = _etfs_guardados()
     datos, usadas = _ey.completar(vivo, guardado.get(tk))
+    if "nav" in usadas:      # 24/12/2026: el NAV guardado se compara con el precio del mismo día (con el de hoy, XLV daba −2,7 % sin tener descuento)
+        datos["precio_nav"] = (guardado.get(tk) or {}).get("precio")
     res = {"historial": hist, "datos": datos, "simbolo": sim, "archivo": {"fecha": fecha_g, "claves": usadas} if usadas else None}
     if hist or vivo:
         if len(m) > 300:
@@ -666,8 +689,8 @@ def format_metric(val: float | None, decimals: int = 1, suffix: str = "") -> str
     if val is None or (isinstance(val, float) and np.isnan(val)):
         return "—"
     if suffix == "%":
-        return f"{val * 100:.1f}%"
-    return f"{val:.{decimals}f}{suffix}"
+        return ar(f"{val * 100:.1f}%")
+    return ar(f"{val:.{decimals}f}") + suffix
 
 
 PAISES_ES = {
@@ -765,7 +788,7 @@ def render_filtros_inline(universe: dict, df: pd.DataFrame = None) -> dict:
     v1.2.49: arriba de todo va "Variables a ver en la tabla": una pastilla por cada variable (ui/variables.py). Las de siempre vienen elegidas
     (con tilde y en negrita); al elegir una aparecen abajo sus filtros (Sector e Industria, un minimo y un maximo de precio, etc.); una variable que no
     se elige no se ve en la tabla ni filtra. Ya no estan "Métricas mínimas", "Columnas de la tabla", "Agregar criterios" ni "Actualizar datos"
-    (este ultimo paso al panel ?debug=1).
+    (este ultimo paso al panel de diagnóstico, con clave).
     """
     leyenda = leyenda_categorias()
     hay_gris = df is not None and not df.empty and "categoria" in df.columns and bool((df["categoria"] == "DATOS INSUFICIENTES").any())
@@ -904,10 +927,10 @@ def render_filtro_etfs(etfs) -> list:
     except Exception:  # noqa: BLE001
         cats = []
     # v1.2.72: parametros tecnicos (minimo y/o maximo). Los valores quedan en session_state (etf_tec_<clave>_min / _max) y los usa render_tabla_etfs.
-    datos, fecha_t = _tecnicos_guardados()
+    datos = _tecnicos_guardados()[0]
     st.markdown('<div class="flt-t" style="margin-top:.8rem">Parámetros técnicos <span style="font-weight:400;color:#64748b">(informativos; no son señales de compra ni de venta)</span></div>', unsafe_allow_html=True)
     if not datos:
-        st.caption("Todavía no hay datos técnicos cargados: se completan al correr bajar_tecnicos.bat.")
+        st.caption("Todavía no hay datos técnicos cargados.")
         return cats
     cols = st.columns(2)
     for i, c in enumerate(_criterios.TECNICOS):
@@ -917,8 +940,6 @@ def render_filtro_etfs(etfs) -> list:
             a, b = st.columns(2)
             a.number_input("Mínimo", value=None, step=float(c["paso"]), format="%g", key=f"etf_tec_{c['clave']}_min", placeholder="Mínimo", label_visibility="collapsed", help=c["ayuda"])
             b.number_input("Máximo", value=None, step=float(c["paso"]), format="%g", key=f"etf_tec_{c['clave']}_max", placeholder="Máximo", label_visibility="collapsed", help=c["ayuda"])
-    if fecha_t:
-        st.caption(f"Datos técnicos al {fecha_t}.")
     return cats
 
 
@@ -961,7 +982,7 @@ def _boton_excel_etfs(mostrados, guardados, precios, fecha):
     """Botón "Descargar tabla en Excel" de la tabla de ETFs (v1.2.67): los ETFs que se ven, en el orden elegido. Si algo falla, no se muestra."""
     from ui.exportar import excel_etfs_bytes
     try:
-        datos = excel_etfs_bytes(mostrados, guardados, precios, fecha, texto_aviso_legal(), APP_VERSION)
+        datos = excel_etfs_bytes(mostrados, guardados, precios, texto_aviso_legal(), APP_VERSION)
     except Exception:  # noqa: BLE001
         return
     dia = (fecha or datetime.now().strftime("%d/%m/%Y")).replace("/", "-")
@@ -1016,7 +1037,7 @@ def render_tabla_etfs(etfs, sel):
         st.markdown(_ui_etfs.tabla_html(mostrados, guardados, precios, variaciones), unsafe_allow_html=True)
 
 
-def render_mapa(df: pd.DataFrame, texto_precios=None):
+def render_mapa(df: pd.DataFrame):
     """Mapa de calor (?pagina=mapa, v1.5.29): empresas (tamaño = capitalización, grupo = sector) o ETFs (tamaño = AUM, grupo = categoría), coloreados por la variación de hoy."""
     from ui import mapa_calor as _mc
     tipo = "etfs" if st.query_params.get("tipo") == "etfs" else "empresas"
@@ -1030,12 +1051,12 @@ def render_mapa(df: pd.DataFrame, texto_precios=None):
         var = _var_etfs(items_e) if (PRECIOS_VIVOS and items_e) else {}
         items = _mc.items_etfs(etfs, guardados, precios, var)
         titulo = "Mapa de Calor de ETFs"
-        html_m = _mc.mapa_html(items, titulo, "etfs", hay_var=any(v is not None for v in var.values()), texto_precios=_sin_html(texto_precios),
+        html_m = _mc.mapa_html(items, titulo, "etfs", hay_var=any(v is not None for v in var.values()),
                                nota_tam="El tamaño es el patrimonio que administra cada ETF (AUM), suavizado para que se vean también los más chicos.", sin_cabecera=True)
     else:
         items = _mc.items_empresas(df)
         titulo = "Mapa de Calor de empresas"
-        html_m = _mc.mapa_html(items, titulo, "empresas", hay_var=any(i["var"] is not None for i in items), texto_precios=_sin_html(texto_precios),
+        html_m = _mc.mapa_html(items, titulo, "empresas", hay_var=any(i["var"] is not None for i in items),
                                nota_tam="El tamaño es la capitalización bursátil, suavizada para que se vean también las más chicas.", sin_cabecera=True)
     izq, der = _mc.cabecera_html(titulo, tipo)
     with st.container(key="fila_mapa"):      # v1.5.43: título + interruptor · buscador · leyenda en una sola fila
@@ -1043,14 +1064,6 @@ def render_mapa(df: pd.DataFrame, texto_precios=None):
         render_buscador()
         st.markdown(der, unsafe_allow_html=True)
     st.markdown(html_m, unsafe_allow_html=True)
-
-
-def _sin_html(t):
-    """'Datos al <b>05/11/2026</b> (17:58)' -> '05/11/2026 (17:58)' para la nota del mapa."""
-    if not t:
-        return None
-    import re as _re
-    return _re.sub(r"<[^>]+>", "", str(t)).replace("Datos al", "").replace("Datos de hoy", "").strip() or None
 
 
 def render_pagina_etf(df: pd.DataFrame, ticker_sel: str, fecha_datos=None):
@@ -1084,9 +1097,6 @@ def render_pagina_etf(df: pd.DataFrame, ticker_sel: str, fecha_datos=None):
     t_ana = _solapas.get("analisis")
     with t_res:
         st.markdown(_ui_etfs.con_intro("resumen", _ui_etfs.tab_resumen(e, d, precio, cedear)), unsafe_allow_html=True)
-        arch = extra.get("archivo")
-        if arch:
-            st.caption(f"Algunos datos son de Yahoo guardados el {arch.get('fecha') or 's/d'} (Yahoo no respondió en este momento).")
     if t_ana is not None:
         with t_ana:
             _render_analisis_etf(tk)
@@ -1332,7 +1342,7 @@ def render_tabla_visual(df_show: pd.DataFrame, estado=None, fecha=None, extras=(
     sort_col = st.session_state.get("sort_col", ORDEN_INICIAL[0])
     sort_asc = st.session_state.get("sort_asc", ORDEN_INICIAL[1])
     _tit = [(clave, etiqueta) for clave, etiqueta, _ in columnas_base(visibles)] + [(c["clave"], c["nombre"]) for c in extras]
-    _css_ay = css_ayudas([(clave, ayuda_texto(clave, fecha)) for clave, _e in _tit])
+    _css_ay = css_ayudas([(clave, ayuda_texto(clave)) for clave, _e in _tit])
     st.markdown(f"<style>{css_encabezado(sort_col, len(extras), visibles, bool(sort_asc))}{_css_ay}{_css_orden(_orden_efectivo(sort_col, extras, visibles), bool(sort_asc))}</style>", unsafe_allow_html=True)
 
     # Celular: el selector reemplaza a los titulos (la hoja de estilos esconde uno u otro segun el ancho de la pantalla)
@@ -1373,10 +1383,10 @@ def _boton_excel(df_show, fecha, aviso, extras=(), visibles=None):
     if "callable" in (st.download_button.__doc__ or ""):
         # v1.5.22: Streamlit nuevo: el Excel se arma RECIEN cuando se toca el botón (antes se armaba en cada recarga de la página: ~0,15 s de servidor
         # que nadie usaba casi nunca). Con un Streamlit viejo se sigue armando antes, como siempre.
-        datos = lambda: excel_bytes(df_show, fecha, aviso, APP_VERSION, extras, visibles)      # noqa: E731
+        datos = lambda: excel_bytes(df_show, aviso, APP_VERSION, extras, visibles)      # noqa: E731
     else:
         try:
-            datos = excel_bytes(df_show, fecha, aviso, APP_VERSION, extras, visibles)
+            datos = excel_bytes(df_show, aviso, APP_VERSION, extras, visibles)
         except Exception:  # noqa: BLE001
             return
     dia = (fecha or datetime.now().strftime("%d/%m/%Y")).replace("/", "-")
@@ -1415,9 +1425,12 @@ def filtrar_ordenar(df: pd.DataFrame, filtros: dict, busqueda: str = "") -> pd.D
         # --- Aplicar filtros ---
         df_show = df_show[df_show["sector_macro"].isin(filtros["sectores"])]
         df_show = df_show[df_show["industria"].isin(filtros["industrias"]) | (df_show["industria"] == "")]
+        # 24/12/2026 (error corregido): las que llevan el valor estimado (data/valor_especial.py) tienen puntaje pero ninguna métrica: sin la última condición
+        # quedaban fuera de la tabla (20 de 322 en las v1.5.138 a v1.5.140)
         df_show = df_show[
             (df_show["metricas_usadas"] >= filtros.get("min_metricas", MIN_METRICAS)) |
-            (df_show["categoria"] == "DATOS INSUFICIENTES")
+            (df_show["categoria"] == "DATOS INSUFICIENTES") |
+            df_show["score_total"].notna()
         ]
         df_show = df_show[df_show["categoria"].isin(filtros["categorias"])]
         if filtros["paises"]:
@@ -1515,6 +1528,12 @@ def render_main_table(df: pd.DataFrame, filtros: dict, fecha=None, aviso="", lug
 # PANEL DE DETALLE POR EMPRESA
 # ---------------------------------------------------------------------------
 
+# 25/12/2026 (error corregido): el eje de fechas del gráfico de precios salía en inglés («Dec 28», «February»)
+_FECHAS_EJE = ("hours(datum.value) || minutes(datum.value) ? timeFormat(datum.value, '%H:%M') : date(datum.value) != 1 ? timeFormat(datum.value, '%d/%m') : "
+               "month(datum.value) != 0 ? ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][month(datum.value)] + ' ' + "
+               "timeFormat(datum.value, '%y') : timeFormat(datum.value, '%Y')")
+
+
 def _render_grafico(tk, pares, rd):
     """Solapa "Análisis Técnico y Rendimiento" (parte del gráfico): selector 1D, 5D, 1M, 3M, YTD, 1A, 5A y MAX y grafico interactivo (zoom con la rueda, arrastrar y ver el valor al pasar el
     mouse). 1D y 5D usan datos de cada 5 y 30 minutos; el resto, cierres diarios. Si Yahoo no responde, lo dice."""
@@ -1538,23 +1557,18 @@ def _render_grafico(tk, pares, rd):
     d["Fecha"] = pd.to_datetime(d["Fecha"])
     sube = d["Precio"].iloc[-1] >= d["Precio"].iloc[0]
     color = "#15803d" if sube else "#b91c1c"
+    d["Precio_txt"] = d["Precio"].map(lambda v: ar(f"{v:,.1f}"))
     tit = "Fecha y hora" if marco in ("1D", "5D") else "Fecha"
+    eje = alt.Axis(labelExpr="replace(replace(replace(datum.label, /,/g, 'X'), /\\./g, ','), /X/g, '.')")      # coma decimal y punto de miles
     ch = (alt.Chart(d).mark_area(clip=True, line={"color": color, "strokeWidth": 2}, color=alt.Gradient(gradient="linear", stops=[alt.GradientStop(color=color, offset=0), alt.GradientStop(color="white", offset=1)], x1=1, x2=1, y1=0, y2=1), opacity=0.18)
-          .encode(x=alt.X("Fecha:T", title=None), y=alt.Y("Precio:Q", scale=alt.Scale(domain=[float(d["Precio"].min()) * 0.99, float(d["Precio"].max()) * 1.01], zero=False, nice=False), title=None),
-                  tooltip=[alt.Tooltip("Fecha:T", title=tit, format="%d/%m/%Y %H:%M" if marco in ("1D", "5D") else "%d/%m/%Y"), alt.Tooltip("Precio:Q", title="Precio (US$)", format=",.1f")])
+          .encode(x=alt.X("Fecha:T", axis=alt.Axis(labelExpr=_FECHAS_EJE), title=None), y=alt.Y("Precio:Q", scale=alt.Scale(domain=[float(d["Precio"].min()) * 0.99, float(d["Precio"].max()) * 1.01], zero=False, nice=False), axis=eje, title=None),
+                  tooltip=[alt.Tooltip("Fecha:T", title=tit, format="%d/%m/%Y %H:%M" if marco in ("1D", "5D") else "%d/%m/%Y"), alt.Tooltip("Precio_txt:N", title="Precio (US$)")])
           .properties(height=340).interactive())
     try:
         st.altair_chart(ch, width="stretch")
     except TypeError:
         st.altair_chart(ch, use_container_width=True)
     st.caption(f"{sufijo} · No es en tiempo real. Podés acercar con la rueda del mouse y arrastrar el gráfico.")
-
-
-def _nota_archivo(extra, clave):
-    """Si el dato no vino de Yahoo en vivo sino del archivo guardado (data/paquetes_yahoo.json), lo dice con la fecha."""
-    arch = (extra or {}).get("archivo") or {}
-    if clave in (arch.get("claves") or []):
-        st.caption(f"Datos de Yahoo guardados el {arch.get('fecha') or 's/d'} (Yahoo no respondió en este momento).")
 
 
 def render_pagina_empresa(df: pd.DataFrame, ticker_sel: str, fecha_datos=None):
@@ -1601,11 +1615,11 @@ def render_pagina_empresa(df: pd.DataFrame, ticker_sel: str, fecha_datos=None):
     with st.container(key="sol_emp"):
         t_res, t_ana, t_gra, t_val, t_est, t_div, t_com, t_dir, t_acc, t_not = st.tabs(nombres)
     with t_res:
-        st.markdown(_ficha.con_intro("resumen", _ficha.tab_resumen(rd, ficha, mercado, agenda=extra.get("agenda"))), unsafe_allow_html=True)
+        st.markdown(_ficha.con_intro("resumen", _ficha.tab_resumen(rd, ficha, mercado, agenda=extra.get("agenda"), estados=extra.get("estados"))), unsafe_allow_html=True)
     with t_ana:
         _af_ficha = _af_para_ficha(tk)
         _fecha_arriba = _boton_pdf_analisis(tk, _af_ficha, rd, extra, pares)      # v1.4.1: el análisis (formato v4) se puede bajar en PDF; v1.4.2: junto a la fecha
-        st.markdown(_ficha.con_intro("analisis", _ficha.tab_analisis(rd, af=_af_ficha, estados=extra.get("estados"), universo={str(x).upper() for x in df["ticker"]}, historial=pares, dividendos=extra.get("dividendos"), bono10=_bono10_hoy(), fecha_en_tile=not _fecha_arriba)), unsafe_allow_html=True)
+        st.markdown(_ficha.con_intro("analisis", _ficha.tab_analisis(rd, af=_af_ficha, estados=_estados_af(_af_ficha, extra), universo={str(x).upper() for x in df["ticker"]}, historial=pares, dividendos=extra.get("dividendos"), bono10=_bono10_hoy(), fecha_en_tile=not _fecha_arriba)), unsafe_allow_html=True)
     with t_gra:
         st.markdown(_ficha.con_intro("grafico", _ficha.tab_grafico_tabla(pares)), unsafe_allow_html=True)      # v1.2.53: los rendimientos van arriba del grafico
         _render_grafico(tk, pares, rd)
@@ -1631,12 +1645,10 @@ def render_pagina_empresa(df: pd.DataFrame, ticker_sel: str, fecha_datos=None):
                         st.markdown(_ficha.con_intro_estados(_k, _ficha.tab_estados_parte(_est, _k, ticker=tk)), unsafe_allow_html=True)
         else:
             st.markdown(_ficha.con_intro("estados", _ficha.tab_estados(_est, ticker=tk)), unsafe_allow_html=True)
-        _nota_archivo(extra, "estados")
     with t_div:
         div = extra.get("dividendos") or {}
-        rec = {"dividendo": _hp.dividendo_recesion((div.get("trayectoria") or {}).get("anuales"))}
+        rec = div.get("recesion") or {"dividendo": _hp.dividendo_recesion((div.get("trayectoria") or {}).get("anuales"))}      # 24/12/2026: data/recesion.py, en la moneda de la empresa
         st.markdown(_ficha.con_intro("dividendos", _ficha.tab_dividendos(rd, div, rec)), unsafe_allow_html=True)
-        _nota_archivo(extra, "dividendos")
     with t_com:
         st.markdown(_ficha.con_intro("competidores", _ficha.tab_competidores(rd, df, _paquetes_guardados()[0])), unsafe_allow_html=True)
     with t_dir:
@@ -1644,14 +1656,9 @@ def render_pagina_empresa(df: pd.DataFrame, ticker_sel: str, fecha_datos=None):
         nom_ceo = _ficha.nombre_ceo(gob) or str(ficha.get("ceo") or "")
         arch = extra.get("archivo") or {}
         foto = arch.get("foto") or (_foto_ceo(nom_ceo, str(rd.get("nombre") or tk)) if nom_ceo else None)
-        if st.query_params.get("debug") == "1" and nom_ceo:
-            from data import foto_ceo as _fc
-            st.caption(f"Foto del CEO ({nom_ceo}): " + _fc.diagnostico(nom_ceo, str(rd.get("nombre") or tk)))
-        st.markdown(_ficha.con_intro("directivos", _ficha.tab_directivos(gob, foto)), unsafe_allow_html=True)
-        _nota_archivo(extra, "gobierno")
+        st.markdown(_ficha.con_intro("directivos", _ficha.tab_directivos(gob, foto, nom_ceo)), unsafe_allow_html=True)
     with t_acc:
         st.markdown(_ficha.con_intro("accionariado", _ficha.tab_accionariado(extra.get("gobierno"))), unsafe_allow_html=True)
-        _nota_archivo(extra, "gobierno")
     with t_not:
         st.markdown(_ficha.con_intro("noticias", _ficha.tab_noticias(tk, extra.get("noticias"))), unsafe_allow_html=True)
     cargando.empty()
@@ -1831,9 +1838,7 @@ def _leer_archivos(archivos, C):
 
 _CLASES_TABLA = {"rv": "Renta Variable", "rf": "Renta Fija", "oro": "Oro", "cripto": "Criptomonedas", "efectivo": "Liquidez", "otros": "Otras materias primas"}
 _TIPO_DE_CLASE = {"Renta Variable": "Renta variable", "Renta Fija": "Renta fija", "Oro": "Oro", "Criptomonedas": "Cripto", "Liquidez": "Efectivo", "Otras materias primas": "", "Sin clasificar": ""}
-_PAIS_ES = {"United States": "Estados Unidos", "Brazil": "Brasil", "Canada": "Canadá", "Denmark": "Dinamarca", "France": "Francia", "Germany": "Alemania", "India": "India", "Ireland": "Irlanda",
-            "Italy": "Italia", "Japan": "Japón", "Netherlands": "Países Bajos", "Norway": "Noruega", "Spain": "España", "Sweden": "Suecia", "Switzerland": "Suiza", "Taiwan": "Taiwán",
-            "United Kingdom": "Reino Unido", "Australia": "Australia", "China": "China", "Uruguay": "Uruguay"}
+_PAIS_ES = PAISES_ES      # 25/12/2026 (error corregido): la lista completa; México, Corea del Sur, Luxemburgo y otros 8 salían en inglés en la evaluación de cartera
 
 
 def _pais_sugerido(c, C, etfs=None):
@@ -2265,7 +2270,8 @@ def _rentabilidad_anual(C):
     if anios < 1:
         sg = "+" if tot >= 0 else "−"
         tarjeta(f"Tu Rentabilidad en Dólares en {C.duracion_txt(dias)} fue:", f"{sg}{_fmt_num(abs(tot), 1)}%", "", filas,
-                ["Es lo que ganó tu plata sobre lo que pusiste en total. Si fuiste aportando de a poco, sobre el dinero que estuvo invertido el rendimiento fue algo mayor. "
+                [f"Es lo que {'ganó' if tot >= 0 else 'perdió'} tu plata sobre lo que pusiste en total. Si fuiste aportando de a poco, sobre el dinero que estuvo invertido "
+                 f"{'el rendimiento' if tot >= 0 else 'la pérdida'} fue algo mayor. "
                  "Si querés afinarlo, volvé y elegí la opción de las fechas exactas. " + nota_ret + nominal], aviso=aviso_corto)
         return
     if final <= 0:
@@ -2278,8 +2284,10 @@ def _rentabilidad_anual(C):
     pares = [x for x in (r["anual_inicio"], r["anual_parejo"]) if x is not None]
     lo, hi = min(pares), max(pares)
     if hi - lo > 0.05:
-        porque = (f"<b>Por qué es una estimación:</b> no sabemos cuándo pusiste cada aporte, y eso cambia el resultado. Si pusiste toda la plata el primer día, tu rendimiento por año fue de <b>{_fmt_num(lo, 1)}%</b>. "
-                  f"Si fuiste aportando un poquito cada mes, el dinero estuvo menos tiempo invertido y el rendimiento por año fue de <b>{_fmt_num(hi, 1)}%</b>. Lo real está entre esos dos números. "
+        # 25/12/2026 (error corregido): con pérdida el orden se da vuelta (−11,2 % si puso todo al principio, −21,8 % si aportó de a poco) y el texto los decía al revés
+        al_inicio, de_a_poco = r["anual_inicio"], r["anual_parejo"]
+        porque = (f"<b>Por qué es una estimación:</b> no sabemos cuándo pusiste cada aporte, y eso cambia el resultado. Si pusiste toda la plata el primer día, tu rendimiento por año fue de <b>{_fmt_num(al_inicio, 1)}%</b>. "
+                  f"Si fuiste aportando un poquito cada mes, el dinero estuvo menos tiempo invertido y el rendimiento por año fue de <b>{_fmt_num(de_a_poco, 1)}%</b>. Lo real está entre esos dos números. "
                   "Para el número exacto, volvé y elegí la opción de las fechas exactas.")
         tarjeta("Tu Rentabilidad Anualizada en Dólares se encuentra en el rango entre:", f"{_fmt_num(lo, 1)}% y {_fmt_num(hi, 1)}%", "", filas, [nota_ret + nominal], nota_g=porque)
     else:
@@ -2344,10 +2352,10 @@ def render_ideas(universe_key):
             precios_e = {}
     css = f"<style>{css_fuente()}{_tv.CSS}{_ideas.CSS}{css_condensada()}</style>"      # v1.5.47: misma tipografía que la tabla principal
     if clave in {x["clave"] for x in _ideas.LISTAS}:
-        filas = _ideas.miembros(clave, df, calidades, etfs, guardados, listas, precios_e)
+        filas = _ideas.miembros(clave, _con_seguridad_div(df) if clave == "altos" else df, calidades, etfs, guardados, listas, precios_e)
         _dir = st.query_params.get("dir")
         st.markdown(css + _ideas.lista_html(clave, filas, listas, celda_empresa=_tv._celda_empresa, celda_sector=_tv._celda_sector,
-                                            celda_categoria=_tv._celda_valoracion_tabla, celda_puntaje=_tv._celda_puntaje,
+                                            celda_categoria=_tv._celda_valoracion_tabla, celda_puntaje=_tv._celda_puntaje, celda_seguridad=_tv.celda_seguridad,
                                             logo_etf=lambda e: _ui_etfs.logo_chico_html(e, guardados.get(e.get("ticker"))),
                                             orden=st.query_params.get("orden"), asc=(None if _dir not in ("asc", "desc") else _dir == "asc")),
                     unsafe_allow_html=True)
@@ -2372,7 +2380,7 @@ def _main(ctx):
     universe = load_custom_tickers()
     universe_key = str(sorted([t for ts in universe.values() for t in ts]))
 
-    # Franja negra de arriba con el nombre (y los iconos y el menu si estan cargados sus links). El aviso y "Datos al ..." van
+    # Franja negra de arriba con el nombre (y los iconos y el menu si estan cargados sus links). El aviso va
     # al final de la pagina (pie_html).
     etf_sel = st.query_params.get("etf")
     en_etfs = st.query_params.get("tabla") == "etfs" or bool(etf_sel)
@@ -2429,13 +2437,12 @@ def _main(ctx):
 
 def _pagina(universe, universe_key, etf_sel, home_etfs, en_quienes, en_cartera, en_ideas, en_mapa, fly_filtro, fly_noticias, fly_cal):
     # v1.2.60/83: al lado del nombre va el boton de la otra tabla ("Empresas" <-> "Exchange Traded Funds (ETFs)"); el buscador esta en todas las paginas (el de las tablas se dibuja mas abajo, con la tabla)
-    if en_quienes or en_cartera or en_ideas or en_mapa:      # v1.5.47 (Guille): «← Atrás · ⌂ Inicio» en azul en todas las páginas (antes «Volver al inicio»)
+    if en_cartera or en_ideas or en_mapa:      # v1.5.47 (Guille): «← Atrás · ⌂ Inicio» en azul en todas las páginas (antes «Volver al inicio»)
         _atras = "?pagina=ideas" if (en_ideas and st.query_params.get("lista")) else "?inicio=0"
         st.markdown(f'<div class="vol-fila nav-fila">{nav_html(_atras)}</div>', unsafe_allow_html=True)
-    if etf_sel or st.query_params.get("empresa"):
+    if etf_sel or st.query_params.get("empresa") or en_quienes:      # 24/12/2026: Quiénes somos también (el buscador quedaba suelto y repetía el link de volver)
         render_fila_volver(bool(etf_sel))      # v1.5.32: «Volver» + buscador en la misma fila (antes el buscador flotaba a una altura fija y a veces quedaba encimado)
-    elif en_quienes:
-        render_buscador()      # v1.5.44: en Ideas no va (se superponía con el título; cada lista lleva a la ficha de la empresa)      # v1.5.43: en el mapa el buscador va en la fila del título (render_mapa)
+    # v1.5.44: en Ideas no va el buscador (se superponía con el título; cada lista lleva a la ficha de la empresa). v1.5.43: en el mapa va en la fila del título (render_mapa)
     aviso = texto_aviso_legal()
     fecha = None
     # v1.2.83: "Ideas de inversión" (?pagina=ideas): por ahora un aviso; la sección se arma más adelante
@@ -2462,14 +2469,7 @@ def _pagina(universe, universe_key, etf_sel, home_etfs, en_quienes, en_cartera, 
         try:
             df, fuente = get_scored_data(universe_key)
             if fuente.startswith("cache_vencido"):
-                partes = fuente.split("|")
-                error_msg = partes[1] if len(partes) > 1 else "error desconocido"
-                ts_str = partes[2] if len(partes) > 2 else "?"
-                st.warning(
-                    f"⚠️ **Yahoo Finance no disponible** — mostrando datos del caché ({ts_str}). "
-                    f"Motivo: {error_msg}",
-                    icon="⚠️",
-                )
+                st.warning("**Yahoo Finance no disponible**: se muestran los últimos datos guardados.", icon="⚠️")
             elif fuente.startswith("cache_vigente"):
                 # Antes habia un cuadro azul grande con esto; ahora es un renglon chico en el pie de la pagina
                 ts_str = fuente.split("|")[1] if "|" in fuente else ""
@@ -2478,18 +2478,6 @@ def _pagina(universe, universe_key, etf_sel, home_etfs, en_quienes, en_cartera, 
             st.error(f"❌ Error al cargar datos y sin caché disponible: {e}")
             df = None
             fuente = "error"
-
-    # Aviso si el caché es viejo (más de un trimestre)
-    try:
-        _, ts_cache = load_cache(ignorar_ttl=True)
-        if ts_cache is not None and (datetime.now() - ts_cache).days >= CACHE_VIEJO_DIAS:
-            st.warning(
-                f"⏰ **El caché tiene {(datetime.now() - ts_cache).days} días.** Es hora de actualizarlo: "
-                "corré generar_cache.bat en tu PC y subí data/cache_datos.json y la carpeta data/historial a GitHub.",
-                icon="⏰",
-            )
-    except Exception:
-        pass
 
     # Países en castellano (antes de los filtros, así el filtro, el orden y la tabla los usan)
     if df is not None and not df.empty and "pais" in df.columns:
@@ -2502,7 +2490,6 @@ def _pagina(universe, universe_key, etf_sel, home_etfs, en_quienes, en_cartera, 
         df = _con_seguridad_div(df)          # v1.5.119: Score de Seguridad del Dividendo
 
     # v1.2.46: precios de hoy (Yahoo) en lugar de los del cache. Si Yahoo no responde, queda el precio del cache y el pie lo dice.
-    texto_precios = None
     if PRECIOS_VIVOS and df is not None and not df.empty:
         try:
             with contextlib.nullcontext():
@@ -2510,10 +2497,6 @@ def _pagina(universe, universe_key, etf_sel, home_etfs, en_quienes, en_cartera, 
             df_p, n_p = _pv.aplicar_precios(df, info_p.get("usd") or {}, info_p.get("fecha"), info_p.get("hora"), info_p.get("fuente"), info_p.get("var"))
             if n_p:
                 df = _con_precios_de_hoy(df_p)
-                f_p = info_p.get("fecha")
-                # v1.2.48: el pie no dice de que fuente vino cada precio (dato interno nuestro): solo la fecha y la hora
-                # v1.4.9 (pedido de Guille): no se muestra la fecha del cache (puede quedar vieja); solo la de los precios de hoy, como "Datos al dd/mm/aaaa (hh:mm)"
-                texto_precios = (f"Datos al <b>{f_p.strftime('%d/%m/%Y')}</b> ({info_p.get('hora')})" if f_p else f"Datos de hoy ({info_p.get('hora')})")
         except Exception:  # noqa: BLE001
             pass
 
@@ -2527,7 +2510,7 @@ def _pagina(universe, universe_key, etf_sel, home_etfs, en_quienes, en_cartera, 
     cargando_inicio.empty()
     if df is None or df.empty:
         st.error("No se pudieron cargar datos. Intentá de nuevo en unos minutos.")
-        st.markdown(pie_html(APP_VERSION, aviso=aviso, precios=texto_precios), unsafe_allow_html=True)
+        st.markdown(pie_html(APP_VERSION, aviso=aviso), unsafe_allow_html=True)
         st.stop()
 
     # Estilos de la tabla, de la escala, de la pagina de empresa y de las banderas (una sola vez por pagina)
@@ -2536,8 +2519,8 @@ def _pagina(universe, universe_key, etf_sel, home_etfs, en_quienes, en_cartera, 
 
     # v1.5.29: mapa de calor (?pagina=mapa&tipo=empresas|etfs)
     if en_mapa:
-        render_mapa(df, texto_precios)
-        st.markdown(pie_html(APP_VERSION, aviso=aviso, precios=texto_precios, fuente=texto_fuente()), unsafe_allow_html=True)
+        render_mapa(df)
+        st.markdown(pie_html(APP_VERSION, aviso=aviso, fuente=texto_fuente()), unsafe_allow_html=True)
         return
 
     # v1.2.73: "Tu Cartera" (?pagina=cartera)
@@ -2548,14 +2531,14 @@ def _pagina(universe, universe_key, etf_sel, home_etfs, en_quienes, en_cartera, 
     # v1.2.64: pagina de un ETF (?etf=TICKER)
     if etf_sel:
         render_pagina_etf(df, etf_sel, fecha)
-        st.markdown(pie_html(APP_VERSION, aviso=aviso, precios=texto_precios, fuente=texto_fuente()), unsafe_allow_html=True)
+        st.markdown(pie_html(APP_VERSION, aviso=aviso, fuente=texto_fuente()), unsafe_allow_html=True)
         return
 
     # Pagina de una empresa (se abre al tocar su nombre en la tabla): ?empresa=TICKER
     empresa = st.query_params.get("empresa")
     if empresa:
         fuente_emp = render_pagina_empresa(df, empresa, fecha)
-        st.markdown(pie_html(APP_VERSION, aviso=aviso, precios=texto_precios, fuente=fuente_emp or texto_fuente()), unsafe_allow_html=True)
+        st.markdown(pie_html(APP_VERSION, aviso=aviso, fuente=fuente_emp or texto_fuente()), unsafe_allow_html=True)
         return
 
     # v1.2.83: Filtro, Noticias Calientes y Calendario ya no van arriba de la tabla: viven en el menu lateral (las 3 rayitas), junto con Evaluá tu Portfolio,
@@ -2586,7 +2569,7 @@ def _pagina(universe, universe_key, etf_sel, home_etfs, en_quienes, en_cartera, 
         render_tabla_etfs(_etfs_lista(), sel_etfs)
         if noticias_pendientes:
             render_noticias(df, descarga_noticias, lugar_noticias, directo=True)
-        st.markdown(pie_html(APP_VERSION, aviso=aviso, precios=texto_precios, fuente=texto_fuente()), unsafe_allow_html=True)
+        st.markdown(pie_html(APP_VERSION, aviso=aviso, fuente=texto_fuente()), unsafe_allow_html=True)
         return
     # v1.2.49: ya no hay "Cómo leer la tabla" (cada título explica su columna al pasar el mouse); el Excel va arriba de la tabla, a la derecha
     lugar_excel = st.container(key="fila_excel")
@@ -2597,200 +2580,7 @@ def _pagina(universe, universe_key, etf_sel, home_etfs, en_quienes, en_cartera, 
     if noticias_pendientes:
         render_noticias(df, descarga_noticias, lugar_noticias, directo=True)
 
-    # Seguimiento (historial del caché)
-    render_seguimiento()
-
-    # Panel de diagnóstico (solo visible si ?debug=1 en la URL)
-    render_debug_panel()
-
-    st.markdown(pie_html(APP_VERSION, aviso=aviso, precios=texto_precios, fuente=texto_fuente()), unsafe_allow_html=True)
-
-
-try:
-    from config.ajustes import DIAS_AVISO_CACHE_VIEJO as CACHE_VIEJO_DIAS
-except Exception:  # noqa: BLE001
-    CACHE_VIEJO_DIAS = 100
-
-
-@st.cache_data(ttl=3600, show_spinner=False)
-def _evaluar_historial(clave: str) -> dict:
-    copias = cargar_copias()
-    res = evaluar_copias(copias)
-    res["fechas"] = [f.strftime("%d/%m/%Y") for f, _ in copias]
-    prox = proxima_medicion(copias)
-    res["proxima"] = prox.strftime("%d/%m/%Y") if prox else None
-    return res
-
-
-def render_seguimiento():
-    """Panel: ¿las categorías del screener acertaron lo que pasó con el precio el mes siguiente?"""
-    st.markdown("---")
-    carpeta = os.path.join("data", "historial")
-    clave = "|".join(sorted(os.listdir(carpeta))) if os.path.isdir(carpeta) else "sin_historial"
-    try:
-        res = _evaluar_historial(clave)
-    except Exception as e:
-        st.caption(f"Seguimiento no disponible: {e}")
-        return
-    n = len(res["fechas"])
-    with st.expander(f"📈 Seguimiento: ¿el screener acierta? ({n} copia{'s' if n != 1 else ''} del caché)"):
-        st.caption(
-            "Cada vez que corrés generar_cache.bat se guarda una copia con fecha en data/historial. "
-            "Acá se mira cuánto cambió el precio hasta la copia siguiente, según la categoría que tenía cada empresa. "
-            "Solo precio (no incluye dividendos). Con pocos meses no es concluyente."
-        )
-        if n:
-            st.markdown("**Copias guardadas:** " + ", ".join(res["fechas"]))
-        if not res["pares"]:
-            st.info(
-                f"Todavía no se puede medir: hacen falta dos copias separadas por al menos {MIN_DIAS_ENTRE_COPIAS} días. "
-                + (f"Con la última copia que hay, otra copia hecha el {res['proxima']} o después ya permite medir "
-                   "(se crea al correr generar_cache.bat)." if res.get("proxima") else
-                   "La próxima actualización del caché la completa.")
-            )
-            return
-        filas = [{
-            "Desde": str(p["desde"]), "Hasta": str(p["hasta"]), "Empresas": p["empresas"],
-            "Todas (%)": f"{p['todas']:+.1f}",
-            "Baratas − caras, oficial (pts)": None if p["spread_oficial"] is None else round(p["spread_oficial"], 1),
-            "Baratas − caras, vs sector (pts)": None if p["spread_sector"] is None else round(p["spread_sector"], 1),
-        } for p in res["pares"]]
-        st.markdown("**Por período** (baratas − caras: cuánto más subieron las empresas marcadas como infravaloradas que las sobrevaloradas; positivo = el screener acertó)")
-        st.dataframe(pd.DataFrame(filas), hide_index=True, use_container_width=True)
-        # Una sola tabla: por categoria, cuantas empresas habia y cuanto cambio el precio medio segun cada puntaje
-        etiquetas = (("oficial", "Oficial"), ("sector", "En sombra: vs sector"))
-        comp = pd.DataFrame(index=[c for c in CATEGORIAS_ORDEN])
-        faltan = []
-        for clave, rotulo in etiquetas:
-            t = res["tablas"].get(clave)
-            if t is None:
-                faltan.append(rotulo)
-                continue
-            comp[(rotulo, "Empresas")] = t["Empresas"].reindex(comp.index)
-            comp[(rotulo, "Precio medio (%)")] = t["Variación media del precio (%)"].reindex(comp.index).round(1)
-        if comp.shape[1]:
-            comp.columns = pd.MultiIndex.from_tuples(comp.columns)
-            comp.index = [nombre_corto(c) for c in comp.index]
-            comp.index.name = "Categoría"
-            st.markdown("**Por categoría** (variación media del precio de las empresas que tenían esa categoría al inicio de cada período)")
-            fmt = {c: ("{:.0f}" if c[1] == "Empresas" else "{:+.1f}") for c in comp.columns}
-            st.dataframe(comp.dropna(how="all").style.format(fmt, na_rep="—"), use_container_width=True)
-        if faltan:
-            st.caption("Las copias anteriores no tienen estos puntajes: " + ", ".join(faltan) + ".")
-        if res["todas"] is not None:
-            st.caption(f"Variación media de todas las empresas en esos períodos: {res['todas']:+.1f}%")
-
-
-def render_debug_panel():
-    """
-    Panel de diagnóstico oculto. Muestra qué devolvió yfinance para cada ticker.
-    Para activarlo: agregar ?debug=1 a la URL de Streamlit.
-    Útil para entender por qué ciertos tickers muestran DATOS INSUFICIENTES.
-    """
-    # Verificar si debug mode está activo (via query param o session state)
-    query_params = st.query_params
-    debug_mode = query_params.get("debug", "0") == "1"
-
-    if not debug_mode:
-        return
-
-    st.divider()
-    # v1.2.49: "Actualizar datos" ya no esta en el Filtro (los datos se refrescan solos: el cache cada 6 horas y los precios cada 5 minutos); queda aca
-    if st.button("Actualizar datos", key="debug_actualizar",
-                 help="Borra la memoria de Streamlit y vuelve a leer el caché guardado (data/cache_datos.json) y los precios. Sirve justo después de subir un caché nuevo."):
-        st.cache_data.clear()
-        st.rerun()
-    # v1.5.27: qué fuentes de noticias respondieron desde el servidor (algunas webs bloquean los servidores y no la PC de uno)
-    try:
-        _cr = _noticias._ESTADO.get("crudo") or {}
-        _ef = _cr.get("estado_feeds") or {}
-        with st.expander(f"📰 Noticias: {sum(1 for v in _ef.values() if v)} de {len(_ef)} fuentes respondieron", expanded=False):
-            for _b in _noticias.BLOQUES:
-                for _f in _b["feeds"]:
-                    _n = _ef.get(_f[1])
-                    st.write(f"{'✅' if _n else '❌'} {_b['titulo']} · {(_f[3] if len(_f) > 3 else _b['fuente'])} · {_f[0]}: " + (f"{_n} titulares" if _n else "no respondió"))
-    except Exception:  # noqa: BLE001
-        pass
-    st.subheader("🔧 Panel de Diagnóstico — yfinance Debug")
-    st.caption(
-        "Este panel muestra exactamente qué devolvió yfinance para cada ticker. "
-        "Útil para entender por qué algunas empresas no tienen medianas calculadas."
-    )
-
-    debug_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "yf_debug_log.json")
-
-    if not os.path.exists(debug_path):
-        st.info("Archivo de diagnóstico no encontrado. Actualizá los datos primero.")
-        return
-
-    try:
-        with open(debug_path, "r", encoding="utf-8") as f:
-            debug_log = json.load(f)
-    except Exception as e:
-        st.error(f"Error leyendo diagnóstico: {e}")
-        return
-
-    st.markdown(f"**{len(debug_log)} tickers registrados** en el último fetch.")
-
-    # Filtro por ticker
-    tickers_disponibles = sorted(debug_log.keys())
-    ticker_sel = st.selectbox("Seleccionar ticker para ver diagnóstico:", tickers_disponibles)
-
-    if ticker_sel and ticker_sel in debug_log:
-        entry = debug_log[ticker_sel]
-
-        col1, col2, col3 = st.columns(3)
-        for col_ui, df_name in zip([col1, col2, col3], ["income", "balance", "cashflow"]):
-            info = entry.get(df_name, {})
-            with col_ui:
-                st.markdown(f"**{df_name}**")
-                status = info.get("status", "unknown")
-                if status == "ok":
-                    st.success(f"✅ OK — {info['shape'][0]} filas × {info['shape'][1]} cols")
-                    st.caption("Columnas: " + ", ".join(str(c) for c in info.get("columns", [])))
-                    with st.expander("Ver filas del índice"):
-                        for row in info.get("index", []):
-                            st.text(row)
-                elif status == "empty":
-                    st.warning("⚠️ DataFrame vacío")
-                else:
-                    st.error("❌ None (no devuelto)")
-
-        st.markdown("**Medianas calculadas:**")
-        medianas = entry.get("medianas_calculadas", {})
-        meds_display = []
-        for k, v in medianas.items():
-            metrica = k.replace("_mediana", "").upper()
-            valor = f"{v:.2f}" if v is not None else "❌ None"
-            meds_display.append({"Métrica": metrica, "Mediana": valor})
-        st.dataframe(pd.DataFrame(meds_display), use_container_width=False, hide_index=True)
-
-        # Mostrar JSON completo
-        with st.expander("Ver JSON completo"):
-            st.json(entry)
-
-    # Resumen de problemas detectados
-    st.markdown("---")
-    st.markdown("**Resumen de tickers con problemas:**")
-    problemas = []
-    for tk, entry in debug_log.items():
-        meds = entry.get("medianas_calculadas", {})
-        faltantes = [k.replace("_mediana", "").upper() for k, v in meds.items() if v is None]
-        inc_status = entry.get("income", {}).get("status", "unknown")
-        bal_status = entry.get("balance", {}).get("status", "unknown")
-        cf_status = entry.get("cashflow", {}).get("status", "unknown")
-        if faltantes:
-            problemas.append({
-                "Ticker": tk,
-                "Income": "✅" if inc_status == "ok" else "❌",
-                "Balance": "✅" if bal_status == "ok" else "❌",
-                "Cashflow": "✅" if cf_status == "ok" else "❌",
-                "Medianas faltantes": ", ".join(faltantes),
-            })
-    if problemas:
-        st.dataframe(pd.DataFrame(problemas), use_container_width=True, hide_index=True)
-    else:
-        st.success("✅ No se detectaron problemas en los tickers analizados.")
+    st.markdown(pie_html(APP_VERSION, aviso=aviso, fuente=texto_fuente()), unsafe_allow_html=True)
 
 
 if __name__ == "__main__":

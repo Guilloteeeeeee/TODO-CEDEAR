@@ -77,8 +77,8 @@ def bajar(ticker, timeout=12.0, obtener=None):
             if obtener is not None:
                 res["v"] = obtener(ticker)
                 return
-            import yfinance as yf
-            h = yf.Ticker(str(ticker)).history(period="max", interval="1d", auto_adjust=False)
+            from data import bolsas
+            h = bolsas.Ticker(str(ticker)).history(period="max", interval="1d", auto_adjust=False)
             if h is None or h.empty or "Close" not in h:
                 res["v"] = None
                 return

@@ -228,6 +228,25 @@ _TANDA3 = {
 for _g, _t in _TANDA3.items():
     TICKER_UNIVERSE[_g] = TICKER_UNIVERSE[_g] + _t
 
+# Tanda 4 (v1.5.141, Guille 25/12/2026: «¿por qué esperarías?»): los CEDEARs que faltaban
+_TANDA4 = {
+    "Semiconductores": ["SKHY"],
+    "Software y nube": ["ANT"],
+    "Pagos y datos": ["B3SA3"],
+    "Hardware y servicios TI": ["SMSN", "HHPD", "NEC1"],
+    "Consumo Discrecional": ["ADS", "MBG", "NSAN", "PCRF", "LREN3", "MGLU3"],
+    "Consumo Básico": ["BSN", "NATU3"],
+    "Materiales Básicos": ["BAS"],
+    "Salud": ["BAYN", "HAPV3", "RDOR3"],
+    "Utilities": ["EOAN", "EQTL3"],
+    "Telecomunicaciones": ["DTEA"],
+    "Energía": ["PRIO3"],
+    "Industrial": ["RENT3", "WEGE3"],
+    "Bancos y seguros": ["BBAS3", "BPA11"],
+}
+for _g, _t in _TANDA4.items():
+    TICKER_UNIVERSE[_g] = TICKER_UNIVERSE[_g] + _t
+
 # Mapeo inverso: ticker -> sector (se genera automáticamente)
 # Pais de respaldo: solo se usa cuando Yahoo Finance no informa el pais de la empresa (ej.: FISV, que
 # cambio de ticker, o MRSH). Los nombres van como los entrega Yahoo (en ingles).

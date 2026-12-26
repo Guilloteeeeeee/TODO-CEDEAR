@@ -57,8 +57,8 @@ chk(real.get("metodo") == "4.0" and real.get("fecha"), "archivo real con método
 d = real.get("datos") or {}
 chk(len(d) >= 220 and sum(1 for x in d.values() if x["clasificable"]) >= 220, f"empresas con puntaje ({len(d)})")
 chk(d.get("XP", {}).get("clasificable") is False, "XP no clasificable")
-chk(all(set(x) <= {"score", "categoria", "clasificable", "protege", "riesgo"} for x in d.values()),
-    "solo puntaje, categoría, si se clasifica y la leyenda (v1.5.120; sin método ni pesos)")
+chk(all(set(x) <= {"score", "categoria", "clasificable", "protege", "riesgo", "cifras"} for x in d.values()) and all(set(x.get("cifras") or {}) <= {"fcf", "deuda", "aumentos", "aumentos_hasta", "eps", "crec"} for x in d.values()),
+    "solo puntaje, categoría, si se clasifica, la leyenda y los cinco números que repite la ficha (24/12/2026; sin método ni pesos)")
 
 # tabla
 chk([c[0] for c in TV.COLUMNAS_BASE][-2:] == ["score_total", "seg_div"], "columna al final, después del Puntaje de calidad")
@@ -97,7 +97,7 @@ chk("Seguridad del Dividendo (0 a 100)" not in [c[0] for c in EX.columnas_excel(
 # ficha
 hk = F.seguridad_html({"ticker": "KO", "nombre": "Coca-Cola"})
 chk("Score de Seguridad del Dividendo" in hk and SDV.categoria(SDV.de("KO")["score"])[1] in hk, "recuadro con la frase de riesgo")
-chk("sdv-flecha" in hk and "Actualizado al" in hk and "no es una recomendación de inversión" in hk, "barra con flechita, fecha y aviso")
+chk("sdv-flecha" in hk and "Actualizado al" not in hk and "no es una recomendación de inversión" in hk, "barra con flechita y aviso, sin la fecha de los datos (Guille 25/12/2026)")
 hx = F.seguridad_html({"ticker": "XP", "nombre": "XP"})
 chk("No clasificable" in hx and ">—<" in hx and SDV.GRIS in hx and "sdv-flecha" not in hx and "sdv-frase" not in hx, "no clasificable: gris con guion")
 chk(F.seguridad_html({"ticker": "GOOG_NO_PAGA_X"}) == "", "si no paga, no va nada")

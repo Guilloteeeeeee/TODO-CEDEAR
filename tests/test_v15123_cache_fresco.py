@@ -28,6 +28,11 @@ chk(fila["SIN"]["precio_actual"] == 99.0 and fila["COLGADA"]["precio_actual"] ==
 chk(sorted(info["respaldo"]) == ["COLGADA", "SIN"], "solo las que fallaron figuran con dato anterior")
 chk(any("KO" in a and " ok " in a for a in avisos), "en la ventana dice «ok» (antes decía «sin precio» en todas)")
 chk(F._tiene_precio({"precio": 9.0}) and not F._tiene_precio(None) and not F._tiene_precio({"precio_actual": None}), "_tiene_precio acepta los dos nombres")
+# 24/12/2026: Yahoo contesta una versión incompleta (Eni perdió la regla del negocio que sigue): se pide de nuevo
+veces = []
+F.fetch_ticker_data = lambda t, m=None: (veces.append(t), {"ticker": t, "precio_actual": 10.0, "per_continuas": len(veces) > 1, "ev_ebitda_familia": "oficial"})[1]
+df2, _ = F.fetch_all_tickers_seguro(["E"], respaldo={"E": {"ticker": "E", "precio_actual": 9.0, "per_continuas": True, "ev_ebitda_familia": "oficial"}}, avisar=lambda *a: None)
+chk(len(veces) == 2 and bool(df2.iloc[0]["per_continuas"]), f"Eni: la respuesta distinta se pide de nuevo ({len(veces)} veces)")
 F.fetch_ticker_data = orig
 print(f"OK {ok} MAL {mal}")
 sys.exit(1 if mal else 0)

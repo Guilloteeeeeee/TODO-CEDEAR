@@ -49,6 +49,9 @@ etfs = {C.clave_tk(e["ticker"]): e for e in DE.cargar()}
 def P(t, m, tipo=""): return {"ticker": t, "monto": m, "tipo": tipo, "moneda": "usd"}
 chk(C.clasificar(P("DISN", 100, "Cedear"), emp, etfs)["fuente"] == "empresa", "alias: DISN = DIS")
 chk(C.clasificar(P("PETR3", 100, "Cedears"), emp, etfs)["fuente"] == "empresa", "alias: PETR3 = PBR")
+from data.gemelos import GEMELOS as _GEM  # noqa: E402
+_sin = [l for a, (l, _m) in _GEM.items() if C.clave_tk(a) in emp and C.clasificar(P(l, 100, "Cedears"), emp, etfs)["fuente"] != "empresa"]
+chk(not _sin, f"25/12/2026: los tickers locales de las brasileñas con ADR se reconocen como la empresa: {_sin}")
 chk(C.clasificar(P("VIST", 100, "Cedear"), emp, etfs)["info"]["pais"] == "Argentina", "VIST: Argentina")
 chk(C.clasificar(P("AO27", 100, "Bonos"), emp, etfs)["clase"] == "rf" and C.subtipo_rf("AO27", "Bonos") == "ar", "AO27: bono argentino")
 

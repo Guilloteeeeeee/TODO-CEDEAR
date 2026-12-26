@@ -66,14 +66,14 @@ items = [{"tk": "AAA", "nombre": "Aaa Inc", "grupo": "Tecnología", "tam": 1e12,
          {"tk": "BBB", "nombre": "Bbb", "grupo": "Tecnología", "tam": 2e11, "var": 1.0, "precio": 20.0, "href": "?empresa=BBB"},
          {"tk": "CCC", "nombre": "Ccc", "grupo": "Salud", "tam": 5e11, "var": None, "precio": 5.0, "href": "?empresa=CCC"},
          {"tk": "ZZZ", "nombre": "Sin tamaño", "grupo": "Salud", "tam": None, "var": 1.0, "precio": 5.0, "href": "?empresa=ZZZ"}]
-h = M.mapa_html(items, "Mapa de Calor de empresas", "empresas", texto_precios="05/11/2026 (17:58)")
-chk(h.count('class="mpc-t"') == 6, f"3 empresas con tamaño × 2 versiones (compu y celular) = 6 ({h.count('class=\"mpc-t\"')})")
+h = M.mapa_html(items, "Mapa de Calor de empresas", "empresas")
+chk(h.count('class="mpc-t"') == 6, "3 empresas con tamaño × 2 versiones (compu y celular) = 6")
 chk("ZZZ" not in h, "sin tamaño no se dibuja (no se inventa)")
 chk('href="?empresa=AAA"' in h and "Tecnología" in h and "Salud" in h, "links y sectores")
 chk("-3,1%" in h and "s/d" in h, "variación escrita; sin dato dice s/d")
 chk(M.SIN_DATO in h, "gris para el que no tiene variación")
 chk("no es una recomendación" in h or "no una recomendación" in h, "aviso de información")
-chk("05/11/2026 (17:58)" in h, "fecha de los datos")
+chk("Datos al" not in h, "sin la fecha de los datos (Guille 25/12/2026)")
 chk("no pudimos traer la variación" in M.mapa_html(items, "x", "empresas", hay_var=False), "aviso cuando Yahoo no trae variación")
 chk("Todavía no hay datos" in M.mapa_html([], "x", "etfs"), "mapa vacío no rompe")
 dfm = pd.DataFrame({"ticker": ["AAA", "BBB"], "nombre": ["A", "B"], "sector": ["Tecnología", "Salud"], "market_cap": [5e9, 3e9], "precio_actual": [10.0, 20.0], "var_dia": [1.5, float("nan")]})
@@ -97,7 +97,7 @@ def _nt(t, medio):
 _bl = [{"clave": k, "titulo": k.title(), "fuente": "x", "respondio": True,
         "notas": [{"titulo": f"Nota de prueba {k}", "link": "https://x/" + k, "fecha": _ah, "fuente": "Ámbito"}]} for k in ("locales", "usa", "mundo")]
 _h = N.noticias_bloques_html(_bl, ahora=_ah)
-chk(_h.count('class="nt-col"') == 3 and 'class="nt-g"' in _h, f"noticias: 3 columnas ({_h.count('class=\"nt-col\"')})")
+chk(_h.count('class="nt-col"') == 3 and 'class="nt-g"' in _h, "noticias: 3 columnas")
 
 # --- LAC
 chk("Mapa de Calor</a>" in MA.links_html("empresas", home=True) and MA.links_html("empresas", home=True).index("Mapa de Calor") < MA.links_html("empresas", home=True).index("Noticias"), "franja negra: Mapa de Calor a la izquierda de Noticias")

@@ -73,6 +73,19 @@ NOMBRE_VISIBLE = {
 }
 
 
+def puntaje_entero(score) -> str:
+    """25/12/2026 (error de pantalla corregido): el puntaje sin decimales que se muestra, sin pasarse de categoría al redondear. Riot, con 69,9, decía «70» y
+    «Moderadamente infravalorada», cuando desde 70 es «Significativamente» (pasaba en 9 empresas). La categoría sale siempre del número con decimales."""
+    try:
+        s = float(score)
+    except (TypeError, ValueError):
+        return "—"
+    if s != s:
+        return "—"
+    n = int(f"{s:.0f}")
+    return str(next((corte - 1 for corte, *_r in CATEGORIAS if s < corte <= n), n))
+
+
 def nombre_visible(categoria) -> str:
     """Texto de la categoria para mostrar en pantalla (el nombre interno, tal como esta en el cache, es la clave)."""
     if not isinstance(categoria, str) or not categoria.strip():
@@ -555,20 +568,30 @@ def excluidas_de(ticker) -> dict:
 
 
 def _por_ventas(datos, resultado, k=1.0):
-    """Valoración por ventas (data/valor_ventas.py) sobre `resultado`. k = precio de hoy ÷ precio del cache."""
+    """Valoración por ventas (data/valor_ventas.py) sobre `resultado`. k = precio de hoy ÷ precio del cache. El Fair Value (Guille, 25/12/2026) se calcula solo
+    con el precio de los datos (k = 1) y queda fijo hasta los próximos, como el de las demás."""
     from data import valor_ventas as _VV
     d0 = datos.get("ventas_ev")
     if not isinstance(d0, dict) or not d0.get("mediana"):
         return resultado
-    d = dict(d0, hoy=d0["hoy"] * factor_metrica("ev_ventas", k, datos.get("ev_sobre_cap")))
+    e = d0.get("ev_cap") if _num_ok(d0.get("ev_cap")) else datos.get("ev_sobre_cap")
+    d = dict(d0, hoy=d0["hoy"] * factor_metrica("ev_ventas", k, e), mediana=_VV.referencia(d0))
     s, _x = _VV.puntaje({"ventas_ev": d}, _score_metrica)
     if s is None:
         return resultado
     cat = next(c for c in CATEGORIAS if s >= c[0])
     resultado.update({"score_fundamental": s, "score_total": s, "categoria": cat[1], "color_hex": cat[2], "emoji": cat[3], "metricas_usadas": 1,
                       "metricas_total": 1, "por_ventas": True,
-                      "detalle": {"ev_ventas": {"actual": round(d["hoy"], 3), "mediana": d["mediana"], "score": s, "estado": "ok", "motivo": None}}})
+                      "detalle": {"ev_ventas": {"actual": round(d["hoy"], 3), "mediana": d0["mediana"], "score": s, "estado": "ok", "motivo": None}}})
+    if k == 1.0:
+        resultado["fair_value"] = _VV.fair_value(datos.get("precio_actual"), dict(d0, ev_cap=e))
     return resultado
+
+
+def _solo_con_la_industria(resultado, usados):
+    """True si tiene puntaje y todos los múltiplos que cuentan se comparan con la industria (ninguno con su propia historia)."""
+    cuentan = [m for m, d in (resultado.get("detalle") or {}).items() if d.get("score") is not None]
+    return bool(resultado.get("score_total") is not None and cuentan and all(m in usados for m in cuentan))
 
 
 def _por_valor(datos, resultado, monedas=None):
@@ -652,8 +675,24 @@ def score_dataframe(df: pd.DataFrame, ticker_to_sector: dict = None,
             resultado.update({"score_fundamental": None, "score_total": None, "categoria": CATEGORIA_GRIS[0], "color_hex": CATEGORIA_GRIS[1],
                               "emoji": CATEGORIA_GRIS[2]})
             fv_resultado = {k: (None if k.startswith("fair_value") else v) for k, v in fv_resultado.items()}
+        elif etapa_esc != 2 and datos.get("negocio_a_perdida") is True and _solo_con_la_industria(resultado, usados):
+            # 25/12/2026 (Guille, Boeing: «ok a todo»): si el negocio pierde y no hay historia propia para comparar, un EBITDA o un flujo apenas positivos contra
+            # la industria no dicen nada (Boeing 72,5 contra 12,4; Natera 1.424 contra 35). Va por ventas si pasa los filtros; si no, queda como estaba.
+            r_v = _por_ventas(datos, {})
+            if not r_v:                        # 25/12/2026 (Anthropic): tampoco tiene historia de ventas → el valor estimado, si lo tiene
+                r_v = _por_valor(datos, {})
+                if r_v:
+                    r_v["detalle"] = {m: dict(d, score=None, estado="descartada", motivo="pierde dinero y no tiene historia propia para comparar")
+                                      if d.get("score") is not None else d for m, d in resultado["detalle"].items()}
+            if r_v:
+                fv_resultado = {k: (None if k.startswith("fair_value") else v) for k, v in fv_resultado.items()}
+                fv_resultado["fair_value"] = r_v.pop("fair_value", None)
+                resultado.update(r_v)
+                usados = {}
         elif resultado["score_total"] is None and datos.get("pierde_dinero") is True:
             _por_ventas(datos, resultado)      # 23/12/2026 (Guille): pierde dinero y ningún múltiplo de su grupo sirve → por ventas, con filtros
+            if resultado["score_total"] is not None:
+                fv_resultado["fair_value"] = resultado.pop("fair_value", None)
             if resultado["score_total"] is None:
                 r_ve = _por_valor(datos, {})   # 23/12/2026 (Guille): si tampoco sirve por ventas, valor estimado (transitorio, hasta que tenga múltiplos)
                 if r_ve:
@@ -754,6 +793,50 @@ def rescorar_fila(row: dict, monedas: dict = None) -> Optional[dict]:
             d.update({"actual": viejo.get("actual"), "mediana": viejo.get("mediana"), "score": None,
                       "estado": "descartada", "motivo": viejo.get("motivo")})
     return r
+
+
+def zona_razonable(row: dict) -> Optional[tuple]:
+    """(desde, hasta): los precios entre los que la app llama a la empresa «Razonablemente Valuada», con sus mismos múltiplos y medianas (26/12/2026). No es un
+    margen de error: es la franja amarilla dicha en dólares, así que nunca puede contradecir al color. None si no se puede calcular (o si no va por múltiplos)."""
+    if row.get("por_ventas") is True or row.get("valor_especial") is True or not _num_ok(row.get("precio_actual")):
+        return None
+    hoy = float(row["precio_actual"])
+    f = dict(row, precio_cache=hoy)
+    e, p0 = row.get("ev_sobre_cap"), row.get("precio_cache")
+    if _num_ok(e) and _num_ok(p0) and float(p0) > 0 and row.get("precio_en_vivo"):      # el detalle ya va con el precio de hoy: el EV ÷ capitalización, también
+        k0 = hoy / float(p0)
+        f["ev_sobre_cap"] = (k0 + float(e) - 1.0) / k0
+
+    def puntos(precio):
+        r = rescorar_fila(dict(f, precio_actual=precio))
+        return None if r is None else r["score_total"]
+
+    def borde(corte):          # el precio en que el puntaje cruza el corte (baja cuando el precio sube)
+        s = puntos(hoy)
+        if s is None:
+            return None
+        sube, a = s >= corte, hoy
+        for _ in range(140):
+            b = a * (1.04 if sube else 1 / 1.04)
+            s = puntos(b)
+            if s is None:
+                return None
+            if (s < corte) if sube else (s >= corte):
+                break
+            a = b
+        else:
+            return None
+        lo, hi = min(a, b), max(a, b)
+        for _ in range(14):
+            m = (lo * hi) ** 0.5
+            s = puntos(m)
+            if s is None:
+                return None
+            lo, hi = (m, hi) if s >= corte else (lo, m)
+        return (lo * hi) ** 0.5
+
+    desde, hasta = borde(58), borde(42)
+    return (desde, hasta) if desde and hasta else None
 
 
 def rescorar_con_precios(df: pd.DataFrame, monedas: dict = None) -> tuple:

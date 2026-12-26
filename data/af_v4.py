@@ -134,11 +134,13 @@ def _vivo(row, clave):
     p, p0 = _n(row.get("precio_actual")), _n(row.get("precio_cache")) or _n(row.get("precio_actual"))
     r = (p / p0) if (p and p0) else 1.0
     if clave == "dy":
-        ad = _n(row.get("annual_dividend"))
-        if ad and p:
-            return ad / p * 100
+        # 24/12/2026 (error corregido): el mismo rendimiento que la tabla y la ficha (antes: el de Yahoo ÷ precio; HSBC 2,6 % en el informe y 4,9 % en la tabla).
+        # El de la fila ya está al precio de hoy (precios_vivos.aplicar_precios).
         dy = _n(row.get("dividend_yield_actual"))
-        return dy * 100 / r if dy else None
+        if dy:
+            return dy * 100
+        ad = _n(row.get("annual_dividend"))
+        return ad / p * 100 if ad and p else None
     v = _n(row.get(f"{clave}_actual"))
     if v is None or v <= 0:
         return None
@@ -278,6 +280,40 @@ def rellenar(texto, ctx, marca=True):
 
 # --- gráficos -----------------------------------------------------------------------------------------------------------------
 
+# 24/12/2026 (error corregido): los informes se escribieron con el resultado operativo sin cargos extraordinarios (el de Yahoo). El 23/12/2026 la ficha pasó
+# al oficial de cada empresa y en 25 informes el gráfico dejó de coincidir con el texto que tiene al lado (Coca-Cola: 31,1 % en el texto y 28,7 % en el
+# gráfico). Hasta que se renueve, cada informe dibuja sus gráficos con la definición con la que se escribió, y el título lo aclara.
+UNIFICADO = (2026, 12, 23)
+
+
+def escrito_antes(af):
+    """True si el informe es anterior al cambio de definición del resultado operativo."""
+    m = re.match(r"^(\d{2})/(\d{2})/(\d{4})", str((af or {}).get("fecha") or ""))
+    return bool(m) and (int(m[3]), int(m[2]), int(m[1])) < UNIFICADO
+
+
+ROIC_ROT = "Retorno sobre el capital invertido (ROIC)"
+SIN_AVISO = {ROIC_ROT}      # vuelve al resultado operativo con el que se escribió el informe, sin la leyenda «sin cargos»
+
+
+def estados_del_informe(unificados, escritos):
+    """Los estados de la ficha con el resultado operativo, el margen, la cobertura y el ROIC de antes; `sin_cargos` avisa que son distintos de los de la ficha.
+    25/12/2026: la deuda neta es la de la ficha y el ROIC va con el impuesto que pagó la empresa; los textos se corrigieron con esas dos cuentas."""
+    if not (isinstance(unificados, dict) and unificados and isinstance(escritos, dict)):
+        return unificados
+    e, distinto = dict(unificados), False
+    from data import yahoo_extra as YX
+    escritos = YX.reparar_roic(escritos)
+    for parte, filas in (("resultados", ("Resultado operativo",)), ("ratios", ("Margen operativo", "Cobertura de intereses (resultado operativo / intereses)", ROIC_ROT))):
+        a, b = unificados.get(parte) or {}, escritos.get(parte) or {}
+        if a.get("anios") != b.get("anios"):
+            return unificados
+        viejas = {f[0]: f for f in b.get("filas") or [] if f[0] in filas}
+        distinto = distinto or any(f[0] in viejas and f[0] not in SIN_AVISO and list(f[1]) != list(viejas[f[0]][1]) for f in a.get("filas") or [])
+        e[parte] = {**a, "filas": [viejas.get(f[0], f) for f in a.get("filas") or []]}
+    return {**e, "sin_cargos": True} if distinto else e
+
+
 def _ser(estados, grupo, rot, esc=1.0):
     s = T._serie(estados, grupo, rot)
     fy, ttm = T._anios(estados)
@@ -313,25 +349,42 @@ def _paso_lindo(rango):
     return 10 * pot
 
 
+# 24/12/2026 (error de pantalla corregido): el gráfico se pensó para 5 años; con los 10 del archivo histórico y la letra Inter los números quedaban unos
+# encima de otros. Van los últimos MAX_BARRAS (7 años y los 12 meses) y la letra se achica solo si no entra.
+MAX_BARRAS = 8
+_ANCHO_LETRA = {**dict.fromkeys("0123456789", .63), ",": .29, ".": .31, "%": .9, " ": .27, "x": .58, "-": .47, "'": .25}
+
+
+def _cabe(txt, espacio, letra):
+    """Tamaño de letra para que `txt` entre en `espacio` (sin pasar de `letra`)."""
+    return min(letra, espacio / (sum(_ANCHO_LETRA.get(c, .62) for c in txt) or 1))
+
+
 def _svg_barras(lab, val, tipo="m", refs=(), etiquetas=None, serie2=None, nombres=None):
     """Barras (con negativos en rojo), líneas de referencia horizontales [(valor, texto, color)] y, opcional, una segunda serie de barras.
     Ancho 480 y letra 13: en el celular se lee (se achica a ~330 px) y en la computadora no pasa de 600 px (CSS)."""
     import math
     if len(val) < 2:
         return ""
+    lab, val = lab[-MAX_BARRAS:], val[-MAX_BARRAS:]
+    etiquetas = etiquetas[-MAX_BARRAS:] if etiquetas else etiquetas
+    serie2 = serie2[-MAX_BARRAS:] if serie2 else serie2
     W, H, ml, mr, mt, mb = 480, 240, 62, 8, 26, 32
     todos = list(val) + list(serie2 or []) + [r[0] for r in refs]
     lo, hi = min(0.0, min(todos)), max(0.0, max(todos))
     paso_e = _paso_lindo((hi - lo) * 1.1 or 1)
-    lo = math.floor(lo / paso_e) * paso_e
+    lo = math.floor(lo * 1.12 / paso_e) * paso_e            # el número de una barra negativa va abajo: lugar para que no pise el año
     hi = math.ceil(hi * 1.12 / paso_e) * paso_e
     if hi == lo:
         hi = lo + paso_e
+    ml = max(ml, 14 * sum(_ANCHO_LETRA.get(c, .62) for c in max((_fmt_eje(lo, tipo), _fmt_eje(hi, tipo)), key=len)) + 12)      # cifras largas (yenes, rupias)
     Y = lambda v: mt + (hi - v) / (hi - lo) * (H - mt - mb)
     n = len(val)
     paso = (W - ml - mr) / n
     ancho = paso * (0.36 if serie2 else 0.58)
-    s = ""
+    textos = [t for t in (etiquetas or [_fmt_eje(v, tipo) for v in val]) if t]
+    letra_v = min([_cabe(t, paso * 0.93, 15) for t in textos] or [15])
+    s = sobre = ""           # `sobre`: los números de las barras, al final y con borde blanco, para que la línea de referencia no los tache
     k = lo
     while k <= hi + 1e-9:
         s += (f'<line x1="{ml}" y1="{Y(k):.1f}" x2="{W - mr}" y2="{Y(k):.1f}" stroke="#e5e7eb" stroke-dasharray="2 3"/>'
@@ -344,17 +397,25 @@ def _svg_barras(lab, val, tipo="m", refs=(), etiquetas=None, serie2=None, nombre
         s += f'<rect x="{x:.1f}" y="{y0:.1f}" width="{ancho:.1f}" height="{max(1, y1 - y0):.1f}" rx="3" fill="{col}"><title>{html.escape(l)}: {_fmt_eje(v, tipo)}</title></rect>'
         txt = (etiquetas[i] if etiquetas else _fmt_eje(v, tipo))
         if txt:
-            s += f'<text x="{x + ancho / 2:.1f}" y="{(y0 - 5) if v >= 0 else (y1 + 14):.1f}" font-size="15" font-weight="700" text-anchor="middle" fill="#111827">{html.escape(txt)}</text>'
+            sobre += f'<text x="{x + ancho / 2:.1f}" y="{(y0 - 5) if v >= 0 else (y1 + 14):.1f}" font-size="{letra_v:.1f}" font-weight="700" text-anchor="middle" fill="#111827" stroke="#fff" stroke-width="3" paint-order="stroke">{html.escape(txt)}</text>'
         if serie2:
             v2 = serie2[i]
             y0b, y1b = Y(max(v2, 0)), Y(min(v2, 0))
             s += f'<rect x="{x + ancho:.1f}" y="{y0b:.1f}" width="{ancho:.1f}" height="{max(1, y1b - y0b):.1f}" rx="3" fill="#f59e0b"><title>{html.escape(l)}: {_fmt_eje(v2, tipo)}</title></rect>'
-        s += f'<text x="{ml + paso * i + paso / 2:.1f}" y="{H - 9}" font-size="14" text-anchor="middle" fill="#4b5563">{html.escape(l)}</text>'
+        cx = ml + paso * i + paso / 2
+        if _cabe(l, paso * 0.93, 14) < 11.5 and " " in l:      # «Últ. 12 m» en dos renglones
+            a, b = l.split(" ", 1)
+            t2 = min(_cabe(a, paso * 0.93, 13), _cabe(b, paso * 0.93, 13))
+            s += (f'<text x="{cx:.1f}" y="{H - 17}" font-size="{t2:.1f}" text-anchor="middle" fill="#4b5563">{html.escape(a)}</text>'
+                  f'<text x="{cx:.1f}" y="{H - 3}" font-size="{t2:.1f}" text-anchor="middle" fill="#4b5563">{html.escape(b)}</text>')
+        else:
+            s += f'<text x="{cx:.1f}" y="{H - 9}" font-size="{_cabe(l, paso * 0.93, 14):.1f}" text-anchor="middle" fill="#4b5563">{html.escape(l)}</text>'
     s += f'<line x1="{ml}" y1="{Y(0):.1f}" x2="{W - mr}" y2="{Y(0):.1f}" stroke="#9ca3af"/>'
     ley = ""
     for v, t, col in refs:
         s += f'<line x1="{ml}" y1="{Y(v):.1f}" x2="{W - mr}" y2="{Y(v):.1f}" stroke="{col}" stroke-width="2" stroke-dasharray="6 4"/>'
         ley += f'<span><i style="border-top:2px dashed {col}"></i>{html.escape(t)}: {_fmt_eje(v, tipo) if tipo != "pct" else pct(v)}</span>'
+    s += sobre
     if serie2 and nombres:
         ley = f'<span><i class="b" style="background:#1d4ed8"></i>{html.escape(nombres[0])}</span><span><i class="b" style="background:#f59e0b"></i>{html.escape(nombres[1])}</span>' + ley
     return (f'<svg class="af-g" viewBox="0 0 {W} {H}" role="img">{s}</svg>' + (f'<div class="af-gl">{ley}</div>' if ley else ""))
@@ -411,6 +472,8 @@ def _grafico(clave, estados, row, dam, ctx, historial, dps):
         rot = {"margen_bruto": "Margen bruto", "margen_operativo": "Margen operativo", "margen_neto": "Margen neto"}[clave]
         k = {"margen_bruto": "Gross Margin", "margen_operativo": "Pre-tax Unadjusted Operating Margin", "margen_neto": "Net Margin"}[clave]
         lab, val = _ser(estados, "ratios", rot, 100)
+        if clave == "margen_operativo" and estados.get("sin_cargos"):
+            tit = tit.replace("Margen operativo", "Margen operativo (sin cargos extraordinarios)")
         svg = _svg_barras(lab, val, "pct", ref_ind(_ind_pct(dam, "margin", k)), etiquetas=[pct(v) for v in val])
     elif clave in ("roe", "roic"):
         rot = "Retorno sobre el patrimonio (ROE)" if clave == "roe" else "Retorno sobre el capital invertido (ROIC)"
@@ -429,7 +492,7 @@ def _grafico(clave, estados, row, dam, ctx, historial, dps):
     elif clave == "deuda_neta":
         lab, val = _ser(estados, "balance", "Deuda neta", 1e-6)
         lr, rv = _ser(estados, "ratios", "Deuda neta / EBITDA")
-        et = [(num(rv[lr.index(l)]) + "x") if l in lr else _fmt_eje(v, "m") for l, v in zip(lab, val)]
+        et = [(num(rv[lr.index(l)]) + "x") if l in lr and v >= 0 else _fmt_eje(v, "m") for l, v in zip(lab, val)]      # más caja que deuda: el monto, no los años
         svg = _svg_barras(lab, val, "m", etiquetas=et)
     elif clave == "cobertura_intereses":
         lab, val = _ser(estados, "ratios", "Cobertura de intereses (resultado operativo / intereses)")

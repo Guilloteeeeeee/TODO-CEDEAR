@@ -54,8 +54,11 @@ def main(tickers=None):
             time.sleep(PAUSA_S * 3)
             continue
         seguidos = 0
+        ant = datos.get(t) or {}
+        if ant.get("resumen_es") and ant.get("resumen_en") == d.get("resumen_en"):      # 24/12/2026: ya traducida; si el traductor no responde no se pierde
+            d["resumen_es"] = ant["resumen_es"]
         if d.get("resumen_en") and not d.get("resumen_es"):
-            es = ey.traducir_es(d["resumen_en"])
+            es = ey.traducir_es(d["resumen_en"]) or ant.get("resumen_es")
             if es:
                 d["resumen_es"] = es
             else:

@@ -189,7 +189,8 @@ def bajar_usd(tickers, descargador=None, respaldo=None):
     d = descargador or descargar_yahoo
     ahora = ahora_ba()
     tickers = list(tickers)
-    crudo = dict(d(tickers) or {})
+    from data import bolsas
+    crudo = bolsas.a_dolares(dict(d(bolsas.pedidos(tickers)) or {}), tickers)      # las de otra bolsa: su símbolo, a dólares
     fuente = {t: FUENTE_YAHOO for t in tickers if t in crudo}
     faltan = [t for t in tickers if t not in crudo]
     if faltan and respaldo is not False:
@@ -344,6 +345,7 @@ def descargar_stockanalysis(tickers, get=None, robots=None, max_empresas=None, p
     pausa, hasta `max_empresas` empresas y `presupuesto` segundos en total (lo que no alcance queda con el precio del cache). Respeta
     robots.txt. Cualquier error en una empresa la salta; tres bloqueos seguidos cortan la consulta. Nunca levanta excepciones."""
     import time
+    from data import bolsas
     max_empresas = SA_MAX_EMPRESAS if max_empresas is None else max_empresas
     presupuesto = SA_PRESUPUESTO_SEG if presupuesto is None else presupuesto
     pausa = SA_PAUSA_SEG if pausa is None else pausa
@@ -358,12 +360,15 @@ def descargar_stockanalysis(tickers, get=None, robots=None, max_empresas=None, p
         for t in list(tickers)[:max_empresas]:
             if reloj() - t0 > presupuesto or fallos >= 3:
                 break
-            url = SA_URL.format(t=str(t).lower().replace("-", "."))
+            url = bolsas.url_sa(SA_URL.format(t=str(t).lower().replace("-", ".")))
             try:
                 if not robots(url):
                     fallos += 1
                     continue
                 r = parsear_precio_sa((get or _http_get)(url, 10))
+                if r and bolsas.es(t):                    # tanda 4: el precio de su bolsa, a dólares
+                    v = bolsas.sa_a_dolares(t, r[0], por_accion=True)
+                    r = (v,) + tuple(r[1:]) if v else None
             except Exception:  # noqa: BLE001
                 r = None
             if r:

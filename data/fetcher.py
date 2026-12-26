@@ -4,7 +4,7 @@ Obtiene métricas actuales e históricas para calcular medianas.
 
 Estrategia de obtención de medianas (depende de config.ajustes.STOCK_ANALYSIS_MODO):
   "respaldo"  (por defecto):
-     1. Calcular desde estados financieros históricos de yfinance (tk.financials, etc.)
+     1. Calcular desde estados financieros históricos de yfinance (tk.income_stmt, etc.)
      2. Si yfinance no tiene el dato → Stock Analysis (stockanalysis.com)
   "principal" (v1.2.12):
      1. Stock Analysis: valor actual y mediana de 5 años fiscales de la MISMA página
@@ -57,7 +57,7 @@ def _log_yf_debug(ticker: str, income, balance, cashflow, result: dict) -> None:
     """
     Guarda diagnóstico de lo que devolvió yfinance para este ticker.
     El archivo yf_debug_log.json se acumula con cada fetch (máx. 50 tickers).
-    Para ver el diagnóstico: agregar ?debug=1 a la URL de Streamlit o usar el panel Debug.
+    Es un archivo para revisar en la PC: la app no lo muestra (los paneles internos salieron el 25/12/2026).
     """
     try:
         def _df_info(df, name: str) -> dict:
@@ -229,7 +229,8 @@ def fetch_ticker_data(ticker: str, modo_sa: Optional[str] = None) -> dict:
     }
 
     try:
-        tk = yf.Ticker(ticker)
+        from data import bolsas, yahoo_limpio
+        tk = yahoo_limpio.limpio(bolsas.Ticker(ticker))       # 24/12/2026: sin las columnas que Yahoo publica a medio cargar; las de otra bolsa, en dólares
         info = tk.info or {}
 
         precio = _safe_float(info.get("currentPrice") or info.get("regularMarketPrice"))
@@ -445,6 +446,8 @@ def _enrich_with_history(tk: yf.Ticker, result: dict, info: dict, modo: str = "r
     precio_hist = {}
     try:
         hist = tk.history(period=f"{HISTORY_YEARS + 2}y", interval="1mo")   # v1.5.127: +2 años para el precio al cierre del 5.º año fiscal
+        from data import bolsas as _BO
+        hist = _BO.con_historia_previa(result["ticker"], hist, f"{HISTORY_YEARS + 2}y")      # SK hynix: antes del Nasdaq, su acción de Corea en dólares
         if not hist.empty:
             for year in range(hist.index[-1].year - HISTORY_YEARS + 1, hist.index[-1].year + 1):
                 p = _get_annual_price(hist, year)
@@ -455,7 +458,7 @@ def _enrich_with_history(tk: yf.Ticker, result: dict, info: dict, modo: str = "r
 
     income = balance = cashflow = None
     try:
-        income = tk.financials
+        income = tk.income_stmt                              # 25/12/2026: decía «financials», el mismo estado con otro nombre: no pasaba por la limpieza de data/yahoo_limpio.py
         balance = tk.balance_sheet
         cashflow = tk.cashflow
         income0, balance0, cashflow0 = income, balance, cashflow     # v1.5.127: sin convertir (EV/EBITDA propio, control contra la SEC)
@@ -487,7 +490,8 @@ def _enrich_with_history(tk: yf.Ticker, result: dict, info: dict, modo: str = "r
 
         # --- v1.5.127: P/FCF de hoy con el flujo libre de la app ---
         try:
-            _pfcf_app(result, _fcf_app_12m(tk), (ctx.get("fxr") or 1.0) if ctx.get("activo") else 1.0)
+            _fcf12 = _fcf_app_12m(tk)
+            _pfcf_app(result, _fcf12 if _fcf12 is not None else _fcf_ttm_yahoo(tk), (ctx.get("fxr") or 1.0) if ctx.get("activo") else 1.0)
         except Exception as e:  # noqa: BLE001
             logger.debug(f"P/FCF de la app fallo para {result['ticker']}: {e}")
 
@@ -610,9 +614,12 @@ CONTINUAS_FILAS = ("Net Income From Continuing Operation Net Minority Interest",
 DISCONTINUADAS_FILAS = ("Net Income Discontinuous Operations",)
 
 
-def _discontinuadas(income0, qinc, anios_mediana):
+def _discontinuadas(income0, qinc, anios_mediana, tinc=None):
     """Guille 21/12/2026, opción 2 (umbral B): {"ttm": (disc, cont), "anios": {año: (disc, cont)}, "pesan": bool} con los estados de Yahoo sin
-    convertir. «Pesan» = en los 12 meses o en algún año de la mediana el resultado de las discontinuadas pasa el 5 % de las continuas."""
+    convertir. «Pesan» = en los 12 meses o en algún año de la mediana el resultado de las discontinuadas pasa el 5 % de las continuas.
+    `tinc` = los 12 meses que publica Yahoo (ttm_income_stmt): se usan cuando no están los 4 trimestres (empresas que informan por semestre:
+    National Grid, Unilever, Aegon). 24/12/2026, error de lectura corregido: antes iba el último año fiscal y el P/E de National Grid daba 19,4 en
+    lugar de 15,8 (Stock Analysis: 15,9)."""
     from data.yahoo_extra import discontinuadas_pesan
     out = {"ttm": (None, None), "anios": {}, "pesan": False}
     fd, fc = _fila_exacta(income0, DISCONTINUADAS_FILAS), _fila_exacta(income0, CONTINUAS_FILAS)
@@ -629,6 +636,11 @@ def _discontinuadas(income0, qinc, anios_mediana):
             vd = [_get_col_value(qinc, qd, c) for c in cols] if qd else []
             vd = [x for x in vd if x is not None]
             out["ttm"] = (sum(vd) if vd else None, sum(vc) if all(x is not None for x in vc) else None)
+    if out["ttm"][1] is None and tinc is not None and not tinc.empty:
+        td, tc = _fila_exacta(tinc, DISCONTINUADAS_FILAS), _fila_exacta(tinc, CONTINUAS_FILAS)
+        col = max(tinc.columns)
+        if tc is not None and (income0 is None or income0.empty or pd.Timestamp(col) >= pd.Timestamp(max(income0.columns))):
+            out["ttm"] = (_get_col_value(tinc, td, col) if td else None, _get_col_value(tinc, tc, col))
     out["pesan"] = discontinuadas_pesan(*out["ttm"]) or any(discontinuadas_pesan(d, c) for d, c in out["anios"].values())
     return out
 
@@ -641,14 +653,18 @@ def _per_continuas(tk, result, income0, ctx) -> Optional[dict]:
         qinc = tk.quarterly_income_stmt
     except Exception:  # noqa: BLE001
         qinc = None
-    det = _discontinuadas(income0, qinc, HISTORY_YEARS)
+    try:
+        tinc = tk.ttm_income_stmt
+    except Exception:  # noqa: BLE001
+        tinc = None
+    det = _discontinuadas(income0, qinc, HISTORY_YEARS, tinc)
     if not det["pesan"]:
         return None
     result["per_continuas"] = True
     fx = (ctx.get("fxr") or 1.0) if ctx.get("activo") else 1.0
     mc = _mc_valuacion(result)
     cont = det["ttm"][1]
-    if cont is None:                                      # sin 4 trimestres: el último año fiscal
+    if cont is None:                                      # sin 4 trimestres ni los 12 meses de Yahoo: el último año fiscal
         ult = max(det["anios"]) if det["anios"] else None
         cont = det["anios"][ult][1] if ult is not None else None
     if mc and cont is not None:
@@ -660,7 +676,7 @@ def _per_continuas(tk, result, income0, ctx) -> Optional[dict]:
     # ganancia de las continuas del año (a dólares con el tipo de cambio del año). Así la unidad del ADR no importa.
     try:
         from data import ev_ebitda as EV
-        hist = tk.history(period=f"{HISTORY_YEARS + 2}y", interval="1mo", auto_adjust=False)
+        hist = _precios_mensuales(tk, HISTORY_YEARS + 2)
         qb = tk.quarterly_balance_sheet
         balance0 = tk.balance_sheet
         k = EV.factor_acciones(mc, result.get("precio_actual"), qb, balance0, (ctx.get("n_inv") or 1.0) if ctx.get("activo") else 1.0)
@@ -754,6 +770,10 @@ def _fcf_app_12m(tk) -> Optional[float]:
         cols = list(qc.columns[:4])
         if len(cols) < 4:
             return None
+        from data import yahoo_limpio as YL                   # 24/12/2026: el mismo criterio que la ficha, y nunca 4 trimestres con un hueco en el medio
+        cr, _q = YL.criterio_12m(getattr(tk, "quarterly_income_stmt", None), _doce_meses_yahoo(tk), getattr(tk, "income_stmt", None), getattr(tk, "ticker", None))
+        if not YL._cuatro(qc) or YL.criterio_flujo(qc, _doce_meses_yahoo(tk, "ttm_cashflow"), cr) == "yahoo":
+            return None                                       # van los 12 meses que publica Yahoo (_fcf_ttm_yahoo)
         tot = 0.0
         for c in cols:
             o, k = _get_col_value(qc, fo, c), _get_col_value(qc, fc, c)
@@ -761,6 +781,28 @@ def _fcf_app_12m(tk) -> Optional[float]:
                 return None
             tot += o - abs(k)
         return tot
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _fcf_ttm_yahoo(tk) -> Optional[float]:
+    """24/12/2026 (error corregido): si a un trimestre le falta el dato, los 12 meses que publica Yahoo (`ttm_cashflow`) con la MISMA cuenta que los
+    años de la mediana (flujo operativo − CAPEX). Antes entraba el «freeCashflow» del resumen de Yahoo, que es otra definición (Andina 24,7 contra 16,3;
+    Realty Income 34 contra 13)."""
+    try:
+        df = getattr(tk, "ttm_cashflow", None)
+        if df is None or getattr(df, "empty", True):
+            return None
+        col = list(df.columns)[0]
+        for otro in (getattr(tk, "quarterly_cashflow", None), getattr(tk, "cashflow", None)):
+            if otro is not None and not getattr(otro, "empty", True) and (max(otro.columns) - col).days > 20:
+                return None                                   # los 12 meses son más viejos que el último balance
+        fo, fc, fl = _fila_exacta(df, OCF_FILAS), _fila_exacta(df, CAPEX_FILAS), _fila_exacta(df, ("Free Cash Flow",))
+        o = _get_col_value(df, fo, col) if fo is not None else None
+        k = _get_col_value(df, fc, col) if fc is not None else None
+        if o is not None and k is not None:
+            return o - abs(k)
+        return _get_col_value(df, fl, col) if fl is not None else None
     except Exception:  # noqa: BLE001
         return None
 
@@ -778,6 +820,12 @@ def _marcar_fusion(tk, result) -> None:
             c = CAP.fusion(result["ticker"], max(df.columns))
             result["fusion_registrada"] = round(c, 4) if c > 1 else None
             mc, pr = result.get("market_cap"), result.get("precio_actual")
+            # 24/12/2026 (error corregido): Yahoo tarda semanas en contar las acciones nuevas; la tabla mostraba a Sysco en 38.000 millones (son 45.000) y a
+            # NovaGold en 2.300 (son 3.600). Con la fusión registrada, el valor en bolsa es precio × todas las acciones; los múltiplos siguen con las de antes.
+            total = CAP.acciones_despues(result["ticker"]) if c > 1 else None
+            if total and mc and pr and not CAP.incluye(result["ticker"], c, mc / pr):
+                mc = result["market_cap"] = pr * total
+                result["market_cap_fuente"] = "precio × acciones después de la fusión (data/fusiones.json; Yahoo todavía no las cuenta)"
             result["fusion_factor"] = round(c, 4) if (mc and pr and CAP.incluye(result["ticker"], c, mc / pr)) else None
             return
 
@@ -840,6 +888,12 @@ def _ev_sec(ticker):
     return _EV_SEC.get(ticker.upper()) or _EV_SEC.get(ticker.upper().replace("-", "."))
 
 
+def _sin_sec(result):
+    """25/12/2026 (error corregido): las de afuera que no presentan en la SEC (Siemens, Samsung, Bayer, las brasileñas…) usan las normas internacionales, donde
+    los alquileres van en la deuda; se las trataba como de EE.UU. y se les restaban. Y si Yahoo no les trae la deuda (E.ON), no se puede dar por cero."""
+    return {"norma": "IFRS", "tiene_deuda_financiera": True} if (result.get("moneda_estados") or "USD") != "USD" else None
+
+
 def _marcar_escision(tk, result) -> None:
     """v1.5.127 (Guille 19/12/2026): etapa de la escisión (data/escisiones.py) → `escision_etapa` (1 = datos insuficientes, 2 = referencia de
     respaldo) y `escision_texto`. Sin escisión en el registro no hace nada."""
@@ -858,19 +912,52 @@ def _marcar_escision(tk, result) -> None:
     result["escision_ajuste"] = ESC.ajuste(result["ticker"], ft, sec.get("periodos"))
 
 
+def _doce_meses_yahoo(tk, cual="ttm_income_stmt"):
+    """El estado de 12 meses que publica Yahoo (None si no responde)."""
+    try:
+        return getattr(tk, cual, None)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _precios_mensuales(tk, anios, esperas=(0, 4, 12)):
+    """Cierres mensuales sin ajustar por dividendos. 24/12/2026 (error corregido): cuando Yahoo frena los pedidos contesta vacío y la app seguía de largo, sin
+    precios viejos y por lo tanto sin mediana propia; ahora espera y vuelve a pedir. None si no hay caso (cache_seguro.conservar_medianas)."""
+    import time
+    ya = getattr(tk, "__dict__", {}).get("_precios_mensuales")          # se piden una sola vez por empresa
+    if ya and ya[0] >= anios:
+        return ya[1]
+    h = None
+    for s in esperas:
+        if s:
+            time.sleep(s)
+        try:
+            h = tk.history(period=f"{anios}y", interval="1mo", auto_adjust=False)
+        except Exception:  # noqa: BLE001
+            h = None
+        if h is not None and not h.empty:
+            break
+        h = None
+    from data import bolsas
+    h = bolsas.con_historia_previa(getattr(tk, "ticker", ""), h, f"{anios}y")
+    try:
+        tk.__dict__["_precios_mensuales"] = (anios, h)
+    except (AttributeError, TypeError):
+        pass
+    return h
+
+
 def _ev_ebitda_propio(tk, info, result, ctx, income0, balance0, cashflow0, hist) -> None:
     """v1.5.127 (Guille 15-16/12/2026): EV/EBITDA de hoy y mediana de 5 años con data/ev_ebitda.py. Si no se puede calcular el de hoy, queda el de
     Yahoo marcado en `ev_ebitda_fuente` (y va alerta); la mediana sin 3 años queda vacía (el motor usa la referencia de respaldo)."""
     from data import ev_ebitda as EV
     activo = bool(ctx.get("activo"))
-    try:                                   # precio de cierre sin ajustar por dividendos (solo por splits): el que tenía la acción ese día
-        hist = tk.history(period=f"{EV.MEDIANA_ANIOS + 2}y", interval="1mo", auto_adjust=False)
-    except Exception:  # noqa: BLE001
-        pass
+    hist = _precios_mensuales(tk, EV.MEDIANA_ANIOS + 2)      # precio de cierre sin ajustar por dividendos (solo por splits): el que tenía la acción ese día
     r = EV.valuacion(result["ticker"], income0, balance0, cashflow0, tk.quarterly_income_stmt, tk.quarterly_cashflow, tk.quarterly_balance_sheet,
-                     hist, _mc_valuacion(result), sec=_ev_sec(result["ticker"]), fx_anio=ctx.get("fx_anio") if activo else None,
+                     hist, _mc_valuacion(result), sec=_ev_sec(result["ticker"]) or _sin_sec(result), fx_anio=ctx.get("fx_anio") if activo else None,
                      fxr=(ctx.get("fxr") or 1.0) if activo else 1.0, n_inv=(ctx.get("n_inv") or 1.0) if activo else 1.0,
-                     precio_hoy=result.get("precio_actual"), cap_anio=lambda fin, cap: _cap_del_anio(result, fin, cap))
+                     precio_hoy=result.get("precio_actual"), cap_anio=lambda fin, cap: _cap_del_anio(result, fin, cap),
+                     ty=_doce_meses_yahoo(tk), tyc=_doce_meses_yahoo(tk, "ttm_cashflow"))
     result["ev_ebitda_familia"] = r["familia"]
     result["ev_ebitda_detalle_familia"] = r["detalle"].get("familia")
     if r["actual"] is not None:
@@ -961,7 +1048,7 @@ def _medianas_por_capitalizacion(tk, result, ctx, income0, balance0, cashflow0) 
     mc = _mc_valuacion(result)
     if not mc or balance0 is None or getattr(balance0, "empty", True):
         return out
-    hist = tk.history(period=f"{HISTORY_YEARS + 2}y", interval="1mo", auto_adjust=False)
+    hist = _precios_mensuales(tk, HISTORY_YEARS + 2)
     try:
         qb = tk.quarterly_balance_sheet
     except Exception:  # noqa: BLE001
@@ -1349,6 +1436,16 @@ def _tiene_precio(fila) -> bool:
     return bool(fila) and (fila.get("precio_actual") is not None or fila.get("precio") is not None)
 
 
+def respuesta_distinta(antes: Optional[dict], ahora: Optional[dict]) -> bool:
+    """24/12/2026 (Eni): Yahoo a veces contesta una versión incompleta de los trimestres. La misma empresa pasaba de una bajada a otra de usar la ganancia del
+    negocio que sigue a no usarla, o de un resultado operativo al otro. Si cambia alguna de esas dos cosas, se pide de nuevo antes de darlo por bueno."""
+    a, b = antes or {}, ahora or {}
+    if not a or not b:
+        return False
+    return bool(a.get("per_continuas")) and not b.get("per_continuas") or \
+        bool(a.get("ev_ebitda_familia") and b.get("ev_ebitda_familia") and a["ev_ebitda_familia"] != b["ev_ebitda_familia"])
+
+
 def fetch_all_tickers_seguro(tickers: list, modo_sa: Optional[str] = None, tope_seg: int = 150, respaldo: Optional[dict] = None,
                              parcial: Optional[str] = None, avisar=print, max_colgados: int = 6) -> tuple:
     """v1.5.43 (la corrida del 07/11 quedó colgada 4 horas sin decir nada): igual que fetch_all_tickers, pero
@@ -1408,6 +1505,15 @@ def fetch_all_tickers_seguro(tickers: list, modo_sa: Optional[str] = None, tope_
                     avisar(f"  {max_colgados} empresas seguidas sin respuesta: Yahoo parece trabado. Para el resto se usa el dato anterior.")
             else:
                 seguidos = 0
+                if _tiene_precio(fila) and respuesta_distinta(respaldo.get(t), fila):
+                    time.sleep(REQUEST_DELAY)
+                    try:
+                        otra_ok, otra = _con_tope(fetch_ticker_data, (t, modo_sa), tope_seg)
+                        if otra_ok and _tiene_precio(otra) and not respuesta_distinta(respaldo.get(t), otra):
+                            fila = otra
+                            avisar(f"  [{i:3d}/{total}] {t:7s} Yahoo contestó distinto que antes: se pidió de nuevo")
+                    except Exception:  # noqa: BLE001
+                        pass
                 if _tiene_precio(fila):
                     avisar(f"  [{i:3d}/{total}] {t:7s} ok ({time.time() - t0:.0f} s)")
                 elif fila:

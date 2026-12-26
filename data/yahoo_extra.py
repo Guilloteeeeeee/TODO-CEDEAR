@@ -55,8 +55,8 @@ def bajar_intradia(ticker, marco, timeout=12.0, obtener=None):
     def _pedir():
         if obtener is not None:
             return obtener(ticker, per, inter)
-        import yfinance as yf
-        h = yf.Ticker(str(ticker)).history(period=per, interval=inter, auto_adjust=False)
+        from data import bolsas
+        h = bolsas.Ticker(str(ticker)).history(period=per, interval=inter, auto_adjust=False)
         if h is None or h.empty or "Close" not in h:
             return None
         return [(i.to_pydatetime() if hasattr(i, "to_pydatetime") else i, c) for i, c in zip(h.index, h["Close"])]
@@ -70,17 +70,44 @@ def bajar_intradia(ticker, marco, timeout=12.0, obtener=None):
 
 
 # --- dividendos -------------------------------------------------------------------------------------------------------
+def anio_de_cada_pago(serie):
+    """[(año, fecha, monto)] de los pagos. 24/12/2026 (error corregido): la fecha es la de corte y un pago de fin de diciembre a veces cae en los primeros
+    días de enero; el año calendario quedaba con uno de menos y el siguiente con uno de más (Realty Income: 11 pagos en 2024 y 13 en 2025, «creció
+    21,5 %» cuando fue 3 %; Bristol 2020-21, Total 2019-20). Si un año tiene un pago menos que lo habitual y el vecino uno más, el pago del borde
+    (1 al 15 de enero o 15 al 31 de diciembre) se cuenta en el año al que le falta."""
+    pagos = sorted((f, m) for f, m in ((_fecha(f), _num(m)) for f, m in (serie or [])) if f and m and m > 0)
+    anio = [f.year for f, _ in pagos]
+    if not pagos:
+        return []
+    for a in range(min(anio) + 1, max(anio)):
+        cuenta = {y: anio.count(y) for y in range(max(min(anio) + 1, a - 3), min(max(anio) - 1, a + 4) + 1)}
+        if not cuenta:
+            continue
+        rep = sorted(cuenta.values())
+        hab = max(set(rep), key=lambda x: (rep.count(x), x))                         # los pagos por año más repetidos de esos años
+        if hab < 2:
+            continue
+        x, y = anio.count(a), anio.count(a + 1)
+        if x == hab - 1 and y == hab + 1:
+            i = anio.index(a + 1)
+            if pagos[i][0].month == 1 and pagos[i][0].day <= 15:
+                anio[i] = a
+        elif x == hab + 1 and y == hab - 1:
+            i = len(anio) - 1 - anio[::-1].index(a)
+            if pagos[i][0].month == 12 and pagos[i][0].day >= 15:
+                anio[i] = a + 1
+    return [(y, f, m) for y, (f, m) in zip(anio, pagos)]
+
+
 def trayectoria_dividendos(serie, hoy=None):
     """De los pagos historicos [(fecha, monto)] saca, por anio calendario: cuantos anios hace que paga, cuantos anios seguidos viene aumentando el total anual
     y el crecimiento anual compuesto (CAGR) a 1, 3, 5 y 10 anios, segun la historia que haya. El anio en curso y el primero (suelen estar incompletos) no entran
     en las cuentas de crecimiento. Devuelve {} si no hay datos."""
     from datetime import date
     hoy = hoy or date.today()
-    tot = {}
-    for f, m in (serie or []):
-        f, m = _fecha(f), _num(m)
-        if f and m and m > 0:
-            tot[f.year] = tot.get(f.year, 0.0) + m
+    tot, por_anio = {}, anio_de_cada_pago(serie)
+    for y, _f, m in por_anio:
+        tot[y] = tot.get(y, 0.0) + m
     if not tot:
         return {}
     primero = min(tot)
@@ -93,13 +120,17 @@ def trayectoria_dividendos(serie, hoy=None):
         seguidos += 1
         y -= 1
     d = {"primer_anio": primero, "anios_pagando": seguidos if ultimo >= hoy.year - 1 else 0, "anios_crece": 0, "cagr": {},
-         "anuales": [(y, round(tot[y], 4)) for y in sorted(tot) if y < hoy.year][-20:]}
+         # 24/12/2026: los años sin pagos van en 0 (el gráfico unía 2020 con 2025 y tapaba los cuatro años en que Western Digital no pagó)
+         "anuales": [(y, round(tot.get(y, 0.0), 4)) for y in range(primero, hoy.year)][-20:]}
     ref = max((y for y in tot if y < hoy.year), default=None)          # ultimo anio completo: de ahi salen la frecuencia y los meses de pago
     if ref is not None:
-        meses = sorted({_fecha(f).month for f, m in (serie or []) if _fecha(f) and _fecha(f).year == ref and _num(m) and _num(m) > 0})
-        npag = sum(1 for f, m in (serie or []) if _fecha(f) and _fecha(f).year == ref and _num(m) and _num(m) > 0)
-        d["pagos_anio"] = npag
-        d["meses_pago"] = meses
+        suyos = [f for y, f, _m in por_anio if y == ref]
+        if len(suyos) not in (1, 2, 4, 12):      # 24/12/2026: el año en que empezó o volvió a pagar no está completo (Western Digital: 3 pagos en 2025, 4 por año)
+            ult = max(f for _y, f, _m in por_anio)
+            doce = [f for _y, f, _m in por_anio if 0 <= (ult - f).days < 360]
+            suyos = doce if len(doce) in (1, 2, 4, 12) and (hoy - ult).days < 400 else suyos
+        d["pagos_anio"] = len(suyos)
+        d["meses_pago"] = sorted({f.month for f in suyos})
     if not completos:
         return d
     fin = completos[-1]
@@ -135,17 +166,40 @@ def metricas_dividendo(info):
     return {"payout_eps": payout, "payout_fcf": payout_fcf, "deuda_neta_ebitda": dn_ebitda}
 
 
-def analizar_dividendos(info, serie):
+def serie_completa(ticker, serie):
+    """24/12/2026 (error de datos corregido): los pagos de Yahoo sin los repetidos y con los que perdió (en 45 empresas; a Toyota le faltaban todos
+    desde 2025), para que el total pagado por año y su crecimiento sean los verdaderos. Ver data/pagos_sa.py. Si algo falla, los de Yahoo."""
+    try:
+        from data import registro_dividendos as RD
+        ps = [[f.isoformat() if hasattr(f, "isoformat") else str(f)[:10], float(m)] for f, m in serie or [] if m]
+        ps = RD.corregir_pagos(ticker, ps, "dolares", solo_errores=True) if ps else ps
+        return [(_dt.date.fromisoformat(str(f)[:10]), m) for f, m in ps]
+    except Exception:  # noqa: BLE001
+        return serie
+
+
+def analizar_dividendos(info, serie, ticker=None):
     """info: dict `info` de Yahoo; serie: [(fecha, monto)] de pagos pasados. Devuelve {'ex_fecha', 'pago_fecha', 'monto', 'tasa_anual', 'ultimos',
     'trayectoria'}. La fecha de pago y la ex-fecha son las ultimas que informa Yahoo: puede ser ya pasada si la empresa todavia no anuncio la siguiente."""
     info = info or {}
+    crudas = [f for f in (_fecha(f) for f, _ in serie or []) if f]
+    if ticker:
+        serie = serie_completa(ticker, serie)
     ultimos = sorted(((_fecha(f), _num(m)) for f, m in (serie or [])), key=lambda x: (x[0] is None, x[0]), reverse=True)
     ultimos = [(f, m) for f, m in ultimos if f and m and m > 0]
     tray = trayectoria_dividendos(serie)
     ultimos = ultimos[:8]
     monto = _num(info.get("lastDividendValue")) or (ultimos[0][1] if ultimos else None)
+    if ultimos and crudas and ultimos[0][0] > max(crudas):          # el último pago es uno que Yahoo perdió (Toyota: septiembre de 2026)
+        monto = ultimos[0][1]
     d = {"ex_fecha": _fecha(info.get("exDividendDate")), "pago_fecha": _fecha(info.get("dividendDate")), "monto": monto,
          "tasa_anual": _num(info.get("dividendRate")), "ultimos": ultimos, "trayectoria": tray, "metricas": metricas_dividendo(info)}
+    if ticker and serie:
+        try:
+            from data import recesion as _RC
+            d["recesion"] = _RC.dividendo(ticker, serie, info.get("financialCurrency"), info.get("country"))      # en la moneda en que paga la empresa
+        except Exception:  # noqa: BLE001
+            pass
     return d if (d["monto"] or d["ex_fecha"] or d["tasa_anual"] or ultimos) else {}
 
 
@@ -153,8 +207,8 @@ def bajar_dividendos(ticker, timeout=12.0, obtener=None):
     def _pedir():
         if obtener is not None:
             return obtener(ticker)
-        import yfinance as yf
-        tk = yf.Ticker(str(ticker))
+        from data import bolsas
+        tk = bolsas.Ticker(str(ticker))
         info = tk.info or {}
         try:
             serie = [(i.date(), v) for i, v in tk.dividends.items()]
@@ -163,7 +217,7 @@ def bajar_dividendos(ticker, timeout=12.0, obtener=None):
         return info, serie
 
     v = _con_tope(_pedir, timeout)
-    return analizar_dividendos(*v) if v else {}
+    return analizar_dividendos(*v, ticker=ticker) if v else {}
 
 
 # --- beta y fecha de resultados ---------------------------------------------------------------------------------------
@@ -237,8 +291,8 @@ def bajar_agenda(ticker, timeout=12.0, obtener=None):
     def _pedir():
         if obtener is not None:
             return obtener(ticker)
-        import yfinance as yf
-        tk = yf.Ticker(str(ticker))
+        from data import bolsas
+        tk = bolsas.Ticker(str(ticker))
         info = tk.info or {}
         try:
             cal = tk.calendar
@@ -251,14 +305,31 @@ def bajar_agenda(ticker, timeout=12.0, obtener=None):
 
 
 # --- directivos y accionistas -----------------------------------------------------------------------------------------
+# 24/12/2026 (error corregido): Yahoo da las remuneraciones en dólares, menos en Ericsson, que vienen en coronas suecas (la ficha decía que su CEO cobra
+# US$ 53,6 millones; son coronas, unos 5 millones de dólares). Se pasan a dólares.
+PAGO_EN_SU_MONEDA = {"ERIC": "SEK"}
+
+
+def _usd_por_unidad(moneda):
+    try:
+        from data import historico as H
+        s = ((H.leer("monedas.json", {}) or {}).get("monedas") or {}).get(moneda, {}).get("usd_por_unidad") or {}
+        return _num(s[max(s)]) if s else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def analizar_gobierno(info, tenedores=None, mayores=None):
     """{'directivos': [{nombre, cargo, edad, pago}], 'insiders': %, 'instituciones': %, 'principales': [{nombre, pct}]} (los que Yahoo informe)."""
     info = info or {}
     dirs = []
+    otra = PAGO_EN_SU_MONEDA.get(str(info.get("symbol") or "").upper())
+    fx = _usd_por_unidad(otra) if otra else 1.0
     for o in (info.get("companyOfficers") or [])[:10]:
         nom = str(o.get("name") or "").strip()
         if nom:
-            dirs.append({"nombre": nom, "cargo": str(o.get("title") or "").strip(), "edad": _num(o.get("age")), "pago": _num(o.get("totalPay"))})
+            dirs.append({"nombre": nom, "cargo": str(o.get("title") or "").strip(), "edad": _num(o.get("age")),
+                         "pago": None if fx is None or _num(o.get("totalPay")) is None else _num(o.get("totalPay")) * fx})
     ins, inst = _num(info.get("heldPercentInsiders")), _num(info.get("heldPercentInstitutions"))
     princ = []
     for t in (tenedores or [])[:10]:
@@ -273,8 +344,8 @@ def bajar_gobierno(ticker, timeout=15.0, obtener=None):
     def _pedir():
         if obtener is not None:
             return obtener(ticker)
-        import yfinance as yf
-        tk = yf.Ticker(str(ticker))
+        from data import bolsas
+        tk = bolsas.Ticker(str(ticker))
         info = tk.info or {}
         ten = []
         try:
@@ -322,8 +393,8 @@ def bajar_noticias(ticker, timeout=10.0, obtener=None):
     def _pedir():
         if obtener is not None:
             return obtener(ticker)
-        import yfinance as yf
-        return yf.Ticker(str(ticker)).news
+        from data import bolsas
+        return bolsas.Ticker(str(ticker)).news
 
     v = _con_tope(_pedir, timeout)
     return analizar_noticias(v) if v else []
@@ -391,6 +462,9 @@ _MARCA_TTM = "TTM|"
 # v1.5.127 (Guille 16/12/2026, caso GOOGL): la depreciación también va celda por celda. Yahoo a veces manda «Depreciation And Amortization»
 # con un solo año (GOOGL: solo 2022) y «Depreciation Amortization Depletion» completa; las dos dan el mismo número en 1.145 de 1.156 años.
 POR_CELDA = {"Gasto por intereses", "Intereses pagados", "Depreciación y amortización"}
+# 24/12/2026 (error corregido, Trip.com): a sus trimestres les falta «Net Income» y traen «Net Income Common Stockholders»: solo la columna de 12 meses, si queda
+# vacía, toma la otra clave de la misma fila.
+DOCE_CON_OTRA_CLAVE = {"Resultado neto"}
 SUMA_PARCIAL = {"Net Income Discontinuous Operations"}
 
 
@@ -433,20 +507,91 @@ def _ttm_yahoo(df):
         return None, None
 
 
-def _con_ttm(anual, trimestral, flujo, ttm_yahoo=None):
+TTM_DIFERENCIA = 0.03
+
+# 25/12/2026: la tasa con la que se hace el ROIC de los 12 meses sigue siendo el promedio de los 4 trimestres, como siempre. La de los 12 meses que da Yahoo es un 40 %
+# puesto a mano en las que perdieron o tuvieron el impuesto a favor (GE Vernova: ROIC de 12,0 % en lugar de 15,5 %; pasaba en 27 empresas).
+TASA_12M = "Tax Rate For Calcs"
+
+
+RENGLONES_TOTAL = ("Total Revenue", "Operating Revenue", "Operating Cash Flow", "Cash Flow From Continuing Operating Activities")
+
+
+def _par_total(serie, ty):
+    """La cifra que resume un estado (ventas o flujo operativo) en la suma de trimestres y en los 12 meses de Yahoo: el primer renglón que traen las dos.
+    24/12/2026: «Total Revenue» volvió a venir, pero vacío en el último trimestre de varias (DuPont, PDD, NetEase); «Operating Revenue» sí está."""
+    for k in RENGLONES_TOTAL:
+        a, b = (_num(x.loc[k]) if x is not None and k in x.index else None for x in (serie, ty))
+        if a is not None and b is not None:
+            return a, b
+    return None, None
+
+
+NETO_CONT = ("Net Income From Continuing Operation Net Minority Interest", "Net Income Continuous Operations")
+NETO_DISC = "Net Income Discontinuous Operations"
+
+
+def _con_partes(ty, serie):
+    """La ganancia del negocio que sigue y la del vendido, de la suma de los trimestres, si las dos juntas dan el resultado neto de los 12 meses de Yahoo.
+    24/12/2026 (error corregido, IFF): los 12 meses de Yahoo dan −1.015 millones de operaciones continuas con 182 de ganancia total; los cuatro trimestres dan 107 + 90."""
+    n, v, d = _num(ty.get("Net Income")), _num(ty.get("Total Revenue")), _num(serie.get(NETO_DISC))
+    dudoso, out = bool(ty.attrs.get("dudoso")), ty.copy()
+    for k in NETO_CONT:
+        c = _num(serie.get(k))
+        if None not in (n, v, c) and abs(c + (d or 0) - n) <= TTM_DIFERENCIA * abs(v):
+            out[k] = c
+            if d is not None:
+                out[NETO_DISC] = d
+    if dudoso:
+        out.attrs["dudoso"] = True
+    return out
+
+
+def _ttm_flujo(trimestral, ttm_yahoo, criterio=None):
+    """La columna de los últimos 12 meses -> (serie, fecha) o (None, None). `criterio`: «suma» de 4 trimestres o «yahoo» (los 12 meses que publica), según
+    yahoo_limpio.criterio_12m; None (sin los años) = la suma, salvo que se aleje más de 3 %. En los dos casos, lo que falta en una se completa con la otra, y los intereses van con Yahoo.
+    24/12/2026 (error de datos corregido): Honeywell quedaba con 22,7 mil millones de ventas en un trimestre y DuPont con ventas negativas. Si con los 12 meses de
+    Yahoo la cifra principal se aleja más de 3 % de la suma, la columna queda «dudosa» y después decide Stock Analysis (control_filas.arbitrar_12m)."""
+    from data import yahoo_limpio as YL
+    serie, fecha = _col_ttm(trimestral, True) if trimestral is not None else (None, None)
+    ty, fy = _ttm_yahoo(ttm_yahoo)
+    if ty is not None and serie is not None and (fy - fecha).days > 20:
+        return ty, fy                                         # Yahoo ya publicó los 12 meses completos y el trimestre suelto todavía no (NVIDIA)
+    if ty is not None and (serie is None or abs((fy - fecha).days) > 20):
+        return (serie, fecha) if serie is not None else (ty, fy)
+    if serie is None:
+        return None, None
+    a, b = _par_total(serie, ty)
+    q4 = next((trimestral.iloc[:, :4].loc[k] for k in RENGLONES_TOTAL[:2] if k in trimestral.index), None)
+    if not b and q4 is not None and any((_num(v) or 1) < 0 for v in q4):
+        return None, None                                     # DuPont: el cuarto trimestre queda con ventas negativas
+    if ty is None:
+        return serie, fecha
+    if criterio == "yahoo" or (criterio is None and a and b and abs(a / b - 1) > TTM_DIFERENCIA):
+        out = ty.combine_first(serie)
+        if _num(serie.get(TASA_12M)) is not None:
+            out[TASA_12M] = serie[TASA_12M]
+        if a and b and abs(a / b - 1) > TTM_DIFERENCIA:
+            out.attrs["dudoso"] = True
+        return _con_partes(out, serie), fy
+    out = YL.sin_mezclar(serie, ty)
+    for k in YL.INTERESES:
+        if k in ty.index and _num(ty.get(k)) is not None:
+            out[k] = ty[k]
+    return out, fecha
+
+
+def _con_ttm(anual, trimestral, flujo, ttm_yahoo=None, criterio=None):
     """Copia del df anual con una columna "TTM|<fecha del ultimo trimestre>" al comienzo (si hay trimestres y son mas nuevos que el ultimo anio fiscal).
     v1.5.73: manda la suma de los 4 trimestres; donde falta (un trimestre sin dato), se usa el dato de 12 meses que publica Yahoo (ttm_yahoo), si es
     del mismo trimestre. Si no hay trimestres, se usa solo el de Yahoo."""
     try:
         if anual is None or (trimestral is None and ttm_yahoo is None):
             return anual
-        serie, fecha = _col_ttm(trimestral, flujo) if trimestral is not None else (None, None)
-        ty, fy = _ttm_yahoo(ttm_yahoo) if flujo else (None, None)
-        if ty is not None:
-            if serie is None:
-                serie, fecha = ty, fy
-            elif abs((fy - fecha).days) <= 20:
-                serie = serie.combine_first(ty)
+        if flujo:
+            serie, fecha = _ttm_flujo(trimestral, ttm_yahoo, criterio)
+        else:
+            serie, fecha = _col_ttm(trimestral, flujo) if trimestral is not None else (None, None)
         if serie is None or (fecha - list(anual.columns)[0]).days < 30:
             return anual
         df = anual.copy()
@@ -457,6 +602,7 @@ def _con_ttm(anual, trimestral, flujo, ttm_yahoo=None):
         if extra:
             df = df.reindex(list(df.index) + extra)
         df.insert(0, _MARCA_TTM + fecha.strftime("%Y-%m-%d"), serie.reindex(df.index))
+        df.attrs["dudoso"] = bool(serie.attrs.get("dudoso"))
         return df
     except Exception:  # noqa: BLE001
         return anual
@@ -485,6 +631,8 @@ def _tabla_estado(df, filas, max_anios=4):
         for k in claves:
             if k in df.index:
                 vals = [_num(df.loc[k][c]) for c in cols]
+                if rot in DOCE_CON_OTRA_CLAVE and ttm and vals[0] is None and any(v is not None for v in vals):
+                    vals[0] = next((v for v in (_num(df.loc[q][cols[0]]) for q in claves if q != k and q in df.index) if v is not None), None)
                 if any(v is not None for v in vals):
                     out.append((rot, vals, tipo))
                     usadas[rot] = k
@@ -534,6 +682,127 @@ def operativo_unico(est, familia=None):
         return est
 
 
+DEUDA_NETA_ROT, DN_EBITDA_ROT = "Deuda neta", "Deuda neta / EBITDA"
+
+
+# Empresas con norma de EE.UU. cuyo renglón de deuda del balance incluye sus alquileres financieros (en la SEC, LongTermDebtAndCapitalLeaseObligations es igual a la
+# deuda «con alquileres» de Yahoo; revisado el 25/12/2026 en las 25 que los traen solo una vez por año). En las demás de EE.UU. los alquileres van aparte.
+ALQUILER_EN_LA_DEUDA = {"XOM", "CVX", "COP", "NUE", "BA", "DD"}
+ALQ_ROT = "Deuda por arrendamientos"
+
+
+def alquileres_del_trimestre(est, ticker=None, norma=None):
+    """Hay empresas que informan cuánto de su deuda son alquileres solo en el balance anual; en el del último trimestre Yahoo no trae el dato. 24/12/2026: se
+    completaba siempre con el del último año. 25/12/2026 (error corregido): eso vale si la deuda del trimestre los incluye (norma internacional: Shell, 17.080
+    millones en 2025 y 39.650 en el trimestre; o ALQUILER_EN_LA_DEUDA). Con la norma de EE.UU. los alquileres operativos van en otro renglón: la deuda del
+    trimestre ya viene sin ellos y se restaban dos veces (Danaher: deuda neta de 19.522 millones en lugar de 20.800). Ahí va 0. Devuelve True si completó."""
+    b = (est or {}).get("balance") or {}
+    an, f = b.get("anios") or [], next((x for x in b.get("filas") or [] if x[0] == ALQ_ROT), None)
+    if len(an) < 2 or not isinstance(an[0], str) or not f or f[1][0] is not None or f[1][1] is None:
+        return False
+    if norma is None:
+        norma = (_sec_ev(ticker) or {}).get("norma") or ("US GAAP" if (est.get("moneda") or "USD") == "USD" else "IFRS")
+    adentro = norma == "IFRS" or str(ticker).upper() in ALQUILER_EN_LA_DEUDA
+    _poner(est, "balance", ALQ_ROT, an[0], f[1][1] if adentro else 0.0,
+           f"balance de {an[1]} (el del trimestre no los separa)" if adentro else "0: la deuda del trimestre viene sin los alquileres operativos", "m")
+    return True
+
+
+def deuda_neta_unica(est):
+    """24/12/2026 (error corregido): la ficha explica la deuda neta como «la deuda menos la caja; si es negativa, la empresa tiene más caja que deuda», pero
+    mostraba la de Yahoo, que no resta las inversiones de corto plazo y directamente no viene cuando hay más caja que deuda (faltaba en 93 empresas y difería
+    más de 10 % en otras 69; Coca-Cola decía 1,72 años de EBITDA en Ratios y 1,53 en Dividendos). Va la fórmula única aprobada para el Score de Seguridad del
+    Dividendo (6.3): deuda total − alquileres incluidos − caja e inversiones de corto plazo, y con ella «Deuda neta / EBITDA». Es solo al mostrar: los datos
+    guardados no cambian. Devuelve una copia."""
+    try:
+        b = (est or {}).get("balance") or {}
+        an, f = b.get("anios") or [], {x[0]: x[1] for x in b.get("filas") or []}
+        deu, caja = f.get("Deuda total"), f.get("Caja e inversiones de corto plazo")
+        if not deu or not caja:
+            return est
+        alq = f.get(ALQ_ROT) or [None] * len(an)                # el del último trimestre lo completa alquileres_del_trimestre en la bajada
+        dn = {a: (d - abs(q or 0) - c if d is not None and c is not None else None) for a, d, q, c in zip(an, deu, alq, caja)}
+        filas = [[x[0], [dn[a] for a in an], *x[2:]] if x[0] == DEUDA_NETA_ROT else x for x in b["filas"]]
+        if DEUDA_NETA_ROT not in f:
+            orden = [r for r, _c, _t in ESTADOS["balance"][1]]
+            lugar = next((k for k, x in enumerate(filas) if x[0] in orden and orden.index(x[0]) > orden.index(DEUDA_NETA_ROT)), len(filas))
+            filas.insert(lugar, [DEUDA_NETA_ROT, [dn[a] for a in an], "m"])
+        out = {**est, "balance": {**b, "filas": filas}}
+        rat, eb = est.get("ratios") or {}, _fila_res(est, "EBITDA")
+        if rat.get("anios") and eb:
+            e = dict(zip(est["resultados"]["anios"], eb[1]))
+            vals = [_ratio(dn.get(a), e[a]) if (e.get(a) or 0) > 0 else None for a in rat["anios"]]
+            fr = [[x[0], vals, *x[2:]] if x[0] == DN_EBITDA_ROT else x for x in rat.get("filas") or []]
+            if not any(x[0] == DN_EBITDA_ROT for x in fr) and any(v is not None for v in vals):
+                fr.append([DN_EBITDA_ROT, vals, "x"])
+            out["ratios"] = {**rat, "filas": fr}
+        return out
+    except (AttributeError, KeyError, TypeError, ValueError, IndexError):
+        return est
+
+
+TASA_ROT = "Tasa de impuesto"
+
+
+def tasa_efectiva(est):
+    """24/12/2026 (error corregido): la ficha explica la tasa como «Impuesto ÷ resultado antes de impuestos», pero mostraba la que Yahoo usa para sus cuentas:
+    la general del país cuando la de la empresa le parece rara (TotalEnergies 2022: 25 %, y pagó 51,4 %), un 40 % en empresas que perdieron, y a veces un error
+    (Procter & Gamble 2023: 1,7 %, y pagó 19,7 %). Va la cuenta con las dos cifras de esa misma columna; vacía si hubo pérdida, si el impuesto fue a favor o si
+    superó a la ganancia. Es solo al mostrar; el ROIC usa la misma cuenta (tasa_del_roic). Devuelve una copia."""
+    try:
+        r = (est or {}).get("resultados") or {}
+        f = {x[0]: x[1] for x in r.get("filas") or []}
+        imp, ebt = f.get("Impuesto a las ganancias"), f.get("Resultado antes de impuestos")
+        if TASA_ROT not in f or not imp or not ebt:
+            return est
+        vals = [(i / e if i is not None and e is not None and e > 0 and 0 <= i <= e else None) for i, e in zip(imp, ebt)]
+        filas = [([x[0], vals, *x[2:]] if x[0] == TASA_ROT else x) for x in r["filas"] if x[0] != TASA_ROT or any(v is not None for v in vals)]
+        return {**est, "resultados": {**r, "filas": filas}}
+    except (AttributeError, KeyError, TypeError, ValueError, IndexError):
+        return est
+
+
+CON_PATRIMONIO = ("Retorno sobre el patrimonio (ROE)", "Deuda total / Patrimonio", "Deuda de largo plazo / Patrimonio")
+
+
+def ratios_completos(est):
+    """24/12/2026 (error corregido): los ratios de los años viejos, con las cifras que la propia ficha ya muestra. Los años del archivo y de la SEC no
+    traen ratios y salían con «—» (JPMorgan: ingresos y ganancia desde 2016 y el margen neto recién desde 2022). Solo completa casilleros vacíos: lo ya
+    calculado no cambia, salvo los que dividen por el patrimonio, que quedan vacíos si es negativo. Devuelve una copia."""
+    try:
+        viejo = (est or {}).get("ratios") or {}
+        if not viejo.get("anios"):
+            return est
+        nuevo = calcular_ratios({k: v for k, v in est.items()}).get("ratios") or {}
+        calc = {f[0]: dict(zip(nuevo["anios"], f[1])) for f in nuevo.get("filas") or []}
+        filas, ya = [], set()
+        for f in viejo.get("filas") or []:
+            c = calc.get(f[0]) or {}
+            if f[0] in CON_PATRIMONIO:                    # con patrimonio negativo, vacío (los paquetes guardados pueden traer el número viejo)
+                filas.append([f[0], [c.get(a) for a in viejo["anios"]], *f[2:]])
+            else:
+                filas.append([f[0], [v if v is not None else c.get(a) for a, v in zip(viejo["anios"], f[1])], *f[2:]])
+            ya.add(f[0])
+        filas += [[f[0], [calc[f[0]].get(a) for a in viejo["anios"]], *f[2:]] for f in nuevo.get("filas") or [] if f[0] not in ya]
+        return {**est, "ratios": {**viejo, "filas": filas}}
+    except (AttributeError, KeyError, TypeError, ValueError, IndexError):
+        return est
+
+
+TASA_RELLENO, TASA_GENERAL = 0.40, 0.21
+
+
+def tasa_del_roic(imp, ebt, tasa):
+    """25/12/2026 (Guille: «ok a todo»): el ROIC se hace con el impuesto que pagó la empresa en ese período (impuesto ÷ resultado antes de impuestos), la misma
+    tasa que muestra la ficha. Yahoo pone la general del país cuando la de la empresa le parece rara (Equinor 2022: 22 %, y pagó 63 %: el ROIC salía en 74,5 %
+    y es 34,9 %). Si perdió, el impuesto fue a favor o superó a la ganancia, sigue la de Yahoo (hasta 60 %), y sin ella la cuenta de siempre. El 40 % justo es
+    un relleno de Yahoo, no una tasa: va 21 %, la general de EE.UU., como en la limpieza (8 casilleros; Qualcomm 2026, 11,4 % → 15,0 %)."""
+    if imp is not None and ebt is not None and ebt > 0 and 0 <= imp <= ebt:
+        return imp / ebt
+    t = TASA_GENERAL if tasa is not None and abs(tasa - TASA_RELLENO) < 1e-6 else (tasa if tasa is not None else _ratio(imp, ebt))
+    return t if t is not None and 0 <= t <= 0.6 else None
+
+
 def reparar_roic(est):
     """Rehace la fila de ROIC de unos estados ya guardados (los de data/paquetes_yahoo.json se armaron antes de este arreglo). Devuelve una copia."""
     try:
@@ -553,10 +822,10 @@ def reparar_roic(est):
         cap, deu, pat = (serie("balance", x) for x in ("Capital invertido (según Yahoo)", "Deuda total", "Patrimonio neto"))
         nuevos = []
         for a, viejo in zip(rat["anios"], next(f[1] for f in filas if f[0] == rot)):
-            o, c, t = ope.get(a), capital_invertido(cap.get(a), deu.get(a), pat.get(a)), tasa.get(a)
-            if t is None:
-                t = _ratio(imp.get(a), ebt.get(a))
-            if o is None or c in (None, 0) or t is None or not (0 <= t <= 0.6):
+            o, c, t = ope.get(a), capital_invertido(cap.get(a), deu.get(a), pat.get(a)), tasa_del_roic(imp.get(a), ebt.get(a), tasa.get(a))
+            if c is not None and c < 0:
+                nuevos.append(None)                        # 24/12/2026: VeriSign daba −180 % siendo muy rentable (debe más de lo que tiene)
+            elif o is None or c in (None, 0) or t is None:
                 nuevos.append(viejo)
             else:
                 nuevos.append(o * (1 - t) / c)
@@ -596,16 +865,52 @@ def familia_valuacion(dfs, ticker=None, hoy=None):
         return None, None
 
 
+def ventas_candidatas(df):
+    """24/12/2026: las ventas según cada renglón de Yahoo, {renglón: (12 meses, último año fiscal)}, para que control_ventas.doce_meses use en los 12 meses la
+    misma definición que quedó en el año (en Nu, «Total Revenue» da 20.987 millones y «Operating Revenue» 14.475: el año va con la segunda)."""
+    out = {}
+    try:
+        cols = list(df.columns)
+        if not (isinstance(cols[0], str) and cols[0].startswith(_MARCA_TTM)) or len(cols) < 2:
+            return out
+        fy = sorted(cols[1:], reverse=True)[0]
+        x = lambda k, c: _num(df.loc[k][c]) if k in df.index else None      # noqa: E731
+        for k in RENGLONES_TOTAL[:2]:
+            out[k] = (x(k, cols[0]), x(k, fy))
+        b, c = (x("Gross Profit", q) for q in (cols[0], fy)), (x("Cost Of Revenue", q) for q in (cols[0], fy))
+        out["utilidad bruta + costo de ventas"] = tuple(None if u is None or w is None else u + w for u, w in zip(b, c))
+        i = [x("Interest Expense", q) for q in (cols[0], fy)]
+        t = [x(TOTAL_REVENUE, q) for q in (cols[0], fy)]
+        if None not in i + t and all(PESO_INTERESES * u < w < u for u, w in zip(t, i)):       # Nu: 15.775 − 4.579 = 11.196, la cuenta con que quedó su año 2025
+            out["ingresos totales − intereses que paga"] = tuple(u - w for u, w in zip(t, i))
+    except Exception:  # noqa: BLE001
+        return {}
+    return out
+
+
 def analizar_estados(dfs, moneda=None, ticker=None):
     """dfs: {'income_stmt', 'balance_sheet', 'cashflow'} anuales y, si hay, 'q_income_stmt', 'q_balance_sheet', 'q_cashflow' (trimestrales, para la columna TTM).
     Devuelve {'moneda', 'resultados', 'balance', 'flujo', 'ratios'}: la columna TTM y los ultimos 4 anios fiscales (el mas nuevo primero); los ratios se
     calculan con esas cifras. {} si no hay nada."""
-    d = {"moneda": moneda}
+    from data import yahoo_limpio as YL
+    d, criterio = {"moneda": moneda}, None
     dfs = dfs or {}
     for clave, (fuente, filas) in ESTADOS.items():
         df = dfs.get(fuente)
         if df is not None:
-            df = _con_ttm(df, dfs.get("q_" + fuente), flujo=(fuente != "balance_sheet"), ttm_yahoo=dfs.get("t_" + fuente))
+            q, ty = dfs.get("q_" + fuente), dfs.get("t_" + fuente)
+            if fuente == "income_stmt":                       # 24/12/2026: la suma de 4 trimestres o los 12 meses de Yahoo, según si vendió un negocio
+                ty = YL.gastos_completos(df, ty)              # Vodafone: gastos de 12 meses menores que sus propias partes
+                criterio, q = YL.criterio_12m(q, ty, df, ticker)
+            cr = criterio if fuente != "cashflow" else YL.criterio_flujo(q, ty, criterio)
+            df = _con_ttm(df, q, flujo=(fuente != "balance_sheet"), ttm_yahoo=ty, criterio=cr)
+            if fuente == "income_stmt":
+                d["_ventas"] = ventas_candidatas(df)
+                c0 = next(iter(df.columns), None)
+                if isinstance(c0, str) and c0.startswith(_MARCA_TTM):
+                    d["fin_12m"] = c0[len(_MARCA_TTM):]        # 24/12/2026: hasta qué fecha van los 12 meses (control_filas.completar_12m no mezcla dos períodos)
+            if getattr(df, "attrs", {}).get("dudoso"):
+                d.setdefault("_dudoso", []).append(clave)
         t = _tabla_estado(df, filas) if df is not None else {}
         if t:
             cl = t.pop("claves", None)
@@ -618,8 +923,10 @@ def analizar_estados(dfs, moneda=None, ticker=None):
         d.setdefault("fuentes", {})["familia_motivo"] = motivo
     ebitda_propio(d, fam)                                 # v1.5.127 (Guille 14/12: «mismo EBITDA para todo»)
     fcf_coherente(d)                                      # v1.5.127: flujo libre = operativo − CAPEX de la misma columna (HON, DD)
+    if not d.get("_ventas"):
+        d.pop("_ventas", None)
     calcular_ratios(d)
-    return d if len(d) > 1 else {}
+    return d if any(k in d for k in ESTADOS) else {}
 
 
 # --- v1.5.127 (13/12/2026): ventas («Total Revenue») ---------------------------------------------------------------------------------------
@@ -630,6 +937,7 @@ def analizar_estados(dfs, moneda=None, ticker=None):
 # 11.916 + 75.572 = 87.488; Visa 2025 32.145 + 7.855 = 40.000; Delta 15.312 + 48.052 = 63.364; Altria 14.542 + 5.597 = 20.139; 12 meses de PM
 # 29.220 + 13.918 = 43.138 = info['totalRevenue']). Donde no hay utilidad bruta (bancos, aseguradoras) queda lo de antes, con el control de ventas.
 TOTAL_REVENUE = "Total Revenue"
+PESO_INTERESES = 0.10               # solo en las que viven de prestar: los intereses que pagan son más de 10 % de sus ingresos
 FUENTE_ING_BRUTA = "Yahoo (utilidad bruta + costo de ventas; Yahoo no trae «Total Revenue»)"
 
 
@@ -641,10 +949,10 @@ def _fila_res(d, rot):
 def ingresos_desde_bruta(d, df_anual=None):
     """Si Yahoo no trae «Total Revenue», las ventas de cada columna = utilidad bruta + costo de ventas (las dos de Yahoo, misma columna).
     Marca la fuente solo donde cambia el número. Devuelve la lista de columnas cambiadas."""
-    hechos = []
+    hechos, solo_vacios = [], False
     try:
         if df_anual is not None and TOTAL_REVENUE in df_anual.index and df_anual.loc[TOTAL_REVENUE].notna().any():
-            return hechos
+            solo_vacios = True                    # 25/12/2026 (Hapvida): trae las ventas de unos años y otros no: la cuenta va solo en los vacíos
     except Exception:  # noqa: BLE001
         pass
     t = d.get("resultados") or {}
@@ -659,7 +967,7 @@ def ingresos_desde_bruta(d, df_anual=None):
         v = b + c
         fi = _fila_res(d, "Ingresos")
         actual = fi[1][i] if fi is not None else None
-        if actual is not None and abs(v / actual - 1) <= 0.001:
+        if actual is not None and (solo_vacios or abs(v / actual - 1) <= 0.001):
             continue
         _poner(d, "resultados", "Ingresos", a, v, FUENTE_ING_BRUTA + (f" (Operating Revenue daba {actual / 1e6:,.0f} millones)".replace(",", ".") if actual is not None else ""), "t")
         hechos.append(a)
@@ -735,14 +1043,27 @@ def ebitda_propio(d, familia=None):
             if familia == "oficial":
                 fu.setdefault("EBITDA", {})[a] = "sin EBITDA: falta el resultado operativo oficial de esa columna"
             continue
+        nota_da = ""
+        if dep is None and isinstance(a, str):
+            # 24/12/2026 (error corregido): los 12 meses sin depreciación en los trimestres van con la del último año fiscal, como la valuación (Guille
+            # 16/12/2026, grupo 2); la ficha mostraba el «Normalized EBITDA» de Yahoo (American Airlines 1,2 mil millones contra 3,3; Alibaba 207 contra 115)
+            fy = next((b for b in anios if not isinstance(b, str)), None)
+            if fy is not None and da.get(fy) is not None:
+                dep, nota_da = da[fy], f" — depreciación del año fiscal {fy}"
         if dep is None:
             fe = _fila_res(d, "EBITDA")
             if fe is not None and fe[1][i] is not None:
-                fu.setdefault("EBITDA", {})[a] = "Yahoo (Normalized EBITDA: falta la depreciación para la cuenta de la app)"
+                x = [(_fila_res(d, k) or (None, [None] * len(anios)))[1][i] for k in ("Resultado antes de impuestos", "Gasto por intereses")]
+                if None not in x and abs(fe[1][i] - (x[0] + abs(x[1]))) <= 0.005 * abs(fe[1][i]):      # 25/12/2026 (Panasonic 2026): sin la depreciación, el
+                    _poner(d, "resultados", "EBITDA", a, None, "sin EBITDA: falta la depreciación y el de Yahoo no la suma", "m")      # «EBITDA» de Yahoo es el EBIT
+                elif fe[1][i] < op - 0.005 * abs(op):      # 24/12/2026 (error corregido): un EBITDA menor que el resultado operativo no existe (Andina, NovaGold)
+                    _poner(d, "resultados", "EBITDA", a, None, "sin EBITDA: falta la depreciación y el de Yahoo es menor que el resultado operativo", "m")
+                else:
+                    fu.setdefault("EBITDA", {})[a] = "Yahoo (Normalized EBITDA: falta la depreciación para la cuenta de la app)"
             continue
         nota = " — resultado operativo de Yahoo (extraordinario en el oficial)" if a in extra else \
             (" — resultado operativo oficial (Yahoo no trae el suyo)" if a in resp else "")
-        _poner(d, "resultados", "EBITDA", a, op + abs(dep), FUENTE_EBITDA + nota, "m")
+        _poner(d, "resultados", "EBITDA", a, op + abs(dep), FUENTE_EBITDA + nota + nota_da, "m")
         hechos.append(a)
     if hechos:
         d.setdefault("claves", {}).setdefault("resultados", {})["EBITDA"] = "cuenta de la app"
@@ -764,6 +1085,9 @@ def calcular_ratios(d):
     imp, ebt, tasa = serie("resultados", "Impuesto a las ganancias"), serie("resultados", "Resultado antes de impuestos"), serie("resultados", "Tasa de impuesto")
     fcf, pat, deu, ac, pc, cap = (serie("flujo", "Flujo de efectivo libre"), serie("balance", "Patrimonio neto"), serie("balance", "Deuda total"),
                                   serie("balance", "Activo corriente"), serie("balance", "Pasivo corriente"), serie("balance", "Capital invertido (según Yahoo)"))
+    # 24/12/2026 (error corregido): con patrimonio negativo el ROE y la deuda sobre patrimonio no significan nada y salían al revés (Boeing, con la mayor
+    # pérdida de su historia, +302 %; McDonald's, muy rentable, −478 %). Esas columnas van vacías.
+    pat = {k: (v if v is not None and v > 0 else None) for k, v in pat.items()}
     etiquetas = []
     for t in (d.get("resultados"), d.get("balance"), d.get("flujo")):
         for a in (t or {}).get("anios", []):
@@ -774,10 +1098,8 @@ def calcular_ratios(d):
 
     def roic(a):
         o, c = ope.get(a), capital_invertido(cap.get(a), deu.get(a), pat.get(a))
-        t = tasa.get(a)
-        if t is None:
-            t = _ratio(imp.get(a), ebt.get(a))
-        if o is None or c in (None, 0) or t is None or not (0 <= t <= 0.6):
+        t = tasa_del_roic(imp.get(a), ebt.get(a), tasa.get(a))
+        if o is None or not c or c < 0 or t is None:       # 24/12/2026: con capital negativo (VeriSign) tampoco significa nada
             return None
         return o * (1 - t) / c
     rat = []
@@ -951,7 +1273,8 @@ def _sa_a_dolares(d, fx):
 UNIDAD_SA_FIJA = {"BSBR": 1.0}
 # - (d) ING y MUFG: la ganancia por acción con Yahoo (la norma que publica la empresa: NIIF-UE en ING, normas japonesas en MUFG); Stock
 #   Analysis y la SEC usan la norma del informe para EE.UU. (NIIF-IASB / US GAAP). ING sin fuente anotada (pedido de Guille): se marca «Yahoo».
-EPS_DE_YAHOO = {"ING", "MUFG"}
+EPS_DE_YAHOO = {"ING", "MUFG", "HDB", "BBAS3", "BPA11"}      # HDFC Bank desde el 25/12/2026: una sola contabilidad (la de EE.UU.). Banco do Brasil: la
+#   internacional (Stock Analysis da la brasileña: 3,12 reales en 2025 contra 2,40). BTG Pactual: ganancia por unit con las acciones del balance.
 # - Regla del error grosero, opción A: antes de descartar la ganancia anual de Stock Analysis se consulta la SEC. SEC_EPS es una función
 #   (ticker) -> {año: (ganancia por acción diluida, moneda)} que pone bajar_paquetes_yahoo.py (en la app queda en None: sin consulta).
 SEC_EPS = None
@@ -962,7 +1285,22 @@ CONTROL_YAHOO_X = {"BSBR": 2.0}
 # Error de lectura corregido (21/12/2026, OK de Guille): en BSBR cada unit (= 1 ADR) es 1 acción común + 1 preferida y el «resultado neto para
 # accionistas comunes» de Yahoo deja afuera a las preferidas (la mitad). El control de la ganancia anual de Stock Analysis (por unit) se hace
 # contra el resultado neto total ÷ units; si no, la daba como error grosero (3,42 contra 1,66) y descartaba los años.
-NETO_TOTAL_POR_UNIT = {"BSBR"}
+# 24/12/2026 (el mismo error de lectura): en Bradesco el ADR es una acción preferida, la mitad del capital; 2,47 contra 1,30 se descartaba y quedaba la del 08/12.
+NETO_TOTAL_POR_UNIT = {"BSBR", "BBD"}
+# Guille 22/12/2026 («PAC y KEP: queda la ganancia de Stock Analysis», «NIO: queda Stock Analysis»). 24/12/2026: faltaba en el código; quedaba la de Yahoo del 08/12.
+EPS_DE_SA = {"PAC", "KEP", "NIO"}
+EPS_COINCIDE = 0.05               # dos fuentes contra una: la que cierra con el resultado neto ÷ acciones de la misma columna
+
+
+def _sa_cierra(estados, sa, k, ttm, ticker):
+    """¿La ganancia por acción de 12 meses de Stock Analysis (× k = por ADR) es el resultado neto de esa columna ÷ las acciones (÷ k)?"""
+    acc = ((sa or {}).get("acciones") or {}).get("ttm")
+    n = None if str(ticker or "").upper() in NETO_TOTAL_POR_UNIT else _celda(estados, "resultados", NETO_COMUN, ttm)
+    n = n if n is not None else _celda(estados, "resultados", "Resultado neto", ttm)
+    if not acc or not n or not k or (sa or {}).get("ttm") is None:
+        return False
+    cuenta = n / (acc / k)
+    return abs(sa["ttm"] * k - cuenta) <= max(EPS_COINCIDE * abs(cuenta), 0.01)
 
 
 def unidad_sa(ticker, info, sa, usd_por_unidad, pais=None):
@@ -1017,6 +1355,12 @@ def completar_eps_ttm_sa(estados, info, sa, usd_por_unidad, ticker=None):
             eps_usd = eps_usd * CONTROL_YAHOO_X.get(str(ticker).upper(), 1.0)   # Guille 21/12/2026 (BSBR)
         if eps_usd is not None and usd_por_unidad:
             v_usd = sa["ttm"] * k * usd_por_unidad
+            if ((v_usd > 0) != (eps_usd > 0) or abs(v_usd / (eps_usd or 1e-9) - 1) > TOLERANCIA_ADR) and (
+                    str(ticker).upper() in EPS_DE_SA or _sa_cierra(estados, sa, k, ttm, ticker)):
+                det = (f"{FUENTE_EPS_SA} ({sa['ttm']:g} {mon} por acción × {k:g} acciones por ADR, {origen}; Yahoo da {eps_usd:g} dólares contra {v_usd:.2f}: "
+                       + ("decisión de Guille del 22/12/2026)" if str(ticker).upper() in EPS_DE_SA else "la de Stock Analysis cierra con el resultado neto)"))
+                _poner(estados, "resultados", EPS_ROT, ttm, sa["ttm"] * k, det, "eps")
+                return True, det
             if (v_usd > 0) != (eps_usd > 0):
                 return False, (f"no cierra: Stock Analysis {sa['ttm']:g} {mon} por acción × {k:g} = {v_usd:.2f} dólares por ADR y Yahoo "
                                f"{eps_usd:g} dólares (uno es ganancia y el otro pérdida)")
@@ -1028,6 +1372,14 @@ def completar_eps_ttm_sa(estados, info, sa, usd_por_unidad, ticker=None):
                     return True, det
                 return False, (f"no cierra: Stock Analysis {sa['ttm']:g} {mon} por acción × {k:g} acciones por ADR × {usd_por_unidad:.6g} = "
                                f"{v_usd:.2f} dólares y Yahoo {eps_usd:g} dólares (diferencia {(v_usd / eps_usd - 1) * 100:+.0f} %)")
+    # 25/12/2026 (Samsung): sin la ganancia de Yahoo para controlar, la de Stock Analysis tiene que cerrar con el resultado neto de los mismos 12 meses ÷ sus
+    # propias acciones (daba 28.622 wones por acción y los 4 trimestres suman 31.908); si no cierra, va la cuenta
+    acc, neto = (sa.get("acciones") or {}).get("ttm"), _celda(estados, "resultados", NETO_COMUN, ttm)
+    neto = neto if neto is not None else _celda(estados, "resultados", "Resultado neto", ttm)
+    if eps_usd is None and acc and neto and not _sa_cierra(estados, sa, k, ttm, ticker):
+        det = f"cuenta: resultado neto ÷ acciones (Stock Analysis daba {sa['ttm']:g} {mon} por acción, que no cierra con el resultado de los mismos 12 meses)"
+        _poner(estados, "resultados", EPS_ROT, ttm, neto / (acc / k), det, "eps")
+        return True, det
     det = f"{FUENTE_EPS_SA} ({sa['ttm']:g} {mon} por acción × {k:g} acciones por ADR, {origen})"
     _poner(estados, "resultados", EPS_ROT, ttm, sa["ttm"] * k, det, "eps")
     return True, det
@@ -1038,6 +1390,46 @@ ACC_ROT = "Acciones promedio (diluidas)"
 
 EPS_TOLERANCIA_ABS = 0.05        # v1.5.127: centavos (ganancias chicas: −0,02 contra −0,02 redondeado no es una diferencia)
 EPS_GROSERO = 2.0                 # v1.5.127: el doble o más = error de unidad o de moneda
+
+
+NETO_COMUN = "Resultado neto para accionistas comunes"
+
+
+def eps_ttm_contra_resultado(estados, sa=None):
+    """24/12/2026 (error corregido): la ganancia por acción de 12 meses del resumen de Yahoo a veces quedó vieja y contradice el resultado neto de la misma
+    columna: SpaceX figuraba con +0,23 por acción y 2.760 millones de pérdida; Nebius y Ondas, al revés. Si el signo no coincide, o es el doble o la mitad de
+    resultado ÷ acciones, va la de Stock Analysis y, si tampoco cierra, la cuenta. Solo estados en dólares (las otras tienen su control con el ADR).
+    -> texto con lo que cambió, o None."""
+    res = (estados or {}).get("resultados") or {}
+    ttm = _ttm_col(res.get("anios") or [])
+    if ttm is None or (estados.get("moneda") or "USD") != "USD" or ((estados.get("fuentes") or {}).get(EPS_ROT) or {}).get(ttm) != FUENTE_EPS_RESUMEN:
+        return None
+    e = _celda(estados, "resultados", EPS_ROT, ttm)
+    n = _celda(estados, "resultados", NETO_COMUN, ttm)
+    n = n if n is not None else _celda(estados, "resultados", "Resultado neto", ttm)
+    a = _celda(estados, "resultados", ACC_ROT, ttm)
+    if e is None or not n or not a:
+        return None
+    cuenta = n / a
+    if max(abs(e), abs(cuenta)) < 2 * EPS_TOLERANCIA_ABS:
+        return None
+
+    def cierra(x):
+        return x is not None and (x > 0) == (cuenta > 0) and max(abs(x), abs(cuenta)) / max(min(abs(x), abs(cuenta)), 1e-9) < EPS_GROSERO
+    s = (sa or {}).get("ttm") if ((sa or {}).get("moneda") or "USD") == "USD" else None
+    if cierra(e):
+        # dos contra uno: el resultado neto ÷ acciones y Stock Analysis dan lo mismo y el resumen de Yahoo no (Walmart 2,76 contra 2,61 y 2,62)
+        if s is None or abs(e - cuenta) <= max(EPS_COINCIDE * abs(cuenta), 0.02) or abs(s - cuenta) > max(EPS_COINCIDE * abs(cuenta), 0.01) \
+                or abs(s - e) <= EPS_COINCIDE * abs(s):
+            return None
+        _poner(estados, "resultados", EPS_ROT, ttm, s, f"{FUENTE_EPS_SA} (el resumen de Yahoo daba {e:g}; el resultado neto ÷ acciones de los mismos 12 meses "
+               f"da {cuenta:.2f})", "eps")
+        return f"12 meses: {e:g} → {s:g}"
+    if s and e * s > 0 and 0.75 <= e / s <= 1.33:
+        return None                                       # las dos fuentes dan lo mismo: la diferencia es del cálculo diluido (Rigetti, por sus warrants)
+    v, de = (s, FUENTE_EPS_SA) if cierra(s) else (round(cuenta, 2), "cuenta: resultado neto ÷ acciones")
+    _poner(estados, "resultados", EPS_ROT, ttm, v, f"{de} (el resumen de Yahoo daba {e:g}, que no cierra con el resultado neto de los mismos 12 meses)", "eps")
+    return f"12 meses: {e:g} → {v:g}"
 
 
 def completar_por_accion_sa(estados, info, sa, ticker, usd_por_unidad=None):
@@ -1131,6 +1523,41 @@ def completar_por_accion_sa(estados, info, sa, ticker, usd_por_unidad=None):
     return hechos
 
 
+def por_accion_en_dolares(estados, info, sa, ticker):
+    """24/12/2026 (error corregido): Vale, Petrobras y Embraer presentan en dólares y Stock Analysis las publica en reales, así que nada suyo se usaba y
+    quedaban las cifras por acción de Yahoo del 08/12. Acciones: las de Stock Analysis (no tienen moneda) ÷ acciones por ADR, contadas con capitalización ÷
+    precio, porque Embraer cambió la relación (4 a 1 hasta noviembre de 2026) y Stock Analysis todavía cuenta las viejas. Ganancia por acción de cada año: resultado
+    neto ÷ esas acciones, último recurso de la regla de fuentes. En los 12 meses queda la de Yahoo si cierra con esa cuenta. Devuelve lo completado."""
+    hechos, acc = [], (sa or {}).get("acciones") or {}
+    res = (estados or {}).get("resultados") or {}
+    anios = res.get("anios") or []
+    ttm = _ttm_col(anios)
+    ult = acc.get("ttm") or next((acc["anios"][a] for a in sorted((x for x in (acc.get("anios") or {}) if isinstance(x, int)), reverse=True)), None)
+    cap = _num((info or {}).get("marketCap"))
+    precio = next((p for p in (_num((info or {}).get(q)) for q in ("currentPrice", "regularMarketPrice", "previousClose")) if p), None)
+    if not ult or not cap or not precio:
+        return hechos
+    from data import adr as _ADR
+    crudo = ult / (cap / precio)
+    k = min((float(n) for n in range(1, 21)), key=lambda n: abs(crudo / n - 1))
+    if abs(crudo / k - 1) > 0.10:                          # no es una relación entera (fusión, clases): la de la tabla
+        k = _ADR.relacion(ticker) or 1.0
+    fuente = f"{FUENTE_EPS_SA} (÷ {k:g} acciones por ADR)" if k != 1 else FUENTE_EPS_SA
+    for a in anios:
+        n = _celda(estados, "resultados", NETO_COMUN, a)
+        n = n if n is not None else _celda(estados, "resultados", "Resultado neto", a)
+        q = acc.get("ttm") if a == ttm else (acc.get("anios") or {}).get(a)
+        if n is None or not q:
+            continue
+        cuenta = n / (q / k)
+        _poner(estados, "resultados", ACC_ROT, a, q / k, fuente, "n")
+        e = _celda(estados, "resultados", EPS_ROT, a) if a == ttm else None
+        if e is None or abs(e - cuenta) > max(0.25 * abs(cuenta), 0.05):
+            _poner(estados, "resultados", EPS_ROT, a, round(cuenta, 4), "cuenta: resultado neto ÷ acciones" + (f" (el resumen de Yahoo da {e:g})" if e is not None else ""), "eps")
+        hechos.append(str(a))
+    return hechos
+
+
 # Guille 21/12/2026, opción 2 (umbral B): cuando una empresa vende o separa un negocio, la app usa la ganancia del negocio que sigue (operaciones
 # continuas), en toda la app (regla del 15/12). Cuenta como «vendió un negocio» el período en que el resultado de las discontinuadas pasa el 5 %
 # de la ganancia de las continuas.
@@ -1218,17 +1645,19 @@ _MEDIR_SA = False          # v1.5.127: lo prende bajar_paquetes_yahoo.py (la app
 
 
 # --- un solo pedido a Yahoo por empresa ---------------------------------------------------------------------------------
-def bajar_paquete(ticker, timeout=25.0, ticker_obj=None):
+def bajar_paquete(ticker, timeout=25.0, ticker_obj=None, estados=True):
     """Todo lo de Yahoo que usan las solapas, con UN solo objeto Ticker y UN solo pedido de `info` (antes cada solapa pedia el suyo en paralelo y Yahoo
-    cortaba algunos con 'demasiados pedidos'). Devuelve {'info_ok', 'dividendos', 'gobierno', 'agenda', 'noticias', 'estados'}; lo que no responde queda vacio."""
+    cortaba algunos con 'demasiados pedidos'). Devuelve {'info_ok', 'dividendos', 'gobierno', 'agenda', 'noticias', 'estados'}; lo que no responde queda vacio.
+    `estados` = False (24/12/2026, la app publicada): sin los estados financieros ni Stock Analysis; la ficha usa los guardados, que pasaron los controles."""
     vacio = {"info_ok": False, "dividendos": {}, "gobierno": {}, "agenda": {}, "noticias": [], "estados": {}}
     try:
         if ticker_obj is None:
-            import yfinance as yf
-            ticker_obj = yf.Ticker(str(ticker))
+            from data import bolsas
+            ticker_obj = bolsas.Ticker(str(ticker))
     except Exception:  # noqa: BLE001
         return vacio
-    tk = ticker_obj
+    from data import yahoo_limpio
+    tk = yahoo_limpio.limpio(ticker_obj)                      # 24/12/2026: sin columnas a medio cargar ni filas por acción de Yahoo
     info = _con_tope(lambda: tk.info or {}, timeout)
     if not info:
         info = _con_tope(lambda: tk.info or {}, timeout)       # un reintento
@@ -1248,19 +1677,22 @@ def bajar_paquete(ticker, timeout=25.0, ticker_obj=None):
         tarea("tenedores", lambda: [{"nombre": r.get("Holder"), "pct": r.get("pctHeld", r.get("% Out"))} for _, r in tk.institutional_holders.iterrows()]),
         tarea("calendario", lambda: tk.calendar),
         tarea("noticias", lambda: tk.news),
-        tarea("inc", lambda: tk.income_stmt),
-        tarea("bal", lambda: tk.balance_sheet),
-        tarea("cf", lambda: tk.cashflow),
-        tarea("qinc", lambda: tk.quarterly_income_stmt),
-        tarea("qbal", lambda: tk.quarterly_balance_sheet),
-        tarea("qcf", lambda: tk.quarterly_cashflow),
-        tarea("tinc", lambda: getattr(tk, "ttm_income_stmt", None)),      # v1.5.73: los 12 meses que publica Yahoo (respaldo de la suma)
-        tarea("tcf", lambda: getattr(tk, "ttm_cashflow", None)),
     ]
+    if estados:
+        hilos += [
+            tarea("inc", lambda: tk.income_stmt),
+            tarea("bal", lambda: tk.balance_sheet),
+            tarea("cf", lambda: tk.cashflow),
+            tarea("qinc", lambda: tk.quarterly_income_stmt),
+            tarea("qbal", lambda: tk.quarterly_balance_sheet),
+            tarea("qcf", lambda: tk.quarterly_cashflow),
+            tarea("tinc", lambda: getattr(tk, "ttm_income_stmt", None)),      # v1.5.73: los 12 meses que publica Yahoo (respaldo de la suma)
+            tarea("tcf", lambda: getattr(tk, "ttm_cashflow", None)),
+        ]
     for h in hilos:
         h.join(timeout)
     try:
-        out["dividendos"] = analizar_dividendos(info, res.get("serie") or [])
+        out["dividendos"] = analizar_dividendos(info, res.get("serie") or [], ticker=ticker)
     except Exception:  # noqa: BLE001
         pass
     try:
@@ -1275,11 +1707,14 @@ def bajar_paquete(ticker, timeout=25.0, ticker_obj=None):
         out["noticias"] = analizar_noticias(res.get("noticias") or [])
     except Exception:  # noqa: BLE001
         pass
+    if not estados:
+        return out
     try:
         out["estados"] = analizar_estados({"income_stmt": res.get("inc"), "balance_sheet": res.get("bal"), "cashflow": res.get("cf"),
                                           "q_income_stmt": res.get("qinc"), "q_balance_sheet": res.get("qbal"), "q_cashflow": res.get("qcf"),
                                           "t_income_stmt": res.get("tinc"), "t_cashflow": res.get("tcf")}, info.get("financialCurrency"),
                                          ticker=str(ticker))
+        alquileres_del_trimestre(out["estados"], str(ticker))      # 25/12/2026
         completar_eps_ttm(out["estados"], info)          # v1.5.122
     except Exception:  # noqa: BLE001
         pass
@@ -1290,13 +1725,21 @@ def bajar_paquete(ticker, timeout=25.0, ticker_obj=None):
         if out.get("estados") and not sa:                 # v1.5.127: un reintento (Stock Analysis a veces corta por muchos pedidos seguidos)
             time.sleep(5)
             sa = SA.fetch_eps_stockanalysis(str(ticker))
+        from data import bolsas as _BO
+        n_unit = _BO.ACCIONES_POR_UNIT.get(str(ticker).upper())
+        if n_unit and sa:                                 # 25/12/2026 (BTG Pactual): units = acciones del balance ÷ 3; Stock Analysis las cuenta mal
+            f_ = lambda df: {c: float(v) / n_unit for c, v in df.loc["Ordinary Shares Number"].dropna().items()} if df is not None else {}      # noqa: E731
+            q_, a_ = f_(res.get("qbal")), f_(res.get("bal"))
+            sa["acciones"] = {"ttm": q_[max(q_)] if q_ else None, "anios": {c.year: v for c, v in a_.items()}}
         fx = None
         en_dolares = False
         if mon and mon != "USD":                          # v1.5.122: las que presentan en otra moneda, desde Stock Analysis
             fx = _con_tope(lambda: _num(__import__("yfinance").Ticker(f"{mon}USD=X").fast_info["last_price"]), 10)
+            fx = fx or _usd_por_unidad(mon)               # 24/12/2026: si Yahoo no da el tipo de cambio, el último guardado (sin él, Petrobras se comparaba en reales)
             en_dolares = estados_en_dolares(out["estados"], sa, fx)
             if en_dolares:                                # v1.5.127: Yahoo dice {mon} pero las cifras están en dólares (VALE, PBR, EMBJ)
                 completar_eps_ttm(out["estados"], info, forzar_usd=True)
+                out["por_accion_sa"] = por_accion_en_dolares(out["estados"], info, sa, str(ticker))      # 24/12/2026
                 out["eps_sa"] = f"estados en dólares aunque Yahoo diga {mon}: ganancia de 12 meses del resumen de Yahoo"
                 out["estados_en_dolares"] = True
             else:
@@ -1307,6 +1750,7 @@ def bajar_paquete(ticker, timeout=25.0, ticker_obj=None):
         if not en_dolares:
             out["por_accion_sa"] = completar_por_accion_sa(out["estados"], info, sa, str(ticker), usd_por_unidad=fx)    # v1.5.125 / v1.5.127
         if out.get("estados"):
+            eps_ttm_contra_resultado(out["estados"], sa)                 # 24/12/2026
             out["eps_continuas"] = eps_continuas(out["estados"])         # Guille 21/12/2026, opción 2
         html_res = (sa or {}).pop("_html", None)
         if en_dolares and fx:                             # los controles comparan contra Stock Analysis pasado a dólares

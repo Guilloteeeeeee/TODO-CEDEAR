@@ -21,7 +21,11 @@ TOLERANCIA = 0.10          # más de 10 % de diferencia: error de lectura (redon
 TOLERANCIA_ESCISION = 0.02  # escisiones chicas registradas (3M, Danaher, S&P Global, Unilever): se sabe que Yahoo puede haber tocado el precio viejo
 DIAS = 20                  # mismo cierre fiscal
 AVISO = 0.10               # todos los años corridos en la misma proporción: posible fusión o emisión sin registrar
-SIN_CAMBIO = {"TSM": "el ADR cotizó en 2024 y 2025 cerca de 20 % arriba de la acción de Taipéi; la app compara siempre contra el precio del ADR"}
+SIN_CAMBIO = {"TSM": "el ADR cotizó en 2024 y 2025 cerca de 20 % arriba de la acción de Taipéi; la app compara siempre contra el precio del ADR",
+              "BPA11": "Stock Analysis cuenta mal las acciones de los units de BTG Pactual (data/bolsas.py, ACCIONES_POR_UNIT)"}
+# 25/12/2026: el ADR de SK hynix cotiza en el Nasdaq 30 a 50 % más caro que su acción de Corea (medido del 10/07 al 24/12/2026). Stock Analysis hace los
+# múltiplos de hoy con el valor en bolsa de Corea y el P/E con el precio del ADR: todos van al precio del ADR, que es el que paga quien compra el CEDEAR.
+PRIMA_ADR = {"SKHY"}
 POR_CAPITALIZACION = ("p_fcf", "p_b", "ps", "ev_ventas")      # múltiplos de hoy de Stock Analysis que usan la capitalización total (su P/E va por acción)
 _CACHE = {}
 
@@ -54,6 +58,12 @@ def fusion(ticker, ultimo_balance, reg=None):
     if not r or not fin or not fecha or fin >= fecha:
         return 1.0
     return (r["acciones_antes"] + r["acciones_emitidas"]) / r["acciones_antes"]
+
+
+def acciones_despues(ticker, reg=None):
+    """Acciones en circulación después de la fusión registrada (en unidades), o None."""
+    r = ((reg if reg is not None else _json(RUTA_FUSIONES, "f")).get("fusiones") or {}).get(str(ticker or "").upper())
+    return (r["acciones_antes"] + r["acciones_emitidas"]) * 1e6 if r else None
 
 
 def incluye(ticker, c, acciones_hoy, reg=None):
@@ -90,6 +100,16 @@ def ajustar_hoy(fila, x=None):
     """Fusión reciente: múltiplos de hoy de Stock Analysis que usan la capitalización total, llevados a las acciones de antes. Reversible."""
     c, antes, t = fila.get("fusion_registrada"), {}, fila.get("ticker")
     cap, pr = ((x or {}).get("cap") or {}).get("hoy"), fila.get("precio_actual")
+    if t in PRIMA_ADR and cap and fila.get("market_cap"):
+        c = cap / fila["market_cap"]                    # menos de 1: el valor en bolsa de Corea sobre el del ADR
+        pr = None
+        ps = fila.get("ps_actual")
+        for m in POR_CAPITALIZACION:
+            y = fila.get(f"{m}_actual")
+            if isinstance(y, (int, float)) and y == y and str((fila.get("fuentes") or {}).get(m, "")).startswith("Stock Analysis"):
+                antes[f"{m}_actual"] = y
+                # valor de la empresa ÷ ventas: la deuda y la caja no cambian, solo se corre el valor en bolsa
+                fila[f"{m}_actual"] = round(y / c, 3) if m != "ev_ventas" else round(y + (ps or 0) * (1 / c - 1), 3)
     if isinstance(c, (int, float)) and c == c and c > 1 and cap and pr and incluye(t, c, cap / pr):
         for m in POR_CAPITALIZACION:
             y = fila.get(f"{m}_actual")
@@ -111,17 +131,17 @@ VARIAS_CLASES = {"BX": "su ganancia es solo la de la clase que cotiza y la capit
 IDENTIDAD = (0.75, 1.33)
 
 
-def per_de_hoy(fila, x):
+def per_de_hoy(fila, x, filas=None):
     """Control del 23/12/2026 (caso Embraer): el P/E de Stock Analysis tiene que dar lo mismo que capitalización ÷ ganancia de 12 meses de esa misma
     fuente. Si se aleja más de un tercio (ADR con relación vieja), va la cuenta. Devuelve (P/E corregido, texto del aviso) o (None, None)."""
     lim = (fila.get("limpieza") or {}).get("per") if isinstance(fila.get("limpieza"), dict) else None
     v = lim.get("hoy") if lim else fila.get("per_actual")
     n, cap = (((x or {}).get("inc") or {}).get("Net Income to Common") or {}).get("hoy"), ((x or {}).get("cap") or {}).get("hoy")
-    if fila.get("ticker") in VARIAS_CLASES or fila.get("per_continuas") is True or fila.get("fusion_registrada") or not str(
+    if fila.get("ticker") in VARIAS_CLASES or fila.get("ticker") in PRIMA_ADR or fila.get("per_continuas") is True or fila.get("fusion_registrada") or not str(
             (fila.get("fuentes") or {}).get("per", "")).startswith("Stock Analysis") or not isinstance(v, (int, float)) or v != v or not n or n <= 0 or not cap:
         return None, None
     from data import control_e2 as E2
-    fx = E2._usd_por_moneda(fila)
+    fx = E2.usd_de_sa(fila, x, filas)
     if not fx:
         return None, None
     cuenta = cap / (n * 1e6 * fx)

@@ -1,0 +1,191 @@
+{
+ "nota": "Cifras ajustadas que publica la empresa, para valorar las que tienen una ganancia contable que no sirve (data/cifras_empresa.py). Montos en millones de la moneda de los estados; precio = cierre del año en su bolsa; deuda_neta = pasivos financieros (con alquileres) + participación minoritaria − caja e inversiones de corto plazo, la misma definición que las demás. Uso interno. Renovar cada trimestre.",
+ "empresas": {
+  "EOAN": {
+   "cargado": "2026-12-25",
+   "hasta": "2026-09-30",
+   "moneda": "EUR",
+   "acciones": 2614,
+   "hoy": {
+    "neto": 3107,
+    "ebitda": 9849,
+    "deuda_neta": 46925
+   },
+   "anios": {
+    "2021": {
+     "precio": 12.192,
+     "acciones": 2607,
+     "neto": 2503,
+     "ebitda": 7889,
+     "deuda_neta": null
+    },
+    "2022": {
+     "precio": 9.334,
+     "acciones": 2609,
+     "neto": 2728,
+     "ebitda": 8059,
+     "deuda_neta": 31171
+    },
+    "2023": {
+     "precio": 12.15,
+     "acciones": 2611,
+     "neto": 3068,
+     "ebitda": 9370,
+     "deuda_neta": 34369
+    },
+    "2024": {
+     "precio": 11.245,
+     "acciones": 2612,
+     "neto": 2856,
+     "ebitda": 9049,
+     "deuda_neta": 38370
+    },
+    "2025": {
+     "precio": 16.125,
+     "acciones": 2613,
+     "neto": 3022,
+     "ebitda": 9849,
+     "deuda_neta": 41254
+    }
+   },
+   "cuenta": "neto = «Adjusted net income» y ebitda = «Adjusted EBITDA» de E.ON. 12 meses al 30/09/2026: neto = 2025 (3.022) − 9 meses 2025 (2.116 = 0,81 euros por acción) + 9 meses 2026 (2.201); ebitda = el de 2025, porque los nueve meses fueron iguales a los del año anterior («flat», 7.108). deuda_neta = pasivos financieros (34.151; 35.440; 39.064; 38.498; 44.088 al 30/09/2026) + minoritarios (5.944; 5.856; 6.325; 6.573; 6.873) − caja e inversiones (8.924; 6.927; 7.019; 3.817; 4.036).",
+   "fuentes": [
+    "https://annualreport.eon.com/content/dam/eon-annualreport/documents/en/GB25-gesamt-EN_final.pdf",
+    "https://annualreport.eon.com/content/dam/eon-annualreport/documents/en/GB24-gesamt-EN_final.pdf",
+    "https://quartr.com/companies/e-on-se_3976",
+    "https://stockanalysis.com/quote/etr/EOAN/financials/balance-sheet/"
+   ]
+  },
+  "BAYN": {
+   "cargado": "2026-12-25",
+   "hasta": "2026-09-30",
+   "moneda": "EUR",
+   "acciones": 982.42,
+   "hoy": {
+    "neto": 4755,
+    "ebitda": 10180,
+    "deuda_neta": 31083
+   },
+   "anios": {
+    "2021": {
+     "precio": 47.0,
+     "acciones": 982.42,
+     "neto": 6396,
+     "ebitda": 11179,
+     "deuda_neta": 33137
+    },
+    "2022": {
+     "precio": 48.325,
+     "acciones": 982.42,
+     "neto": 7800,
+     "ebitda": 13513,
+     "deuda_neta": 31809
+    },
+    "2023": {
+     "precio": 33.63,
+     "acciones": 982.42,
+     "neto": 6278,
+     "ebitda": 11706,
+     "deuda_neta": 34498
+    },
+    "2024": {
+     "precio": 19.314,
+     "acciones": 982.42,
+     "neto": 4961,
+     "ebitda": 10123,
+     "deuda_neta": 32626
+    },
+    "2025": {
+     "precio": 37.01,
+     "acciones": 982.42,
+     "neto": 4824,
+     "ebitda": 9669,
+     "deuda_neta": 29843
+    }
+   },
+   "cuenta": "neto = «Core earnings per share» (6,51; 7,94; 6,39; 5,05; 4,91 euros) × 982,42 millones de acciones; ebitda = «EBITDA before special items»; deuda_neta = «Net financial debt» de Bayer. 12 meses al 30/09/2026: ganancia por acción = 4,91 × 3,97 ÷ 4,03 = 4,84 (Bayer cambió el método en 2026 y volvió a presentar los nueve meses de 2025 con el nuevo, así que se lleva el año 2025 por lo que varió); ebitda = 9.669 − 7.701 + 8.212 = 10.180. Por qué: los juicios del glifosato (7.850 millones en 2025) y los deterioros de Monsanto dan pérdida contable cuatro años seguidos, y Yahoo los suma a la depreciación.",
+   "fuentes": [
+    "https://reports.bayer.com/annual-report-2025/en/_assets/downloads/entire-bayer-ar25.pdf",
+    "https://bag-p-001.sitecorecontenthub.cloud/api/public/content/bayer-quarterly-statement-q3-2026",
+    "https://www.bayer.com/sites/default/files/2025-03/bayer-annual-report-2024.pdf"
+   ]
+  },
+  "EQTL3": {
+   "cargado": "2026-12-25",
+   "hasta": "2026-09-30",
+   "moneda": "BRL",
+   "acciones": 1256.3,
+   "hoy": {
+    "neto": 961
+   },
+   "anios": {
+    "2023": {
+     "precio": 35.72,
+     "acciones": 1117.0,
+     "neto": 1312
+    },
+    "2024": {
+     "precio": 27.4,
+     "acciones": 1249.3,
+     "neto": 1566
+    },
+    "2025": {
+     "precio": 38.5,
+     "acciones": 1258.2,
+     "neto": 1820
+    }
+   },
+   "cuenta": "neto = «Lucro líquido ajustado» consolidado que publica Equatorial (2.113; 2.522; 2.646 millones de reales) − la participación de los minoritarios informada (801; 956; 826). 12 meses al 30/09/2026: 802 (4T25) + 359 (1T26) + 110 (2T26) + 535 (3T26) = 1.806 − 845 de minoritarios = 961. Por qué: la ganancia contable mezcla la venta de las líneas de transmisión (2.249 millones de ganancia) y los deterioros de las energías renovables (más de 4.000 millones), y la «sin extraordinarios» de Stock Analysis (3.776) también saca gastos financieros que la empresa sí cuenta: con ella el P/E daba 11,7. El EV/EBITDA queda con la cuenta de la app.",
+   "fuentes": [
+    "https://api.mziq.com/mzfilemanager/v2/d/62b21cba-838c-49a4-aaef-e0fb2350c169/446cc291-fc0f-ebb5-a1a5-7af697b07c3e?origin=1",
+    "https://api.mziq.com/mzfilemanager/v2/d/62b21cba-838c-49a4-aaef-e0fb2350c169/b1f651f0-9cd8-d2e0-87f0-498cd4b24f8b?origin=2",
+    "https://www.nordinvestimentos.com.br/blog/equatorial-eqtl3-resultados-1t26/",
+    "https://www.jornaldocomercio.com/economia/2026/11/1270223-equatorial-tem-lucro-liquido-ajustado-de-rs-535-mi-no-terceiro-trimestre-de-2026.html",
+    "https://stockanalysis.com/quote/bvmf/EQTL3/financials/"
+   ]
+  },
+  "BAS": {
+   "cargado": "2026-12-25",
+   "hasta": "2026-09-30",
+   "moneda": "EUR",
+   "acciones": 859.2,
+   "hoy": {
+    "neto": 2569
+   },
+   "anios": {
+    "2021": {
+     "precio": 61.78,
+     "acciones": 918.5,
+     "neto": 6209
+    },
+    "2022": {
+     "precio": 46.39,
+     "acciones": 893.9,
+     "neto": 6222
+    },
+    "2023": {
+     "precio": 48.78,
+     "acciones": 892.5,
+     "neto": 2481
+    },
+    "2024": {
+     "precio": 42.46,
+     "acciones": 892.5,
+     "neto": 3133
+    },
+    "2025": {
+     "precio": 44.44,
+     "acciones": 884.3,
+     "neto": 1981
+    }
+   },
+   "cuenta": "neto = «Adjusted earnings per share» de BASF (6,76; 6,96; 2,78; 3,51; 2,24 euros: sin partidas especiales ni amortización de intangibles; 2024 y 2025, sin el negocio de recubrimientos que vendió) × acciones. 12 meses al 30/09/2026 = 2,24 − 2,58 + 3,33 = 2,99. Por qué: la ganancia sin extraordinarios de Stock Analysis (1.085 millones en 2022, contra 6.222 de la empresa) le deja adentro la pérdida de su participación en Wintershall Dea (4.499 millones en 2022, en «Earnings From Equity Investments») y la amortización de lo que compró, y el P/E de su historia daba 33 veces: la app la veía barata y es al revés (el P/E con la ganancia que esperaban los analistas en cada año fue de 11 a 18 veces, y hoy es 18). El EV/EBITDA queda con la cuenta de la app (8,4 contra 7,8; con las cifras de la empresa da 8,1 contra 8,0).",
+   "fuentes": [
+    "https://report.basf.com/2025/en/overviews/ten-year-summary.html",
+    "https://report.basf.com/2025/en/combined-managements-report/basf-groups-business-year/results-of-operations/further-indicators-of-results-of-operations.html",
+    "https://www.basf.com/dam/jcr:af64b61a-09a1-4eb3-8422-989b7cd74679/basf/www/cn/documents/en/news-and-media/newsrelease/2026/10/P181e_Important-Figures.pdf",
+    "https://stockanalysis.com/quote/etr/BAS/financials/income-statement/"
+   ]
+  }
+ }
+}

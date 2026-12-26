@@ -94,6 +94,7 @@ def procesar(ticker, facts, archivo, cambios, hoy=None, splits=None):
     # v1.5.66: cada informe de la SEC se lleva a la base de hoy de Yahoo con su propio factor (directo o encadenado: sec.llevar_a_base)
     sec_b, fac, sin_base = S.llevar_a_base(sec_anios, facts, base, splits, hoy)
     nuevo, todos = H.sumar_anios_viejos(base, sec_b, tk, None, hoy=hoy)
+    nuevo["otra_definicion"] = S.otra_definicion(sec_anios, base, tk)      # 24/12/2026: filas que la ficha no muestra en los años viejos (otra definición)
     distintos = sorted({f for f, _ in fac.values() if f != 1.0})
     det_f = (f"ganancia por acción llevada a la base de Yahoo (factores {', '.join(f'{x:g}' for x in distintos)})" if distintos else "")
     if sin_base:
@@ -125,6 +126,8 @@ def procesar(ticker, facts, archivo, cambios, hoy=None, splits=None):
     if det_f:
         det = f"{det} · {det_f}"
     if not sumados and not corregidos:
+        if reg and reg.get("otra_definicion") != nuevo["otra_definicion"]:
+            archivo[tk] = {**reg, "otra_definicion": nuevo["otra_definicion"]}
         return "nada_nuevo", det, []
     nuevo["anios"] = dict(sorted(anios.items()))
     archivo[tk] = nuevo
@@ -288,9 +291,9 @@ def main(tickers=None):
              "", f"■ Sin datos anuales en la SEC: {len(filas['sin_datos'])}"] + [f"   {x}" for x in filas["sin_datos"]] + [
              "", f"■ No presentan informes en la SEC: {len(filas['sin_cik'])} ({', '.join(filas['sin_cik'])})",
              "", f"■ Errores: {len(filas['error'])}"] + [f"   {x}" for x in filas["error"]] + [
-             "", f"■ Gasto por intereses / intereses pagados completados desde la SEC (Yahoo los dejaba vacíos): {len(filas['huecos'])}"] + [
+             "", f"■ Renglones que Yahoo dejaba vacíos, completados desde la SEC (intereses y, desde el 24/12/2026, los demás): {len(filas['huecos'])}"] + [
              f"   {x}" for x in filas["huecos"]] + [
-             "", f"■ Intereses que no se completaron porque el año no coincide: {len(filas['huecos_no'])}"] + [f"   {x}" for x in filas["huecos_no"]] + [
+             "", f"■ Renglones que no se completaron porque el año no coincide: {len(filas['huecos_no'])}"] + [f"   {x}" for x in filas["huecos_no"]] + [
              "", "■ Siguen sin gasto por intereses en su último año (ni Yahoo ni la SEC): " + ", ".join(sin_intereses(archivo, tickers)),
              "", f"■ Control de ventas (v1.5.125): {len([a for a in alertas_sec if a['tipo'] == 'ventas resueltas'])} resueltas con la SEC "
                  f"({n_arch} en el archivo, {n_paq} en los paquetes); siguen pendientes: {pend}"] + [

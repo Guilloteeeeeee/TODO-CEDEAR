@@ -1,5 +1,5 @@
 {
- "nota": "v1.5.76 — Empresas con financiera propia (Guille 17/11/2026: «sí, hagámoslo como hace SSD»). La financiera pide prestado para prestarles a quienes compran los productos de la empresa; sus intereses son el costo de ese negocio de préstamos y los pagan los intereses de sus clientes (igual que en un banco). Por eso, en el score de dividendos v1, la cobertura de intereses y la deuda neta ÷ EBITDA se miden SOLO del negocio industrial, como SSD y las calificadoras. v1.5.77 (Guille 17/11/2026: renovar cada trimestre en la misma tarea que el FFO, el CET1 y la solvencia): en lugar de anio puede ir hasta (AAAA-MM-DD, cierre del último trimestre): deuda y caja a esa fecha, intereses y ebit/ebitda de los 12 meses que terminan ahí (si falta ebit o ebitda se usa la columna de 12 meses de Yahoo); con más de 200 días avisa «renovar». Campos (montos en la moneda de los estados de la empresa, en unidades, no millones): anio = año fiscal de las cifras; intereses = intereses del negocio industrial (si falta, se usa la cobertura normal porque Yahoo ya trae los intereses sin la financiera); ebit = resultado operativo del negocio industrial (si falta, el consolidado de ese año, que en estas empresas ya tiene restados los intereses de la financiera); deuda y caja del negocio industrial (caja = efectivo y equivalentes más inversiones de corto plazo), o deuda_neta directa (negativa = le sobra caja); ebitda = del negocio industrial (si falta, el consolidado de ese año); medida, fuentes, cargado. pendiente = falta la cifra de deuda (se sigue usando la consolidada) y por qué no cambia el puntaje. Renovar cada año cuando sale el informe anual.",
+ "nota": "v1.5.76 — Empresas con financiera propia (Guille 17/11/2026: «sí, hagámoslo como hace SSD»). La financiera pide prestado para prestarles a quienes compran los productos de la empresa; sus intereses son el costo de ese negocio de préstamos y los pagan los intereses de sus clientes (igual que en un banco). Por eso, en el score de dividendos v1, la cobertura de intereses y la deuda neta ÷ EBITDA se miden SOLO del negocio industrial, como SSD y las calificadoras. v1.5.77 (Guille 17/11/2026: renovar cada trimestre en la misma tarea que el FFO, el CET1 y la solvencia): en lugar de anio puede ir hasta (AAAA-MM-DD, cierre del último trimestre): deuda y caja a esa fecha, intereses y ebit/ebitda de los 12 meses que terminan ahí (si falta ebit o ebitda se usa la columna de 12 meses de Yahoo); con más de 200 días avisa «renovar». Campos (montos en la moneda de los estados de la empresa, en unidades, no millones): anio = año fiscal de las cifras; intereses = intereses del negocio industrial (si falta, se usa la cobertura normal porque Yahoo ya trae los intereses sin la financiera); ebit = resultado operativo del negocio industrial (si falta, el consolidado de ese año, que en estas empresas ya tiene restados los intereses de la financiera); deuda y caja del negocio industrial (caja = efectivo y equivalentes más inversiones de corto plazo), o deuda_neta directa (negativa = le sobra caja); ebitda = del negocio industrial (si falta, el consolidado de ese año); medida, fuentes, cargado. pendiente = falta la cifra de deuda (se sigue usando la consolidada) y por qué no cambia el puntaje. Renovar cada año cuando sale el informe anual. 25/12/2026 (Guille, punto 5): flujo_libre y dividendos = flujo libre del negocio sin su financiera y dividendos pagados del mismo período (flujo_periodo); si están, el dividendo contra el flujo libre usa esos y no el consolidado, que resta los préstamos a los clientes y los autos que la financiera alquila. Cargados en GM, Toyota y Honda; en las otras seis el consolidado ya da el puntaje más alto de esa medida.",
  "datos": {
   "PCAR": {
    "hasta": "2026-09-30",
@@ -41,7 +41,16 @@
    "intereses": 639000000.0,
    "ebit": 1666000000.0,
    "medida_resultado": "Resultado del negocio industrial CON cargos especiales (decisión de Guille 07/12/2026), 12 meses al 30/09/2026 = año fiscal 2025 − 9 meses 2025 + 9 meses 2026. EBIT ajustado automotriz 12.576 (2025: 12.747 − 2.802 de GM Financial = 9.945; 9 meses 2025: 9.903 − 2.193 = 7.710; 9 meses 2026: 12.303 − 1.962 = 10.341) menos los ajustes de GM, todos del negocio automotor (autos eléctricos, China, juicios, reestructuración): 2025 9.839 − 2.622 + 3.693 = 10.910 → 1.666. Intereses automotrices 727 − 560 + 472 = 639. Millones de dólares.",
-   "cargado_resultado": "2026-12-07"
+   "cargado_resultado": "2026-12-07",
+   "flujo_libre": 10400000000.0,
+   "dividendos": 1184000000.0,
+   "flujo_periodo": "12 meses al 30/09/2026",
+   "medida_flujo": "GM sin GM Financial, 12 meses al 30/09/2026 = año 2025 − 9 meses 2025 + 9 meses 2026, en miles de millones de dólares: «Net automotive cash provided by operating activities» 18,7 − 13,1 + 13,7 = 19,3; «Capital expenditures» 9,2 − 6,1 + 5,8 = 8,9; flujo libre 10,4. Incluye los dividendos que le paga GM Financial (1,5 en 2025). Dividendos pagados: los de Yahoo, 12 meses (1.184 millones).",
+   "fuentes_flujo": [
+    "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000059/gm-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm"
+   ],
+   "cargado_flujo": "2026-12-25"
   },
   "F": {
    "hasta": "2026-09-30",
@@ -90,7 +99,15 @@
    "cargado": "2026-11-17",
    "ebit": 2914494000000.0,
    "medida_resultado": "Año fiscal a marzo 2026: resultado operativo 3.766.216 − Servicios Financieros 851.722 = 2.914.494 millones de yenes; intereses = los pagados del negocio no financiero (90.538), como estaba cargado.",
-   "cargado_resultado": "2026-12-07"
+   "cargado_resultado": "2026-12-07",
+   "flujo_libre": 3360218000000.0,
+   "dividendos": 1238974000000.0,
+   "flujo_periodo": "año fiscal a marzo de 2026",
+   "medida_flujo": "Toyota sin servicios financieros («Non-Financial Services Businesses»), año a marzo de 2026, en millones de yenes: «Net cash provided by operating activities» 5.479.380 − «Additions to fixed assets excluding equipment leased to others» 2.119.162 = 3.360.218. Toyota separa el flujo solo una vez por año. Dividendos pagados del mismo año: 1.238.974.",
+   "fuentes_flujo": [
+    "https://www.sec.gov/Archives/edgar/data/1094517/000119312526264811/d101983d20f.htm"
+   ],
+   "cargado_flujo": "2026-12-25"
   },
   "HMC": {
    "hasta": "2026-09-30",
@@ -104,7 +121,16 @@
    "cargado": "2026-11-28",
    "ebit": -547000000000.0,
    "medida_resultado": "Resultado del negocio industrial CON cargos especiales (decisión de Guille 07/12/2026), 12 meses al 30/09/2026 = año fiscal 2025 − 9 meses 2025 + 9 meses 2026. Resultado operativo sin Servicios Financieros, en yenes: año a marzo 2026 −414,3 − 275,5 = −689,8; abril-septiembre 2025 438,1 − 143,2 = 294,9; abril-septiembre 2026 648,7 − 211,0 = 437,7 → −547,0 mil millones (pérdidas de autos eléctricos). Intereses de 12 meses: falta el del año completo; con resultado negativo la cobertura es crítica igual.",
-   "cargado_resultado": "2026-12-07"
+   "cargado_resultado": "2026-12-07",
+   "flujo_libre": 1058003000000.0,
+   "dividendos": 284390000000.0,
+   "flujo_periodo": "año fiscal a marzo de 2026",
+   "medida_flujo": "Honda sin servicios financieros («Cash Flows, operating companies excluding financial services business»), año a marzo de 2026, en millones de yenes: flujo operativo 1.681.944 − inversiones 623.941 = «Free cash flow» 1.058.003 (resumen de 10 años, p. 53). Dividendos pagados a sus accionistas en el año: 284.390.",
+   "fuentes_flujo": [
+    "https://global.honda/en/integratedreport/pdf/2026/Honda_Report_2026-en-rd.pdf",
+    "https://global.honda/en/investors/library/filings/auto_20260514532752/pdfFile.pdf"
+   ],
+   "cargado_flujo": "2026-12-25"
   },
   "CAT": {
    "hasta": "2026-09-30",
@@ -138,6 +164,29 @@
    "ebit": -196600000.0,
    "medida_resultado": "Resultado del negocio industrial CON cargos especiales (decisión de Guille 07/12/2026), 12 meses al 30/09/2026 = año fiscal 2025 − 9 meses 2025 + 9 meses 2026. Motos (HDMC) + LiveWire: 2025 −28,7 − 75,0 = −103,7; 9 meses 2025 231,7 − 56,6 = 175,1; 9 meses 2026 135,6 − 53,4 = 82,2 → −196,6. Intereses 33,4 − 25,6 + 10,8 = 18,7. Millones de dólares.",
    "cargado_resultado": "2026-12-07"
+  },
+  "MBG": {
+   "hasta": "2026-09-30",
+   "deuda_neta": -31025000000,
+   "medida": "Mercedes-Benz sin Financial Services («Industrial Business») al 30/09/2026: liquidez neta de 31.025 millones de euros (efectivo e inversiones 19.251 + 11.774 de préstamos a la financiera). El consolidado de Yahoo suma toda la deuda con que la financiera presta a los clientes (80.155).",
+   "fuentes": [
+    "https://group.mercedes-benz.com/documents/investors/reports/interim-reports/q3/mercedes-benz-interim-report-q3-2026.pdf",
+    "https://group.mercedes-benz.com/dokumente/investoren/berichte/zwischenberichte/q3/mercedes-benz-fact-sheet-q3-2026.pdf",
+    "https://group.mercedes-benz.com/documents/investors/reports/annual-report/mercedes-benz/mercedes-benz-annual-report-2025-incl-combined-management-report-mbg-ag.pdf"
+   ],
+   "cargado": "2026-12-25",
+   "intereses": 202000000.0,
+   "ebit": 4929000000.0,
+   "medida_resultado": "Resultado del negocio industrial, 12 meses al 30/09/2026 = año 2025 − 9 meses 2025 + 9 meses 2026, en millones de euros: EBIT 5.130 − 3.958 + 3.757 = 4.929 (columna «Industrial Business»); intereses 159 − 105 + 148 = 202 (los de la financiera están en el costo de ventas).",
+   "cargado_resultado": "2026-12-25",
+   "flujo_libre": 2956000000.0,
+   "dividendos": 3322000000.0,
+   "flujo_periodo": "12 meses al 30/09/2026",
+   "medida_flujo": "«Free cash flow of the industrial business», 12 meses al 30/09/2026 = 5.414 − 5.589 + 3.131 = 2.956 millones de euros. Dividendos pagados a sus accionistas en ese período: 3.322 (3,50 por acción).",
+   "fuentes_flujo": [
+    "https://group.mercedes-benz.com/documents/investors/reports/interim-reports/q3/mercedes-benz-interim-report-q3-2026.pdf"
+   ],
+   "cargado_flujo": "2026-12-25"
   }
  }
 }

@@ -1,6 +1,6 @@
 {
  "nota": "Lo escribe valorar_especiales.py. Uso interno: los supuestos no se muestran en pantalla.",
- "calculado": "2026-12-23",
+ "calculado": "2026-12-25",
  "monedas": {
   "BTC": 46922.07,
   "ETH": 1511.18
@@ -295,6 +295,20 @@
    "rango": [
     0.53,
     0.78
+   ]
+  },
+  "ANT": {
+   "metodo": "flujos",
+   "fecha": "2026-12-25",
+   "valor": 64.62,
+   "escenarios": [
+    22.26,
+    60.97,
+    139.94
+   ],
+   "rango": [
+    51.37,
+    83.48
    ]
   }
  }

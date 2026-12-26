@@ -44,8 +44,8 @@ def _universo():
 
 def bajar_uno(simbolo):
     """(pares diarios [(date, cierre)], dividendos [[fecha, monto]], splits [[fecha, factor]]) de toda la historia, o None."""
-    import yfinance as yf
-    h = yf.Ticker(str(simbolo)).history(period="max", interval="1d", auto_adjust=False, actions=True)
+    from data import bolsas
+    h = bolsas.Ticker(str(simbolo)).history(period="max", interval="1d", auto_adjust=False, actions=True)
     if h is None or h.empty or "Close" not in h:
         return None
     fechas = [i.date() for i in h.index]

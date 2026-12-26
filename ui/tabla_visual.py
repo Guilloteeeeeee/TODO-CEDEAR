@@ -29,6 +29,7 @@ from config.industrias import industria_de
 from config.sectors import etiqueta_sector, partes_sector
 from ui.banderas import bandera_html
 from ui.logos import logo_html
+from ui.numeros import ar
 
 # Color de texto (para leer sobre blanco) de cada color de categoria, y color del texto sobre el relleno de la etiqueta
 _TEXTO_OSCURO = {"#eab308": "#a16207",      # v1.5.70: amarillo más tostado (contraste 4,9 a 1 sobre blanco; antes #ca8a04, 2,9 a 1)
@@ -97,7 +98,7 @@ AYUDA_COLUMNAS = {
     "nombre": ("Empresa", "Presioná en la empresa para información detallada."),
     "sector_txt": ("Sector e Industria", "A qué se dedica la empresa: su sector y su industria. Es solo información: no cambia la valoración ni el puntaje."),
     "precio_actual": ("Precio", "Lo que cuesta una acción en su mercado de origen, en dólares (US$). Se actualiza con Yahoo Finance cada pocos minutos "
-                                "(puede tener demora); si no responde, queda el de la última actualización de los datos{fecha}. "
+                                "(puede tener demora); si no responde, queda el de la última actualización de los datos. "
                                 "No es el precio del CEDEAR en pesos: ese está en la página de cada empresa."),
     "market_cap": ("Capitalización bursátil", "Lo que vale la empresa entera en la bolsa (precio × cantidad de acciones), en dólares (US$). "
                                               "M = millón, B = mil millones, T = un billón."),
@@ -113,7 +114,7 @@ AYUDA_COLUMNAS = {
 }
 
 
-def ayuda_texto(clave, fecha=None):
+def ayuda_texto(clave):
     """Texto que se ve al pasar el mouse por el titulo de una columna (titulo y explicacion), o '' si no hay."""
     from ui.criterios import POR_CLAVE
     if clave in AYUDA_COLUMNAS:
@@ -122,7 +123,6 @@ def ayuda_texto(clave, fecha=None):
         titulo, texto = POR_CLAVE[clave]["nombre"], POR_CLAVE[clave]["ayuda"]
     else:
         return ""
-    texto = texto.replace("{fecha}", f" (datos al {fecha})" if fecha else "")
     if clave == "nombre":
         return texto
     return f"**{titulo}.** {texto}"
@@ -541,7 +541,7 @@ def _money(x):
     v = _n(x)
     if v is None:
         return "—"
-    return f"US&#36;&nbsp;{v:,.1f}" if abs(v) >= 1 else f"US&#36;&nbsp;{v:,.2f}"      # v1.2.60: un decimal con punto (US$ 192.3)
+    return "US&#36;&nbsp;" + ar(f"{v:,.1f}" if abs(v) >= 10 else f"{v:,.2f}")      # un decimal (US$ 192,3); debajo de 10 dólares, dos (US$ 1,53; Guille 26/12/2026)
 
 
 def _mcap(x):
@@ -550,8 +550,8 @@ def _mcap(x):
         return "—"
     for lim, suf in ((1e12, "T"), (1e9, "B"), (1e6, "M")):
         if v >= lim:
-            return f"US&#36;&nbsp;{v / lim:.1f}{suf}"
-    return f"US&#36;&nbsp;{v:,.0f}"
+            return "US&#36;&nbsp;" + ar(f"{v / lim:.1f}") + suf
+    return "US&#36;&nbsp;" + ar(f"{v:,.0f}")
 
 
 def _clamp(x, lo=0.0, hi=100.0):
@@ -769,8 +769,8 @@ def barra_empresa_html(row):
 
 def _celda_puntaje(row):
     color = _txt(row.get("color_hex"), "#6e7781")
-    s = _n(row.get("score_total"))
-    num = f"{s:.0f}" if s is not None else "—"
+    from scoring.engine import puntaje_entero
+    num = puntaje_entero(_n(row.get("score_total")))
     u, t = _n(row.get("metricas_usadas")), _n(row.get("metricas_total"))
     met = f"{int(u)}/{int(t)} métr." if u is not None and t else "—"
     return (f'<div class="tv-score" title="Puntaje total (0 = caro, 100 = barato) y métricas usadas">'
@@ -920,20 +920,21 @@ def _celda_dy(row, grande=False):
         d = _dy_datos(row)
         if not d:
             return '<div class="tv2-dy"><div class="tv2-dyn" style="color:#9ca3af">—</div></div>'
-        return f'<div class="tv2-dy" title="Rendimiento por dividendo de hoy. La comparación con su mediana histórica está en la página de la empresa."><div class="tv2-dyn">{d[0]:.2f}%</div></div>'
+        return f'<div class="tv2-dy" title="Rendimiento por dividendo de hoy. La comparación con su mediana histórica está en la página de la empresa."><div class="tv2-dyn">{ar(f"{d[0]:.2f}")}%</div></div>'
     datos = _dy_datos(row)
     cls = "tv2-dy" if grande else "tv2-dy tv2-dyc"
     if not datos:
         return f'<div class="{cls}"><div class="tv2-dyn" style="color:#9ca3af">—</div></div>'
     pct, m, etiqueta, serie = datos
-    mtxt = f"{m:.1f}%" if m and m >= 1 else (f"{m:.2f}%" if m else "")
+    mtxt = ar(f"{m:.1f}%" if m and m >= 1 else (f"{m:.2f}%" if m else ""))
+    ptxt = ar(f"{pct:.2f}%")
     if not m:
-        return f'<div class="{cls}" title="Rendimiento por dividendo de hoy."><div class="tv2-dyn">{pct:.2f}%</div></div>'
+        return f'<div class="{cls}" title="Rendimiento por dividendo de hoy."><div class="tv2-dyn">{ptxt}</div></div>'
     ratio = pct / m
     if ratio >= 1.02:
-        lectura = f"Hoy rinde más que lo habitual ({pct:.2f}% contra una mediana de {mtxt})."
+        lectura = f"Hoy rinde más que lo habitual ({ptxt} contra una mediana de {mtxt})."
     elif ratio <= 0.98:
-        lectura = f"Hoy rinde menos que lo habitual ({pct:.2f}% contra una mediana de {mtxt})."
+        lectura = f"Hoy rinde menos que lo habitual ({ptxt} contra una mediana de {mtxt})."
     else:
         lectura = f"Hoy rinde lo mismo que lo habitual (mediana de {mtxt})."
     color = _color_dy(row, ratio)
@@ -945,8 +946,8 @@ def _celda_dy(row, grande=False):
         dibujo = _svg_dy(ratio, color) if grande else _svg_dy(ratio, color, W=96, H=18)
     pie = f'<div class="tv2-dym">{html.escape(etiqueta)}: <b>{mtxt}</b></div>'
     if grande:
-        return f'<div class="{cls}" title="{html.escape(tip)}"><div class="tv2-dyn">{pct:.2f}%</div>{dibujo}{pie}</div>'
-    return f'<div class="{cls}" title="{html.escape(tip)}"><div class="tv2-dyr"><span class="tv2-dyn">{pct:.2f}%</span>{dibujo}</div>{pie}</div>'
+        return f'<div class="{cls}" title="{html.escape(tip)}"><div class="tv2-dyn">{ptxt}</div>{dibujo}{pie}</div>'
+    return f'<div class="{cls}" title="{html.escape(tip)}"><div class="tv2-dyr"><span class="tv2-dyn">{ptxt}</span>{dibujo}</div>{pie}</div>'
 
 
 # --- celdas de la tabla de empresas (estética nueva, Guille 21/12/2026; el estilo está en ui/estilo.py) ---------------------------------------------------
@@ -1044,12 +1045,13 @@ def _t_valoracion(row):
             f'<div class="tn-li" role="img" aria-label="{n}"><i class="k{k}" style="left:{_clamp(100 - s, 3, 97):.1f}%"></i></div><div class="tn-no">{n}</div></div>')
 
 
-def _t_puntaje(v):
-    """Número y barrita celeste; sin dato, un guion."""
+def _t_puntaje(v, valoracion=False):
+    """Número y barrita celeste; sin dato, un guion. `valoracion`: el puntaje de precio (puntaje_entero); si no, el de Seguridad del Dividendo, que ya es entero."""
+    from scoring.engine import puntaje_entero
     v = _n(v)
     if v is None:
         return '<span class="tn-sin">—</span>'
-    return f'<div class="tn-sc"><b>{v:.0f}</b><span><i style="width:{_clamp(v):.0f}%"></i></span></div>'
+    return f'<div class="tn-sc"><b>{puntaje_entero(v) if valoracion else f"{v:.0f}"}</b><span><i style="width:{_clamp(v):.0f}%"></i></span></div>'
 
 
 def html_tabla_visual(df: pd.DataFrame, estado=None, extras=(), visibles=None) -> str:
@@ -1067,7 +1069,7 @@ def html_tabla_visual(df: pd.DataFrame, estado=None, extras=(), visibles=None) -
         "market_cap": ("tv2-c c-cap", "Cap. Bursátil", _t_mcap),
         "precio_actual": ("tv2-c c-pre", "Precio", _t_precio),
         "fv_upside": ("tv2-c tv2-v c-val", "Valoración", _t_valoracion),
-        "score_total": ("tv2-c c-pts", "Calidad", lambda r: _t_puntaje(r.get("score_total"))),
+        "score_total": ("tv2-c c-pts", "Calidad", lambda r: _t_puntaje(r.get("score_total"), True)),
         "seg_div": ("tv2-c c-sdv", "Seg. Dividendo", lambda r: _t_puntaje(r.get("seg_div"))),
     }
     filas = []

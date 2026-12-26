@@ -129,13 +129,23 @@ def _m(v, mon):
     return f"{v / 1e6:,.0f} millones de {mon}".replace(",", ".")
 
 
+def _provisiones(sa_provisiones):
+    """Las provisiones con el signo con que hay que sumarlas. En la hoja de los bancos van en positivo (negativas = las liberó); en la de las empresas
+    comunes Stock Analysis muestra los costos en negativo: si todas vienen negativas, es un costo y se da vuelta (Nu, 4.204,9)."""
+    p = sa_provisiones or {}
+    todas = [v for v in list((p.get("anios") or {}).values()) + [p.get("ttm")] if v]
+    if todas and all(v < 0 for v in todas):
+        return {"ttm": abs(p["ttm"]) if p.get("ttm") else p.get("ttm"), "anios": {a: abs(v) if v else v for a, v in (p.get("anios") or {}).items()}}
+    return p
+
+
 def _sa_comparable(y, s, prov):
     """v1.5.127: Stock Analysis comparable con Yahoo. En los bancos (Stock Analysis trae provisiones por incobrables), Stock Analysis da las
     ventas DESPUÉS de provisiones: se le suman para llevarlas a ANTES de provisiones, el criterio único de los bancos (Guille 15/12, opción A;
     BAC 107.422 + 5.675 = 113.097, NU 6.991,2 + 4.204,9 = 11.196,1, igual que Fiscal AI)."""
     if s is None or prov is None:
         return s
-    return s + abs(prov)
+    return s + prov          # 24/12/2026: con su signo; negativas = el banco liberó provisiones (JPMorgan 2021: 130,9 − 9,3 = 121,6, el del informe)
 
 
 BANCO = "Stock Analysis + provisiones (banco: ventas antes de provisiones, Guille 15/12; la SEC usa otra definición)"
@@ -146,7 +156,12 @@ MANUAL = "Yahoo (la SEC no tiene este dato: revisar a mano)"
 # Guille 21/12/2026: empresas en las que Stock Analysis usa otra definición de ventas y el control de 5 % contra Stock Analysis no sirve
 # (avisaría todos los años). PAC: Yahoo, la SEC y la empresa dan el total con las obras de la concesión (IFRIC 12); Stock Analysis las deja
 # afuera. Para estas, las ventas no se comparan con Stock Analysis (el control de cambios contra el archivo histórico sigue).
-SA_OTRA_DEFINICION = {"PAC"}
+# ING (25/12/2026, error corregido): Stock Analysis y la SEC llevan la contabilidad del informe para Estados Unidos (NIIF completas: 30.418 millones de euros en 2022
+# y 18.121 en 2023) y la ganancia de la app es la que publica el banco (NIIF de la Unión Europea). Los ingresos parecían caer 40 % de un año al otro, cuando
+# el banco informó 22.615 en 2024 y 23.035 en 2025: van los de Yahoo (22.554 y 22.903), como la ganancia por acción (Guille 21/12/2026).
+# MUFG y HDFC Bank (25/12/2026, error corregido): los ingresos eran de una contabilidad y la ganancia de otra. MUFG va entero con la japonesa, que es la que publica
+# (sus ingresos, a mano desde sus informes: Yahoo no los trae); HDFC, entero con la de EE.UU., que es la de Yahoo y su informe para la SEC.
+SA_OTRA_DEFINICION = {"PAC", "ING", "MUFG", "HDB"}
 
 
 def revisar(ticker, estados, reg_archivo, sa_ingresos, sa_moneda, registro, hoy=None, sa_provisiones=None, fila=FILA, nombre_cambio=False,
@@ -168,9 +183,9 @@ def revisar(ticker, estados, reg_archivo, sa_ingresos, sa_moneda, registro, hoy=
     mon = (estados or {}).get("moneda") or "USD"
     guardados = (reg_archivo or {}).get("anios") or {}
     sa_anios = dict((sa_ingresos or {}).get("anios") or {})
-    prov = (sa_provisiones or {}).get("anios") or {}
+    prov = _provisiones(sa_provisiones).get("anios") or {}
     misma_moneda = (sa_moneda or "USD") == mon
-    if fila == FILA and str(ticker).upper() in SA_OTRA_DEFINICION:   # Guille 21/12/2026 (PAC)
+    if fila == FILA and str(ticker).upper() in SA_OTRA_DEFINICION:   # Guille 21/12/2026 (PAC); ING
         sa_anios, misma_moneda = {}, False
     for i, a in enumerate(anios):
         if a in sa_anios and fila == FILA:
@@ -181,6 +196,10 @@ def revisar(ticker, estados, reg_archivo, sa_ingresos, sa_moneda, registro, hoy=
         k = _clave(ticker, a, fila)
         caso = registro.get(k)
         s = sa_anios.get(a) if misma_moneda else None
+        if caso and str(caso.get("estado") or "").startswith("corrección a mano") and caso.get("valor_final") is not None:
+            if y_nuevo != caso["valor_final"]:             # 24/12/2026: una corrección con fuente manda siempre, aunque Yahoo y Stock Analysis coincidan entre sí
+                _poner(estados, a, caso["valor_final"], f"{caso['estado']} (control del {caso.get('resuelto', '')})", fila)
+            continue
         banco = fila == FILA and prov.get(a) is not None and s is not None
         if banco:                                          # v1.5.127 (Guille 15/12, opción A): criterio único de los bancos
             if caso and not caso.get("banco"):
@@ -197,6 +216,11 @@ def revisar(ticker, estados, reg_archivo, sa_ingresos, sa_moneda, registro, hoy=
                 alertas.append({"ticker": ticker, "tipo": nom, "detalle": (
                     f"{nom} {a} (banco): Yahoo da {_m(y_nuevo, mon) if y_nuevo is not None else 'sin dato'} y no cierra con Stock Analysis + "
                     f"provisiones ({_m(s, mon)}): se usa Stock Analysis + provisiones (ventas antes de provisiones)")})
+            continue
+        if caso and caso.get("estado") != PENDIENTE and caso.get("sec") and caso.get("valor_final") and y_nuevo is not None \
+                and not _difiere(y_nuevo, caso["sec"], MISMA_DEFINICION) and abs(caso["valor_final"] / caso["sec"] - 1) > abs(y_nuevo / caso["sec"] - 1) + 0.001:
+            # 24/12/2026: Yahoo trae ahora el número de la SEC y lo resuelto estaba más lejos (Blackstone: 2022, 7.133 → 8.518; 2025, 14.213 → 14.450)
+            caso.update({"estado": "Yahoo (confirmado por la SEC)", "yahoo": y_nuevo, "valor_final": y_nuevo, "resuelto": hoy})
             continue
         if caso and caso.get("estado") != PENDIENTE and caso.get("valor_final") is not None:
             if y_nuevo is not None and not _difiere(y_nuevo, caso["valor_final"]):
@@ -256,6 +280,66 @@ def revisar(ticker, estados, reg_archivo, sa_ingresos, sa_moneda, registro, hoy=
     return alertas
 
 
+MISMA_DEFINICION = 0.02             # el renglón de Yahoo (o Stock Analysis) tiene la definición del año si su último año fiscal coincide dentro de 2 %
+PARECIDA = 0.06                     # si ninguno coincide, el más parecido hasta 6 % (Nu: 10.627 contra 11.196)
+
+
+def _elegir_12m(v, candidatas):
+    """La candidata [fuente, 12 meses, último año] cuyo año coincide con el que quedó (`v`): la primera dentro de MISMA_DEFINICION; si no hay, la más
+    parecida dentro de PARECIDA; si no, None."""
+    c = [(abs(q / v - 1), i, x) for i, x in enumerate(candidatas or []) for q in (x[2],) if q and x[1] is not None] if v else []
+    iguales = [y for y in c if y[0] <= MISMA_DEFINICION]
+    mejor = min(iguales, key=lambda y: y[1]) if iguales else min((y for y in c if y[0] <= PARECIDA), key=lambda y: y[:2], default=None)
+    return mejor[2] if mejor else None
+
+
+def doce_meses(ticker, estados, sa_ingresos, sa_moneda, sa_provisiones=None):
+    """24/12/2026 (error corregido; regla de Guille del 15/12: «toda definición se aplica igual en el dato de hoy y en los años»): las ventas de 12 meses con
+    la MISMA definición que las del último año fiscal. Se mira qué fuente da el número que quedó en el año (los renglones de Yahoo; Stock Analysis; en los
+    bancos, Stock Analysis + provisiones) y de esa misma fuente salen los 12 meses. Antes parecía que se desplomaban o se duplicaban (Santander Brasil
+    104,8 → 48,0 mil millones de reales; Nu 11,2 → 21,0). Si ninguna coincide, los 12 meses quedan vacíos antes que con otra definición.
+    Devuelve True si cambió la columna."""
+    cand_y = (estados or {}).pop("_ventas", None) or {}
+    anios, f = _fila(estados)
+    ttm = next((a for a in anios if isinstance(a, str) and a.endswith("(TTM)")), None)
+    fy = next((a for a in anios if isinstance(a, int)), None)
+    if f is None or ttm is None or fy is None:
+        return False
+    v = f[1][anios.index(fy)]
+    actual = f[1][anios.index(ttm)]
+    if not v:
+        return False
+    fu = ((estados.get("fuentes") or {}).get(FILA) or {})
+    de_fy = str(fu.get(fy) or fu.get(str(fy)) or "")
+    cand = [("Yahoo" + ("" if k == "Total Revenue" else f" ({k})"), x[0], x[1]) for k, x in cand_y.items()]
+    if (sa_moneda or "USD") == (estados.get("moneda") or "USD"):
+        s, pr = sa_ingresos or {}, _provisiones(sa_provisiones)
+        s_fy, p_fy = (s.get("anios") or {}).get(fy), (pr.get("anios") or {}).get(fy)
+        de_sa = "Stock Analysis" in de_fy and not de_fy.startswith("Yahoo")
+        banco = de_fy.startswith("Stock Analysis + provisiones") or p_fy is not None
+        if banco:
+            if s.get("ttm") and pr.get("ttm") is not None:
+                q = _sa_comparable(None, s_fy, p_fy) if s_fy is not None and p_fy is not None else (v if de_sa else None)
+                cand.append((BANCO, _sa_comparable(None, s["ttm"], pr["ttm"]), q))
+        elif s.get("ttm"):
+            cand.append(("Stock Analysis (la misma definición que el último año fiscal)", s["ttm"], s_fy if s_fy is not None else (v if de_sa else None)))
+    cand = [[e, t, q] for e, t, q in cand if t is not None and q]
+    if cand:
+        estados["ventas_12m"] = {"anio": fy, "candidatas": cand}      # quedan guardadas: si la SEC cambia después la fuente del año, los 12 meses la siguen (`aplicar_resueltos`)
+    elegida = _elegir_12m(v, cand)
+    if not cand_y and not cand:
+        return False                                          # sin nada con que comparar (pruebas, datos viejos): no se toca
+    if elegida is None:
+        if actual is None:
+            return False
+        _poner(estados, ttm, None, f"sin dato de 12 meses con la definición del año (Yahoo daba {_m(actual, estados.get('moneda') or 'USD')})")
+        return True
+    if actual is not None and not _difiere(actual, elegida[1], 0.02):
+        return False
+    _poner(estados, ttm, elegida[1], elegida[0] + (f"; Yahoo daba {_m(actual, estados.get('moneda') or 'USD')}" if actual is not None else ""))
+    return True
+
+
 def resolver_con_sec(ticker, sec_anios, registro, presenta=True, hoy=None):
     """La llama bajar_sec.py para cada empresa. `sec_anios` = data/sec.a_anios(companyfacts) ({"2025": {"moneda", "resultados": {…}, …}}),
     `presenta` = False si la empresa no presenta informes en la SEC. Resuelve los casos pendientes de ese ticker y devuelve las alertas.
@@ -304,6 +388,8 @@ def aplicar_resueltos(paquetes, registro):
             continue
         fila = c.get("fila", FILA)
         est = (paquetes.get(c["ticker"]) or {}).get("estados")
+        if c.get("fin_12m") and str((est or {}).get("fin_12m"))[:10] != c["fin_12m"]:
+            continue                                       # corrección a mano de unos 12 meses que ya no son los de la columna
         anios, f = _fila(est, fila)
         if f is None or c["anio"] not in anios:
             continue
@@ -312,7 +398,23 @@ def aplicar_resueltos(paquetes, registro):
         if f[1][anios.index(c["anio"])] != c["valor_final"] or "hasta la SEC" in fuente or "a confirmar con la SEC" in fuente:
             _poner(est, c["anio"], c["valor_final"], f"{c['estado']} (control del {c.get('resuelto', '')})", fila)
             n += 1
+            _seguir_12m(est, c["anio"], fila)
     return n
+
+
+def _seguir_12m(est, anio, fila=FILA):
+    """24/12/2026 (error corregido): la SEC confirmó las ventas del último año con otra fuente → los 12 meses pasan a la misma. Altria quedaba con los años
+    CON el impuesto al tabaco (23.279) y los 12 meses SIN (20.634): parecía que vendía 11 % menos."""
+    g = est.get("ventas_12m") or {}
+    anios, f = _fila(est, fila)
+    ttm = next((a for a in anios or [] if isinstance(a, str) and a.endswith("(TTM)")), None)
+    if fila != FILA or f is None or ttm is None or g.get("anio") != anio:
+        return False
+    elegida, actual = _elegir_12m(f[1][anios.index(anio)], g.get("candidatas")), f[1][anios.index(ttm)]
+    if elegida is None or (actual is not None and not _difiere(actual, elegida[1], 0.02)):
+        return False
+    _poner(est, ttm, elegida[1], elegida[0] + " (la que confirmó la SEC para el año)", fila)
+    return True
 
 
 def aplicar_al_archivo(archivo, registro):

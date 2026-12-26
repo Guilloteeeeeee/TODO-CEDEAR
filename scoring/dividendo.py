@@ -172,6 +172,13 @@ def _habitual(c):
 CORRIMIENTO_DIAS = 182          # v1.5.89: medio año, para leer el año «corrido» (pago a cuenta + final) en las que pagan 2 veces por año
 
 
+# Dividendo anual de las que pagan desparejo. La definición de Guille (07/12/2026) es «último pago regular × frecuencia; en las semestrales, los 2 últimos». En las que
+# suben y bajan de un pago a otro (AmBev, ASUR, NetEase, Barrick, Vale) eso no es lo que pagan por año: ASUR, 10 × 4 = 40 pesos contra 30 pagados; AmBev, 1,66 reales
+# contra 0,53. Desde el 25/12/2026 (decisión de Guille) va la suma de 12 meses, para el payout y para ver si este año está recortando. Con False vuelve la anterior:
+# cambian 13 payouts y 2 puntajes (Vale, 0 → 7; NetEase, 75 Seguro → 90 Muy seguro, porque deja de marcar que este año paga 3 % menos).
+DESPAREJO_SUMA = True
+
+
 def analizar_dividendos(pagos, hoy=None, sigue_pagando=False, tolerancia=0.01, _corrido=False):
     """Lee la historia de pagos y devuelve años sin recortar, años pagando, aumentos en los últimos 12 años y qué hizo en 2008-09 y 2020.
     - «Dividendo anual regular» de cada año = mediana de sus pagos × pagos habituales por año (la mediana no se mueve por un dividendo
@@ -260,6 +267,11 @@ def analizar_dividendos(pagos, hoy=None, sigue_pagando=False, tolerancia=0.01, _
 
     faltan = []
 
+    # ventana de un año recortada en medio período (así un pago corrido de un año al otro no se cuenta dos veces ni como extraordinario)
+    def en_ventana(fin, f):
+        lado = 365 - 182.5 / max(1, f)
+        return [p for p in todos if 0 <= (fin - _dt.date.fromisoformat(p[0])).days < lado]
+
     def esperados(a):
         """Pagos que ya tendría que haber hecho en el año `a` (el año en curso, hasta hoy; un año completo, la frecuencia habitual)."""
         if a < actual:
@@ -276,6 +288,21 @@ def analizar_dividendos(pagos, hoy=None, sigue_pagando=False, tolerancia=0.01, _
         return (median(m for _, m in por_anio[a]) >= ref and median(m for _, m in por_anio[a + 1]) >= ref
                 and len(por_anio[a + 1]) >= max(1, esperados(a + 1)))
 
+    def no_bajo(a):
+        """24/12/2026 (error de lectura corregido): con pagos desparejos o cuando cambia la cantidad de pagos, la mediana × frecuencia da un año
+        más bajo aunque la empresa haya pagado lo mismo o más (NetEase 2024: 2,43 contra 1,75 dólares; Ericsson 2019: 1 corona contra 1). Si el
+        total del año no bajó, y no fue por un extraordinario ni por un pago corrido o que falta, no es un recorte."""
+        if suma[a] < suma[a - 1] * (1 - tolerancia) or _sobrantes(por_anio[a], f_anio[a]):
+            return False
+        if n[a] <= n[a - 1]:
+            return True
+        if f_anio[a] == f_anio.get(a - 1) and f_anio[a] >= 2:
+            return False                # misma frecuencia y más pagos: al año anterior le falta uno
+        if a + 1 in suma and a + 1 <= ultimo_c:
+            return suma[a + 1] >= suma[a - 1] * (1 - tolerancia)
+        va, vp = (sum(m for _, m in en_ventana(_dt.date(x, 12, 31), f_anio[x])) for x in (a, a - 1))
+        return bool(vp) and va >= vp * (1 - tolerancia)
+
     def recorte(a):
         if a - 1 not in tasa or n.get(a - 1, 0) == 0:
             return False               # antes no pagaba: no hay recorte posible
@@ -283,6 +310,8 @@ def analizar_dividendos(pagos, hoy=None, sigue_pagando=False, tolerancia=0.01, _
             return True                # no pagó en todo el año: suspensión
         if hueco(a):
             faltan.append(a)
+            return False
+        if no_bajo(a):
             return False
         if tasa[a] < tasa[a - 1] * (1 - tolerancia) and (tasa[a - 1] - tasa[a]) / f_anio[a] > REDONDEO:
             # bajó el dividendo regular (más que el redondeo de Yahoo en los montos viejos ajustados por splits: Texas Instruments 2003,
@@ -312,12 +341,45 @@ def analizar_dividendos(pagos, hoy=None, sigue_pagando=False, tolerancia=0.01, _
                 if corr and a not in r_corr and a + 1 not in r_corr and min(corr.get("tasa") or {a: 0}) < a:
                     rec[a] = False
                     calendario.append(a)
+    # 24/12/2026: suma de los pagos regulares de cada año (los últimos f hasta el 31/12, sin los que sobran), para ver el aumento del último trimestre
+    regs = []
+    for a in anios:
+        ps = sorted(por_anio.get(a) or [])
+        for p in _sobrantes(ps, f_anio[a]):
+            ps.remove(p)
+        regs += ps
+    suma_regular = {}
+    for a in anios:
+        ps = [p for p in regs if p[0] <= f"{a}-12-31"][-f_anio[a]:]
+        if n[a] and len(ps) == f_anio[a] and f_anio.get(a - 1) == f_anio[a] and (_dt.date(a, 12, 31) - _dt.date.fromisoformat(ps[0][0])).days < 380:
+            suma_regular[a] = round(sum(m for _, m in ps), 6)
+    f_ult = f_anio[ultimo_c]           # v1.5.61: el año en curso se lee con la frecuencia del último año completo
+    d_ult = _dt.date.fromisoformat(todos[-1][0])
+    ult12 = en_ventana(d_ult, f_ult)
+    sob12 = _sobrantes(ult12, f_ult)
+    reg12 = list(ult12)
+    for p in sob12:
+        reg12.remove(p)
+    reg12.sort()
+    # 24/12/2026: ¿paga desparejo? (en los últimos 2 años los pagos regulares suben y bajan de uno a otro)
+    corte24 = (d_ult - _dt.timedelta(days=730)).isoformat()
+    r24 = [m for f_, m in regs + [p for p in todos if int(p[0][:4]) == actual and p not in sob12] if f_ >= corte24]
+    pasos24 = [b_ / a_ for a_, b_ in zip(r24, r24[1:]) if a_]
+    suben, bajan = sum(1 for x in pasos24 if x > 1.1), sum(1 for x in pasos24 if x < 0.9)
+    desparejo = suben and bajan and suben + bajan >= 3                       # una suba y una baja sueltas (Honeywell y su escisión) no alcanzan
     # año en curso: si el dividendo bajó o dejó de pagarse, los años sin recortar quedan en 0
     en_curso = False
-    f_ult = f_anio[ultimo_c]           # v1.5.61: el año en curso se lee con la frecuencia del último año completo
     if por_anio.get(actual):
-        if median(m for _, m in todos[-f_ult:]) * f_ult < tasa[ultimo_c] * (1 - tolerancia):
+        if DESPAREJO_SUMA and desparejo and f_ult >= 4:
+            # 24/12/2026: en las que pagan desparejo decide la suma (12 meses contra el último año completo, sin extraordinarios), no la mediana
+            antes = suma_regular.get(ultimo_c) or sum(m for p_, m in por_anio[ultimo_c] if (p_, m) not in _sobrantes(por_anio[ultimo_c], f_ult))
+            en_curso = sum(m for _, m in reg12) < antes * (1 - tolerancia)
+        elif median(m for _, m in todos[-f_ult:]) * f_ult < tasa[ultimo_c] * (1 - tolerancia):
             en_curso = True
+            # 24/12/2026: si los pagos de este año no son menores que el último del año pasado, la baja fue el año pasado, no este (Dow: julio de 2025)
+            reg = [p for p in sorted(por_anio.get(ultimo_c) or []) if p not in _sobrantes(por_anio[ultimo_c], f_ult)]
+            if f_ult >= 4 and reg and min(m for _, m in por_anio[actual]) >= reg[-1][1] * (1 - tolerancia) and rec.get(ultimo_c):
+                en_curso = False
     dejo = (hoy - fechas[-1]).days > 365 / f_ult * 1.6 + 15
     incompleto = bool(dejo and sigue_pagando)
     if incompleto:
@@ -363,30 +425,33 @@ def analizar_dividendos(pagos, hoy=None, sigue_pagando=False, tolerancia=0.01, _
     # payout de flujo libre, decisión de Guille 07/12/2026: proporción por acción) y el dividendo anual actual (último pago regular × frecuencia;
     # en las que pagan 2 veces por año, los 2 últimos pagos regulares; Guille 07/12/2026). Son extraordinarios los pagos que sobran sobre la
     # frecuencia habitual, empezando por los que más se alejan de la mediana del período.
-    # ventana de un año recortada en medio período (así un pago corrido de un año al otro no se cuenta dos veces ni como extraordinario)
-    def ventana(fin, f):
-        lado = 365 - 182.5 / max(1, f)
-        return [p for p in todos if 0 <= (fin - _dt.date.fromisoformat(p[0])).days < lado]
     pagado, extra = {}, {}
     for a in anios:
-        va = ventana(_dt.date(a, 12, 31), f_anio[a])
+        va = en_ventana(_dt.date(a, 12, 31), f_anio[a])
         pagado[a] = round(sum(m for _, m in va), 6)
         extra[a] = round(sum(m for _, m in _sobrantes(va, f_anio[a])), 6)
-    d_ult = _dt.date.fromisoformat(todos[-1][0])
-    ult12 = ventana(d_ult, f_ult)
-    sob12 = _sobrantes(ult12, f_ult)
-    reg12 = list(ult12)
-    for p in sob12:
-        reg12.remove(p)
-    reg12.sort()
-    anual_actual = (sum(m for _, m in reg12[-2:]) if f_ult == 2 and len(reg12) >= 2 else reg12[-1][1] * f_ult) if reg12 else None
+    f_act = 4 if f_ult < 4 and len([p for p in en_ventana(d_ult, 4) if p not in sob12]) >= 3 else f_ult      # recién empieza a pagar por trimestre (PayPal)
+    if not reg12:
+        anual_actual = None
+    elif f_act == 2 and len(reg12) >= 2:
+        anual_actual = sum(m for _, m in reg12[-2:])
+    else:
+        anual_actual = reg12[-1][1] * f_act
+    # en las que pagan desparejo (suben y bajan de un pago a otro), lo que pagaron en 12 meses, sin extraordinarios. Una suba o una baja de una sola vez no es desparejo.
+    if f_act > 2 and len(reg12) > 1 and (desparejo or sum(1 for p in todos if (d_ult - _dt.date.fromisoformat(p[0])).days < 365) < f_act):
+        anual_pagado = sum(m for _, m in (en_ventana(d_ult, f_act) if f_act != f_ult else ult12) if (_, m) not in sob12)
+    else:
+        anual_pagado = anual_actual
+    if DESPAREJO_SUMA:
+        anual_actual = anual_pagado
     return {"anios_sin_recorte": sin_recorte, "anios_pagando": pagando, "aumentos_12": aumentos, "frecuencia": frec,
             "recortes": recortes, "racha_subas": racha, "anios_sin_suba": sin_suba,
             "crisis_0809": crisis((2008, 2009), 2007), "crisis_2020": crisis((2020, 2021), 2019), "recorte_en_curso": en_curso,
             "ultimo_completo": ultimo_c, "historial_incompleto": incompleto, "ultimo_pago": todos[-1][0], "datos_faltantes": faltan,
-            "solo_calendario": calendario, "tasa": {a: round(t, 4) for a, t in tasa.items()},
+            "solo_calendario": calendario, "tasa": {a: round(t, 4) for a, t in tasa.items()}, "suma_regular": suma_regular,
             "pagado": pagado, "extra": extra, "pagado_12m": round(sum(m for _, m in ult12), 6),
             "extra_12m": round(sum(m for _, m in sob12), 6), "anual_actual": round(anual_actual, 6) if anual_actual else None,
+            "anual_pagado": round(anual_pagado, 6) if anual_pagado else None,
             "ultimo_regular": reg12[-1][0] if reg12 else None}
 
 
@@ -503,6 +568,7 @@ def entrada(row, estados, historial=None, estimacion=None, grupo=None, dividendo
         from config.sectors import TICKER_TO_SECTOR
         grupo = TICKER_TO_SECTOR.get(row.get("ticker"))
     return {"ticker": row.get("ticker"), "grupo": grupo, "pais": row.get("pais"), "dividendo_anual": row.get("annual_dividend"),
+            "dividendo_anual_app": row.get("dividendo_anual_app"),
             "precio": row.get("precio_actual"), "p_ffo": row.get("p_ffo_actual"), "dy": row.get("dividend_yield_actual"),
             "dy_mediana": row.get("dividend_yield_mediana"), "market_cap": row.get("market_cap"), "moneda_estados": row.get("moneda_estados"),
             "per": _per_informado(row),

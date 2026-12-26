@@ -97,10 +97,18 @@ def _legible(texto: str) -> bool:
 ULTIMO_ERROR = ""   # motivo del ultimo fallo de descarga (para el diagnostico)
 
 
+def _simbolo(ticker):
+    """El ticker como lo escribe Stock Analysis en sus direcciones: las clases de acciones con punto (ako.b, brk.b). 24/12/2026 (error corregido): con guion,
+    «ako-b» daba página inexistente y Andina quedaba sin nada de Stock Analysis."""
+    return str(ticker).lower().replace("-", ".")
+
+
 def _fetch_html(url: str, session=None) -> Optional[str]:
     """Descarga HTML de una URL (respetando robots.txt)."""
     global _FALLOS_SEGUIDOS, ULTIMO_ERROR
     ULTIMO_ERROR = ""
+    from data import bolsas
+    url = bolsas.url_sa(url)                  # tanda 4: las de otra bolsa tienen otra dirección (stocks/ads → quote/etr/ADS)
     if not sa_disponible():
         ULTIMO_ERROR = "Stock Analysis se dejo de consultar en esta corrida (bloqueos, paginas ilegibles o sin tabla, varias seguidas)"
         return None
@@ -434,7 +442,7 @@ def fetch_ratios_stockanalysis(ticker: str, session=None) -> dict:
     }
 
     # Normalizar ticker para URL (BRK-B → brk-b)
-    ticker_url = ticker.lower().replace(".", "-")
+    ticker_url = _simbolo(ticker)
     base = f"https://stockanalysis.com/stocks/{ticker_url}"
 
     try:
@@ -790,8 +798,12 @@ _ESCALA_SA = {"millions": 1e6, "billions": 1e9, "thousands": 1e3}
 
 
 def leer_fila_anual(html: str, tabla: dict, empieza: tuple, sin: tuple = ()) -> dict:
-    """v1.5.125: una fila de cifras (en la escala de «Financials in millions …») por año fiscal: {"ttm": …, "anios": {2025: …}}."""
-    rot = next((k for k in (tabla or {}) if k.strip().lower().startswith(empieza) and not any(x in k.lower() for x in sin)), None)
+    """v1.5.125: una fila de cifras (en la escala de «Financials in millions …») por año fiscal: {"ttm": …, "anios": {2025: …}}.
+    24/12/2026 (error de lectura corregido): manda el rótulo exacto. En los bancos la página trae «Revenues Before Loan Losses» (antes de las
+    provisiones) arriba de «Revenue» (después): la app leía la primera y le sumaba otra vez las provisiones (JPMorgan 2025: 196,7 mil millones en
+    vez de 182,4; Santander Brasil 104,7 en vez de 75,2)."""
+    rot = next((k for k in (tabla or {}) if k.strip().lower() in empieza), None) or next(
+        (k for k in (tabla or {}) if k.strip().lower().startswith(empieza) and not any(x in k.lower() for x in sin)), None)
     if not rot:
         return {}
     m = re.search(r"Financials in (millions|billions|thousands)", html or "")
@@ -838,7 +850,7 @@ def leer_acciones(html: str, tabla: dict = None) -> dict:
 
 def fetch_eps_stockanalysis(ticker: str, session=None) -> dict:
     """Ganancia por acción (12 meses y por año) de Stock Analysis, con la moneda de sus estados. {} si no responde."""
-    ticker_url = ticker.lower().replace(".", "-")
+    ticker_url = _simbolo(ticker)
     time.sleep(REQUEST_DELAY)
     out, html = {}, None
     for pagina in ("income-statement/", ""):          # estado de resultados (EPS diluida) y, si no, la página general (Earnings Per Share)
@@ -888,10 +900,21 @@ def leer_filas_sa(html: str, grupo: str) -> dict:
     return out
 
 
+_MESES_EN = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
+
+
+def _fin_12m(html):
+    """La fecha en que terminan los 12 meses de esa página («Sep 30, 2026» → «2026-09-30»), o None."""
+    from data import limpieza as LI
+    t = (LI._tablas(html) or {}).get("Period Ending") or {}
+    m = re.search(r"([A-Z][a-z]{2})[a-z]* (\d{1,2}), (\d{4})", str(next((v for k, v in t.items() if "TTM" in str(k).upper()), "")))
+    return f"{m.group(3)}-{_MESES_EN[m.group(1).lower()]:02d}-{int(m.group(2)):02d}" if m and m.group(1).lower() in _MESES_EN else None
+
+
 def fetch_estados_sa(ticker: str, html_resultados: str = None, session=None) -> dict:
     """v1.5.127: filas clave de los tres estados de Stock Analysis: {"moneda", "resultados": {…}, "balance": {…}, "flujo": {…}}.
     El estado de resultados se reusa si ya se bajó (html_resultados). {} si no responde nada."""
-    ticker_url = ticker.lower().replace(".", "-")
+    ticker_url = _simbolo(ticker)
     out = {}
     for grupo, pagina in _PAGINAS_SA.items():
         html = html_resultados if (grupo == "resultados" and html_resultados) else None
@@ -902,6 +925,8 @@ def fetch_estados_sa(ticker: str, html_resultados: str = None, session=None) -> 
             continue
         m = _MONEDA_SA.search(html)
         out.setdefault("moneda", m.group(1) if m else "USD")
+        if grupo == "resultados":
+            out["fin_12m"] = _fin_12m(html)
         filas = leer_filas_sa(html, grupo)
         if filas:
             out[grupo] = filas
@@ -914,7 +939,7 @@ def fetch_ratios_completos(ticker: str, session=None) -> dict:
     Devuelve {"ok": bool, "metricas": {...}, "etiquetas": [...], "columnas": [...], "url": str}.
     """
     global _FALLOS_LECTURA
-    ticker_url = ticker.lower().replace(".", "-")
+    ticker_url = _simbolo(ticker)
     url = f"https://stockanalysis.com/stocks/{ticker_url}/financials/ratios/?p=annual"
     resultado = {"ok": False, "metricas": {}, "etiquetas": [], "columnas": [], "url": url}
     try:
@@ -949,7 +974,7 @@ def diagnosticar_pagina(ticker: str, session=None):
     Devuelve (lineas_de_texto, bytes_crudos). Sirve para ver por que no se pudo leer la tabla.
     """
     import requests
-    ticker_url = ticker.lower().replace(".", "-")
+    ticker_url = _simbolo(ticker)
     url = f"https://stockanalysis.com/stocks/{ticker_url}/financials/ratios/?p=annual"
     s = session or requests.Session()
     lineas = []
@@ -990,6 +1015,10 @@ def diagnosticar_pagina(ticker: str, session=None):
 
 # v1.5.127 (Guille 15/12/2026): el EV/EBITDA usa el EBITDA propio de la app (dato de hoy y mediana); Stock Analysis no lo pisa.
 SIN_STOCK_ANALYSIS = {"ev_ebitda"}
+# 25/12/2026 (tanda 4): empresas en las que Stock Analysis calcula mal algún múltiplo; van con la cuenta de la app (capitalización ÷ dato del año).
+#   BPA11: cuenta mal las acciones de los units (P/E 13,9; con las acciones del balance, 11,2).
+#   BBAS3: mezcla dos contabilidades (2021 y 2022 con la internacional; 2023 a 2026 con la brasileña).
+MULTIPLOS_PROPIOS = {"BPA11": {"per", "p_b", "p_fcf", "ps", "ev_ventas", "rend_total"}, "BBAS3": {"per"}}
 
 
 def aplicar_stockanalysis(result: dict, datos_sa: Optional[dict] = None, session=None) -> list:
@@ -1006,7 +1035,7 @@ def aplicar_stockanalysis(result: dict, datos_sa: Optional[dict] = None, session
     anios_hist = dict(result.get("anios_historia") or {})
     for metrica, d in (datos_sa.get("metricas") or {}).items():
         actual, serie = d.get("actual"), d.get("historia") or []
-        if metrica in SIN_STOCK_ANALYSIS:
+        if metrica in SIN_STOCK_ANALYSIS or metrica in MULTIPLOS_PROPIOS.get(str(result.get("ticker", "")).upper(), ()):
             continue
         if metrica == "per" and result.get("per_continuas"):   # Guille 21/12/2026, opción 2: el P/E de Stock Analysis usa la ganancia total
             continue
@@ -1046,11 +1075,22 @@ def leer_dividendo_anual(html: str):
     return float(m.group(1)) if m else None
 
 
+_DIV_ANUAL_OTRA = re.compile(r"Annual Dividend(?:\s|<[^>]*>|&nbsp;|:)*([^<]{1,24})<", re.I)
+
+
+def leer_dividendo_anual_local(html: str):
+    """Lo mismo en la página de otra bolsa: «Annual Dividend €2.80», «0.90 BRL», «5,347.00 KRW» → el número, en la moneda de esa bolsa."""
+    from data import bolsas
+    m = _DIV_ANUAL_OTRA.search(html or "")
+    return bolsas.monto(m.group(1)) if m else None
+
+
 def fetch_dividendo_anual(ticker: str, session=None) -> dict:
     """{"dividendo": 0.68} o {"error": …}."""
     time.sleep(REQUEST_DELAY)
-    html = _fetch_html(f"https://stockanalysis.com/stocks/{ticker.lower().replace('.', '-')}/dividend/", session)
-    v = leer_dividendo_anual(html)
+    html = _fetch_html(f"https://stockanalysis.com/stocks/{_simbolo(ticker)}/dividend/", session)
+    from data import bolsas
+    v = round(bolsas.sa_a_dolares(ticker, leer_dividendo_anual_local(html), por_accion=True) or 0, 4) or None if bolsas.es(ticker) else leer_dividendo_anual(html)
     return {"dividendo": v} if v is not None else {"error": ULTIMO_ERROR or ("la página no trae «Annual Dividend»" if html else "sin respuesta")}
 
 
@@ -1074,7 +1114,8 @@ def leer_capitalizacion(html: str):
 def fetch_capitalizacion(ticker: str, session=None) -> dict:
     """{"capitalizacion": 9.951e9} o {"error": …}."""
     time.sleep(REQUEST_DELAY)
-    html = _fetch_html(f"https://stockanalysis.com/stocks/{ticker.lower().replace('.', '-')}/financials/ratios/?p=annual", session)
-    v = leer_capitalizacion(html)
+    html = _fetch_html(f"https://stockanalysis.com/stocks/{_simbolo(ticker)}/financials/ratios/?p=annual", session)
+    from data import bolsas
+    v = bolsas.sa_a_dolares(ticker, leer_capitalizacion(html))
     return {"capitalizacion": v} if v is not None else {
         "error": ULTIMO_ERROR or ("la página no trae «Market Capitalization»" if html else "sin respuesta")}

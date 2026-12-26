@@ -104,7 +104,7 @@ def desde_sec(facts, hoy=None):
     nor = ME.norma(facts)
     tax = "ifrs-full" if nor == "IFRS" else "us-gaap"
     out = {"norma": nor, "fecha": str(hoy)}
-    op = ME._primero(facts, ME.OPERATIVO)
+    op = ME._primero(facts, ME.primero_la_norma(ME.OPERATIVO, nor))
     out["oficial"] = {str(a): [v[0], v[1]] for a, v in op[0].items() if a >= desde}
     try:                                 # v1.5.127: cierres publicados en la SEC (escisiones: trimestres que le faltan a Yahoo)
         from data import escisiones as _ESC
@@ -172,7 +172,7 @@ def desde_sec(facts, hoy=None):
         caja = junta or (ME._sumar(solo, cp) if cp else {}) or solo
     out["caja"] = {str(a): [v[0], v[1]] for a, v in caja.items() if a >= desde}
     for k, tags, inst in (("acciones", ME.ACCIONES, False), ("minoritaria", ME.MINORITARIA, True), ("preferidas", ME.PREFERIDAS, True)):
-        s = ME._primero(facts, tags, inst)[0]
+        s = ME._primero(facts, ME.primero_la_norma(tags, nor), inst)[0]
         out[k] = {str(a): [v[0], v[1]] for a, v in s.items() if a >= desde}
     out["tiene_deuda_financiera"] = bool(out["deuda"]["sin_prestamos_cp"])
     return out
@@ -297,8 +297,7 @@ def anios_yahoo(income0, balance0, cashflow0, sec, fam):
         elif nor == "IFRS":
             r["deuda"] = tot
         else:
-            afin = ((sec.get("alquileres_financieros") or {}).get(str(a)) or [0])[0]
-            r["deuda"] = tot - (alq or 0) + (afin or 0)
+            r["deuda"] = tot - (alq or 0) + alquiler_financiero(sec, a)
         r["caja"] = celda(balance0, CAJA_Y, col)
         r["mino"] = celda(balance0, MINO_Y, col)
         r["pref"] = celda(balance0, PREF_Y, col)
@@ -307,6 +306,33 @@ def anios_yahoo(income0, balance0, cashflow0, sec, fam):
             continue                          # columna vacía (Yahoo a veces agrega un 5.º año sin datos)
         out[a] = r
     return out
+
+
+ALQ_VIEJO_DIAS = 550              # el último alquiler financiero informado sirve para la deuda de hoy si no es más viejo que esto
+
+
+def alquiler_financiero(sec, anio=None, fecha=None):
+    """Alquileres financieros de la SEC de un año fiscal (`anio`) o el último informado (`fecha` = la del balance de hoy); 0 si no hay. 24/12/2026 (error
+    corregido): no se miraba la moneda. A Nebius, que hasta 2023 presentaba en rublos (era Yandex), se le sumaban 31.697 millones de rublos como si fueran
+    dólares: la deuda daba 45.888 millones (son 14.191) y el EV/EBITDA 99 (es 52). Solo valen los de la moneda en que la empresa presenta hoy."""
+    monedas = {}
+    for k in ("caja", "oficial", "deuda_anual", "minoritaria"):
+        for a, v in ((sec or {}).get(k) or {}).items():
+            if v and len(v) > 1 and str(v[1]).isalpha() and len(str(v[1])) == 3:
+                monedas.setdefault(int(a), v[1])
+    mon = monedas[max(monedas)] if monedas else None
+    if anio is not None:
+        v = ((sec or {}).get("alquileres_financieros") or {}).get(str(anio))
+        return float(v[0] or 0) if v and (mon is None or v[1] == mon) else 0.0
+    u = (sec or {}).get("alquileres_financieros_ultimo")
+    if not u or (mon is not None and u[2] != mon):
+        return 0.0
+    try:
+        if fecha is not None and (_dt.date.fromisoformat(str(fecha)[:10]) - _dt.date.fromisoformat(str(u[0])[:10])).days > ALQ_VIEJO_DIAS:
+            return 0.0
+    except ValueError:
+        pass
+    return float(u[1] or 0)
 
 
 def deuda_cero(balance0, sec):
@@ -528,7 +554,7 @@ def _ultimo_anual_da(cashflow0):
     return None, None
 
 
-def _da_12m(qi, qc, q, cashflow0, sec, control, fin=None):
+def _da_12m(qi, qc, q, cashflow0, sec, control, fin=None, tyc=None, cf=None):
     """Depreciación de los últimos 12 meses -> (valor, fuente). Orden: flujo trimestral de Yahoo → «Reconciled Depreciation» trimestral del
     estado de resultados (misma cifra que la del flujo por año; solo si 4 trimestres suman ±25 % del último año) → 12 meses de la SEC →
     la del último año fiscal (Guille 16/12, grupo 2 opción A: la depreciación cambia poco de un año a otro).
@@ -540,6 +566,11 @@ def _da_12m(qi, qc, q, cashflow0, sec, control, fin=None):
             return t_da["valor"], "SEC (12 meses)"
     if len(q) == 4:
         da4 = [celda(qc, DA_Y, c) for c in q]
+        from data import yahoo_limpio as YL                   # 24/12/2026: el mismo criterio que la ficha
+        c12 = YL._columna_12m(qc, tyc)
+        w = celda(tyc, DA_Y, c12) if c12 is not None else None
+        if w is not None and (cf == "yahoo" or not all(v is not None for v in da4)):
+            return abs(w), "Yahoo (12 meses)"
         if all(v is not None for v in da4):
             return sum(abs(x) for x in da4), "Yahoo"
         rd = [celda(qi, RECONCILED_Y, c) for c in q]
@@ -569,15 +600,24 @@ def _sec_mas_nueva(t, q):
         return False
 
 
-def _op_12m(fam, qi, q, sec):
+def _op_12m(fam, qi, q, sec, ty=None, cr=None):
+    """24/12/2026 (error corregido): `ty` = los 12 meses que publica Yahoo. Van si así lo dice el criterio de la ficha (`cr`, yahoo_limpio.criterio_12m) o si a un
+    trimestre le falta el dato (Boeing sin el segundo de 2026: entraba el oficial de la SEC, con la venta de Jeppesen adentro)."""
+    from data import yahoo_limpio as YL
     fila = OFICIAL_Y if fam == "oficial" else OPERATIVO_Y
     t0 = (sec or {}).get("ttm_oficial") or {}
     if fam == "oficial" and _sec_mas_nueva(t0, q):
         return t0["valor"], "SEC (12 meses; Yahoo sin el último trimestre)"
     if len(q) == 4:
         op4 = [celda(qi, fila, c) for c in q]
+        c12 = YL._columna_12m(qi, ty)
+        w = YL._v(ty, fila, c12) if c12 is not None else None
         if all(v is not None for v in op4):
+            if w is not None and cr == "yahoo":
+                return w, "Yahoo (12 meses)"
             return sum(op4), "Yahoo"
+        if w is not None:
+            return w, "Yahoo (12 meses)"
         t = (sec or {}).get("ttm_oficial") or {}
         if fam == "oficial":
             if t.get("valor") is not None and _cerca(t["fin"], str(q[0])[:10]):
@@ -667,7 +707,31 @@ def elegir_familia(fam_base, qi, income0, sec, hoy):
         "falta el resultado operativo de un trimestre en las dos definiciones de Yahoo: último año oficial. Para revisar a mano."
 
 
-def doce_meses(fam, qi, qc, income0, cashflow0, sec, control=None, info=None):
+SEMESTRALES_12M = True          # 25/12/2026 (Guille, punto 2): False = el último año fiscal, como hasta la v1.5.140
+
+
+def _semestral_12m(fam, income0, cashflow0, ty, tyc):
+    """Las que informan por semestre (Rio Tinto, Vodafone, National Grid, Gold Fields, Unilever) no tienen 4 trimestres para sumar, pero Yahoo publica sus 12
+    meses. Van si terminan después del último año fiscal, igual que ya hacía el P/E: antes el EV/EBITDA de hoy usaba el año fiscal, hasta 11 meses atrás.
+    -> (resultado operativo, depreciación, fecha, de dónde sale la depreciación) o None."""
+    from data import yahoo_limpio as YL
+    try:
+        c, a = max(ty.columns), max(income0.columns)
+        if (c - a).days < 60:
+            return None
+        op = YL._v(ty, OFICIAL_Y if fam == "oficial" else OPERATIVO_Y, c)
+        ct = max(tyc.columns) if tyc is not None and not getattr(tyc, "empty", True) else None
+        da = celda(tyc, DA_Y, ct) if ct is not None and abs((ct - c).days) <= 20 else None
+    except (TypeError, ValueError, AttributeError):
+        return None
+    fd = "Yahoo (12 meses)"
+    if da is None:
+        da, fin = _ultimo_anual_da(cashflow0)
+        fd = f"último año fiscal ({fin})"
+    return (op, abs(da), str(c)[:10], fd) if op is not None and da is not None else None
+
+
+def doce_meses(fam, qi, qc, income0, cashflow0, sec, control=None, info=None, ty=None, tyc=None, cr=None, cf=None):
     """EBITDA de los últimos 12 meses en la moneda de los estados -> (valor, fuente, alerta o None).
     Resultado operativo de la familia (4 trimestres de Yahoo, o los 12 meses de la SEC si es el oficial) + depreciación (`_da_12m`).
     Si falta el resultado operativo de los trimestres: el del último año fiscal (con alerta si la empresa publica trimestres)."""
@@ -675,15 +739,20 @@ def doce_meses(fam, qi, qc, income0, cashflow0, sec, control=None, info=None):
     q = _trimestres(qi)
     nombre = "oficial" if fam == "oficial" else "Yahoo (la empresa no presenta resultado operativo)"
     info = info if info is not None else {}
-    op, fo = _op_12m(fam, qi, q, sec)
+    op, fo = _op_12m(fam, qi, q, sec, ty, cr)
     if op is not None:
         atrasado = bool(fo and "sin el último trimestre" in fo)
-        da, fd = _da_12m(qi, qc, q, cashflow0, sec, control, fin=((sec.get("ttm_oficial") or {}).get("fin") if atrasado else None))
+        da, fd = _da_12m(qi, qc, q, cashflow0, sec, control, fin=((sec.get("ttm_oficial") or {}).get("fin") if atrasado else None), tyc=tyc, cf=cf)
         info.update(op=op, da=da, fuente_op=fo)
         if da is not None:
             if fo == fd == "Yahoo":
                 return op + da, f"{nombre}: 4 trimestres", None
             return op + da, f"{nombre} (12 meses: resultado operativo de {fo}, depreciación de {fd})", None
+    if SEMESTRALES_12M and len(q) < 4:
+        r = _semestral_12m(fam, income0, cashflow0, ty, tyc)
+        if r:
+            info.update(op=r[0], da=r[1], fuente_op="Yahoo (12 meses, informa por semestre)")
+            return r[0] + r[1], f"{nombre} (12 meses a {r[2]}, informa por semestre; depreciación de {r[3]})", None
     # último año fiscal
     fila = OFICIAL_Y if fam == "oficial" else OPERATIVO_Y
     cols = sorted(getattr(income0, "columns", []), reverse=True)
@@ -723,8 +792,7 @@ def deuda_hoy(qb, balance0, sec, sin_deuda):
         if (sec.get("norma") or "US GAAP") == "IFRS":
             deuda = tot
         else:
-            ult = sec.get("alquileres_financieros_ultimo")
-            deuda = tot - (alq or 0) + (ult[1] if ult else 0)
+            deuda = tot - (alq or 0) + alquiler_financiero(sec, fecha=c)
         mino, pref = celda(df, MINO_Y, c) or 0.0, celda(df, PREF_Y, c) or 0.0
         return deuda + mino + pref - caja, {"fecha": str(c)[:10], "deuda": deuda, "caja": caja, "minoritaria": mino, "preferidas": pref}
     return None, None
@@ -773,7 +841,7 @@ def factor_acciones(mc, precio_hoy, qb, balance0, n_inv=1.0):
 
 
 def valuacion(ticker, income0, balance0, cashflow0, qi, qc, qb, hist, mc, sec=None, fx_anio=None, fxr=1.0, n_inv=1.0, precio_hoy=None,
-              hoy=None, cap_anio=None):
+              hoy=None, cap_anio=None, ty=None, tyc=None):
     """Todo el EV/EBITDA propio de una empresa. Montos de Yahoo y de la SEC en la moneda de los estados (sin convertir).
     -> {"actual", "mediana", "anios" {año: valor}, "anios_n", "familia", "fuente_actual", "fuentes_anios", "alertas" [...], "detalle"}"""
     sec = sec or {}
@@ -799,12 +867,16 @@ def valuacion(ticker, income0, balance0, cashflow0, qi, qc, qb, hist, mc, sec=No
             fx_anio, fxr = {}, 1.0
             out["detalle"]["moneda"] = "estados en dólares aunque Yahoo diga otra moneda (la SEC lo confirma): sin conversión"
     # --- dato de hoy ---
+    from data import yahoo_limpio as YL
+    ty = YL.gastos_completos(income0, ty)                      # Vodafone: los 12 meses de Yahoo sin todos los gastos (7.166 y no 3.872 millones), igual que la ficha
+    cr, _q = YL.criterio_12m(qi, ty, income0, ticker)          # 24/12/2026: la suma de trimestres o los 12 meses de Yahoo, igual que la ficha
+    cf = YL.criterio_flujo(qc, tyc, cr)
     info = {}
-    e12, fuente, alerta = doce_meses(fam, qi, qc, income0, cashflow0, sec, control, info)
+    e12, fuente, alerta = doce_meses(fam, qi, qc, income0, cashflow0, sec, control, info, ty, tyc, cr, cf)
     if fam == "oficial" and info.get("op") is not None:
         # E1 (Guille 19/12/2026): si en los 12 meses el oficial se aleja más de 25 % del de Yahoo (un extraordinario), ese período va con Yahoo
         info_y = {}
-        e12_y, fuente_y, alerta_y = doce_meses("yahoo", qi, qc, income0, cashflow0, sec, control, info_y)
+        e12_y, fuente_y, alerta_y = doce_meses("yahoo", qi, qc, income0, cashflow0, sec, control, info_y, ty, tyc, cr, cf)
         if info_y.get("fuente_op", "").startswith("oficial") or info_y.get("op") is None:
             info_y = {}                                # Yahoo sin su propio dato de esos 12 meses: no hay con qué comparar
         if info_y and info_y.get("fuente_op") == info.get("fuente_op") == "último año fiscal" and info_y.get("fin") != info.get("fin"):

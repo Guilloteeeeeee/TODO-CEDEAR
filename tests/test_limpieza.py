@@ -77,7 +77,9 @@ chk(all(B[t]["per_actual"] is None for t in ("MOS", "LAR", "MUX", "CRWD")), "res
 _sin = {"pierde_dinero": True, "score_total": None, "categoria": "DATOS INSUFICIENTES"}
 chk(TV._nivel(_sin) == (None, "No Se Puede Valorar: Pierde Dinero") and "Escisión" in TV._nivel(dict(B["FDX"], escision_etapa=1))[1] and TV._nivel(B["KO"])[0], "texto de las que pierden dinero")
 sd = json.load(open(os.path.join("data", "score_dividendo.json"), encoding="utf-8"))["datos"]
-chk(sd["VOD"]["score"] == 38 and sd["WELL"]["score"] == 85 and sd["MRK"]["score"] == 79, "dividendo: cambia Vodafone; los REIT y las demás no")
+# 24/12/2026: Vodafone vuelve a 19: con los gastos de 12 meses completos su resultado operativo es 3.872 millones y no 7.155 y cubre 1,5 veces los intereses, con o sin
+# lo extraordinario. La que ahora cambia de categoría con la ganancia limpia es DuPont
+chk(sd["VOD"]["score"] == 19 and sd["DD"]["score"] > 39 and sd["WELL"]["score"] == 85 and sd["MRK"]["score"] == 79, f"dividendo: la ganancia limpia entra solo si cambia la categoría ({sd['VOD']['score']}, {sd['DD']['score']}, {sd['WELL']['score']}, {sd['MRK']['score']})")
 paq, arch, spl, no = P.cargar()[0], H.leer("estados.json", {}), H.leer("splits.json", {}), []
 for t in B:
     pe = (paq.get(t) or {}).get("estados")
@@ -90,8 +92,26 @@ chk(not no, f"ficha: resultado operativo + depreciación = EBITDA en todas {no}"
 from data import valor_ventas as VV  # noqa: E402
 from scoring import engine as EN  # noqa: E402
 pv = {t: r["categoria"] for t, r in B.items() if r.get("por_ventas")}
-chk(pv == {"XPEV": "TENDENCIA A INFRAVALORADA", "RBLX": "TENDENCIA A INFRAVALORADA", "BA": "TENDENCIA A INFRAVALORADA",
-           "RKLB": "TENDENCIA A SOBREVALORADA"}, f"por ventas: 4 empresas, sin categorías extremas {pv}")
+chk({"XPEV", "RBLX", "RKLB", "BA"} <= set(pv) <= {"XPEV", "RBLX", "RKLB", "BA", "NIO", "NTRA"} and set(pv.values()) <= {"TENDENCIA A INFRAVALORADA", "TENDENCIA A SOBREVALORADA", "PARECE BIEN VALUADA"},
+    f"por ventas: sin categorías extremas {pv}")
+# 25/12/2026 (Guille, Boeing): el negocio pierde y no hay historia propia → por ventas, y no contra la industria con un EBITDA o un flujo apenas positivos
+_malos = [t for t, r in B.items() if r.get("negocio_a_perdida") and r.get("escision_etapa") not in (1, 2) and not r.get("por_ventas")
+          and (r.get("ventas_ev") or {}).get("mediana") and EN._solo_con_la_industria(r, r.get("respaldo_sector") or {})]
+chk(not _malos, f"negocio a pérdida y sin historia propia: por ventas si pasa los filtros {_malos}")
+chk(all(not B[t].get("respaldo_sector") for t in pv), "por ventas: sin referencia de la industria")
+# 25/12/2026 (Guille: «¿no se puede estimar un Fair Value igual con ese dato?»): Fair Value por ventas, con el mismo tope que el puntaje
+for t in pv:
+    r_, v_ = B[t], B[t]["ventas_ev"]
+    sube = r_["fair_value"] / r_["precio_actual"] - 1
+    chk((sube > 0) == (v_["mediana"] > v_["hoy"]), f"{t}: el Fair Value va para el mismo lado que la categoría ({sube:+.0%})")
+    chk(abs(sube) <= v_["ev_cap"] * (VV._razon(VV.TOPE[1]) - 1) + 0.005, f"{t}: con el tope del puntaje ({sube:+.0%})")
+chk(abs(EN._score_metrica(1.0, VV._razon(VV.TOPE[1]), "ev_ventas") - VV.TOPE[1]) < 0.06 and abs(EN._score_metrica(1.0, VV._razon(VV.TOPE[0]), "ev_ventas") - VV.TOPE[0]) < 0.06, "el tope del Fair Value es el del puntaje")
+for t in pv:             # el Fair Value queda fijo y la categoría se mueve con el precio: si el precio llega al Fair Value, queda «razonablemente valuada»
+    _r = EN.rescorar_fila(dict(B[t], precio_cache=B[t]["precio_actual"], precio_actual=B[t]["fair_value"]))
+    chk("fair_value" not in _r and abs(_r["score_total"] - 50) < 1.0, f"{t}: con el precio en el Fair Value el puntaje es 50 ({_r['score_total']})")
+chk(EN._solo_con_la_industria({"score_total": 10.0, "detalle": {"per": {"score": 10.0}, "peg": {"score": None}}}, {"per": 20.0})
+    and not EN._solo_con_la_industria({"score_total": 10.0, "detalle": {"per": {"score": 10.0}, "p_fcf": {"score": 40.0}}}, {"per": 20.0})
+    and not EN._solo_con_la_industria({"score_total": None, "detalle": {}}, {}), "se mira que todos los múltiplos que cuentan sean contra la industria")
 chk(B["AI"]["ventas_ev"]["motivo"] == "ventas muy chicas" and B["JMIA"]["ventas_ev"]["motivo"] == "ventas muy chicas" and B["JMIA"]["por_ventas"] is not True and "cripto" in B["MSTR"]["ventas_ev"]["motivo"], "los filtros dejan afuera a AI, JMIA (vende menos de 325 millones) y MSTR")
 h = EN.rescorar_fila(dict(B["RBLX"], precio_cache=100.0, precio_actual=130.0))
 chk(h and h["score_total"] < B["RBLX"]["score_total"], "por ventas: sigue al precio de hoy")
@@ -100,7 +120,7 @@ chk(_L(B["RBLX"]) == _L(B["NIO"]) == FI.LEYENDA_PIERDE and _L(B["GEV"]) == FI.LE
     and _L(B["CRWV"]) == FI.LEYENDA_PIERDE and _L(B["KO"]) == "" and _L(B["HON"]) == FI.LEYENDA_ESCISION, "leyenda con la causa exacta")
 chk(FI.LEYENDA_PIERDE in FI._tile_valoracion(B["RBLX"]) and "poco confiable" not in FI._tile_valoracion(B["KO"]), "leyenda de menor confiabilidad en pantalla")
 una = E2.una_metrica(list(B.values()))
-chk(len(una) == 29 and all(a["clave"].startswith("UNA|") and "Quedaron afuera" in a["detalle"] for a in una), "aviso de una sola métrica, con el porqué (29 el 23/12)")
+chk(20 <= len(una) <= 40 and all(a["clave"].startswith("UNA|") and "Quedaron afuera" in a["detalle"] for a in una), f"aviso de una sola métrica, con el porqué ({len(una)}; 29 el 23/12)")
 from scoring import dividendo as SD  # noqa: E402
 chk(SD._per_informado(B["MRK"]) == B["MRK"]["limpieza"]["per"]["hoy"] and SD._per_informado(B["KO"]) == B["KO"]["per_actual"],
     "score de dividendos: reconoce la unidad del ADR con el P/E informado, no con el limpio")

@@ -28,7 +28,10 @@ def main():
     antes = {r["ticker"]: (r.get("score_total"), r.get("categoria")) for r in cache["data"]}
     from config.sectors import SECTOR_CONFIG
     from data import limpieza, paquetes_yahoo
-    limpieza.aplicar(cache["data"], paquetes_yahoo.cargar()[0] or {}, SECTOR_CONFIG)      # 22/12/2026: sin lo extraordinario (aplicarla dos veces da igual)
+    paq = paquetes_yahoo.cargar()[0] or {}
+    limpieza.aplicar(cache["data"], paq, SECTOR_CONFIG)      # 22/12/2026: sin lo extraordinario (aplicarla dos veces da igual)
+    from data import control_e2                              # 24/12/2026: las decisiones de Guille que todavía no estén puestas en la fila
+    control_e2.aplicar([r for r in cache["data"] if not (isinstance(r.get("revision_e2"), dict) and r["revision_e2"])], paq)
     nuevas = _limpiar(score_dataframe(pd.DataFrame(cache["data"])).replace({float("nan"): None}).to_dict(orient="records"))
     fecha = {r["ticker"]: r.get("fecha_dato") for r in cache["data"]}
     for r in nuevas:

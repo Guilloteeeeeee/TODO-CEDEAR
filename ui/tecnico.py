@@ -9,6 +9,8 @@ import datetime as _dt
 import html
 import math
 
+from ui.numeros import ar
+
 VERDE, ROJO = "#15803d", "#b91c1c"
 
 
@@ -131,7 +133,7 @@ def indicadores(pares):
 # --- pantalla -----------------------------------------------------------------------------------------------------------------
 
 def _money(v):
-    return f"US&#36;&nbsp;{v:,.2f}" if v >= 0.1 else f"US&#36;&nbsp;{v:,.4f}"
+    return "US&#36;&nbsp;" + ar(f"{v:,.2f}" if v >= 0.1 else f"{v:,.4f}")
 
 
 def _color(v, txt):
@@ -140,7 +142,7 @@ def _color(v, txt):
 
 
 def _pct(v, signo=True):
-    return f"{v * 100:+.1f}%" if signo else f"{v * 100:.1f}%"
+    return ar(f"{v * 100:+,.1f}%" if signo else f"{v * 100:,.1f}%")
 
 
 def _fila(k, v, tip):
@@ -217,10 +219,10 @@ def tile_impulso(ind):
     if m:
         mac, sen, hist = m
         estado = "por encima de su señal: el impulso viene mejorando" if hist > 0 else "por debajo de su señal: el impulso viene flojeando" if hist < 0 else "igual a su señal"
-        filas.append(_fila("MACD (12, 26, 9)", f'{_color(mac, f"{mac:+.2f}")} · {estado}',
+        filas.append(_fila("MACD (12, 26, 9)", f'{_color(mac, ar(f"{mac:+.2f}"))} · {estado}',
                            "Es la diferencia entre un promedio rápido (12 ruedas) y uno lento (26 ruedas) del precio. Positivo: el precio reciente está por encima del promedio lento. "
                            "La 'señal' es el promedio de 9 ruedas del propio MACD: si el MACD está por encima, el impulso viene mejorando."))
-        filas.append(_fila("Señal / histograma", f"{sen:+.2f} / {_color(hist, f'{hist:+.2f}')}", "Histograma = MACD menos su señal."))
+        filas.append(_fila("Señal / histograma", ar(f"{sen:+.2f}") + " / " + _color(hist, ar(f"{hist:+.2f}")), "Histograma = MACD menos su señal."))
     else:
         filas.append(_fila("MACD (12, 26, 9)", "—", "Faltan datos."))
     return F._tile("s6", "Impulso", '<div class="fch-kv" style="margin-top:0">' + "".join(filas) + "</div>", ac="#f59e0b")

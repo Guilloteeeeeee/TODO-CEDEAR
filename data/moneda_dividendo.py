@@ -58,10 +58,16 @@ LOCAL = {
     # pesos mexicanos
     "AMX": "AMXB.MX", "ASR": "ASURB.MX", "FMX": "FEMSAUBD.MX", "KOF": "KOFUBL.MX", "PAC": "GAPB.MX", "TV": "TLEVISACPO.MX",
     # wones, rupias, rands, dólar taiwanés, coronas, dólar canadiense, peso chileno
-    "KB": "105560.KS", "KEP": "015760.KS", "PKX": "005490.KS",
+    "KB": "105560.KS", "KEP": "015760.KS", "PKX": "005490.KS", "SKHY": "000660.KS",
     "HDB": "HDFCBANK.NS", "IBN": "ICICIBANK.NS", "INFY": "INFY.NS",
     "HMY": "HAR.JO", "GFI": "GFI.JO", "TSM": "2330.TW", "ERIC": "ERIC-B.ST", "NVO": "NOVO-B.CO", "CCJ": "CCO.TO",
     "AKO-B": "ANDINA-B.SN",
+    # tanda 4 (v1.5.141): las que cotizan solo en su bolsa (data/bolsas.py) y las dos del OTC
+    "ADS": "ADS.DE", "BAS": "BAS.DE", "BAYN": "BAYN.DE", "BSN": "BN.PA", "DTEA": "DTE.DE", "EOAN": "EOAN.DE",
+    "MBG": "MBG.DE", "NSAN": "7201.T", "PCRF": "6752.T", "NEC1": "6701.T", "HHPD": "2317.TW", "SMSN": "005930.KS",
+    "BBAS3": "BBAS3.SA", "BPA11": "BPAC11.SA", "HAPV3": "HAPV3.SA", "LREN3": "LREN3.SA", "MGLU3": "MGLU3.SA", "NATU3": "NATU3.SA",
+    "PRIO3": "PRIO3.SA", "RENT3": "RENT3.SA", "WEGE3": "WEGE3.SA",
+    "B3SA3": "B3SA3.SA", "RDOR3": "RDOR3.SA", "EQTL3": "EQTL3.SA",
 }
 
 # Fondos de monedas del archivo de precios mensuales (respaldo mientras no esté data/historico/monedas.json): dólares por unidad × 100

@@ -26,13 +26,17 @@ def clave(seccion, a):
     return a.get("clave") or f"{seccion}|{a.get('ticker')}|{a.get('tipo')}|{a.get('detalle')}"
 
 
-def escribir(seccion, fecha, alertas, ruta=None):
+def escribir(seccion, fecha, alertas, ruta=None, solo=None):
     """Reemplaza la sección (el estado de la última corrida de ese .bat); las demás secciones quedan como estaban.
     v1.5.127 (Guille 19/12/2026, «las alertas repetidas una sola vez hasta que cambie el dato»): cada alerta lleva «nueva» (True la primera vez
-    que aparece); `vistas` guarda desde cuándo se avisa cada una y se borra la que deja de aparecer (si vuelve, se avisa de nuevo)."""
+    que aparece); `vistas` guarda desde cuándo se avisa cada una y se borra la que deja de aparecer (si vuelve, se avisa de nuevo).
+    `solo` (25/12/2026, error corregido): las empresas que se bajaron, si no fueron todas; las alertas de las demás quedan como estaban (antes se borraban)."""
     d = leer(ruta)
     vistas_previas = (d.get("vistas") or {}).get(seccion) or {}
     lista, vistas = [], {}
+    if solo is not None:
+        lista = [a for a in (((d.get("secciones") or {}).get(seccion) or {}).get("alertas") or []) if a.get("ticker") not in solo]
+        vistas = {clave(seccion, a): vistas_previas.get(clave(seccion, a), fecha) for a in lista}
     for a in alertas:
         a = dict(a)
         k = clave(seccion, a)

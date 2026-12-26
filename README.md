@@ -4,31 +4,35 @@ Detector de CEDEARs potencialmente infravalorados. Descarga datos automáticamen
 
 ## Cómo funciona
 
-**Score total = 100% fundamental (desde la v1.2.51 el rango de 52 semanas ya no entra al puntaje; antes pesaba 15%)**
+**Score total = 100% fundamental: cada múltiplo de hoy contra la mediana de los últimos 5 años de la misma empresa.** El rango de 52 semanas y los parámetros técnicos no entran.
 
-### Métricas por sector
+### Pesos vigentes (v1.5.124; `SECTOR_CONFIG` de `config/sectors.py`)
 
-| Sector | Métrica 1 | Métrica 2 | Métrica 3 | Métrica 4 |
-|---|---|---|---|---|
-| Materiales Básicos | EV/EBITDA (39%) | P/FCF (33%) | Div. Yield (28%) | — |
-| REITs | P/FFO (30%) | P/AFFO (30%) | Div. Yield (30%) | EV/EBITDA (10%) |
-| Bancos y seguros | P/B (40%) | PER (35%) | Div. Yield (25%) | — |
-| Pagos y datos | PER (35%) | P/FCF (35%) | EV/EBITDA (20%) | Div. Yield (10%) |
-| Consumo Discrecional | P/FCF (30%) | EV/EBITDA (30%) | PER (25%) | Div. Yield (15%) |
-| Consumo Básico | Div. Yield (30%) | EV/EBITDA (27%) | PER (27%) | P/FCF (16%) |
-| Comunicación (internet y medios) | PEG (30%) | EV/EBITDA (30%) | Div. Yield (20%) | PER (20%) |
-| Telecomunicaciones | Div. Yield (30%) | EV/EBITDA (30%) | P/FCF (25%) | PER (15%) |
-| Industrial | EV/EBITDA (30%) | PER (30%) | P/FCF (25%) | Div. Yield (15%) |
-| Semiconductores | P/S (40%) | P/FCF (20%) | EV/EBITDA (20%) | PER (20%) |
-| Software y nube | PEG (40%) | P/FCF (20%) | EV/EBITDA (20%) | PER (20%) |
-| Hardware y servicios TI | P/S (40%) | P/FCF (20%) | EV/EBITDA (20%) | PER (20%) |
-| Energía | P/FCF (39%) | EV/EBITDA (33%) | Div. Yield (28%) | — |
-| Salud | P/FCF (30%) | EV/EBITDA (25%) | PER (25%) | Div. Yield (20%) |
-| Utilities | Div. Yield (30%) | P/FCF (25%) | EV/EBITDA (25%) | PER (20%) |
+| Grupo de valuación | Métrica 1 | Métrica 2 | Métrica 3 |
+|---|---|---|---|
+| Materiales Básicos | EV/EBITDA (40%) | P/E (35%) | P/FCF (25%) |
+| REITs | P/FFO (50%) | P/AFFO (30%) | Dividendo (20%) |
+| Bancos | P/E (45%) | P/Book (35%) | Dividendo (20%) |
+| Seguros, brokers y gestoras | P/E (60%) | P/Book (20%) | Dividendo (20%) |
+| Pagos y datos | P/E (50%) | P/FCF (50%) | — |
+| Minoristas | EV/EBITDA (60%) | P/E (40%) | — |
+| Consumo Discrecional | P/E (50%) | P/FCF (25%) | EV/EBITDA (25%) |
+| Consumo Básico | P/E (40%) | P/FCF (30%) | Dividendo (30%) |
+| Comunicación | P/E (35%) | PEG (35%) | EV/EBITDA (30%) |
+| Telecomunicaciones | P/FCF (40%) | P/E (30%) | EV/EBITDA (30%) |
+| Industrial | P/E (45%) | EV/EBITDA (30%) | P/FCF (25%) |
+| Semiconductores | EV/EBITDA (35%) | P/FCF (35%) | P/E (30%) |
+| Software maduro | P/FCF (40%) | P/E (30%) | PEG (30%) |
+| Software de alto crecimiento | P/FCF (50%) | P/E (50%) | — |
+| Hardware y servicios TI | EV/EBITDA (40%) | P/E (30%) | P/FCF (30%) |
+| Energía | P/FCF (35%) | P/E (35%) | P/Book (30%) |
+| Salud | P/E (50%) | EV/EBITDA (30%) | P/FCF (20%) |
+| Utilities | P/E (50%) | EV/EBITDA (30%) | Dividendo (20%) |
 
-*Desde la v1.2.50:* en el puntaje y en el Fair Value, P/S pasa a EV/Ventas y Dividend Yield pasa a Rendimiento total (dividendo + recompras) en las empresas que tienen el dato nuevo (ver la sección de la v1.2.50); en los REITs el Div. Yield sigue siendo el de siempre. Lo que se ve en la tabla (P/S, Dividend Yield) no cambia.
-
-*Semiconductores y Hardware:* los pesos de la fila son los que se usan (desde la v1.2.45 la regla del "PEG creíble" de la v1.2.44 está apagada; ver esa sección).
+- **Dividendo** = rendimiento total (dividendo + recompras); en los REITs, solo el dividendo. Cuenta únicamente si el Score de Seguridad del Dividendo es Seguro o Muy seguro; si no, su peso se reparte.
+- **Software maduro:** P/E menor a 40 y ganancia en 3 de los últimos 5 años; si no, es de alto crecimiento.
+- En pantalla se ven 15 grupos: bancos y seguros, minoristas y consumo discrecional, y los dos de software figuran juntos.
+- Lo que sigue más abajo es la historia de cada versión: donde diga otros pesos, son los de esa fecha.
 
 ### Fuentes de datos y respaldo de sector (v1.2.12 / v1.2.13 / v1.2.14)
 
@@ -576,6 +580,163 @@ cedear-screener/
 ├── incorporar_ps.py        # Carga esos datos en el cache y vuelve a puntuar sin descargar nada (v1.2.43)
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
+
+### v1.5.141 — errores corregidos al escribir el manual, tanda 4 y zona razonable (24 al 26/12/2026; publicada el 26/12/2026)
+
+Guille, 24/12/2026: «Todo lo que sean correcciones de datos, pantalla, etc. y que se deban a "errores" corregilos directamente pero informame cuál era el error y qué corrección hiciste». Salvo las decisiones de abajo, todo lo que sigue es corrección de errores: no cambian pesos, cortes ni categorías.
+
+**Decisiones de Guille del 25/12/2026 («Si, ok a todo»)**
+- **Dividendo anual de las que pagan desparejo** (AmBev, ASUR, Barrick, NetEase, Vale…): la suma de 12 meses y no el último pago × la frecuencia (`DESPAREJO_SUMA` en `scoring/dividendo.py`; se usa para el payout y para ver si este año está recortando). Con la definición del 07/12 cambiaban 13 payouts y 2 puntajes (Vale 0 → 7 y NetEase 75 Seguro → 90 Muy seguro, sin ver que este año paga menos).
+- **Boeing por ventas:** si el negocio pierde plata y ningún múltiplo tiene historia propia para comparar, no se usa la industria: va por ventas, con los filtros de siempre (`limpieza.negocio_a_perdida`, `engine._solo_con_la_industria`). Boeing 3,5 → 69,9. La misma regla alcanza a NIO (99,1 → 69,9) y a Natera (2,0 → 30,0). Los tres llevan Fair Value (ver abajo).
+- **ROIC con el impuesto que pagó cada empresa** (`yahoo_extra.tasa_del_roic`): impuesto ÷ resultado antes de impuestos; si perdió o tuvo impuesto a favor, la de Yahoo, y si esa es su 40 % de relleno, 21 %. Cambian más de un punto 88 casilleros de 60 empresas (Equinor 2022: 74,5 → 34,9 %; TotalEnergies 2022: 22,3 → 14,4 %; BP 12 meses: 21,0 → 13,3 %; Qualcomm 2025: 25,5 → 15,0 %). Contra Stock Analysis queda más cerca en 55 de 83. No entra en ningún puntaje.
+
+**Respuestas de Guille a los 16 puntos (25/12/2026)**
+- **Fair Value para todas** («no puede no tener Fair Value»): también las que van por ventas, acotado con el mismo tope del puntaje.
+- **EV/EBITDA de las que informan cada seis meses, con 12 meses** (`ev_ebitda.SEMESTRALES_12M`): Rio Tinto, Vodafone, National Grid, Gold Fields y Unilever. Ninguna cambia de categoría.
+- **Un solo múltiplo alcanza** para valorar; si la valoración es poco confiable, la leyenda dice por qué.
+- **Score de dividendos de GM, Toyota, Honda y Mercedes** con el flujo de caja sin su financiera. **PagSeguro como banco.** Honeywell e International Paper quedan como están y sin leyenda.
+- **Tres frases del dividendo** que decían algo mal (Paccar, las que arrastran pérdidas acumuladas y los años de aumentos «hasta 2025»).
+- **«Dividendos Altos»** con la columna «Seguridad del Dividendo».
+- **Coma decimal y punto de miles en toda la app** (`ui/numeros.py`): las fichas de empresas y de ETFs mostraban «$ 94.1» y «65,900» empleados.
+- **Sin «Datos al…» ni leyendas con la fecha de los datos, y sin paneles internos** en ningún lado de la app.
+- **Los informes viejos con errores** se corrigen en el texto. **Las renovaciones trimestrales de datos** se publican solas si pasan los controles (`tareas/`).
+
+**Tanda 4: 26 empresas y 5 ETFs nuevos** (Guille: «carga todos esos cedears y agregá también a Anthropic y…»). La app tiene 348 empresas y 101 ETFs, todas con Fair Value y categoría.
+- Alemania y Francia: adidas, BASF, Bayer, E.ON, Mercedes-Benz, Deutsche Telekom, Danone. Asia: SK hynix, Samsung, Hon Hai (Foxconn), NEC, Panasonic, Nissan. Brasil: Banco do Brasil, BTG Pactual, B3, Equatorial, Hapvida, Lojas Renner, Magazine Luiza, Natura, Prio, Localiza, WEG, Rede D'Or. Estados Unidos: Anthropic. ETFs: QLD, SSO, CQQQ, XSMO, IGPT; y el de India (INDA) ya tiene CEDEAR.
+- **`data/bolsas.py`, puerta única** para las que no cotizan en Nueva York: su símbolo de BYMA es de otra empresa en Yahoo y en Stock Analysis (BAS, ADS y DTEA). Precio, dividendos e historial, en dólares y por certificado, cada día con su tipo de cambio.
+- **`data/cifras_empresa.py`:** E.ON, Bayer, Equatorial y BASF se valoran con la ganancia ajustada que publican. Con la contable o la «sin extraordinarios» de Stock Analysis, la app veía baratas a E.ON (78,9 → 21,6), a Equatorial (72,7 → 42,6) y a BASF (51,5 → 28,0).
+- **Anthropic** pierde plata y no tiene historia: valor estimado con la misma cuenta que CoreWeave (65 dólares contra 157), con la leyenda «la empresa pierde dinero».
+- **Dividendos:** en Brasil muchas adelantaron pagos en diciembre de 2025 por el impuesto nuevo; el rendimiento es lo pagado en 12 meses, sin eso (Rede D'Or 1,9 % y no 11,7 %). Banco do Brasil y BTG, por ejercicio: la app decía que Banco do Brasil había subido 21 % el dividendo de 2025, y lo bajó 66 %.
+- No se cargó Telebras (RCTB4): la relación que publica BYMA es de antes de que agrupara sus acciones (Guille 26/12: «ok»).
+- **Respuestas de Guille del 26/12/2026:** los precios de menos de 10 dólares van con dos decimales en la ficha y el filtro (Renner, 1,53 y no 1,5; `tabla_visual._money`). Natura queda con su valoración, y la leyenda dice las dos causas: «su ganancia de hoy es muy baja y su flujo de caja es negativo» (`ficha._causa_un_multiplo`: P/E de más del doble del habitual y flujo negativo). La tarea programada vieja del valor estimado quedó apagada.
+- **Zona razonable (Guille 26/12/2026: «me gusta, de acuerdo»):** debajo del Fair Value y como franja amarilla en el gráfico de los métodos. Son los precios entre los que la app llama a la empresa «Razonablemente Valuada», con sus mismos múltiplos y medianas (`engine.zona_razonable`, `ficha.zona_de`): en general, de 8 % abajo a 9 % arriba del Fair Value (Coca-Cola, 77,5 a 92,0). El ±7 % parejo que se había propuesto dejaba el precio afuera del rango en 22 de las 72 «Razonablemente Valuada»; así no hay ninguna contradicción en las 261 que la llevan. No es un margen de error, y la ayuda lo dice.
+- **Leyenda nueva, texto de Guille:** «Valoración poco confiable: no hay concordancia entre sus múltiplos», cuando uno da un precio de más del triple que otro (15 empresas: Spotify, Charles Schwab, Hapvida, Golar, Atlassian…). Las que llevan alguna leyenda de valoración poco confiable no muestran la zona. Prueba `tests/test_zona_razonable.py`.
+
+**Errores que aparecieron al revisar la tanda 4**
+- La remuneración de los directivos de las que cotizan en otra bolsa salía en su moneda con el signo de dólares (Samsung: «US$ 5,1B»; son 3,8 millones).
+- La ficha mostraba múltiplos de años con ganancia casi nula (P/E de 16.742 en Hecla): los de más de 2.000 no van; la mediana ya no los contaba.
+- «Última fecha ex-dividendo» vieja o vacía en 6 empresas (HDFC, CAAP, Eni, Embraer, KB, POSCO): va la del último pago de la lista.
+- «Evaluá tu Portfolio» mostraba en inglés 11 países (México, Corea del Sur, Luxemburgo…). Agnico Eagle quedaba sin país en la tabla: si Yahoo no lo manda, queda el anterior.
+- «Comparación contra empresas de el sector…» → «del sector». Dividendos de ETF de menos de diez centavos, con cuatro decimales (CQQQ decía 0,00).
+- Bajar pocas empresas borraba las alertas y la medición de las demás. La foto mensual de los ETFs no se guardaba.
+- **Dos controles nuevos** (pasos 14 y 15 de `control_antes_de_publicar.py`): la ganancia limpia salía de una sola fuente; ahora se compara con la que esperan los analistas, hoy y en cada año de la historia.
+- **Lo que encontró el control obligatorio al pasarlo con las 348 (26/12/2026; la primera vez frenó):**
+  - Lojas Renner: la ficha ya corregía su resultado operativo (Yahoo deja gastos afuera), pero la valuación seguía con el de Yahoo en los años de la historia. Mediana del EV/EBITDA 6,5 y no 3,8; puntaje 84,5 → 99,4, misma categoría; Fair Value 2,83 → 3,80 dólares (`yahoo_limpio.como_la_ficha`). Lo mismo la deuda de E.ON.
+  - La causa de fondo: la valuación leía el estado de resultados anual con otro nombre (`financials`) y se salteaba la limpieza de `data/yahoo_limpio.py`. Revisadas las 348 en vivo: cambiaba algo en 8 y solo movía el puntaje de Renner. Ahora cualquier nombre pasa por la limpieza (`ALIAS`).
+  - Natura: 2022 y 2023 eran las cuentas de Natura Cosméticos cuando era una parte del grupo (absorbió a la holding el 01/07/2025); parecía que las ventas habían saltado 42 %. Esos años no van (`yahoo_limpio.DESDE`).
+  - El control compara ahora el EBITDA de cada año de la valuación con el de la ficha (985 años de 261 empresas, todos coinciden) y lee los datos de cada bolsa en su moneda.
+
+**Otros errores corregidos el 25/12/2026**
+- **Deuda neta del último trimestre:** la corrección del 24/12 restaba los alquileres dos veces en las empresas de norma de EE.UU. cuya deuda de Yahoo ya no los incluye (32 empresas: Danaher 20.800 y no 19.522 millones, Colgate 6.189 y no 5.623; Abbott, Linde, Procter & Gamble, PepsiCo…). `yahoo_extra.alquileres_del_trimestre`, `ALQUILER_EN_LA_DEUDA`. Ningún puntaje cambia.
+- **MUFG y HDFC Bank mezclaban dos contabilidades.** MUFG: todo con la japonesa que publica el banco. HDFC Bank: todo con la de EE.UU. de su informe para la SEC. Ningún puntaje cambia. A MUFG hay que sumarle los 12 meses nuevos cada trimestre (`data/correcciones_estados.json`).
+- **Caja de Nu:** el trimestre con la misma definición que los años: 15.446 y no 22.290 millones de dólares (`control_filas.caja_de_la_misma_fuente`).
+- **71 informes con cifras viejas:** ROIC y deuda neta con las cuentas de la ficha a la fecha de cada informe, e ingresos de Nu. En algunos cambia el sentido de la frase: Microsoft, Nike y Alibaba tienen más caja que deuda; el ROIC de Johnson & Johnson supera al de su industria.
+- **Gráfico de precios:** las fechas del eje salían en inglés («Dec 28», «February»). El rendimiento MAX va con separador de miles.
+- Cemex: su flujo operativo de 2023 y 2024 es el del último 20-F, que volvió a presentar esos años; la diferencia con la SEC era del informe anterior.
+- **Sabesp (SBSP3):** figuraba entre los CEDEARs sin cargar, y la empresa ya estaba en la app con su ADR (SBS). El buscador encuentra los dos tickers y la ficha muestra «B3: SBSP3», como en Petrobras (`data/gemelos.py`).
+- **«Evaluá tu Portfolio» solo reconocía PETR3** entre los tickers locales de Brasil: con VALE3, ITUB3, ABEV3, BBDC3, CSNA3, SUZB3, TIMS3, VIVT3 o SBSP3 la posición quedaba sin sector ni país (`ui/cartera._ALIAS_BYMA`).
+
+**Lo que encontraron los dos revisores independientes (25/12/2026; prueba `tests/test_revision_25dic.py`)**
+- **ING:** los ingresos salían de la contabilidad del informe para la SEC (Stock Analysis: 30.751, 18.365, 21.248 y 25.763 millones de euros) y la ganancia, de la que publica el banco. El score calculaba que sus ventas caían 5,5 % por año. Van los de Yahoo (18.891, 22.674, 22.554 y 22.903), que coinciden con lo que informó el banco: 46 → 75, «Seguro» (`control_ventas.SA_OTRA_DEFINICION`, `sec.OTRA_FIJA`, `correcciones_estados.json`). El paso 13 del control ahora mira también que ingresos y ganancia salgan de la misma contabilidad.
+- El puntaje se redondeaba y podía mostrar el número de otra categoría (Riot, 69,9: «70» y «Moderadamente»): `engine.puntaje_entero`. Pasaba en 9 empresas.
+- El globito del gráfico «Precio contra el Fair Value de cada método» mostraba el peso de cada múltiplo.
+- Competidores mostraba margen operativo, ROIC y deuda neta / EBITDA en brókers y bancos (Interactive Brokers, ROIC de 146 %; XP, margen de −55 %), aunque el pie de la tabla dice que ahí no aplican; tampoco va el ROIC en su tabla de Ratios. Marsh es corredora de seguros y no aseguradora: vuelve a mostrar todo (`estados_visual.NO_FINANCIERAS`).
+- Rentabilidad con pérdida: el texto decía al revés el número de «todo el primer día» y el de «de a poco».
+- **El P/E sin lo extraordinario iba atrasado (`limpieza.al_dia`):** se hacía con el valor en bolsa del día en que se bajó la limpieza (hasta 5 días antes) y la app lo tomaba como del día del precio. Unas 45 empresas, entre 0,5 y 4 %; lo mismo la valoración por ventas. Colgate vuelve a «parece bien valuada» (57,7): son 7 las que cambian de categoría de valoración contra la publicada.
+- **«La ganancia por acción, −533 %» (`ui/precio_vs.py`):** nada cae más de 100 %. Si la empresa hoy pierde, la frase dice «pasó a ser negativa» y la línea va al piso (14 fichas en la publicada). Y si bajaron los dos, «cayó menos» en lugar de «creció más».
+- La tasa de impuesto del ROIC de 12 meses sigue siendo el promedio de los 4 trimestres (`yahoo_extra.TASA_12M`): la de los 12 meses de Yahoo es 40 % justo en 27 empresas que perdieron o tuvieron impuesto a favor (GE Vernova daba 12,0 % y es 15,5 %).
+- Avis: el costo cierra con la misma cuenta en todos los años (`control_filas.BRUTA_JUSTA`), no solo en 2022 y 2023.
+- Informes de Welltower, BNY, Deere, Interactive Brokers y Blackstone: los ingresos del texto son los de la ficha (los informados a la SEC).
+- «Equivale a 1 años» en Procter & Gamble y Ultrapar. El panel «Seguimiento» le hablaba al visitante de `generar_cache.bat`. El control de fechas mira también los dividendos cargados a mano.
+
+**Tabla y valoración**
+- La tabla mostraba 302 empresas: las 20 con valor estimado quedaban afuera por el filtro de métricas mínimas.
+- National Grid, Unilever, Novartis y Aegon (informan cada seis meses): el P/E salía del último año fiscal y no de los 12 meses.
+- **Moneda (`data/moneda.py`, `decidir_contexto`):** Petrobras presenta en dólares y Yahoo dice «reales»; la app volvía a dividir por el real y el EV/EBITDA daba 11,6 (es cerca de 3). `MONEDA_ESTADOS_CORREGIDA` vale ahora para todo.
+- **Depreciación con contenidos adentro (`data/yahoo_limpio.py`, `CONTENIDOS`):** Netflix y Baidu. Yahoo suma las series y películas a la depreciación; se usa la que la empresa informa a la SEC. Netflix: EBITDA 2025 13.660 y no 30.082 millones; EV/EBITDA cerca de 17 y no 7,9.
+- **Fusiones (`data/fusiones.json`, `capitalizacion.acciones_despues`):** el valor en bolsa cuenta todas las acciones aunque Yahoo todavía no las sume (Sysco, NovaGold). Entra NovaGold (8-K12B del 01/12/2026).
+- P/FCF de hoy con los 12 meses que publica Yahoo y la misma cuenta que la mediana (AKO-B, REITs, AIG, Travelers).
+- Rendimiento por dividendo en bruto en las de afuera (`data/rendimiento.py`): Stock Analysis lo da neto de impuestos en 35 empresas. Andina: 6,18 % y no 3,71 %. Y si el control corrige el dividendo, el rendimiento lo sigue (Carnival mostraba 0,80 dólares y 1,95 %; Ambev).
+- EV del Resumen: mal sumado o viejo en 72 empresas; si no se puede armar con datos de la misma fecha, no se muestra.
+- **Decisiones del control E2 (`control_e2._anotar`):** si una sola empresa quedaba con su dato anterior, no se aplicaba ninguna decisión en ninguna.
+- **Moneda en que publica Stock Analysis (`control_e2.usd_de_sa`, campo `mon` de `data/limpieza_sa.json`):** Petrobras, Embraer y Vale presentan en dólares y Stock Analysis las pasa a reales.
+- Andina no tenía datos de Stock Analysis: la dirección lleva punto (`ako.b`) y la app la pedía con guion (`stockanalysis._simbolo`).
+- Boeing: a un trimestre le faltaba el resultado operativo y entraba el oficial de la SEC, con la venta de Jeppesen adentro (desde el 25/12 va por ventas, ver arriba).
+
+**Dividendos**
+- Recortes que no existieron, por medir en dólares, por pagos que Yahoo pierde o repite o por contar extraordinarios: HSBC, SAP, Infosys, KB, Nomura, NetEase, Alibaba, JD, Cemex y Johnson Controls, y años de Ericsson y Dow. Control nuevo contra Stock Analysis (paso 7).
+- Un solo número de años de aumentos en toda la app (`data/aumentos.py`), con la lista oficial cuando la historia de Yahoo es más corta.
+- La ficha muestra los mismos porcentajes que usa el score (`cifras` en `data/score_dividendo.py`): payout de flujo libre, de ganancias y crecimiento a 1, 3, 5 y 10 años.
+- Recesión de 2007 a 2009 en la moneda de la empresa (`data/recesion.py`): FEMSA, GSK, ICICI, National Grid y PAC decían «Recortó» y aumentaron.
+- Xerox suspendió el dividendo (10-Q de octubre de 2026): va en 0 en `data/dividendos_manuales.json`, igual que Skyworks. Encabezaba «Dividendos Altos» con 8,5 %.
+- Pagos que Yahoo perdió en Honda, KEPCO y Ultrapar, completados con la bolsa de origen (`pagos_sa.completar_local`): últimos 5 años o relación de la tabla de ADR.
+- «Próximo pago» con fecha pasada en 153 de 247 empresas; fecha de pago anterior a la de corte; frecuencia mal contada (Realty Income «13 pagos por año»).
+- «No tiene deuda financiera» salía en todas las que cubren sus intereses 99 veces o más: NVIDIA (33.000 millones de deuda), ASML, TSMC, Micron, Newmont, NetEase, Ross, TJX, Kinross y Agnico Eagle. Ahora dice cuántas veces los cubre; en Paccar no se dice, porque lo que no tiene deuda es su negocio sin la financiera. «1 veces» → «1 vez».
+- Scores rehechos con esos datos: BitMine pasa a tener puntaje (19). Quedan 222 con puntaje y 4 no clasificables (BIDU, CAAP, XP, ZM).
+
+**Estados Financieros**
+- La ficha usa siempre los estados guardados, que pasaron los controles. Antes, si Yahoo contestaba, mostraba los suyos sin corregir, y la misma ficha podía cambiar entre dos visitas.
+- `data/yahoo_limpio.py`: se ignoran las columnas que Yahoo publica a medio cargar (Oracle, Accenture, Costco, Micron, Dell) y sus filas por acción, que cambian de unidad.
+- **12 meses con la misma definición que el año (`control_ventas.doce_meses`, `yahoo_extra._ttm_flujo`, `control_filas.completar_12m`):** Honeywell, IFF, DuPont, Santander Brasil, XP, Aegon, Nu, PDD, NetEase…
+- **Últimos 12 meses de las que vendieron un negocio (`yahoo_limpio.criterio_12m`, `criterio_flujo`):** Yahoo y Stock Analysis hacen «año + acumulado − acumulado del año anterior», y cuando se vende un negocio el acumulado anterior se vuelve a presentar sin él: lo vendido queda contado dos veces. Las dos fuentes coinciden entre sí y las dos están mal. Controlado contra la SEC. Con negocio vendido van los 4 trimestres presentados (Hecla 1.588 millones de ventas y no 1.823; Etsy 2.874 y no 3.010; IFF +161 antes de impuestos y no −942: la app publicada los tenía bien, el error habría entrado con la primera bajada con la versión nueva de yfinance); sin negocio vendido, los 12 meses de Yahoo, porque a los trimestres a veces les falta un renglón (intereses de Barrick, Pan American, StoneCo, Vivo) o un trimestre entero (Amazon, Boeing). La valuación usa el mismo número que la ficha (`ev_ebitda._op_12m`, `_da_12m`; `fetcher._fcf_app_12m`).
+- Vodafone: gastos de 12 meses incompletos (`gastos_completos`; resultado operativo 3.872 y no 7.155). Occidental: ventas de 12 meses 24.974 y no 21.614.
+- Altria: ventas sin el impuesto al tabaco, como las otras 13 que lo informan aparte (`sin_impuesto_al_consumo`).
+- **Control nuevo contra la SEC (`control_antes_de_publicar.py`, paso 11):** los 12 meses y cada año fiscal de la ficha (ventas, resultado operativo y neto, flujo, CAPEX y dividendos pagados), unas 7.000 cifras, también las de afuera en su moneda. Lo que no coincide lleva su causa en `DOCE_EXPLICADOS`. Errores que encontró, ya corregidos:
+  - Interactive Brokers: ingresos netos de intereses, como los informa (6.209 y no 10.222 millones en 2025); la SEC se leía con «ingresos por contratos», que son solo las comisiones (`sec.CONCEPTOS`).
+  - Blackstone 2022: 8.518 y no 7.133 (el caso había quedado en «revisar a mano» y Yahoo ya trae el número de la SEC). HSBC 2023: 66.058 y no 64.528.
+  - DuPont: el CAPEX de Yahoo sumaba la compra de otras empresas (`yahoo_limpio.sin_compra_de_empresas`) y el flujo de 12 meses sale de la SEC (`sec.flujo_12m`, `control_filas._flujo_de_la_sec`): 1.129 y no 903 millones.
+  - Keel: a Yahoo le faltaba el negocio vendido. Danaher 2023: dividendos pagados. Correcciones con fuente en `data/correcciones_estados.json`, que ahora se aplican apenas llega la bajada y mandan siempre (`control_filas.corregir_a_mano`; las de 12 meses llevan `fin_12m`).
+  - Bradesco, Sabesp y Suzano: dividendos pagados en 0 en años en que pagaron. En Sabesp y Suzano, Yahoo los pone como intereses (`yahoo_limpio.dividendos_en_su_lugar`); en Bradesco, SEC → Stock Analysis → vacío (`control_filas.dividendos_en_cero`).
+  - Johnson & Johnson, Avery Dennison, Advance Auto Parts y Snap-on: los años que cerraron los primeros días de enero quedaban corridos (`sec.anio_fiscal`). En J&J, 2021 mostraba las cifras de 2020 y 2020 faltaba. American Express 2016-2021: ingresos totales y no solo los de comisiones.
+  - Intereses de 12 meses que Yahoo no trae: de la SEC antes que de Stock Analysis (NextEra: 585 millones eran un solo trimestre; Weibo no los publica por trimestre).
+  - Eni: el costo y la utilidad bruta de 12 meses salían de otra cuenta que las ventas (`yahoo_limpio.sin_mezclar`).
+- Los casilleros de 12 meses se completan con Stock Analysis solo si las dos fuentes terminan en la misma fecha (`fin_12m`; Trip.com).
+- Si la SEC confirma después las ventas del año con otra fuente, los 12 meses la siguen (`control_ventas._seguir_12m`).
+- Ganancia por acción de 12 meses contra el resultado neto de la misma columna (`eps_ttm_contra_resultado`): SpaceX figuraba con ganancia por acción y pérdida total; Walmart, General Motors y otras 6 usaban una vieja. PAC, KEP y NIO: la de Stock Analysis, como decidió Guille el 22/12 (faltaba en el código). Vale, Petrobras y Embraer: acciones y ganancia por año al día (`por_accion_en_dolares`).
+- Bancos: las provisiones se sumaban dos veces en 21 (JPMorgan 2025: 182,4 y no 196,7 mil millones). Las tablas de bancos y aseguradoras ya no muestran las filas que el aviso dice que no se muestran.
+- ROE y deuda/patrimonio con patrimonio negativo: vacíos (Boeing daba +302 % con pérdida). Unos 5.100 ratios de años viejos que figuraban vacíos teniendo las cifras.
+- EBITDA de 12 meses vacío o con otra definición en 38 empresas.
+- **Lectura de la SEC (`data/sec.py`):** solo los conceptos de la norma con que está hecho cada informe (Eni 2016-2018), el saldo del cierre y no el del 1.º de enero (Embraer 2017), y sin los errores de escala (Ternium 1.950 por 1,95).
+- **Deuda incompleta (`yahoo_limpio.deuda_a_medias`, `alquileres_completos`, `corregido_a_mano`; `control_filas.deuda_por_partes`):** a Honda, Yahoo le pone como deuda total solo la de corto plazo (4,9 billones de yenes; con la de largo plazo del 20-F son 13,8): EV/EBITDA 17,5 y no 7,9, mediana 6,9 y no 3,8. En Infosys (890 y no 516 millones), Alphabet 2024, NVIDIA 2025, Airbnb 2024, ADP y BlackBerry faltaba una parte chica. Las correcciones a mano de deuda y depreciación llegan también a la valuación.
+- **Alquileres en rublos (`ev_ebitda.alquiler_financiero`):** a Nebius, que hasta 2023 presentaba en rublos, se le sumaban 31.697 millones de rublos como dólares: EV/EBITDA 52 y no 99.
+- **Norma contable (`medicion_ev.norma`):** la del último informe anual y no la que más renglones tiene en toda la historia. Toyota, Honda, Sony, Agnico Eagle y Gold Fields presentan con IFRS (deuda con todos los alquileres) y figuraban con la de EE.UU. `data/historico/ev_sec.json` rehecho.
+- **Intereses de 12 meses (`control_filas._intereses_raros`):** Marvell 216 y no 440 millones (score de dividendos 69 → 79, misma categoría); Novo Nordisk; Toyota sin dato, porque el renglón de su semestre incluye la pérdida por separar Hino.
+- **Renglones vacíos teniendo el dato (`control_filas.cerrar_cuentas`, `completar_anio`, `sec.huecos`):** flujo operativo de Andina, Bradesco y Riot; pasivo total de Alphabet y NVIDIA; Skyworks 2022 sin estado de resultados; Harmony y BrasilAgro 2025 a medias; recompras de Equinor. BrasilAgro: ventas sin la venta de campos en todos los años (2024: 771 y no 1.019 millones de reales; 12 meses: 890 y no 940).
+- **EBITDA menor que el resultado operativo** (faltaba la depreciación): Andina 657 y no 474 mil millones de pesos chilenos, NovaGold, BitMine, Airbnb. Airbnb recupera 2025 en su mediana: 48,3 → 39,7, «Tendencia a sobrevalorada».
+- **Deuda neta (`yahoo_extra.deuda_neta_unica`):** la fórmula del score de dividendos (deuda − alquileres − caja e inversiones) en toda la ficha. Faltaba en muchas y en otras no restaba las inversiones de corto plazo: Alphabet figuraba con 68.768 millones de deuda neta y tiene 139.996 más de caja que de deuda; Microsoft, 15.200 y tiene 28.813 a favor; Coca-Cola, 1,72 → 1,53 veces el EBITDA.
+- **Años viejos con otra definición (`sec.otra_definicion`):** la ficha no muestra las filas en que la SEC y Yahoo miden cosas distintas: CAPEX de General Motors (7.509 → 21.187 sin que hubiera cambiado nada) y de otras 60, intereses de Ford, ventas de Lloyds, CAPEX de Toyota.
+- **Una sola definición por fila (paso 13 del control):** XP mostraba 2025 con todos sus ingresos (17.773 millones de reales) y los otros años y los 12 meses solo con los de servicios (7.425 en 2024, 8.665): parecía que se duplicaban y después caían a la mitad. Nu 2022-2024 y 12 meses con la misma cuenta que 2025 (ingresos − intereses que paga: 8.682 en 2024 y 15.213 en los 12 meses; `yahoo_extra.ventas_candidatas`). Nomura antes de 2023: ingresos netos. Talen: sin el resultado no realizado de los derivados (`yahoo_limpio.sin_derivados`).
+- **Tasa de impuesto (`yahoo_extra.tasa_efectiva`, solo al mostrar):** la ayuda dice «Impuesto ÷ resultado antes de impuestos» y mostraba la que Yahoo usa para sus cuentas, casi siempre la general del país (TotalEnergies 2022: 25 %, y pagó 51,4 %) o un error (Procter & Gamble 2023: 1,7 %, y pagó 19,7 %). 517 casilleros de 187 empresas; con pérdida queda vacía. Desde el 25/12 el ROIC usa la misma.
+- **Las cuentas cierran (`control_filas.bruta_que_cierra`, `deuda_por_partes`):** costo de ventas de Avis (todos los años) y Hut 8 (2022 y 2023), ingresos de 12 meses de GeoPark (498 y no 535 millones), deuda de largo plazo mayor que la total (Ferrari 2023: 1.599 y no 2.477 millones de euros; ICICI 2025; Interactive Brokers y Lithium Argentina 2022 y 2023), ICICI 2023 con la ganancia después de impuestos en el renglón de antes de impuestos.
+- El ROIC de los gráficos de los informes es el mismo con que se escribieron (`af_v4.estados_del_informe`): Oracle, Vale y Micron decían otro número que el texto.
+- Una bajada a medias (Yahoo sin contestar el resumen) ya no deja una ficha sin directivos; y si Yahoo no da el tipo de cambio, va el último guardado (Petrobras se comparaba en reales).
+- Columnas enteras de guiones en las puntas de las tablas (51 fichas).
+- **Gráficos (`ui/estados_visual.py`):** en notebooks y tabletas las barras se salían de su tarjeta y pisaban la de al lado; en yenes y wones los números se pisaban entre sí (ahora en billones desde los diez billones).
+
+**Precio contra el negocio, informes y Resumen**
+- El gráfico comparaba el precio en dólares con el negocio en su moneda (Toyota «quedó en 0,1»); ahora los dos en dólares. Faltaba en 143 fichas y está en 318. Mes de cierre de cada empresa.
+- Ingresos del Resumen en la moneda del país con el signo de dólares (unas 60).
+- Sin la nota interna «Moneda: … fx spot» que salía en 119 fichas.
+- El margen del gráfico de los informes es el mismo con que se escribieron; barras sin números encimados.
+
+**ETFs, listas y calendario**
+- **ETFs (`data/etfs_yahoo.py`, `analizar_dividendos`):** dividendo anual y rendimiento = lo pagado en los 12 meses que terminan en el último pago (los de Yahoo estaban viejos: SPY 5,66 y pagó 7,93; BITO 21,3 % y rinde 2,4 %); frecuencia por los días entre pagos (VWO figuraba semestral). «Dividendos Altos» no cuenta un reparto de una sola vez (`pago_unico`: EWY, SPXL).
+- «Precio vs NAV» solo si las dos fechas coinciden. Descripción de IVV.
+- Calendario del INDEC hasta junio de 2027 (los eventos de Argentina se terminaban el 21/12/2026).
+
+**Celular y textos**
+- Hueco vacío arriba en Mapa, Ideas, Evaluá tu Portfolio, Quiénes somos y las fichas; título tapado; letras cortadas en el mapa.
+- Filtro de empresas: «Mínimo» y «Máximo» se leían cortados en pantallas de 1.440 y 1.100 puntos.
+- «Datos al … (cierre)» cuando la bolsa está cerrada. Ayuda del PEG. «Pasó de 28 a 28». «Volver» repetido en Quiénes somos.
+
+**Lo que no se ve**
+- `actualizar_ticker.bat` pide el ticker (estaba fijo en BNY) y aplica las decisiones cargadas a mano. `bajar_fichas.bat` renueva lo viejo.
+- Una bajada con Yahoo caído ya no borra directivos, agenda ni fotos.
+- **Mediana propia (`fetcher._precios_mensuales`, `cache_seguro.conservar_medianas`):** si Yahoo no manda los precios viejos de una empresa, la app insiste y, si no hay caso, deja la mediana de la bajada anterior (hasta 45 días) y avisa por mail. Antes se quedaba sin mediana y la comparaba con la industria sin decir nada (Alphabet pasaba de «parece bien valuada» a «tendencia a sobrevalorada»).
+- Paso 13 de `control_antes_de_publicar.py`: las cuentas de cada columna de la ficha cierran entre sí y cada fila tiene la misma definición en todos sus años (3.345 columnas). Encontró a XP, Nu e ICICI. Informa además qué empresas tienen los Estados Financieros un trimestre atrás porque Yahoo no cargó el último (31 el 24/12).
+- Paso 12 de `control_antes_de_publicar.py`: el valor de la empresa (bolsa + deuda − caja) contra Stock Analysis, hoy y cada año (1.158 valores). Encontró a Honda y a Nebius. Los motivos escritos se verificaron con los informes (Harley-Davidson, PagSeguro, Harmony, HSBC).
+- `control_antes_de_publicar.py`: pasos 7 (recortes), 8 (fechas), 9 (nivel de cada múltiplo contra Stock Analysis) y 10 (acciones contra la portada de la SEC). `control_coherencia.py`: el mismo dato en dos pantallas tiene que dar lo mismo, y el precio dividido la ganancia por acción de la ficha tiene que dar el P/E.
+- Pruebas nuevas: `test_tabla_completa`, `test_fichas_todas` (arma las 322 fichas enteras), `test_ingresos_12m`, `test_12m_mezclados`, `test_lecturas_24dic`, `test_etfs_dividendos`, `test_renglones_vacios`, `test_deuda_e_intereses`, `test_cuentas_que_cierran`…
 
 ### v1.5.140 — Embraer corregida y control antes de publicar (Guille, 23/12/2026)
 - Embraer: el P/E de hoy salía con la relación vieja de su ADR (9,6 en lugar de 38). El control queda fijo para todas las empresas.

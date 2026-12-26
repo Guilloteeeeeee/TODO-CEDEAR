@@ -115,8 +115,6 @@ a.mc-it:hover,.mc-d[open]>summary.mc-it,summary.mc-it:hover{background:#3b4046;c
 .mc-toro{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
 .mc-toro img{width:36px;height:auto;display:block}
 .mc-dev{margin-top:3px}
-.mc-datos{text-align:right;font-size:14px;color:#4b5563;margin:6px 4px -18px}
-.mc-datos b{color:#1f2937;font-weight:600}
 .mc-pie{margin:30px 0 10px;padding-top:14px;border-top:1px solid #e3e8ee;text-align:center;font-size:14.5px;color:#4b5563}
 .mc-pie b{color:#1f2937;font-weight:600}
 .mc-aviso{max-width:none;margin:0 0 8px;line-height:1.5;text-align:justify}
@@ -160,6 +158,9 @@ div[data-baseweb="popover"]:has(ul[role="listbox"]){min-width:min(340px,92vw)!im
 .st-key-fly_filtro .flt-t{margin:10px 0 10px!important}
 .st-key-fly_filtro .crit-t{margin-top:6px}
 .st-key-fly_filtro .vars-g{margin:20px 0 10px!important;padding-bottom:4px;line-height:1.3}
+/* 24/12/2026 (error corregido): en las pantallas de 1.440 y 1.100 puntos «Mínimo» y «Máximo» se leían cortados («Mínimc»): los botones − y + ocupan menos */
+.st-key-fly_filtro [data-testid="stNumberInput"] input{padding-left:8px;padding-right:2px}
+.st-key-fly_filtro [data-testid="stNumberInputStepDown"],.st-key-fly_filtro [data-testid="stNumberInputStepUp"]{width:22px;min-width:22px}
 /* franja negra: Noticias, Calendario, Ideas y Evalúa tu Portfolio, en el medio entre el logo y los iconos de la derecha */
 .mc-sp{flex:1 1 0;min-width:8px}
 .mc-in:has(.mc-links) .mc-izq{flex:0 0 auto}   /* solo cuando hay links en el medio; en el inicio (sin links) el logo ocupa el resto y los iconos quedan a la derecha */
@@ -448,7 +449,7 @@ def _comentarios_menu_html(e, comentarios_mail=None):
     return f'<details class="mc-d" name="mcnav"><summary class="mc-it">Comentarios ▾</summary><div class="mc-pop">{form}</div></details>'
 
 
-def encabezado_html(nombre, datos_al=None, enlaces=None, cuentas=None, comentarios_mail=None, activa="empresas", con_buscador=True, menu_lateral=True, menu_abierto=False, links=False, home=False):
+def encabezado_html(nombre, enlaces=None, cuentas=None, comentarios_mail=None, activa="empresas", con_buscador=True, menu_lateral=True, menu_abierto=False, links=False, home=False):
     """Franja gris oscura de punta a punta: a la izquierda el nombre (o la imagen del titulo); a la derecha los menus "Sobre Nosotros" (con "Abrí una cuenta con nosotros" adentro desde la v1.2.50) y "Comentarios", los iconos sueltos de un solo color solo si ICONOS_EN_BARRA = True, y el toro chico."""
     try:
         from config.ajustes import TITULO_EN_FUENTE_CONDENSADA as _tc
@@ -474,13 +475,12 @@ def encabezado_html(nombre, datos_al=None, enlaces=None, cuentas=None, comentari
     uri = logo_uri()
     toro = (f'<a class="mc-toro" href="?pagina=quienes" target="_self" title="Quiénes somos"><img src="{uri}" alt="{html.escape(NOMBRE_MARCA)}"></a>'
             if uri else "")   # v1.2.51: tocar el toro abre "Quiénes somos"
-    datos = f'<div class="mc-datos">Datos al <b>{html.escape(str(datos_al))}</b></div>' if datos_al else ""
     # v1.2.60: "Empresas" y "ETFs" ya no son links de la franja (recargaban la pagina): son botones de Streamlit (app.py: render_nav_tablas)
     ham = hamburguesa_html(menu_abierto) if menu_lateral else ""
     from ui.tema import BOTON_HTML
     lk = links_html(activa, home) if links else ""
     sp = '<div class="mc-sp"></div>' if links else ""
-    return f'<div class="mc-band"><div class="mc-in"><div class="mc-izq">{izq}</div>{sp}{lk}{sp}{nav}{BOTON_HTML}{toro}{ham}</div></div>{datos}'
+    return f'<div class="mc-band"><div class="mc-in"><div class="mc-izq">{izq}</div>{sp}{lk}{sp}{nav}{BOTON_HTML}{toro}{ham}</div></div>'
 
 
 # v1.5.14: Noticias, Calendario, Ideas y Evalúa tu Portfolio en la franja negra, en el medio entre el logo y los iconos. Noticias y Calendario abren su panel sin recargar
@@ -500,7 +500,7 @@ def links_html(activa="empresas", home=False):
     ev = "mc-lk mc-eval" + (" mc-on" if activa == "cartera" else "")
     return (radios + ov + '<div class="mc-links">' + '<a class="mc-lk" href="?pagina=mapa" target="_self">Mapa de Calor</a>' + panel("noticias", "Noticias del Día") + panel("cal", "Calendario Financiero")
             + '<a class="mc-lk" href="?pagina=ideas" target="_self">Ideas de Inversión</a>'
-            + f'<a class="{ev}" href="?pagina=cartera" target="_self">Evalúa tu Portfolio</a></div>')
+            + f'<a class="{ev}" href="?pagina=cartera" target="_self">Evaluá tu Portfolio</a></div>')
 
 
 def css_nav(activa):
@@ -514,16 +514,13 @@ def css_nav(activa):
     return f".st-key-nav_{k} button{{color:#111827!important;box-shadow:inset 0 -2px 0 #00e05a!important}}"
 
 
-def pie_html(version, aviso=None, datos_al=None, precios=None, fuente=None):
-    """Final de la pagina (desde la v1.2.41): el aviso legal, la fuente de los datos (v1.2.49, debajo del aviso), la fecha de los datos ("Datos al ...")
-    y "Powered by Claude AI · versión"."""
+def pie_html(version, aviso=None, fuente=None):
+    """Final de la pagina (desde la v1.2.41): el aviso legal, la fuente de los datos (v1.2.49, debajo del aviso) y "Powered by Claude AI · versión". Guille,
+    25/12/2026: la fecha de los datos («Datos al…») no va en ningún lado de la app."""
     av = f'<div class="mc-aviso"><b>Aviso legal:</b> {html.escape(str(aviso))}</div>' if aviso else ""
     if fuente:
         av += f'<div class="mc-aviso"><b>Fuentes:</b> {html.escape(str(fuente))}</div>'
-    dat = f'Datos al <b>{html.escape(str(datos_al))}</b> · ' if datos_al else ""
-    if precios:      # v1.2.46: texto ya armado por la app (lleva un <b>); sin precios en vivo no se muestra nada
-        dat += f'{precios} · '
-    return (f'<div class="mc-pie">{av}<div>{dat}Powered by <b>Claude AI</b> · v{html.escape(str(version))}</div>'
+    return (f'<div class="mc-pie">{av}<div>Powered by <b>Claude AI</b> · v{html.escape(str(version))}</div>'
             f'<div class="mc-dev">Developed by <b>{html.escape(NOMBRE_MARCA)}</b></div></div>')
 
 
@@ -736,7 +733,11 @@ CSS_NAV = (".nav-ai{display:flex;align-items:center;gap:6px;margin:0}"
            ".nav-ai a{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:#1d4ed8!important;text-decoration:none!important;"
            "padding:5px 10px 5px 6px;border-radius:9px;line-height:1}"
            ".nav-ai a:hover{background:#e8f0fe}.nav-ai svg{width:18px;height:18px;flex:none}"
-           '[data-testid="stElementContainer"]:has(>[data-testid="stMarkdown"] .nav-fila){margin-bottom:-6px}')
+           # 24/12/2026 (error de pantalla corregido): Streamlit deja 5 renglones vacíos de 16 px arriba; en Mapa, Ideas, Cartera y Quiénes somos quedaba un
+           # hueco de 80 px y el título pegado a «Atrás · Inicio» (en las fichas ya se compensaba en .st-key-fila_volver)
+           '[data-testid="stElementContainer"]:has(>[data-testid="stMarkdown"] .nav-fila){margin-top:-60px;margin-bottom:8px}'
+           # 24/12/2026: en el celular las fichas de empresa y de ETF tenían el mismo hueco (la compensación de .st-key-fila_volver es solo para la compu)
+           '@media (max-width:900px){[data-testid="stLayoutWrapper"]:has(>.st-key-fila_volver){margin-top:-58px;margin-bottom:-36px}}')
 
 SCRIPT_ATRAS = ("(function(){if(window.__mcAtras)return;window.__mcAtras=1;document.addEventListener('click',function(e){"
                 "var a=e.target.closest&&e.target.closest('a.nav-at');if(!a)return;var r=document.referrer||'';"

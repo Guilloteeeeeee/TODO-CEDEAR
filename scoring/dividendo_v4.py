@@ -21,6 +21,8 @@ import datetime as _dt
 import math
 
 from data import adr as ADR
+from data import aumentos as AU
+from data import bolsas as _bolsas
 from data import ev_ebitda as EV
 from data import registro_dividendos as RD
 from scoring import dividendo as V0
@@ -179,6 +181,12 @@ def historial(e):
                 est[y] = "quieto"
             else:
                 est[y] = "recorte"
+    # 24/12/2026 (error de lectura corregido): la mediana de los pagos no ve el aumento hecho en el último trimestre y el año salía «quieto» (Exxon 2020 y
+    # 2021, JPMorgan 2021 y 2023): si los pagos regulares del año sumaron más que los del anterior, es un año de aumento
+    sr = {int(k): v for k, v in (h.get("suma_regular") or {}).items()} if yahoo and not conv else {}
+    for y in est:
+        if est[y] in ("quieto", "neutro") and sr.get(y) and sr.get(y - 1) and sr[y] > sr[y - 1] * (1 + SUBA):
+            est[y] = "suba"
     W = range(U - VENTANA + 1, U + 1)
     # suspensiones: tramos de años sin pago
     tramos = []
@@ -217,6 +225,8 @@ def historial(e):
         if est.get(y) == "suba":
             racha += 1
         y -= 1
+    if ultimo_corte is None:
+        racha = AU.racha(t, racha)                 # Reyes y Aristócratas: los años de la lista (data/aumentos.py)
     # congelamiento: años quietos que no vienen de un recorte y cuyo tramo no termina en baja (no en series convertidas)
     cong = 0
     if not conv:
@@ -285,6 +295,7 @@ def calcular(e):
     t = e.get("ticker")
     reg = e.get("registro")
     alertas, avisos, notas, pasos, vs = [], [], [], [], []
+    ficha = {}                                # cifras que muestra la ficha y no puntúan
 
     def alerta(cod, detalle, grave=False):
         alertas.append({"ticker": t, "codigo": cod, "detalle": detalle, "puede_cambiar_categoria": grave})
@@ -292,7 +303,7 @@ def calcular(e):
     def fin(motivo, **extra):
         alerta("no_clasificable", motivo, True) if extra.pop("alertar", True) else None
         return dict({"score": None, "categoria": None, "clasificable": False, "motivo": motivo, "version": VERSION, "variables": vs,
-                     "pasos": pasos, "techos": [], "alertas": alertas, "avisos": avisos, "notas": notas}, **extra)
+                     "pasos": pasos, "techos": [], "alertas": alertas, "avisos": avisos, "notas": notas, "ficha": ficha}, **extra)
 
     if not V0._n(e.get("dividendo_anual")) and not (RD.serie(t, reg) if reg is not None else RD.serie(t)):
         return fin("no paga dividendo", alertar=False)
@@ -333,6 +344,9 @@ def calcular(e):
         notas.append("resultado operativo de Yahoo en " + ", ".join(str(k) for k in extra_op) + " (extraordinario en el oficial: más de 25 %)")
     if resp_op:
         notas.append("resultado operativo oficial en " + ", ".join(str(k) for k in resp_op) + " (Yahoo no trae el suyo)")
+    fy_da = max((k for k, v in da.items() if isinstance(k, int) and v is not None), default=None)
+    if da.get("TTM") is None and op_e.get("TTM") is not None and fy_da is not None and anuales and fy_da == max(anuales):
+        da = {**da, "TTM": da[fy_da]}      # 24/12/2026 (error corregido): sin depreciación en los trimestres, la del último año fiscal, igual que la ficha y la valuación
     ebitda = {}
     for k in set(op_e) | set(ebitda_y):
         if op_e.get(k) is not None and da.get(k) is not None:
@@ -423,7 +437,7 @@ def calcular(e):
     # ---- dividendo anual en la moneda en que paga la empresa (6.3; Guille 07/12/2026) -------------------------------------------
     usd_por = e.get("usd_por") or {}
     s_reg = RD.serie(t, reg) if reg is not None else RD.serie(t)
-    div_or, mon_div = None, None
+    div_or, mon_div, pag = None, None, 1.0
     if s_reg:
         ys = sorted(int(k) for k, v in s_reg["valores"].items() if v)
         if ys:
@@ -442,6 +456,7 @@ def calcular(e):
             div_or = div_or / 100
         if f == "variable":
             div_or = None
+        pag = (h.get("anual_pagado") or h["anual_actual"]) / h["anual_actual"]      # lo pagado en 12 meses ÷ el dividendo anual del score (solo distinto si paga desparejo)
 
     # Payout «en la moneda de origen» (6.3, Guille 07/12/2026): dividendo y ganancia en la misma moneda y unidad, con el MISMO tipo de cambio.
     # Se llevan los dos a dólares por ADR con los tipos de cambio de hoy (una conversión constante y documentada: data/historico/monedas.json):
@@ -456,8 +471,11 @@ def calcular(e):
     num_usd, n_div = None, None
     if div_usd and not s_reg and e.get("fuente_historial") in ("dolares", None):
         num_usd, n_div = div_usd, 1             # pagos del mismo ADR en dólares: la unidad es la del ADR
+    elif div_usd and _bolsas.relacion_conocida(t):     # 25/12/2026: solo cotiza en la bolsa de su país (Samsung: 1 unidad = 25 acciones): no hace falta deducirla
+        n_div = _bolsas.relacion_conocida(t)
+        num_usd = div_usd * n_div
     elif div_usd and dpa_y:
-        r = dpa_y / div_usd
+        r = (V0._n(e.get("dividendo_anual_app")) or dpa_y) / div_usd      # 24/12/2026: el de la app (HSBC: Yahoo da 2,00 dólares y paga 3,75)
         n_div = min(ADR_RELACIONES, key=lambda n: abs(math.log(r / n)))
         if abs(math.log(r / n_div)) > math.log(1.25):
             n_div = None
@@ -474,6 +492,18 @@ def calcular(e):
             alerta("dos_lecturas_" + nombre, f"{nombre}: en su moneda {p:.1f} % y con el dividendo de Yahoo en dólares {p_usd:.1f} % caen en zonas distintas: revisar", True)
         return p, "moneda de origen" + (f" (ADR = {n_div:g} acciones)" if n_div and n_div != 1 else "")
 
+    # 24/12/2026 (error corregido): payout de ganancias que muestra la ficha, NO puntúa. Es el dividendo anual del score sobre la ganancia por acción
+    # informada; el que daba Yahoo tomaba un solo pago en las semestrales (Toyota 14 % en lugar de 29 %) y sumaba los extraordinarios.
+    per_g, g_inf = _primero(eps)
+    g_usd_f = a_usd_adr(g_inf, per_g) if g_inf is not None else None
+    div_f = num_usd if num_usd is not None else (V0._n(e.get("dividendo_anual_app")) or dpa_y)
+    if div_usd and abs(pag - 1) > 1e-9:                  # paga desparejo: lo pagado en 12 meses, como el dividendo anual que está en la pantalla
+        q = (V0._n(e.get("dividendo_anual_app")) or dpa_y or 0) / (div_usd * pag)
+        nf = 1 if e.get("fuente_historial") in ("dolares", None) else _bolsas.relacion_conocida(t) or (
+            min(ADR_RELACIONES, key=lambda x: abs(math.log(q / x))) if q > 0 else None)
+        div_f = div_usd * pag * nf if nf else div_f
+    if div_f and g_usd_f and g_usd_f > 0:
+        ficha["eps"] = round(div_f / g_usd_f * 100, 1)
 
 
     # ====================================================================== variables (sección 2)
@@ -589,7 +619,13 @@ def calcular(e):
             d_reg = abs(d12) * prop
             fcf_pay = d_reg / f12 * 100 if f12 > 0 else 999.0
             # control: flujo libre de Yahoo contra flujo operativo − inversiones (la tolerancia está «a fijar»: solo se informa)
-        if finp:
+        fl, dv = V0._n(finp.get("flujo_libre")), V0._n(finp.get("dividendos"))
+        if fl is not None and dv is not None:
+            # 25/12/2026 (Guille, punto 5): el flujo del negocio sin su financiera, como ya van la cobertura y la deuda. El consolidado resta los préstamos
+            # que la financiera da a los clientes y los autos que alquila: Toyota parecía no generar caja (−1.181 mil millones de yenes; son 3.360)
+            fcf_pay = abs(dv) / fl * 100 if fl > 0 else 999.0
+            notas.append(f"flujo libre del negocio sin su financiera ({finp.get('flujo_periodo') or ''})")
+        elif finp:
             alerta("perimetro_flujo", "financiera propia: el flujo libre es el consolidado (incluye la financiera)")
         var("fcf_payout", zona(fcf_pay, 60, 85, (20, 10, 0), True), 20, fcf_pay, True)
 
@@ -663,7 +699,7 @@ def calcular(e):
                     alerta("deuda_trimestre", f"deuda del último trimestre descartada (no cierra con el pasivo): se usa la de {u_d}")
             p, (dt_, cj, eb) = _mismo(dd, caja, ebitda)       # deuda y caja del balance de cierre del mismo período que el EBITDA
             if p is not None:
-                ar = arrend.get(p) or 0
+                ar = arrend.get(p) or 0                 # el del último trimestre lo completa yahoo_extra.alquileres_del_trimestre en la bajada (25/12/2026)
                 dn = dt_ - abs(ar) - cj
                 c_, l_ = corto.get(p), largo.get(p)
                 if c_ is not None and l_ is not None and dt_ and abs((c_ + l_) - dt_) > 0.01 * abs(dt_):
@@ -793,7 +829,7 @@ def calcular(e):
         avisos.append(f"posible trampa de rendimiento: rinde {rend * 100:.1f} %, {rend / med:.1f} veces su mediana de 5 años, con el payout principal en zona crítica")
     return {"score": score, "categoria": categoria(score), "clasificable": True, "motivo": None, "version": VERSION, "tipo": tp,
             "base": round(base, 1), "variables": vs, "pasos": pasos, "techos": techos, "alertas": alertas, "avisos": avisos, "notas": notas,
-            "historial": hv, "variable_declarada": var_decl}
+            "historial": hv, "variable_declarada": var_decl, "ficha": ficha}
 
 
 def frenos(e, tp, neto, cont, fcf, divp, h):

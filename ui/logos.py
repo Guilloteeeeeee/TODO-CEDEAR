@@ -252,6 +252,34 @@ DOMINIOS.update({   # Tanda 3 (v1.5.37)
     "XRX": "xerox.com",
     "TRV": "travelers.com",
 })
+DOMINIOS.update({   # tanda 4 (v1.5.141)
+    "SKHY": "skhynix.com",
+    "SMSN": "samsung.com",
+    "HHPD": "honhai.com",
+    "NEC1": "nec.com",
+    "ADS": "adidas.com",
+    "MBG": "mercedes-benz.com",
+    "NSAN": "nissan-global.com",
+    "PCRF": "panasonic.com",
+    "LREN3": "lojasrenner.com.br",
+    "MGLU3": "magazineluiza.com.br",
+    "BSN": "danone.com",
+    "NATU3": "natura.com.br",
+    "BAS": "basf.com",
+    "BAYN": "bayer.com",
+    "HAPV3": "hapvida.com.br",
+    "EOAN": "eon.com",
+    "DTEA": "telekom.com",
+    "PRIO3": "prio3.com.br",
+    "RENT3": "localiza.com",
+    "WEGE3": "weg.net",
+    "BBAS3": "bb.com.br",
+    "BPA11": "btgpactual.com",
+    "ANT": "anthropic.com",
+    "B3SA3": "b3.com.br",
+    "RDOR3": "rededorsaoluiz.com.br",
+    "EQTL3": "equatorialenergia.com.br",
+})
 
 
 

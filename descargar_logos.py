@@ -8,6 +8,8 @@ Para cada ticker prueba, en este orden, estas fuentes y se queda con la primera 
   1. parqet     -> logo por simbolo (ticker)
   2. fmp        -> Financial Modeling Prep, logo por simbolo (ticker)
   3. google     -> favicon del dominio de la empresa (el mas seguro; baja resolucion)
+Las que no cotizan en Nueva York (data/bolsas.py) van por el logo de su pagina en Stock Analysis y, si no hay, por el dominio: su simbolo de BYMA es de otra empresa
+en las dos primeras fuentes (BAS, ADS y DTEA fueron de otras).
 No pude probar estas direcciones desde mi entorno: el resumen (resultados_logos.txt) dice cual funciono.
 Las imagenes se achican a 64x64 para que la pagina pese poco (si Pillow esta instalado).
 
@@ -17,6 +19,7 @@ Uso:  python descargar_logos.py            (todos los tickers que falten)
 """
 import io
 import os
+import re
 import sys
 import time
 
@@ -35,11 +38,30 @@ MIN_BYTES = 150
 
 # v1.5.31: tickers que en otras fuentes pertenecen a OTRA cosa (SPCX era un ETF viejo: parqet devolvia el logo de «AXS»). Para estos se usa solo el dominio de la empresa.
 SOLO_POR_DOMINIO = {"SPCX"}
+# 25/12/2026: recién salidas a la bolsa; el símbolo todavía puede ser de otra en las fuentes por símbolo
+SIN_SIMBOLO = {"ANT", "SKHY"}
 # v1.5.52: logos puestos a mano (el que mandó Guille). El programa NUNCA los pisa, ni con --todo.
 MANUALES = {"ASML", "NOK"}      # NOK (21/12/2026): el que se baja es blanco y transparente, no se ve sobre fondo blanco; va sobre azul
 
 
+def _de_stock_analysis(ticker):
+    """La dirección del logo que muestra Stock Analysis en la página de esa empresa (png o jpg), o None."""
+    from data import bolsas, stockanalysis as SA
+    r = bolsas.registro(ticker)
+    h = SA._fetch_html(f"https://stockanalysis.com/quote/{r.sa}/company/" if r else f"https://stockanalysis.com/stocks/{ticker.lower().replace('-', '.')}/company/")
+    m = re.search(r'<img src="(https://[a-z]+\.stockanalysis\.com/[^"]+\.(?:png|jpe?g|webp))"[^>]*?\blogo"', h or "")
+    return m[1] if m else None
+
+
 def _fuentes(ticker):
+    from data import bolsas
+    if bolsas.es(ticker) or ticker.upper() in SIN_SIMBOLO:
+        u = _de_stock_analysis(ticker)
+        if u:
+            yield "stockanalysis", u
+        if DOMINIOS.get(ticker.upper()):
+            yield "google", f"https://www.google.com/s2/favicons?domain={DOMINIOS[ticker.upper()]}&sz=128"
+        return
     if ticker.upper() in SOLO_POR_DOMINIO and DOMINIOS.get(ticker.upper()):
         yield "google", f"https://www.google.com/s2/favicons?domain={DOMINIOS[ticker.upper()]}&sz=128"
         return

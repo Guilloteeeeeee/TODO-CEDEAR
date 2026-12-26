@@ -8,9 +8,10 @@ es traduccion automatica y puede tener errores: el original en ingles queda guar
 solo el original y la pagina lo muestra en ingles avisando.
 
 Uso:  python bajar_fichas.py        (o doble clic en bajar_fichas.bat). Tarda unos minutos (una consulta por empresa, con pausas para que Yahoo no frene).
-Si se corta o Yahoo frena, se puede correr de nuevo: lo que ya se bajo se conserva y solo se reintentan las que faltan.
+Si se corta o Yahoo frena, se puede correr de nuevo: lo que ya se bajo se conserva y solo se bajan las que faltan o tienen mas de 25 dias.
 Despues subir data/fichas.json a GitHub junto con el cache. Escribe tambien resultados_fichas.txt (resumen y avisos); mandamelo si algo no cierra.
 """
+import datetime as _dt
 import json
 import os
 import re
@@ -24,6 +25,7 @@ from config.mercados import ADR, NO_ADR, mercado_texto  # noqa: E402
 
 SALIDA = os.path.join(AQUI, "data", "fichas.json")
 PAUSA = 0.6
+FRESCA_DIAS = 25
 HONORIFICOS = re.compile(r"^(mr|mrs|ms|miss|dr|prof|sir|dame)\.?\s+", re.I)
 
 
@@ -72,8 +74,8 @@ def _traducir(texto):
 
 
 def bajar_una(t):
-    import yfinance as yf
-    tk = yf.Ticker(t)
+    from data import bolsas
+    tk = bolsas.Ticker(t)
     info = tk.info or {}
     if not info or not (info.get("longBusinessSummary") or info.get("longName") or info.get("shortName")):
         return None
@@ -105,18 +107,28 @@ def main():
     cache = json.load(open(os.path.join(AQUI, "data", "cache_datos.json"), encoding="utf-8"))["data"]
     tickers = sorted(r["ticker"] for r in cache)
     pais_cache = {r["ticker"]: r.get("pais") for r in cache}
-    previo = {}
+    previo, f_archivo = {}, ""
     if os.path.exists(SALIDA):
         try:
-            previo = json.load(open(SALIDA, encoding="utf-8")).get("datos", {})
+            _j = json.load(open(SALIDA, encoding="utf-8"))
+            previo, f_archivo = _j.get("datos", {}), "-".join(reversed(str(_j.get("fecha") or "").split("/")))
         except Exception:  # noqa: BLE001
             previo = {}
+    # 24/12/2026 (error corregido): una ficha completa no se volvía a bajar nunca más (el CEO, los empleados y las acciones quedaban los del
+    # primer día). Ahora se saltean solo las bajadas en los últimos FRESCA_DIAS días.
+    hoy = _dt.date.today()
+
+    def fresca(f):
+        try:
+            return (hoy - _dt.date.fromisoformat(str(f.get("act") or f_archivo)[:10])).days < FRESCA_DIAS
+        except ValueError:
+            return False
     datos = dict(previo)
     avisos, ok = [], 0
     traductor = True
     print(f"Bajando la ficha de {len(tickers)} empresas (una por una, con pausa)...")
     for i, t in enumerate(tickers, 1):
-        if datos.get(t, {}).get("descripcion_en") and datos.get(t, {}).get("mercado_cod"):
+        if datos.get(t, {}).get("descripcion_en") and datos.get(t, {}).get("mercado_cod") and fresca(datos[t]):
             ok += 1
             if traductor and not datos[t].get("descripcion_es"):      # v1.2.55: completa pero sin traducir -> solo se traduce (no se vuelve a bajar de Yahoo)
                 es = _traducir(datos[t]["descripcion_en"])
@@ -142,7 +154,7 @@ def main():
                 d["descripcion_es"] = es
             else:
                 avisos.append(f"{t}: no se pudo traducir la descripcion ({ULTIMO_ERROR[0] or 'sin detalle'})")
-        datos[t] = {**datos.get(t, {}), **d}
+        datos[t] = {**datos.get(t, {}), **d, "act": hoy.isoformat()}
         ok += 1
         print(f"  {i:3d}/{len(tickers)} {t:6} ok  {datos[t].get('mercado_cod', '?'):4} {(datos[t].get('ceo') or '—')[:28]}")
         if i % 10 == 0:                      # guarda de a poco, por si se corta

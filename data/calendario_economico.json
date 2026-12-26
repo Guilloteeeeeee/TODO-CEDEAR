@@ -1,10 +1,10 @@
 {
- "cargado": "28/10/2026",
+ "cargado": "24/12/2026",
  "fuentes": [
   "Reserva Federal (FOMC)",
   "BLS (Oficina de Estadísticas Laborales de EE.UU.)",
   "BEA (Oficina de Análisis Económico de EE.UU.)",
-  "INDEC (calendario del 2.º semestre de 2026)"
+  "INDEC (calendarios del 2.º semestre de 2026 y del 1.er semestre de 2027)"
  ],
  "eventos": [
   {
@@ -118,6 +118,21 @@
    "p": "EE.UU."
   },
   {
+   "f": "2027-01-14",
+   "e": "Inflación de Argentina (IPC de diciembre)",
+   "p": "Argentina"
+  },
+  {
+   "f": "2027-01-20",
+   "e": "Comercio exterior de Argentina (balanza de diciembre)",
+   "p": "Argentina"
+  },
+  {
+   "f": "2027-01-21",
+   "e": "Actividad económica de Argentina (EMAE de noviembre)",
+   "p": "Argentina"
+  },
+  {
    "f": "2027-01-27",
    "e": "Reserva Federal (Fed): decisión de tasas",
    "p": "EE.UU."
@@ -143,6 +158,21 @@
    "p": "EE.UU."
   },
   {
+   "f": "2027-02-12",
+   "e": "Inflación de Argentina (IPC de enero)",
+   "p": "Argentina"
+  },
+  {
+   "f": "2027-02-19",
+   "e": "Comercio exterior de Argentina (balanza de enero)",
+   "p": "Argentina"
+  },
+  {
+   "f": "2027-02-23",
+   "e": "Actividad económica de Argentina (EMAE de diciembre)",
+   "p": "Argentina"
+  },
+  {
    "f": "2027-02-25",
    "e": "Inflación PCE de EE.UU. (enero)",
    "p": "EE.UU."
@@ -158,9 +188,34 @@
    "p": "EE.UU."
   },
   {
+   "f": "2027-03-12",
+   "e": "Inflación de Argentina (IPC de febrero)",
+   "p": "Argentina"
+  },
+  {
    "f": "2027-03-17",
    "e": "Reserva Federal (Fed): decisión de tasas",
    "p": "EE.UU."
+  },
+  {
+   "f": "2027-03-18",
+   "e": "PIB de Argentina (4.º trimestre de 2026)",
+   "p": "Argentina"
+  },
+  {
+   "f": "2027-03-18",
+   "e": "Desempleo de Argentina (4.º trimestre de 2026)",
+   "p": "Argentina"
+  },
+  {
+   "f": "2027-03-19",
+   "e": "Comercio exterior de Argentina (balanza de febrero)",
+   "p": "Argentina"
+  },
+  {
+   "f": "2027-03-23",
+   "e": "Actividad económica de Argentina (EMAE de enero)",
+   "p": "Argentina"
   },
   {
    "f": "2027-03-31",
@@ -176,6 +231,21 @@
    "f": "2027-04-13",
    "e": "Inflación de EE.UU. (IPC de marzo)",
    "p": "EE.UU."
+  },
+  {
+   "f": "2027-04-15",
+   "e": "Inflación de Argentina (IPC de marzo)",
+   "p": "Argentina"
+  },
+  {
+   "f": "2027-04-20",
+   "e": "Comercio exterior de Argentina (balanza de marzo)",
+   "p": "Argentina"
+  },
+  {
+   "f": "2027-04-22",
+   "e": "Actividad económica de Argentina (EMAE de febrero)",
+   "p": "Argentina"
   },
   {
    "f": "2027-04-28",
@@ -203,6 +273,21 @@
    "p": "EE.UU."
   },
   {
+   "f": "2027-05-13",
+   "e": "Inflación de Argentina (IPC de abril)",
+   "p": "Argentina"
+  },
+  {
+   "f": "2027-05-19",
+   "e": "Comercio exterior de Argentina (balanza de abril)",
+   "p": "Argentina"
+  },
+  {
+   "f": "2027-05-20",
+   "e": "Actividad económica de Argentina (EMAE de marzo)",
+   "p": "Argentina"
+  },
+  {
    "f": "2027-05-27",
    "e": "Inflación PCE de EE.UU. (abril)",
    "p": "EE.UU."
@@ -223,9 +308,34 @@
    "p": "EE.UU."
   },
   {
+   "f": "2027-06-11",
+   "e": "Inflación de Argentina (IPC de mayo)",
+   "p": "Argentina"
+  },
+  {
+   "f": "2027-06-22",
+   "e": "Comercio exterior de Argentina (balanza de mayo)",
+   "p": "Argentina"
+  },
+  {
+   "f": "2027-06-22",
+   "e": "PIB de Argentina (1.er trimestre de 2027)",
+   "p": "Argentina"
+  },
+  {
+   "f": "2027-06-24",
+   "e": "Desempleo de Argentina (1.er trimestre de 2027)",
+   "p": "Argentina"
+  },
+  {
    "f": "2027-06-25",
    "e": "Inflación PCE de EE.UU. (mayo)",
    "p": "EE.UU."
+  },
+  {
+   "f": "2027-06-29",
+   "e": "Actividad económica de Argentina (EMAE de abril)",
+   "p": "Argentina"
   },
   {
    "f": "2027-07-02",

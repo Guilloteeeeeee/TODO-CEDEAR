@@ -32,6 +32,7 @@ NO_LIMPIAR = {"TCOM": "Stock Analysis reparte la ganancia de sus inversiones en 
 FILAS_INC = ("Revenue", "Operating Income", "EBT Excluding Unusual Items", "Pretax Income", "Income Tax Expense", "Minority Interest in Earnings",
              "Preferred Dividends & Other Adjustments", "Net Income to Common", "Net Income", "Gross Margin", "Revenue Growth")
 FILAS_RAT = ("PE Ratio", "PS Ratio", "EV/Sales Ratio")
+SIN_EXTRA = ("Revenue", "Operating Income", "Net Income to Common", "Net Income")      # lo que se guarda de las que no informan extraordinarios
 
 
 # ------------------------------------------------------------------------------------------------------------------------- lectura
@@ -78,7 +79,8 @@ def compacto(inc, rat):
         return o
     a, b = corto(inc or {}, FILAS_INC), corto(rat or {}, FILAS_RAT)
     if not a.get("EBT Excluding Unusual Items"):      # sin la fila: la empresa no tuvo extraordinarios (AAPL, NFLX) o la página no respondió
-        return {"inc": {}, "rat": {}} if a.get("Revenue") else None
+        # 25/12/2026 (Anthropic): «sin» guarda igual las filas que dicen si pierde dinero (antes no quedaba nada y la app no se enteraba)
+        return {"inc": {}, "rat": {}, "sin": {f: a[f] for f in SIN_EXTRA if a.get(f)}} if a.get("Revenue") else None
     anios = sorted(k for k in a["EBT Excluding Unusual Items"] if k != "hoy")
     if "hoy" not in a["EBT Excluding Unusual Items"] and anios:        # cerró el año hace poco: hoy = último año fiscal
         for d in a.values():
@@ -100,16 +102,26 @@ def capitalizaciones(rat):
     return o
 
 
+def _moneda(h):
+    from data import stockanalysis as SA
+    m = SA._MONEDA_SA.search(str(h or ""))
+    return m.group(1) if m else None
+
+
 def bajar(ticker, session=None):
     from data import stockanalysis as SA
     base = f"https://stockanalysis.com/stocks/{ticker.lower().replace('-', '.')}/financials/"
-    pags = []
+    pags, mon = [], None
     for p in ("income-statement/", "ratios/"):
         time.sleep(SA.REQUEST_DELAY)
-        pags.append(_tablas(SA._fetch_html(base + p, session)))
+        h = SA._fetch_html(base + p, session)
+        mon = mon or _moneda(h)
+        pags.append(_tablas(h))
     c = compacto(*pags)
     if c is not None:
-        c["cap"] = capitalizaciones(pags[1])
+        from data import bolsas
+        c["cap"] = {k: v for k, v in ((k, bolsas.sa_a_dolares(ticker, v, None if k == "hoy" else k)) for k, v in capitalizaciones(pags[1]).items()) if v}
+        c["mon"] = mon or "USD"                       # 24/12/2026: la moneda en que Stock Analysis publica (Petrobras presenta en dólares y acá está en reales)
     return c
 
 
@@ -170,6 +182,10 @@ def ganancias(x):
 
 def pierde(x, con_limpia=True):
     """True si la empresa pierde dinero hoy: resultado operativo negativo o ganancia de 12 meses negativa sin lo extraordinario. None sin datos."""
+    if x and not x.get("inc") and x.get("sin"):           # Stock Analysis no le informa extraordinarios: la ganancia informada es la que vale
+        s = x["sin"]
+        v = [(s.get("Operating Income") or {}).get("hoy"), (s.get("Net Income to Common") or s.get("Net Income") or {}).get("hoy")]
+        return any(n < 0 for n in v if n is not None) if any(n is not None for n in v) else None
     if not (x and x.get("inc")):
         return None
     op, g = (x["inc"].get("Operating Income") or {}).get("hoy"), ganancias(x).get("hoy")
@@ -216,8 +232,26 @@ def _salida(nuevo, tocados, dato, med, n, propia):
     return nuevo.get("hoy"), m, cuantos, anios, sorted(tocados, reverse=True), abajo
 
 
+def al_dia(fila, x):
+    """25/12/2026 (error corregido): cuánto se movió el valor en bolsa entre el día en que se bajó la limpieza (hasta 5 días antes, generar_cache.py) y el del precio de
+    la fila. El P/E limpio «de hoy» se hacía con el valor viejo y la app lo tomaba como del día (Colgate: 25,3 y es 25,7; pasaba en unas 45). Con el P/E informado de los
+    dos días, que es la cuenta más pareja; si no hay, con la capitalización, si no la contradice el precio ÷ ventas. 1 si no se puede medir."""
+    rat, fu = x.get("rat") or {}, fila.get("fuentes") or {}
+    v = lambda r: _num((rat.get(r) or {}).get("hoy"))                      # noqa: E731
+    hoy, ps, cap = _original(fila, "per")[0], _num(fila.get("ps_actual")), _num((x.get("cap") or {}).get("hoy"))
+    if hoy and v("PE Ratio") and str(fu.get("per", "")).startswith("Stock Analysis") and not fila.get("per_continuas") and not fila.get("fusion_registrada"):
+        k = hoy / v("PE Ratio")
+        return k if 0.7 <= k <= 1.43 else 1.0
+    if _num(fila.get("market_cap")) and cap:
+        k = fila["market_cap"] / cap
+        b = ps / v("PS Ratio") if (ps and v("PS Ratio") and v("PS Ratio") >= 0.5) else None
+        if 0.85 <= k <= 1.18 and (b is None or abs(k / b - 1) <= 0.06):
+            return k
+    return 1.0
+
+
 def limpiar_per(fila, x):
-    g = ganancias(x)
+    g, dia = ganancias(x), al_dia(fila, x)
     hoy, med, n, propia = _original(fila, "per")
     op = x["inc"].get("Operating Income") or {}
     pe, ps, v = x["rat"].get("PE Ratio") or {}, x["rat"].get("PS Ratio") or {}, x["inc"].get("Revenue") or {}
@@ -228,6 +262,8 @@ def limpiar_per(fila, x):
     for k in set(g) | set(base):
         inf, lim = g.get(k, (None, None))
         cap = pe[k] * inf if (pe.get(k) and inf and inf > 0) else (ps[k] * v[k] if (ps.get(k) and v.get(k)) else None)
+        if k == "hoy" and cap:
+            cap *= dia
         limpio = cap / lim if (cap and lim and lim > 0) else None
         raro = se_aleja(inf, lim)
         if raro and base.get(k) and lim and lim > 0 and not cap:
@@ -236,8 +272,9 @@ def limpiar_per(fila, x):
             raro = False                       # la ganancia del negocio que sigue ya lo había limpiado
         if k == "hoy" and not raro and base.get(k) and not fila.get("per_continuas") and inf is not None and inf < 0:
             raro = True                        # pérdida, también sin lo extraordinario: sin P/E de hoy (Guille 21/12/2026)
-        if op.get(k) is not None and op[k] < 0 and base.get(k):
+        if op.get(k) is not None and op[k] < 0 and (base.get(k) or limpio):
             raro, limpio = True, None          # el negocio pierde y la ganancia viene de otra cosa: sin P/E (Guille 22/12/2026)
+            # 24/12/2026 (error corregido): también si hoy no hay P/E informado y la limpieza lo «inventaba» (Mosaic: 179,8 con −24 millones de resultado operativo)
         if raro:
             tocados.append(k)
         dato[k] = lim if raro else inf
@@ -299,13 +336,14 @@ def aplicar(filas, paquetes, sector_config, datos=None, registro=None, hoy=None)
     from data import control_e2 as E2
     datos = datos if datos is not None else (leer().get("datos") or {})
     registro = registro if registro is not None else E2.leer()
-    from data import capitalizacion as CAP, escisiones as ESC, valor_ventas as VV
-    hecho = {}
+    from data import capitalizacion as CAP, cifras_empresa as CE, escisiones as ESC, valor_ventas as VV
+    hecho, propias = {}, CE.leer()
     for r in filas:
+        CE.deshacer(r)
         CAP.deshacer(r)
         ESC.deshacer(r)
         t, x = r.get("ticker"), datos.get(r.get("ticker"))
-        _pe, _av = CAP.per_de_hoy(r, x)
+        _pe, _av = CAP.per_de_hoy(r, x, filas)
         if _pe:
             if isinstance(r.get("limpieza"), dict) and r["limpieza"].get("per"):
                 r["limpieza"]["per"]["hoy"] = _pe
@@ -315,6 +353,9 @@ def aplicar(filas, paquetes, sector_config, datos=None, registro=None, hoy=None)
         # REIT: su ganancia no mide la caja (depreciación de los edificios); no se marcan
         r["pierde_dinero"] = False if "REITs" in (r.get("grupo_valuacion"), r.get("sector")) else pierde(x, t not in NO_LIMPIAR)
         r["ventas_ev"] = VV.datos(r, x) if r["pierde_dinero"] else None
+        # 25/12/2026 (Guille, Boeing): el negocio pierde (resultado operativo de 12 meses negativo). Lo usa engine: sin historia propia, por ventas
+        _op = (((x or {}).get("inc") or (x or {}).get("sin") or {}).get("Operating Income") or {}).get("hoy")
+        r["negocio_a_perdida"] = bool(r["pierde_dinero"] and _op is not None and _op < 0)
         w = _pesos(r, sector_config)
         for m, cuenta in (("per", lambda: limpiar_per(r, x)), ("ev_ebitda", lambda: limpiar_ev(r, x, (paquetes or {}).get(t)))):
             a, md, n, h = _original(r, m)
@@ -348,6 +389,7 @@ def aplicar(filas, paquetes, sector_config, datos=None, registro=None, hoy=None)
             hecho.setdefault(t, {})[m] = z[4]
         ESC.ajustar(r)
         CAP.ajustar_hoy(r, x)
+        CE.aplicar(r, empresas=propias)      # 25/12/2026 (E.ON): las cifras ajustadas que publica la empresa mandan sobre las contables
     return hecho
 
 

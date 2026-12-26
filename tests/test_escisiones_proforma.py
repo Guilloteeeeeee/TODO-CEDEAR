@@ -46,6 +46,6 @@ for t in ("HON", "FDX", "DD", "IP"):
 from data import capitalizacion as CAP
 chk(CAP.del_anio("MMM", "2022-12-31", 53e9, {"MMM": {"cap": {"2022-12-31": 66.3e9}}}) == (66.3e9, True), "3M: el año anterior a la escisión con su precio completo (data/capitalizacion.py)")
 _w = B["WDC"]["detalle"]["per"]
-chk(f"{_w['mediana']:.1f}x" in FI._tile_estadisticas(B["WDC"], {}), "WDC: la referencia que se muestra es la que usa la cuenta")
+chk(f"{_w['mediana']:.1f}x".replace(".", ",") in FI._tile_estadisticas(B["WDC"], {}), "WDC: la referencia que se muestra es la que usa la cuenta")
 print(f"\nOK {ok} MAL {mal}")
 sys.exit(1 if mal else 0)

@@ -14,9 +14,10 @@ Reglas (las mismas que probó piloto_sec.py el 08/11/2026):
 import datetime as _dt
 
 CONCEPTOS = {
-    "Ingresos": [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
-                 ("us-gaap", "RevenueFromContractWithCustomerIncludingAssessedTax"), ("us-gaap", "SalesRevenueNet"),
-                 ("us-gaap", "RevenuesNetOfInterestExpense"), ("ifrs-full", "Revenue")],
+    # 24/12/2026: primero los ingresos netos de intereses, que son el total de los bancos y brokers que los informan; «de contratos» es solo su parte de
+    # comisiones (Interactive Brokers 2025: 6.205 millones y no 2.440)
+    "Ingresos": [("us-gaap", "RevenuesNetOfInterestExpense"), ("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
+                 ("us-gaap", "RevenueFromContractWithCustomerIncludingAssessedTax"), ("us-gaap", "SalesRevenueNet"), ("ifrs-full", "Revenue")],
     "Resultado operativo": [("us-gaap", "OperatingIncomeLoss"), ("ifrs-full", "ProfitLossFromOperatingActivities")],
     "Resultado neto": [("us-gaap", "NetIncomeLoss"), ("ifrs-full", "ProfitLossAttributableToOwnersOfParent"), ("ifrs-full", "ProfitLoss")],
     "Ganancia por acción (diluida)": [("us-gaap", "EarningsPerShareDiluted"), ("us-gaap", "EarningsPerShareBasicAndDiluted"),
@@ -53,17 +54,94 @@ BASE_MIN, BASE_MAX = 0.8, 1.25                           # v1.5.63: un factor en
 SALTO_UNION = (0.6, 1.6)                                 # v1.5.63: control de la unión SEC → Yahoo (acciones implícitas = resultado neto ÷ ganancia por acción)
 
 
+def anio_fiscal(fin):
+    """El año al que pertenece un ejercicio que cierra en `fin`. Los que cierran la primera semana de enero son del año anterior, como los rotula Yahoo.
+    24/12/2026 (error corregido): Johnson & Johnson cerró 2020 el 03/01/2021, 2021 el 02/01/2022 y 2022 el 01/01/2023; quedaban corridos un año (lo mismo
+    Avery Dennison, Advance Auto Parts y Snap-on)."""
+    return int(fin[:4]) - (1 if fin[5:7] == "01" and int(fin[8:10]) <= 7 else 0)
+
+
+def norma_por_informe(facts):
+    """{número del informe: "us-gaap" / "ifrs-full"}: con qué norma está hecho cada informe (la que usa la mayoría de sus renglones). 24/12/2026, error de
+    lectura corregido: Eni presenta con IFRS pero en un cuadro de sus participadas usa el rótulo us-gaap «NetIncomeLoss» (36, 44 y 129 millones), y la
+    app lo tomaba como la ganancia de Eni en 2016-2018 (−1.464, 3.374 y 4.126). De cada informe se leen solo los conceptos de su norma."""
+    hechos = facts.get("facts") or {}
+    n = {}
+    for conceptos in CONCEPTOS.values():
+        for tax, c in conceptos:
+            for filas in (((hechos.get(tax) or {}).get(c) or {}).get("units") or {}).values():
+                for f in filas:
+                    if f.get("accn"):
+                        n.setdefault(f["accn"], {}).setdefault(tax, set()).add(c)
+    out = {}
+    for accn, x in n.items():
+        u, i = len(x.get("us-gaap") or ()), len(x.get("ifrs-full") or ())
+        if u != i:
+            out[accn] = "us-gaap" if u > i else "ifrs-full"
+    return out
+
+
+def de_otra_norma(facts, rotulo, norma=None):
+    """Informes en los que un rótulo de la otra norma no se lee: los que traen ese mismo dato con la suya (Eni). Si no lo traen, el de la otra norma sirve
+    (Aeropuertos del Sudeste cargó el activo total de 2017 con el rótulo de EE.UU.)."""
+    norma = norma_por_informe(facts) if norma is None else norma
+    out = set()
+    for tax, c in CONCEPTOS[rotulo]:
+        for filas in ((((facts.get("facts") or {}).get(tax) or {}).get(c) or {}).get("units") or {}).values():
+            out |= {f["accn"] for f in filas if f.get("accn") and norma.get(f["accn"]) == tax}
+    return out
+
+
+ESCALA = 90          # un mismo año que en dos informes difiere en 90 veces o más está en otra escala (centavos, miles), no es un split
+
+
+def errores_de_escala(por_inf):
+    """{presentado: {año: valor}} -> {(presentado, año)} cargados en otra escala por error. 24/12/2026: Ternium puso 1.950 en lugar de 1,95 en su informe de
+    marzo de 2022 y toda su ganancia por acción anterior quedaba dividida por 1.000. Se comparan de a dos informes que tienen al menos dos años en común: si
+    un año difiere 1.000 veces y el otro coincide, ese año está mal en el informe más viejo. Si los dos difieren igual, es la unidad de todo el informe
+    (Rio Tinto pasó de centavos a dólares): eso lo resuelve el factor de cada informe."""
+    malos = set()
+    ps = sorted(por_inf)
+    for i, p in enumerate(ps):
+        for q in ps[i + 1:]:
+            r = {a: abs(v / por_inf[q][a]) for a, v in por_inf[p].items() if v and por_inf[q].get(a)}
+            if len(r) < 2:
+                continue
+            base = min(r.values(), key=lambda x: max(x, 1 / x))
+            malos |= {(p, a) for a, x in r.items() if max(x, base) / min(x, base) >= ESCALA}
+    return malos
+
+
+def cierres(facts):
+    """Fechas de cierre de los años fiscales: el final de cada período anual informado (ventas, resultado neto, flujo operativo). Un saldo de otra fecha no es
+    el del cierre: Embraer y Abercrombie muestran también el del día siguiente, ya con la norma contable nueva (24/12/2026)."""
+    out = set()
+    for rot in ("Resultado neto", "Ingresos", "Flujo de efectivo operativo"):
+        for tax, concepto in CONCEPTOS[rot]:
+            for filas in ((((facts.get("facts") or {}).get(tax) or {}).get(concepto) or {}).get("units") or {}).values():
+                for f in filas:
+                    if f.get("form") in FORMULARIOS and f.get("start") and f.get("end") and \
+                            350 <= (_dt.date.fromisoformat(f["end"]) - _dt.date.fromisoformat(f["start"])).days <= 380:
+                        out.add(f["end"])
+    return out
+
+
 def anuales(facts, rotulo):
     """{año: (valor, moneda, concepto, fecha fin, formulario, presentado)} de los informes anuales."""
     out = {}
+    norma = norma_por_informe(facts)
+    propios = de_otra_norma(facts, rotulo, norma)
+    cierre = cierres(facts) if rotulo in INSTANTANEOS else set()
     for tax, concepto in CONCEPTOS[rotulo]:
         c = ((facts.get("facts") or {}).get(tax) or {}).get(concepto)
         if not c:
             continue
-        este = {}
+        este, vistos = {}, {}
         for unidad, filas in (c.get("units") or {}).items():
             for f in filas:
                 if f.get("form") not in FORMULARIOS or f.get("val") is None or not f.get("end"):
+                    continue
+                if f.get("accn") in propios and norma[f["accn"]] != tax:
                     continue
                 fin = f["end"]
                 if rotulo not in INSTANTANEOS:
@@ -73,13 +151,79 @@ def anuales(facts, rotulo):
                     dias = (_dt.date.fromisoformat(fin) - _dt.date.fromisoformat(ini)).days
                     if not 350 <= dias <= 380:      # solo años completos (no trimestres)
                         continue
-                anio = int(fin[:4])
-                prev = este.get(anio)
-                if not prev or f.get("filed", "") > prev[5]:
-                    este[anio] = (float(f["val"]), unidad.split("/")[0], f"{tax}:{concepto}", fin, f.get("form"), f.get("filed", ""))
+                vistos.setdefault(anio_fiscal(fin), []).append(
+                    (float(f["val"]), unidad.split("/")[0], f"{tax}:{concepto}", fin, f.get("form"), f.get("filed", "")))
+        por_inf = {}
+        for anio, xs in vistos.items():
+            if rotulo in INSTANTANEOS:
+                xs[:] = [x for x in xs if x[3] in cierre] or xs
+            for x in xs:
+                por_inf.setdefault(x[5], {}).setdefault(anio, x[0])
+        malos = errores_de_escala(por_inf)
+        for anio, xs in vistos.items():
+            for x in xs:
+                if (x[5], anio) not in malos and (anio not in este or x[5] > este[anio][5]):
+                    este[anio] = x
         for anio, v in este.items():
             out.setdefault(anio, v)
+    if rotulo == "Ingresos" and facts.get("cik") in IMPUESTO_AL_CONSUMO:
+        us, imp = (facts.get("facts") or {}).get("us-gaap") or {}, {}
+        for con in IMPUESTO_AL_CONSUMO[facts["cik"]]:
+            for f in ((us.get(con) or {}).get("units") or {}).get("USD") or []:
+                if f.get("form") in FORMULARIOS and f.get("start") and 350 <= (_dt.date.fromisoformat(f["end"]) - _dt.date.fromisoformat(f["start"])).days <= 380:
+                    imp.setdefault(anio_fiscal(f["end"]), float(f["val"]))
+        out = {a: (v[0] - imp[a],) + tuple(v[1:]) for a, v in out.items() if a in imp}
     return out
+
+
+# 24/12/2026: Altria informa las ventas con el impuesto al tabaco adentro; van sin él, como los años de Yahoo (yahoo_limpio.sin_impuesto_al_consumo)
+IMPUESTO_AL_CONSUMO = {764180: ("OtherCostOfOperatingRevenue", "ExciseAndSalesTaxes")}
+MISMA_FILA = 0.10
+
+
+OTRA_FIJA = {"TM": ("Inversión en activos fijos (CAPEX)",), "GM": ("Gasto por intereses",), "ING": ("Ingresos",), "MUFG": ("Ingresos",)}      # sin ningún año en común para comparar: el informe viejo de
+#                                 Toyota no suma los autos que alquila (1.408 contra 3.706) y el de General Motors suma los de su financiera (4.121 contra 987)
+#                                 ING y MUFG: la SEC lleva otra contabilidad que la que publica el banco (ver control_ventas.SA_OTRA_DEFINICION)
+MISMA_FIJA = {"NIO": ("Ingresos",), "WB": ("Inversión en activos fijos (CAPEX)",)}      # lo raro es el año en común, no los viejos: en NIO la lectura de la SEC de
+#                                 2022 y 2023 toma otro renglón (123 millones de yuanes) y en Weibo es Yahoo el que en 2022 suma otra compra (197 contra 43)
+SALTO_ENTRE_FUENTES = 2.0
+
+
+def otra_definicion(sec_anios, reg, ticker=None):
+    """24/12/2026 (error corregido; regla de Guille del 15/12: toda definición se aplica igual en los años que muestra la ficha): las filas en que la SEC y lo
+    guardado miden cosas distintas, o sea que difieren más de 10 % en TODOS los años que tienen los dos. General Motors: el CAPEX de la SEC no suma los autos
+    que alquila y parecía que pasaba de 7.509 millones en 2021 a 21.187 en 2022. La ficha no muestra los años viejos de esas filas
+    (historico.estados_completos, misma_definicion=True); el score de dividendos las sigue usando igual que antes. «Resultado operativo» no entra: la ficha
+    muestra el oficial, que es el de la SEC. También entra la fila que difiere en el año en común más viejo y además pega un salto de más del doble justo donde
+    se unen las dos fuentes: los intereses de Ford (4.593 → 1.282 millones: los viejos suman su financiera), las ventas de Lloyds, los intereses de Alibaba."""
+    anios, out = (reg or {}).get("anios") or {}, []
+    propios = sorted(a for a, x in anios.items() if x.get("fuente") != "SEC")
+    for rot, g in GRUPO.items():
+        if rot in TIPO or rot == "Resultado operativo":
+            continue
+        if rot in OTRA_FIJA.get(str(ticker or "").upper(), ()):
+            out.append(rot)
+        if rot in OTRA_FIJA.get(str(ticker or "").upper(), ()) + MISMA_FIJA.get(str(ticker or "").upper(), ()):
+            continue
+        r = []
+        for a, x in sorted(anios.items()):
+            s = sec_anios.get(a)
+            if x.get("fuente") == "SEC" or not s or s.get("moneda") != x.get("moneda", "USD"):
+                continue
+            y, z = (x.get(g) or {}).get(rot), (s.get(g) or {}).get(rot)
+            if y and z:
+                r.append(abs(abs(y) / abs(z) - 1))
+        if not r:
+            continue
+        viejo = next((abs(v) for a in sorted(sec_anios, reverse=True) if propios and a < propios[0] and sec_anios[a].get("moneda") == anios[propios[0]].get("moneda", "USD")
+                      for v in [(sec_anios[a].get(g) or {}).get(rot)] if v), None)
+        nuevo = next((abs(v) for a in propios for v in [(anios[a].get(g) or {}).get(rot)] if v), None)
+        salto = viejo and nuevo and max(viejo / nuevo, nuevo / viejo) > SALTO_ENTRE_FUENTES
+        if min(r) > MISMA_FILA or (r[0] > MISMA_FILA and salto):
+            out.append(rot)
+    if "Inversión en activos fijos (CAPEX)" in out or "Flujo de efectivo operativo" in out:
+        out.append("Flujo de efectivo libre")
+    return sorted(out)
 
 
 def serie(facts, tax, concepto, instantaneo=False):
@@ -100,7 +244,7 @@ def serie(facts, tax, concepto, instantaneo=False):
                     continue
                 if not 350 <= (_dt.date.fromisoformat(fin) - _dt.date.fromisoformat(ini)).days <= 380:
                     continue
-            anio = int(fin[:4])
+            anio = anio_fiscal(fin)
             prev = out.get(anio)
             clave = (fin, f.get("filed", ""))
             if not prev or clave > (prev[2], prev[3]):
@@ -122,7 +266,7 @@ def a_anios(facts):
         for r, v in vals.items():
             if v[1] != moneda:
                 continue
-            x = -abs(v[0]) if r in NEGATIVOS else v[0]
+            x = -abs(v[0]) if r in NEGATIVOS and v[0] else v[0]              # sin «−0»
             rec.setdefault(GRUPO[r], {})[r] = x
         fl = rec.get("flujo") or {}
         if fl.get("Flujo de efectivo operativo") is not None and fl.get("Inversión en activos fijos (CAPEX)") is not None:
@@ -190,11 +334,60 @@ def con_etiqueta_de_lo_guardado(sec_anios, reg):
     return out, f"lo guardado dice {eg} pero las cifras de {a} son las de la SEC en {es} (Yahoo rotula mal la moneda): se usan con la etiqueta {eg}"
 
 
+# 24/12/2026 (error corregido): los demás renglones que Yahoo deja vacíos en sus años y la SEC tiene. Pasa cuando Yahoo carga un año a medias (Harmony y
+# BrasilAgro 2025: sin resultado neto, flujo ni balance), cuando el año quedó guardado sin una parte (Skyworks 2022, sin el estado de resultados) o cuando no
+# trae nunca un renglón (las recompras de Equinor, unos 5.900 millones de dólares por año).
+COMPLETAR = tuple(r for r in CONCEPTOS if r not in HUECOS)
+MISMO_ANIO = (("resultados", NETO_ROT), ("resultados", "Ingresos"), ("balance", "Activo total"), ("flujo", "Flujo de efectivo operativo"))
+MISMA_BASE_EPS = 0.02
+MONTO_MINIMO = 1e5
+NUNCA_LO_TRAE = {"Recompra de acciones": 0.005}      # un renglón que Yahoo no trae en ningún año entra solo si pesa: 0,5 % del activo en 2 años o más
+
+
+def _eps_misma_base(sec_anios, guard):
+    """¿La ganancia por acción de la SEC y la guardada son la misma en todos los años que tienen las dos? (en los ADR no: por acción contra por ADR)"""
+    r = []
+    for a, g in guard.items():
+        x, y = (g.get("resultados") or {}).get(EPS_ROT), ((sec_anios.get(a) or {}).get("resultados") or {}).get(EPS_ROT)
+        if g.get("fuente") != "SEC" and x and y:
+            r.append(abs(x / y - 1) <= MISMA_BASE_EPS)
+    return bool(r) and all(r)
+
+
+def _completables(sec_anios, reg):
+    """{año: {renglones de COMPLETAR que se pueden completar}}: 1) el hueco suelto: Yahoo trae ese renglón en otro año; 2) la parte entera (resultados, balance o
+    flujo) que falta, si la SEC trae al menos dos de sus renglones; 3) el renglón que Yahoo no trae nunca, si pesa (NUNCA_LO_TRAE)."""
+    guard = {a: g for a, g in ((reg or {}).get("anios") or {}).items() if g.get("fuente") != "SEC"}
+    otra, eps_ok, out = set(otra_definicion(sec_anios, reg)), _eps_misma_base(sec_anios, guard), {}
+    trae = {r: any((g.get(GRUPO[r]) or {}).get(r) is not None for g in guard.values()) for r in COMPLETAR}
+    for a, g in guard.items():
+        s, r = sec_anios.get(a) or {}, set()
+        for rot in COMPLETAR:
+            gr = GRUPO[rot]
+            v = (s.get(gr) or {}).get(rot)
+            if v is None or (g.get(gr) or {}).get(rot) is not None or rot in otra or (rot == EPS_ROT and not eps_ok):
+                continue
+            if rot != EPS_ROT and 0 < abs(v) < MONTO_MINIMO:                 # Moderna 2025: recompras de «2 dólares» (están en millones)
+                continue
+            vacia = not any(x is not None for x in (g.get(gr) or {}).values())
+            if (trae[rot] and not vacia) or (vacia and sum(GRUPO[q] == gr and (s.get(gr) or {}).get(q) is not None for q in COMPLETAR) >= 2):
+                r.add(rot)
+            elif rot in NUNCA_LO_TRAE and not trae[rot]:
+                pesa = [b for b in guard if abs(((sec_anios.get(b) or {}).get(gr) or {}).get(rot) or 0) >= NUNCA_LO_TRAE[rot] * ((guard[b].get("balance") or {}).get("Activo total") or 9e99)]
+                if len(pesa) >= 2:
+                    r.add(rot)
+        if r:
+            out[a] = r
+    return out
+
+
 def huecos(sec_anios, reg):
-    """v1.5.72: celdas de HUECOS (gasto por intereses, intereses pagados) que Yahoo deja vacías en sus años y la SEC sí tiene.
-    Cada año se controla por separado: misma moneda y resultado neto o ingresos dentro de 5 % (así es el mismo año fiscal).
-    Se guardan en positivo (como el gasto por intereses de Yahoo). -> ({año: {grupo: {rot: v}, "moneda", "presentado"}}, [años que no coinciden])."""
+    """v1.5.72: celdas de HUECOS (gasto por intereses, intereses pagados) que Yahoo deja vacías en sus años y la SEC sí tiene. 24/12/2026: también las de
+    COMPLETAR (_completables), con la misma definición que lo guardado (otra_definicion) y, en la ganancia por acción, en la misma base.
+    Cada año se controla por separado: misma moneda y resultado neto, ingresos, activo o flujo operativo dentro de 5 % (así es el mismo año fiscal).
+    Los intereses se guardan en positivo (como el gasto por intereses de Yahoo). -> ({año: {grupo: {rot: v}, "moneda", "presentado"}}, [años que no coinciden])."""
     guard = (reg or {}).get("anios") or {}
+    mas = _completables(sec_anios, reg)
     out, no = {}, []
     for a in sorted(guard):
         g = guard[a]
@@ -202,27 +395,31 @@ def huecos(sec_anios, reg):
             continue
         s = sec_anios[a]
         faltan = {}
-        for rot in HUECOS:
+        for rot in HUECOS + COMPLETAR:
             gr = GRUPO[rot]
-            if (g.get(gr) or {}).get(rot) is not None:
+            if (g.get(gr) or {}).get(rot) is not None or (rot in COMPLETAR and rot not in mas.get(a, ())):
                 continue
             v = (s.get(gr) or {}).get(rot)
             if v is not None:
-                faltan.setdefault(gr, {})[rot] = abs(v)
+                faltan.setdefault(gr, {})[rot] = abs(v) if rot in HUECOS else v
         if not faltan:
             continue
         if s.get("moneda") != g.get("moneda", "USD") and not _cifras_coinciden(s, g):     # v1.5.90: etiqueta distinta, cifras iguales = vale
             no.append(f"{a}: la SEC informa en {s.get('moneda')} y lo guardado está en {g.get('moneda', 'USD')}")
             continue
         ok = False
-        for rot in (NETO_ROT, "Ingresos"):
-            vs, vg = (s.get("resultados") or {}).get(rot), (g.get("resultados") or {}).get(rot)
+        for gr, rot in MISMO_ANIO[:2] if not mas.get(a) else MISMO_ANIO:
+            vs, vg = (s.get(gr) or {}).get(rot), (g.get(gr) or {}).get(rot)
             if vs is not None and vg not in (None, 0) and abs(vs - vg) / abs(vg) <= TOLERANCIA_SOLAPE:
                 ok = True
                 break
         if not ok:
             no.append(f"{a}: resultado neto e ingresos de la SEC no coinciden con lo guardado")
             continue
+        fl = {**(g.get("flujo") or {}), **(faltan.get("flujo") or {})}      # flujo libre = operativo + CAPEX, con lo que haya de cada fuente
+        o, c = fl.get("Flujo de efectivo operativo"), fl.get("Inversión en activos fijos (CAPEX)")
+        if mas.get(a) and o is not None and c is not None and (g.get("flujo") or {}).get("Flujo de efectivo libre") is None:
+            faltan.setdefault("flujo", {})["Flujo de efectivo libre"] = o - abs(c)
         out[a] = {**faltan, "moneda": g.get("moneda", "USD"), "presentado": s.get("presentado")}
     return out, no
 
@@ -309,6 +506,8 @@ def por_informe(facts, rotulo=None):
     de acciones por ADR."""
     rotulo = rotulo or EPS_ROT
     out = {}
+    norma = norma_por_informe(facts)
+    propios = de_otra_norma(facts, rotulo, norma)
     for tax, concepto in CONCEPTOS[rotulo]:
         c = ((facts.get("facts") or {}).get(tax) or {}).get(concepto)
         if not c:
@@ -317,11 +516,15 @@ def por_informe(facts, rotulo=None):
             for f in filas:
                 if f.get("form") not in FORMULARIOS or f.get("val") is None or not f.get("end") or not f.get("start") or not f.get("filed"):
                     continue
+                if f.get("accn") in propios and norma[f["accn"]] != tax:
+                    continue
                 dias = (_dt.date.fromisoformat(f["end"]) - _dt.date.fromisoformat(f["start"])).days
                 if not 350 <= dias <= 380:
                     continue
-                out.setdefault(f["filed"], {}).setdefault(int(f["end"][:4]), float(f["val"]))
-    return out
+                out.setdefault(f["filed"], {}).setdefault(anio_fiscal(f["end"]), float(f["val"]))
+    for p, a in errores_de_escala(out):
+        out[p].pop(a, None)
+    return {p: d for p, d in out.items() if d}
 
 
 def eps_por_informe(facts):
@@ -404,3 +607,68 @@ def llevar_a_base(sec_anios, facts, reg, splits=None, hoy=None):
                 sin.append(a)
         out[a] = rec
     return out, fac, sorted(sin)
+
+
+def doce_meses(vs, fin):
+    """{forma: valor} de los 12 meses que terminan en «fin» (fecha), con los períodos que informa un concepto de la SEC."""
+    import datetime as dt
+
+    def _fecha(x):
+        return dt.date.fromisoformat(str(x)[:10])
+    p, out = {}, {}
+    for s, e, v, f in vs:
+        if s:
+            p.setdefault((s, e), []).append((f, v))
+    p = {k: [v for _, v in sorted(x)] for k, x in p.items()}
+    dias = {k: (_fecha(k[1]) - _fecha(k[0])).days for k in p}
+
+    def cerca(a, b, t=10):
+        return abs((a - b).days) <= t
+    anios = [k for k in p if 350 <= dias[k] <= 380]
+    for k in anios:
+        if cerca(_fecha(k[1]), fin):
+            out["año"] = p[k][-1]
+    ant = [k for k in anios if 20 < (fin - _fecha(k[1])).days < 360]
+    if ant:
+        a = max(ant, key=lambda k: k[1])
+        y = next((k for k in p if cerca(_fecha(k[1]), fin) and cerca(_fecha(k[0]), _fecha(a[1]), 12)), None)
+        un = dt.timedelta(days=365)
+        q = y and next((k for k in p if cerca(_fecha(k[1]), _fecha(y[1]) - un, 12) and cerca(_fecha(k[0]), _fecha(y[0]) - un, 12)), None)
+        if q:
+            out["última presentación"] = p[a][-1] + p[y][-1] - p[q][-1]
+            out["presentación original"] = p[a][0] + p[y][-1] - p[q][0]
+    tri = {k[1]: (p[k][-1], p[k][0]) for k in p if 80 <= dias[k] <= 100}
+    for a in p:
+        for b in p:
+            if a[0] == b[0] and 80 <= (_fecha(a[1]) - _fecha(b[1])).days <= 100 and a[1] not in tri:
+                tri[a[1]] = (p[a][-1] - p[b][-1], p[a][0] - p[b][0])
+    s = [next((t for t in tri if cerca(_fecha(t), fin - dt.timedelta(days=91 * i), 14)), None) for i in range(4)]
+    if all(s):
+        out["cuatro trimestres"], out["cuatro trimestres originales"] = sum(tri[x][0] for x in s), sum(tri[x][1] for x in s)
+    return out
+
+
+FLUJO_12M = {"Flujo de efectivo operativo": ("NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"),
+             "Inversión en activos fijos (CAPEX)": ("PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"),
+             "Gasto por intereses": ("InterestExpense", "InterestExpenseNonoperating", "InterestExpenseDebt", "InterestAndDebtExpense")}
+
+
+def flujo_12m(facts, fin):
+    """24/12/2026: {rótulo: (12 meses que terminan en `fin`, {año fiscal: valor})} con lo presentado a la SEC, en dólares, última presentación de cada período.
+    Lo usan control_filas.arbitrar_12m cuando las dos cuentas de Yahoo no coinciden (DuPont después de separar Qnity: 2.646 y 204 millones; la SEC, 1.129)
+    y control_filas.completar_12m para los intereses que Yahoo deja vacíos (NextEra: Stock Analysis da 585 millones, un solo trimestre)."""
+    import datetime as dt
+    out, us = {}, ((facts or {}).get("facts") or {}).get("us-gaap") or {}
+    for rot, conceptos in FLUJO_12M.items():
+        for con in conceptos:
+            vs = [(y.get("start"), y["end"], y["val"], y.get("filed") or "") for y in ((us.get(con) or {}).get("units") or {}).get("USD") or [] if y.get("start")]
+            v = doce_meses(vs, fin).get("última presentación")
+            if v is None:
+                continue
+            anios = {}
+            for s, e, x, f in sorted(vs, key=lambda z: z[3]):
+                if 350 <= (dt.date.fromisoformat(e) - dt.date.fromisoformat(s)).days <= 380:
+                    anios[anio_fiscal(e)] = x
+            out[rot] = (v, anios)
+            break
+    return out

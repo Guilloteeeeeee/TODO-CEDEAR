@@ -38,10 +38,11 @@ MAX_FALLOS_SEGUIDOS = 8
 
 def _empresas():
     """[(ticker, moneda, símbolo local o None)] de las empresas de afuera que pagan dividendo y no lo fijan en dólares."""
+    from data import bolsas
     cache = json.load(open(os.path.join(AQUI, "data", "cache_datos.json"), encoding="utf-8"))["data"]
     out = []
     for r in cache:
-        if (r.get("annual_dividend") or 0) <= 0:
+        if (r.get("annual_dividend") or 0) <= 0 and not bolsas.es(r["ticker"]):      # 25/12/2026: las de otra bolsa van aunque hoy no paguen (la historia de Nissan)
             continue
         mon = MD.moneda(r["ticker"], r.get("moneda_estados"), r.get("pais"))
         if mon != "USD":

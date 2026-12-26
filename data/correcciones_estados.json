@@ -1,5 +1,5 @@
 {
- "_leeme": "Correcciones a mano del archivo histórico (data/historico/estados.json), con fuente. Las aplica control_ventas.aplicar_al_archivo en cada corrida de bajar_sec.bat (leer() las suma al registro de parches). v1.5.127 (Guille 14/12/2026: «NIO 2021, ¿lo podés corregir?»). 21/12/2026 (Guille): XP 2025 y AEG 2023-2025 con Stock Analysis (opción B); NU 2025 cargado a mano (11.196,1 millones = ventas antes de provisiones, su decisión del 15/12), sin fuente por pedido de Guille. 21/12/2026 (Guille, segunda tanda): AEG 2022 = Stock Analysis 14.287 (opción A, igual que 2023-2025); PAC 2025 = Yahoo 41.408,54 (opción A: total con las obras de la concesión, igual que la SEC y la empresa).",
+ "_leeme": "Correcciones a mano del archivo histórico (data/historico/estados.json), con fuente. Las aplica control_ventas.aplicar_al_archivo en cada corrida de bajar_sec.bat (leer() las suma al registro de parches). v1.5.127 (Guille 14/12/2026: «NIO 2021, ¿lo podés corregir?»). 21/12/2026 (Guille): XP 2025 y AEG 2023-2025 con Stock Analysis (opción B); NU 2025 cargado a mano (11.196,1 millones = ventas antes de provisiones, su decisión del 15/12), sin fuente por pedido de Guille. 21/12/2026 (Guille, segunda tanda): AEG 2022 = Stock Analysis 14.287 (opción A, igual que 2023-2025); PAC 2025 = Yahoo 41.408,54 (opción A: total con las obras de la concesión, igual que la SEC y la empresa). 24/12/2026 (errores corregidos): KEEL 2023-2025 y 12 meses, DHR 2023. Las que llevan «fin_12m» valen solo mientras los 12 meses terminen en esa fecha. 24/12/2026 (errores corregidos, segunda tanda): NU 2022-2024 y XP 2022-2024 con la misma definición de ingresos que su 2025; ICICI 2023, resultado antes de impuestos; Procter & Gamble 2023, tasa de impuesto.",
  "NIO|2021|Ingresos": {
   "ticker": "NIO",
   "anio": 2021,
@@ -88,5 +88,958 @@
   "estado": "corrección a mano (Yahoo = SEC = empresa, con las obras de la concesión; opción A de Guille)",
   "fuente": "PAC, 20-F 2025 (XBRL, https://www.sec.gov/Archives/edgar/data/1347557/000119312526161714/pac-20251231_htm.xml): ingresos totales 41.408.540 miles de MXN, con 8.882.633 de mejoras a bienes concesionados (Stock Analysis los deja afuera: 32.526)",
   "resuelto": "21/12/2026"
+ },
+ "KEEL|2023|Resultado neto": {
+  "ticker": "KEEL",
+  "anio": 2023,
+  "fila": "Resultado neto",
+  "moneda": "USD",
+  "valor_final": -55511000.0,
+  "estado": "corrección a mano (Yahoo da solo el negocio que sigue; falta el que vendió)",
+  "fuente": "SEC, Keel Infrastructure, 10-K 2025 presentado el 31/03/2026 (https://data.sec.gov/api/xbrl/companyfacts/CIK0001812477.json)",
+  "resuelto": "24/12/2026"
+ },
+ "KEEL|2023|Resultado neto para accionistas comunes": {
+  "ticker": "KEEL",
+  "anio": 2023,
+  "fila": "Resultado neto para accionistas comunes",
+  "moneda": "USD",
+  "valor_final": -55511000.0,
+  "estado": "corrección a mano (Yahoo da solo el negocio que sigue; falta el que vendió)",
+  "fuente": "SEC, Keel Infrastructure, 10-K 2025 presentado el 31/03/2026 (https://data.sec.gov/api/xbrl/companyfacts/CIK0001812477.json)",
+  "resuelto": "24/12/2026"
+ },
+ "KEEL|2023|Resultado de operaciones discontinuadas": {
+  "ticker": "KEEL",
+  "anio": 2023,
+  "fila": "Resultado de operaciones discontinuadas",
+  "moneda": "USD",
+  "valor_final": -15578000.0,
+  "estado": "corrección a mano (Yahoo no lo trae)",
+  "fuente": "SEC, Keel Infrastructure, 10-K 2025 presentado el 31/03/2026 (https://data.sec.gov/api/xbrl/companyfacts/CIK0001812477.json)",
+  "resuelto": "24/12/2026"
+ },
+ "KEEL|2024|Resultado neto": {
+  "ticker": "KEEL",
+  "anio": 2024,
+  "fila": "Resultado neto",
+  "moneda": "USD",
+  "valor_final": -28365000.0,
+  "estado": "corrección a mano (Yahoo da solo el negocio que sigue; falta el que vendió)",
+  "fuente": "SEC, Keel Infrastructure, 10-K 2025 presentado el 31/03/2026 (https://data.sec.gov/api/xbrl/companyfacts/CIK0001812477.json)",
+  "resuelto": "24/12/2026"
+ },
+ "KEEL|2024|Resultado neto para accionistas comunes": {
+  "ticker": "KEEL",
+  "anio": 2024,
+  "fila": "Resultado neto para accionistas comunes",
+  "moneda": "USD",
+  "valor_final": -28365000.0,
+  "estado": "corrección a mano (Yahoo da solo el negocio que sigue; falta el que vendió)",
+  "fuente": "SEC, Keel Infrastructure, 10-K 2025 presentado el 31/03/2026 (https://data.sec.gov/api/xbrl/companyfacts/CIK0001812477.json)",
+  "resuelto": "24/12/2026"
+ },
+ "KEEL|2024|Resultado de operaciones discontinuadas": {
+  "ticker": "KEEL",
+  "anio": 2024,
+  "fila": "Resultado de operaciones discontinuadas",
+  "moneda": "USD",
+  "valor_final": -21006000.0,
+  "estado": "corrección a mano (Yahoo no lo trae)",
+  "fuente": "SEC, Keel Infrastructure, 10-K 2025 presentado el 31/03/2026 (https://data.sec.gov/api/xbrl/companyfacts/CIK0001812477.json)",
+  "resuelto": "24/12/2026"
+ },
+ "KEEL|2025|Resultado neto": {
+  "ticker": "KEEL",
+  "anio": 2025,
+  "fila": "Resultado neto",
+  "moneda": "USD",
+  "valor_final": -284544000.0,
+  "estado": "corrección a mano (Yahoo da solo el negocio que sigue; falta el que vendió)",
+  "fuente": "SEC, Keel Infrastructure, 10-K 2025 presentado el 31/03/2026 (https://data.sec.gov/api/xbrl/companyfacts/CIK0001812477.json)",
+  "resuelto": "24/12/2026"
+ },
+ "KEEL|2025|Resultado neto para accionistas comunes": {
+  "ticker": "KEEL",
+  "anio": 2025,
+  "fila": "Resultado neto para accionistas comunes",
+  "moneda": "USD",
+  "valor_final": -284544000.0,
+  "estado": "corrección a mano (Yahoo da solo el negocio que sigue; falta el que vendió)",
+  "fuente": "SEC, Keel Infrastructure, 10-K 2025 presentado el 31/03/2026 (https://data.sec.gov/api/xbrl/companyfacts/CIK0001812477.json)",
+  "resuelto": "24/12/2026"
+ },
+ "KEEL|2025|Resultado de operaciones discontinuadas": {
+  "ticker": "KEEL",
+  "anio": 2025,
+  "fila": "Resultado de operaciones discontinuadas",
+  "moneda": "USD",
+  "valor_final": -76030000.0,
+  "estado": "corrección a mano (Yahoo no lo trae)",
+  "fuente": "SEC, Keel Infrastructure, 10-K 2025 presentado el 31/03/2026 (https://data.sec.gov/api/xbrl/companyfacts/CIK0001812477.json)",
+  "resuelto": "24/12/2026"
+ },
+ "KEEL|2026-09-30|Resultado neto": {
+  "ticker": "KEEL",
+  "anio": "2026 (TTM)",
+  "fila": "Resultado neto",
+  "moneda": "USD",
+  "valor_final": -457782000.0,
+  "estado": "corrección a mano (a Yahoo le falta el negocio vendido)",
+  "fuente": "SEC: año 2025 (10-K) + enero a septiembre de 2026 − enero a septiembre de 2025 (10-Q del 05/11/2026)",
+  "resuelto": "24/12/2026",
+  "fin_12m": "2026-09-30"
+ },
+ "KEEL|2026-09-30|Resultado neto para accionistas comunes": {
+  "ticker": "KEEL",
+  "anio": "2026 (TTM)",
+  "fila": "Resultado neto para accionistas comunes",
+  "moneda": "USD",
+  "valor_final": -457782000.0,
+  "estado": "corrección a mano (a Yahoo le falta el negocio vendido)",
+  "fuente": "SEC: año 2025 (10-K) + enero a septiembre de 2026 − enero a septiembre de 2025 (10-Q del 05/11/2026)",
+  "resuelto": "24/12/2026",
+  "fin_12m": "2026-09-30"
+ },
+ "KEEL|2026-09-30|Resultado de operaciones continuas": {
+  "ticker": "KEEL",
+  "anio": "2026 (TTM)",
+  "fila": "Resultado de operaciones continuas",
+  "moneda": "USD",
+  "valor_final": -426029000.0,
+  "estado": "corrección a mano (a Yahoo le falta el negocio vendido)",
+  "fuente": "SEC: año 2025 (10-K) + enero a septiembre de 2026 − enero a septiembre de 2025 (10-Q del 05/11/2026)",
+  "resuelto": "24/12/2026",
+  "fin_12m": "2026-09-30"
+ },
+ "KEEL|2026-09-30|Resultado de operaciones discontinuadas": {
+  "ticker": "KEEL",
+  "anio": "2026 (TTM)",
+  "fila": "Resultado de operaciones discontinuadas",
+  "moneda": "USD",
+  "valor_final": -31753000.0,
+  "estado": "corrección a mano (a Yahoo le falta el negocio vendido)",
+  "fuente": "SEC: año 2025 (10-K) + enero a septiembre de 2026 − enero a septiembre de 2025 (10-Q del 05/11/2026)",
+  "resuelto": "24/12/2026",
+  "fin_12m": "2026-09-30"
+ },
+ "DHR|2023|Dividendos pagados": {
+  "ticker": "DHR",
+  "anio": 2023,
+  "fila": "Dividendos pagados",
+  "moneda": "USD",
+  "valor_final": -821000000.0,
+  "estado": "corrección a mano (Yahoo suma 427 millones de financiación del negocio separado, Veralto)",
+  "fuente": "SEC, Danaher, PaymentsOfDividends 2023: 821 millones, igual en los 10-K de 2023, 2024 y 2025 (https://data.sec.gov/api/xbrl/companyfacts/CIK0000313616.json)",
+  "resuelto": "24/12/2026"
+ },
+ "HSBC|2023|Ingresos": {
+  "ticker": "HSBC",
+  "anio": 2023,
+  "fila": "Ingresos",
+  "moneda": "USD",
+  "valor_final": 66058000000.0,
+  "estado": "corrección a mano (ingresos antes de provisiones, como informa el banco)",
+  "fuente": "SEC, HSBC, 20-F de 2023, 2024 y 2025 (ifrs-full:RevenueAndOperatingIncome 2023: 66.058 millones; https://data.sec.gov/api/xbrl/companyfacts/CIK0001089113.json). Yahoo daba 64.528 y Stock Analysis + provisiones 59.767. En 2022, 2024 y 2025 la cifra de la app queda a menos de 3 % de la SEC",
+  "resuelto": "24/12/2026"
+ },
+ "LND|2026|Ingresos": {
+  "ticker": "LND",
+  "anio": 2026,
+  "fila": "Ingresos",
+  "moneda": "BRL",
+  "valor_final": 891652000.0,
+  "estado": "corrección a mano (Yahoo no trae las ventas de este año)",
+  "fuente": "BrasilAgro, informe anual (20-F) del ejercicio cerrado el 30/06/2026: «Net revenue» 891.652 miles de reales, la misma definición que los años anteriores (https://www.sec.gov/Archives/edgar/data/1499849/000121390026114187/ea0309497-20f_brasilagro.htm)",
+  "resuelto": "24/12/2026"
+ },
+ "LND|2026-09-30|Ingresos": {
+  "ticker": "LND",
+  "anio": "2026 (TTM)",
+  "fila": "Ingresos",
+  "moneda": "BRL",
+  "valor_final": 889540000.0,
+  "estado": "corrección a mano (Yahoo suma tres trimestres: le falta el de junio de 2026)",
+  "fuente": "Stock Analysis, ventas de los 12 meses a septiembre de 2026 con la misma definición: 889,54 millones de reales (https://stockanalysis.com/stocks/lnd/financials/)",
+  "resuelto": "24/12/2026",
+  "fin_12m": "2026-09-30"
+ },
+ "HMY|2024|Ganancia por acción (diluida)": {
+  "ticker": "HMY",
+  "anio": 2024,
+  "fila": "Ganancia por acción (diluida)",
+  "moneda": "ZAR",
+  "valor_final": 13.02,
+  "estado": "corrección a mano (la empresa volvió a presentar 2024: 13,02 y no 13,64)",
+  "fuente": "Harmony, informe anual (20-F) del ejercicio cerrado el 30/06/2026, nota 38 «Restatement of comparative information» (https://www.sec.gov/Archives/edgar/data/1023514/000162828026068459/hmy-20260630_d2.htm)",
+  "resuelto": "24/12/2026"
+ },
+ "LND|2025|Depreciación y amortización": {
+  "ticker": "LND",
+  "anio": 2025,
+  "fila": "Depreciación y amortización",
+  "moneda": "BRL",
+  "valor_final": 74953000.0,
+  "estado": "corrección a mano (Yahoo cargó 2025 a medias)",
+  "fuente": "BrasilAgro, informe anual (20-F) del ejercicio cerrado el 30/06/2026, flujo de efectivo: «Depreciation and amortization» 74.953 miles de reales en 2025 (https://www.sec.gov/Archives/edgar/data/1499849/000121390026114187/ea0309497-20f_brasilagro.htm)",
+  "resuelto": "24/12/2026"
+ },
+ "AKO-B|2022|Depreciación y amortización": {
+  "ticker": "AKO-B",
+  "anio": 2022,
+  "fila": "Depreciación y amortización",
+  "moneda": "CLP",
+  "valor_final": 119365431000.0,
+  "estado": "corrección a mano (Yahoo no la trae y su EBITDA daba menos que el resultado operativo)",
+  "fuente": "SEC, Embotelladora Andina, DepreciationAndAmortisationExpense 2022: 119,365 millones de pesos chilenos (https://data.sec.gov/api/xbrl/companyfacts/CIK0000925261.json)",
+  "resuelto": "24/12/2026"
+ },
+ "AKO-B|2023|Depreciación y amortización": {
+  "ticker": "AKO-B",
+  "anio": 2023,
+  "fila": "Depreciación y amortización",
+  "moneda": "CLP",
+  "valor_final": 112771324000.0,
+  "estado": "corrección a mano (Yahoo no la trae y su EBITDA daba menos que el resultado operativo)",
+  "fuente": "SEC, Embotelladora Andina, DepreciationAndAmortisationExpense 2023: 112,771 millones de pesos chilenos (https://data.sec.gov/api/xbrl/companyfacts/CIK0000925261.json)",
+  "resuelto": "24/12/2026"
+ },
+ "AKO-B|2024|Depreciación y amortización": {
+  "ticker": "AKO-B",
+  "anio": 2024,
+  "fila": "Depreciación y amortización",
+  "moneda": "CLP",
+  "valor_final": 151110933000.0,
+  "estado": "corrección a mano (Yahoo no la trae y su EBITDA daba menos que el resultado operativo)",
+  "fuente": "SEC, Embotelladora Andina, DepreciationAndAmortisationExpense 2024: 151,111 millones de pesos chilenos (https://data.sec.gov/api/xbrl/companyfacts/CIK0000925261.json)",
+  "resuelto": "24/12/2026"
+ },
+ "AKO-B|2025|Depreciación y amortización": {
+  "ticker": "AKO-B",
+  "anio": 2025,
+  "fila": "Depreciación y amortización",
+  "moneda": "CLP",
+  "valor_final": 159241493000.0,
+  "estado": "corrección a mano (Yahoo no la trae y su EBITDA daba menos que el resultado operativo)",
+  "fuente": "SEC, Embotelladora Andina, DepreciationAndAmortisationExpense 2025: 159,241 millones de pesos chilenos (https://data.sec.gov/api/xbrl/companyfacts/CIK0000925261.json)",
+  "resuelto": "24/12/2026"
+ },
+ "NG|2022|Depreciación y amortización": {
+  "ticker": "NG",
+  "anio": 2022,
+  "fila": "Depreciación y amortización",
+  "moneda": "USD",
+  "valor_final": 7000.0,
+  "estado": "corrección a mano (Yahoo no la trae y su EBITDA restaba la pérdida de Donlin)",
+  "fuente": "SEC, NovaGold, Depreciation 2022: 7,000 dólares (https://data.sec.gov/api/xbrl/companyfacts/CIK0001173420.json)",
+  "resuelto": "24/12/2026"
+ },
+ "NG|2023|Depreciación y amortización": {
+  "ticker": "NG",
+  "anio": 2023,
+  "fila": "Depreciación y amortización",
+  "moneda": "USD",
+  "valor_final": 10000.0,
+  "estado": "corrección a mano (Yahoo no la trae y su EBITDA restaba la pérdida de Donlin)",
+  "fuente": "SEC, NovaGold, Depreciation 2023: 10,000 dólares (https://data.sec.gov/api/xbrl/companyfacts/CIK0001173420.json)",
+  "resuelto": "24/12/2026"
+ },
+ "NG|2024|Depreciación y amortización": {
+  "ticker": "NG",
+  "anio": 2024,
+  "fila": "Depreciación y amortización",
+  "moneda": "USD",
+  "valor_final": 22000.0,
+  "estado": "corrección a mano (Yahoo no la trae y su EBITDA restaba la pérdida de Donlin)",
+  "fuente": "SEC, NovaGold, Depreciation 2024: 22,000 dólares (https://data.sec.gov/api/xbrl/companyfacts/CIK0001173420.json)",
+  "resuelto": "24/12/2026"
+ },
+ "NG|2025|Depreciación y amortización": {
+  "ticker": "NG",
+  "anio": 2025,
+  "fila": "Depreciación y amortización",
+  "moneda": "USD",
+  "valor_final": 22000.0,
+  "estado": "corrección a mano (Yahoo no la trae y su EBITDA restaba la pérdida de Donlin)",
+  "fuente": "SEC, NovaGold, Depreciation 2025: 22,000 dólares (https://data.sec.gov/api/xbrl/companyfacts/CIK0001173420.json)",
+  "resuelto": "24/12/2026"
+ },
+ "BMNR|2026|Depreciación y amortización": {
+  "ticker": "BMNR",
+  "anio": 2026,
+  "fila": "Depreciación y amortización",
+  "moneda": "USD",
+  "valor_final": 840000.0,
+  "estado": "corrección a mano (Yahoo no la trae)",
+  "fuente": "Stock Analysis, BitMine, «D&A For EBITDA» 2026: 0,84 millones de dólares (https://stockanalysis.com/stocks/bmnr/financials/)",
+  "resuelto": "24/12/2026"
+ },
+ "ABNB|2025|Depreciación y amortización": {
+  "ticker": "ABNB",
+  "anio": 2025,
+  "fila": "Depreciación y amortización",
+  "moneda": "USD",
+  "valor_final": 30000000.0,
+  "estado": "corrección a mano (Yahoo no la trae)",
+  "fuente": "Stock Analysis, Airbnb, «D&A For EBITDA» 2025: 30 millones de dólares (https://stockanalysis.com/stocks/abnb/financials/)",
+  "resuelto": "24/12/2026"
+ },
+ "ABNB|2026-09-30|Depreciación y amortización": {
+  "ticker": "ABNB",
+  "anio": "2026 (TTM)",
+  "fila": "Depreciación y amortización",
+  "moneda": "USD",
+  "valor_final": 15000000.0,
+  "estado": "corrección a mano (Yahoo no la trae)",
+  "fuente": "Stock Analysis, Airbnb, «D&A For EBITDA» de 12 meses a septiembre de 2026: 15 millones de dólares (https://stockanalysis.com/stocks/abnb/financials/)",
+  "resuelto": "24/12/2026",
+  "fin_12m": "2026-09-30"
+ },
+ "HMC|2023|Deuda de corto plazo": {
+  "ticker": "HMC",
+  "anio": 2023,
+  "fila": "Deuda de corto plazo",
+  "moneda": "JPY",
+  "valor_final": 3291195000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "20-F de Honda (SEC): «Borrowings» y «LeaseLiabilities» del cierre de marzo de 2023",
+  "resuelto": "24/12/2026"
+ },
+ "HMC|2023|Deuda de largo plazo": {
+  "ticker": "HMC",
+  "anio": 2023,
+  "fila": "Deuda de largo plazo",
+  "moneda": "JPY",
+  "valor_final": 4373973000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "20-F de Honda (SEC): «Borrowings» y «LeaseLiabilities» del cierre de marzo de 2023",
+  "resuelto": "24/12/2026"
+ },
+ "HMC|2023|Deuda por arrendamientos": {
+  "ticker": "HMC",
+  "anio": 2023,
+  "fila": "Deuda por arrendamientos",
+  "moneda": "JPY",
+  "valor_final": 315958000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "20-F de Honda (SEC): «Borrowings» y «LeaseLiabilities» del cierre de marzo de 2023",
+  "resuelto": "24/12/2026"
+ },
+ "HMC|2023|Deuda total": {
+  "ticker": "HMC",
+  "anio": 2023,
+  "fila": "Deuda total",
+  "moneda": "JPY",
+  "valor_final": 7981126000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "20-F de Honda (SEC): «Borrowings» y «LeaseLiabilities» del cierre de marzo de 2023. Deuda de corto + largo plazo + alquileres",
+  "resuelto": "24/12/2026"
+ },
+ "HMC|2024|Deuda de corto plazo": {
+  "ticker": "HMC",
+  "anio": 2024,
+  "fila": "Deuda de corto plazo",
+  "moneda": "JPY",
+  "valor_final": 4105590000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "20-F de Honda (SEC): «Borrowings» y «LeaseLiabilities» del cierre de marzo de 2024",
+  "resuelto": "24/12/2026"
+ },
+ "HMC|2024|Deuda de largo plazo": {
+  "ticker": "HMC",
+  "anio": 2024,
+  "fila": "Deuda de largo plazo",
+  "moneda": "JPY",
+  "valor_final": 6057967000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "20-F de Honda (SEC): «Borrowings» y «LeaseLiabilities» del cierre de marzo de 2024",
+  "resuelto": "24/12/2026"
+ },
+ "HMC|2024|Deuda por arrendamientos": {
+  "ticker": "HMC",
+  "anio": 2024,
+  "fila": "Deuda por arrendamientos",
+  "moneda": "JPY",
+  "valor_final": 332406000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "20-F de Honda (SEC): «Borrowings» y «LeaseLiabilities» del cierre de marzo de 2024",
+  "resuelto": "24/12/2026"
+ },
+ "HMC|2024|Deuda total": {
+  "ticker": "HMC",
+  "anio": 2024,
+  "fila": "Deuda total",
+  "moneda": "JPY",
+  "valor_final": 10495963000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "20-F de Honda (SEC): «Borrowings» y «LeaseLiabilities» del cierre de marzo de 2024. Deuda de corto + largo plazo + alquileres",
+  "resuelto": "24/12/2026"
+ },
+ "HMC|2025|Deuda de corto plazo": {
+  "ticker": "HMC",
+  "anio": 2025,
+  "fila": "Deuda de corto plazo",
+  "moneda": "JPY",
+  "valor_final": 4497747000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "20-F de Honda del ejercicio cerrado el 31/03/2026, nota 15 «Financing liabilities» y cuadro de pasivos por arrendamiento (https://www.sec.gov/Archives/edgar/data/715153/000119312526274991/d116494d20f.htm)",
+  "resuelto": "24/12/2026"
+ },
+ "HMC|2025|Deuda de largo plazo": {
+  "ticker": "HMC",
+  "anio": 2025,
+  "fila": "Deuda de largo plazo",
+  "moneda": "JPY",
+  "valor_final": 6953520000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "20-F de Honda del ejercicio cerrado el 31/03/2026, nota 15 «Financing liabilities» y cuadro de pasivos por arrendamiento (https://www.sec.gov/Archives/edgar/data/715153/000119312526274991/d116494d20f.htm)",
+  "resuelto": "24/12/2026"
+ },
+ "HMC|2025|Deuda por arrendamientos": {
+  "ticker": "HMC",
+  "anio": 2025,
+  "fila": "Deuda por arrendamientos",
+  "moneda": "JPY",
+  "valor_final": 322923000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "20-F de Honda del ejercicio cerrado el 31/03/2026, nota 15 «Financing liabilities» y cuadro de pasivos por arrendamiento (https://www.sec.gov/Archives/edgar/data/715153/000119312526274991/d116494d20f.htm)",
+  "resuelto": "24/12/2026"
+ },
+ "HMC|2025|Deuda total": {
+  "ticker": "HMC",
+  "anio": 2025,
+  "fila": "Deuda total",
+  "moneda": "JPY",
+  "valor_final": 11774190000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "20-F de Honda del ejercicio cerrado el 31/03/2026, nota 15 «Financing liabilities» y cuadro de pasivos por arrendamiento (https://www.sec.gov/Archives/edgar/data/715153/000119312526274991/d116494d20f.htm). Deuda de corto + largo plazo + alquileres",
+  "resuelto": "24/12/2026"
+ },
+ "HMC|2026|Deuda de corto plazo": {
+  "ticker": "HMC",
+  "anio": 2026,
+  "fila": "Deuda de corto plazo",
+  "moneda": "JPY",
+  "valor_final": 5004712000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "20-F de Honda del ejercicio cerrado el 31/03/2026, nota 15 «Financing liabilities» y cuadro de pasivos por arrendamiento (https://www.sec.gov/Archives/edgar/data/715153/000119312526274991/d116494d20f.htm)",
+  "resuelto": "24/12/2026"
+ },
+ "HMC|2026|Deuda de largo plazo": {
+  "ticker": "HMC",
+  "anio": 2026,
+  "fila": "Deuda de largo plazo",
+  "moneda": "JPY",
+  "valor_final": 8475151000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "20-F de Honda del ejercicio cerrado el 31/03/2026, nota 15 «Financing liabilities» y cuadro de pasivos por arrendamiento (https://www.sec.gov/Archives/edgar/data/715153/000119312526274991/d116494d20f.htm)",
+  "resuelto": "24/12/2026"
+ },
+ "HMC|2026|Deuda por arrendamientos": {
+  "ticker": "HMC",
+  "anio": 2026,
+  "fila": "Deuda por arrendamientos",
+  "moneda": "JPY",
+  "valor_final": 326944000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "20-F de Honda del ejercicio cerrado el 31/03/2026, nota 15 «Financing liabilities» y cuadro de pasivos por arrendamiento (https://www.sec.gov/Archives/edgar/data/715153/000119312526274991/d116494d20f.htm)",
+  "resuelto": "24/12/2026"
+ },
+ "HMC|2026|Deuda total": {
+  "ticker": "HMC",
+  "anio": 2026,
+  "fila": "Deuda total",
+  "moneda": "JPY",
+  "valor_final": 13806807000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "20-F de Honda del ejercicio cerrado el 31/03/2026, nota 15 «Financing liabilities» y cuadro de pasivos por arrendamiento (https://www.sec.gov/Archives/edgar/data/715153/000119312526274991/d116494d20f.htm). Deuda de corto + largo plazo + alquileres",
+  "resuelto": "24/12/2026"
+ },
+ "HMC|2026-09-30|Deuda de corto plazo": {
+  "ticker": "HMC",
+  "anio": "2026 (TTM)",
+  "fila": "Deuda de corto plazo",
+  "moneda": "JPY",
+  "valor_final": 4951646000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "6-K de Honda del 12/11/2026, balance al 30/09/2026: 4.951.646 + 8.956.593 millones de yenes (https://www.sec.gov/Archives/edgar/data/715153/000119312526456637/d178380d6k.htm)",
+  "resuelto": "24/12/2026",
+  "fin_12m": "2026-09-30"
+ },
+ "HMC|2026-09-30|Deuda de largo plazo": {
+  "ticker": "HMC",
+  "anio": "2026 (TTM)",
+  "fila": "Deuda de largo plazo",
+  "moneda": "JPY",
+  "valor_final": 8956593000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "6-K de Honda del 12/11/2026, balance al 30/09/2026: 4.951.646 + 8.956.593 millones de yenes (https://www.sec.gov/Archives/edgar/data/715153/000119312526456637/d178380d6k.htm)",
+  "resuelto": "24/12/2026",
+  "fin_12m": "2026-09-30"
+ },
+ "HMC|2026-09-30|Deuda por arrendamientos": {
+  "ticker": "HMC",
+  "anio": "2026 (TTM)",
+  "fila": "Deuda por arrendamientos",
+  "moneda": "JPY",
+  "valor_final": 326944000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "20-F de Honda del ejercicio cerrado el 31/03/2026, nota 15 «Financing liabilities» y cuadro de pasivos por arrendamiento (https://www.sec.gov/Archives/edgar/data/715153/000119312526274991/d116494d20f.htm): los de marzo de 2026, los últimos informados",
+  "resuelto": "24/12/2026",
+  "fin_12m": "2026-09-30"
+ },
+ "HMC|2026-09-30|Deuda total": {
+  "ticker": "HMC",
+  "anio": "2026 (TTM)",
+  "fila": "Deuda total",
+  "moneda": "JPY",
+  "valor_final": 14235183000000.0,
+  "estado": "corrección a mano (Yahoo no trae la deuda de largo plazo)",
+  "fuente": "6-K de Honda del 12/11/2026, balance al 30/09/2026: 4.951.646 + 8.956.593 millones de yenes (https://www.sec.gov/Archives/edgar/data/715153/000119312526456637/d178380d6k.htm) + los alquileres de marzo de 2026, los últimos informados",
+  "resuelto": "24/12/2026",
+  "fin_12m": "2026-09-30"
+ },
+ "NU|2022|Ingresos": {
+  "ticker": "NU",
+  "anio": 2022,
+  "fila": "Ingresos",
+  "moneda": "USD",
+  "valor_final": 3244328000.0,
+  "estado": "corrección a mano (ingresos netos de los intereses que paga, la misma cuenta que 2025)",
+  "fuente": "SEC, 20-F de Nu (IFRS, Revenue e InterestExpense): ingresos totales menos los intereses que paga. Es la definición de los bancos (Guille, 15/12/2026: antes de provisiones) y la cuenta con que quedó 2025: 15.774,7 − 4.578,7 = 11.196,1 millones de USD",
+  "resuelto": "24/12/2026"
+ },
+ "NU|2023|Ingresos": {
+  "ticker": "NU",
+  "anio": 2023,
+  "fila": "Ingresos",
+  "moneda": "USD",
+  "valor_final": 5992051000.0,
+  "estado": "corrección a mano (ingresos netos de los intereses que paga, la misma cuenta que 2025)",
+  "fuente": "SEC, 20-F de Nu (IFRS, Revenue e InterestExpense): ingresos totales menos los intereses que paga. Es la definición de los bancos (Guille, 15/12/2026: antes de provisiones) y la cuenta con que quedó 2025: 15.774,7 − 4.578,7 = 11.196,1 millones de USD",
+  "resuelto": "24/12/2026"
+ },
+ "NU|2024|Ingresos": {
+  "ticker": "NU",
+  "anio": 2024,
+  "fila": "Ingresos",
+  "moneda": "USD",
+  "valor_final": 8682216000.0,
+  "estado": "corrección a mano (ingresos netos de los intereses que paga, la misma cuenta que 2025)",
+  "fuente": "SEC, 20-F de Nu (IFRS, Revenue e InterestExpense): ingresos totales menos los intereses que paga. Es la definición de los bancos (Guille, 15/12/2026: antes de provisiones) y la cuenta con que quedó 2025: 15.774,7 − 4.578,7 = 11.196,1 millones de USD",
+  "resuelto": "24/12/2026"
+ },
+ "XP|2022|Ingresos": {
+  "ticker": "XP",
+  "anio": 2022,
+  "fila": "Ingresos",
+  "moneda": "BRL",
+  "valor_final": 12945000000.0,
+  "estado": "corrección a mano (Stock Analysis: ingresos totales, la misma definición que 2025, opción B de Guille)",
+  "fuente": "Stock Analysis, XP, estado de resultados (24/12/2026). El año 2025 ya iba con esta definición por decisión de Guille (21/12/2026) y los anteriores habían quedado con otra (solo los ingresos por servicios). La SEC publica como total 13.347, 14.860 y 17.031 millones de BRL",
+  "resuelto": "24/12/2026"
+ },
+ "XP|2023|Ingresos": {
+  "ticker": "XP",
+  "anio": 2023,
+  "fila": "Ingresos",
+  "moneda": "BRL",
+  "valor_final": 14243000000.0,
+  "estado": "corrección a mano (Stock Analysis: ingresos totales, la misma definición que 2025, opción B de Guille)",
+  "fuente": "Stock Analysis, XP, estado de resultados (24/12/2026). El año 2025 ya iba con esta definición por decisión de Guille (21/12/2026) y los anteriores habían quedado con otra (solo los ingresos por servicios). La SEC publica como total 13.347, 14.860 y 17.031 millones de BRL",
+  "resuelto": "24/12/2026"
+ },
+ "XP|2024|Ingresos": {
+  "ticker": "XP",
+  "anio": 2024,
+  "fila": "Ingresos",
+  "moneda": "BRL",
+  "valor_final": 16251000000.0,
+  "estado": "corrección a mano (Stock Analysis: ingresos totales, la misma definición que 2025, opción B de Guille)",
+  "fuente": "Stock Analysis, XP, estado de resultados (24/12/2026). El año 2025 ya iba con esta definición por decisión de Guille (21/12/2026) y los anteriores habían quedado con otra (solo los ingresos por servicios). La SEC publica como total 13.347, 14.860 y 17.031 millones de BRL",
+  "resuelto": "24/12/2026"
+ },
+ "IBN|2023|Resultado antes de impuestos": {
+  "ticker": "IBN",
+  "anio": 2023,
+  "fila": "Resultado antes de impuestos",
+  "moneda": "INR",
+  "valor_final": 472547546000.0,
+  "estado": "corrección a mano (Yahoo ponía la ganancia después del impuesto)",
+  "fuente": "Cuenta con los renglones de Yahoo: 354.613 + impuesto 117.934 = 472.547 millones de INR; menos el impuesto y los minoritarios (14.247, Stock Analysis) da el resultado neto informado, 340.366",
+  "resuelto": "24/12/2026"
+ },
+ "PG|2023|Tasa de impuesto": {
+  "ticker": "PG",
+  "anio": 2023,
+  "fila": "Tasa de impuesto",
+  "moneda": "USD",
+  "valor_final": 0.1969705225303765,
+  "estado": "corrección a mano (Yahoo ponía 1,7 %)",
+  "fuente": "Procter & Gamble, ejercicio 2023: impuesto 3.615 ÷ resultado antes de impuestos 18.353 millones de USD = 19,7 %, la tasa efectiva que informa en su 10-K",
+  "resuelto": "24/12/2026"
+ },
+ "IBN|2025|Deuda de largo plazo": {
+  "ticker": "IBN",
+  "anio": 2025,
+  "fila": "Deuda de largo plazo",
+  "moneda": "INR",
+  "valor_final": 1810276137000.0,
+  "estado": "corrección a mano (la de Yahoo era mayor que la deuda total)",
+  "fuente": "Cuenta con los renglones de Yahoo: deuda total 2.036.497 − de corto plazo 226.221 = 1.810.276 millones de INR, como cierran los otros tres años (Yahoo ponía 2.188.834)",
+  "resuelto": "24/12/2026"
+ },
+ "ING|2022|Ingresos": {
+  "ticker": "ING",
+  "anio": 2022,
+  "fila": "Ingresos",
+  "moneda": "EUR",
+  "valor_final": 18891000000.0,
+  "estado": "corrección a mano (Yahoo: la contabilidad que publica el banco, igual que su ganancia)",
+  "fuente": "Yahoo. ING, resultados de 2025 (4qfy2025-ing-historical-trend-data.pdf): ingresos totales de 22.615 millones de euros en 2024 y 23.035 en 2025. Stock Analysis y la SEC (20-F) usan otra contabilidad (NIIF completas): 30.418, 18.121, 21.087 y 25.678",
+  "resuelto": "25/12/2026"
+ },
+ "ING|2023|Ingresos": {
+  "ticker": "ING",
+  "anio": 2023,
+  "fila": "Ingresos",
+  "moneda": "EUR",
+  "valor_final": 22674000000.0,
+  "estado": "corrección a mano (Yahoo: la contabilidad que publica el banco, igual que su ganancia)",
+  "fuente": "Yahoo. ING, resultados de 2025 (4qfy2025-ing-historical-trend-data.pdf): ingresos totales de 22.615 millones de euros en 2024 y 23.035 en 2025. Stock Analysis y la SEC (20-F) usan otra contabilidad (NIIF completas): 30.418, 18.121, 21.087 y 25.678",
+  "resuelto": "25/12/2026"
+ },
+ "ING|2024|Ingresos": {
+  "ticker": "ING",
+  "anio": 2024,
+  "fila": "Ingresos",
+  "moneda": "EUR",
+  "valor_final": 22554000000.0,
+  "estado": "corrección a mano (Yahoo: la contabilidad que publica el banco, igual que su ganancia)",
+  "fuente": "Yahoo. ING, resultados de 2025 (4qfy2025-ing-historical-trend-data.pdf): ingresos totales de 22.615 millones de euros en 2024 y 23.035 en 2025. Stock Analysis y la SEC (20-F) usan otra contabilidad (NIIF completas): 30.418, 18.121, 21.087 y 25.678",
+  "resuelto": "25/12/2026"
+ },
+ "ING|2025|Ingresos": {
+  "ticker": "ING",
+  "anio": 2025,
+  "fila": "Ingresos",
+  "moneda": "EUR",
+  "valor_final": 22903000000.0,
+  "estado": "corrección a mano (Yahoo: la contabilidad que publica el banco, igual que su ganancia)",
+  "fuente": "Yahoo. ING, resultados de 2025 (4qfy2025-ing-historical-trend-data.pdf): ingresos totales de 22.615 millones de euros en 2024 y 23.035 en 2025. Stock Analysis y la SEC (20-F) usan otra contabilidad (NIIF completas): 30.418, 18.121, 21.087 y 25.678",
+  "resuelto": "25/12/2026"
+ },
+ "MUFG|2023|Ingresos": {
+  "ticker": "MUFG",
+  "anio": 2023,
+  "fila": "Ingresos",
+  "moneda": "JPY",
+  "valor_final": 4503008000000.0,
+  "estado": "corrección a mano (la contabilidad que publica el banco, igual que su ganancia)",
+  "fuente": "MUFG, Consolidated Summary Report con la norma japonesa (la misma de su ganancia), «Gross profits before credit costs for trust accounts»: 4.503.008 (marzo de 2023), 4.732.519 (2024), 4.819.305 (2025) y 5.944.464 (2026) millones de yenes (https://www.mufg.jp/dam/ir/fs/2025/pdf/summary2603_en.pdf, summary2503_en.pdf y summary2403_en.pdf). Son los ingresos netos de intereses y antes de provisiones, la definición de los bancos (Guille 15/12/2026). Stock Analysis da los del informe para Estados Unidos: otra contabilidad",
+  "resuelto": "25/12/2026"
+ },
+ "MUFG|2024|Ingresos": {
+  "ticker": "MUFG",
+  "anio": 2024,
+  "fila": "Ingresos",
+  "moneda": "JPY",
+  "valor_final": 4732519000000.0,
+  "estado": "corrección a mano (la contabilidad que publica el banco, igual que su ganancia)",
+  "fuente": "MUFG, Consolidated Summary Report con la norma japonesa (la misma de su ganancia), «Gross profits before credit costs for trust accounts»: 4.503.008 (marzo de 2023), 4.732.519 (2024), 4.819.305 (2025) y 5.944.464 (2026) millones de yenes (https://www.mufg.jp/dam/ir/fs/2025/pdf/summary2603_en.pdf, summary2503_en.pdf y summary2403_en.pdf). Son los ingresos netos de intereses y antes de provisiones, la definición de los bancos (Guille 15/12/2026). Stock Analysis da los del informe para Estados Unidos: otra contabilidad",
+  "resuelto": "25/12/2026"
+ },
+ "MUFG|2025|Ingresos": {
+  "ticker": "MUFG",
+  "anio": 2025,
+  "fila": "Ingresos",
+  "moneda": "JPY",
+  "valor_final": 4819305000000.0,
+  "estado": "corrección a mano (la contabilidad que publica el banco, igual que su ganancia)",
+  "fuente": "MUFG, Consolidated Summary Report con la norma japonesa (la misma de su ganancia), «Gross profits before credit costs for trust accounts»: 4.503.008 (marzo de 2023), 4.732.519 (2024), 4.819.305 (2025) y 5.944.464 (2026) millones de yenes (https://www.mufg.jp/dam/ir/fs/2025/pdf/summary2603_en.pdf, summary2503_en.pdf y summary2403_en.pdf). Son los ingresos netos de intereses y antes de provisiones, la definición de los bancos (Guille 15/12/2026). Stock Analysis da los del informe para Estados Unidos: otra contabilidad",
+  "resuelto": "25/12/2026"
+ },
+ "MUFG|2026|Ingresos": {
+  "ticker": "MUFG",
+  "anio": 2026,
+  "fila": "Ingresos",
+  "moneda": "JPY",
+  "valor_final": 5944464000000.0,
+  "estado": "corrección a mano (la contabilidad que publica el banco, igual que su ganancia)",
+  "fuente": "MUFG, Consolidated Summary Report con la norma japonesa (la misma de su ganancia), «Gross profits before credit costs for trust accounts»: 4.503.008 (marzo de 2023), 4.732.519 (2024), 4.819.305 (2025) y 5.944.464 (2026) millones de yenes (https://www.mufg.jp/dam/ir/fs/2025/pdf/summary2603_en.pdf, summary2503_en.pdf y summary2403_en.pdf). Son los ingresos netos de intereses y antes de provisiones, la definición de los bancos (Guille 15/12/2026). Stock Analysis da los del informe para Estados Unidos: otra contabilidad",
+  "resuelto": "25/12/2026"
+ },
+ "MUFG|2026-09-30|Ingresos": {
+  "ticker": "MUFG",
+  "anio": "2026 (TTM)",
+  "fila": "Ingresos",
+  "moneda": "JPY",
+  "valor_final": 6461061000000.0,
+  "estado": "corrección a mano (la contabilidad que publica el banco, igual que su ganancia)",
+  "fuente": "Cuenta: año a marzo de 2026 (5.944.464) + seis meses a septiembre de 2026 (3.452.384) − seis meses a septiembre de 2025 (2.935.787) millones de yenes; MUFG, https://www.mufg.jp/dam/ir/fs/2026/pdf/summary2609_en.pdf. La misma cuenta da su ganancia de 12 meses (2.765.171). Con el balance siguiente queda vacío hasta sumar el dato nuevo",
+  "resuelto": "25/12/2026",
+  "fin_12m": "2026-09-30"
+ },
+ "HDB|2023|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2023,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 1205375000000,
+  "estado": "corrección a mano (Yahoo y SEC: la misma contabilidad que su ganancia y su balance)",
+  "fuente": "Yahoo («Operating Revenue»), igual a la SEC: 20-F de HDFC Bank, norma de EE.UU., ingresos netos de intereses + provisiones: 1.131.161,2 + 74.213,8 (2023), 1.853.871,2 + 133.063,1 (2024) y 2.190.128,1 + 181.380,1 (2025) millones de rupias (https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json). Es la contabilidad de su ganancia total y de su balance en la ficha. Stock Analysis da los de la norma india",
+  "resuelto": "25/12/2026"
+ },
+ "HDB|2024|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2024,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 1986934300000,
+  "estado": "corrección a mano (Yahoo y SEC: la misma contabilidad que su ganancia y su balance)",
+  "fuente": "Yahoo («Operating Revenue»), igual a la SEC: 20-F de HDFC Bank, norma de EE.UU., ingresos netos de intereses + provisiones: 1.131.161,2 + 74.213,8 (2023), 1.853.871,2 + 133.063,1 (2024) y 2.190.128,1 + 181.380,1 (2025) millones de rupias (https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json). Es la contabilidad de su ganancia total y de su balance en la ficha. Stock Analysis da los de la norma india",
+  "resuelto": "25/12/2026"
+ },
+ "HDB|2025|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2025,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 2371508200000,
+  "estado": "corrección a mano (Yahoo y SEC: la misma contabilidad que su ganancia y su balance)",
+  "fuente": "Yahoo («Operating Revenue»), igual a la SEC: 20-F de HDFC Bank, norma de EE.UU., ingresos netos de intereses + provisiones: 1.131.161,2 + 74.213,8 (2023), 1.853.871,2 + 133.063,1 (2024) y 2.190.128,1 + 181.380,1 (2025) millones de rupias (https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json). Es la contabilidad de su ganancia total y de su balance en la ficha. Stock Analysis da los de la norma india",
+  "resuelto": "25/12/2026"
+ },
+ "HDB|2026|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2026,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 2495618000000,
+  "estado": "corrección a mano (Yahoo y SEC: la misma contabilidad que su ganancia y su balance)",
+  "fuente": "Yahoo («Operating Revenue»), igual a la SEC: 20-F de HDFC Bank, norma de EE.UU., ingresos netos de intereses + provisiones: 1.131.161,2 + 74.213,8 (2023), 1.853.871,2 + 133.063,1 (2024) y 2.190.128,1 + 181.380,1 (2025) millones de rupias (https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json). Es la contabilidad de su ganancia total y de su balance en la ficha. Stock Analysis da los de la norma india",
+  "resuelto": "25/12/2026"
+ },
+ "HDB|2021|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2021,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 936662200000,
+  "estado": "corrección a mano (antes de provisiones, como los años siguientes)",
+  "fuente": "SEC: 20-F de HDFC Bank, norma de EE.UU., «InterestIncomeExpenseNet» + «NoninterestIncome» (683.686,5 + 252.975,7 millones de rupias; https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json): ingresos netos de intereses y antes de provisiones, la misma definición que los años siguientes",
+  "resuelto": "25/12/2026"
+ },
+ "HDB|2022|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2022,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 1019413700000,
+  "estado": "corrección a mano (antes de provisiones, como los años siguientes)",
+  "fuente": "SEC: 20-F de HDFC Bank, norma de EE.UU., «InterestIncomeExpenseNet» + «NoninterestIncome» (748.839,5 + 270.574,2 millones de rupias; https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json): ingresos netos de intereses y antes de provisiones, la misma definición que los años siguientes",
+  "resuelto": "25/12/2026"
+ },
+ "HDB|2008|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2008,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 75182300000,
+  "estado": "corrección a mano (antes de provisiones, como los años siguientes)",
+  "fuente": "SEC: 20-F de HDFC Bank, norma de EE.UU., «InterestIncomeExpenseNet» + «NoninterestIncome» (54.835,7 + 20.346,6 millones de rupias; https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json): ingresos netos de intereses y antes de provisiones, la misma definición que los años siguientes",
+  "resuelto": "25/12/2026"
+ },
+ "HDB|2009|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2009,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 106484900000,
+  "estado": "corrección a mano (antes de provisiones, como los años siguientes)",
+  "fuente": "SEC: 20-F de HDFC Bank, norma de EE.UU., «InterestIncomeExpenseNet» + «NoninterestIncome» (72.881,9 + 33.603,0 millones de rupias; https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json): ingresos netos de intereses y antes de provisiones, la misma definición que los años siguientes",
+  "resuelto": "25/12/2026"
+ },
+ "HDB|2010|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2010,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 123831000000,
+  "estado": "corrección a mano (antes de provisiones, como los años siguientes)",
+  "fuente": "SEC: 20-F de HDFC Bank, norma de EE.UU., «InterestIncomeExpenseNet» + «NoninterestIncome» (80.931,3 + 42.899,7 millones de rupias; https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json): ingresos netos de intereses y antes de provisiones, la misma definición que los años siguientes",
+  "resuelto": "25/12/2026"
+ },
+ "HDB|2011|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2011,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 155217700000,
+  "estado": "corrección a mano (antes de provisiones, como los años siguientes)",
+  "fuente": "SEC: 20-F de HDFC Bank, norma de EE.UU., «InterestIncomeExpenseNet» + «NoninterestIncome» (108.402,3 + 46.815,4 millones de rupias; https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json): ingresos netos de intereses y antes de provisiones, la misma definición que los años siguientes",
+  "resuelto": "25/12/2026"
+ },
+ "HDB|2012|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2012,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 178987500000,
+  "estado": "corrección a mano (antes de provisiones, como los años siguientes)",
+  "fuente": "SEC: 20-F de HDFC Bank, norma de EE.UU., «InterestIncomeExpenseNet» + «NoninterestIncome» (126.392,0 + 52.595,5 millones de rupias; https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json): ingresos netos de intereses y antes de provisiones, la misma definición que los años siguientes",
+  "resuelto": "25/12/2026"
+ },
+ "HDB|2013|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2013,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 222253900000,
+  "estado": "corrección a mano (antes de provisiones, como los años siguientes)",
+  "fuente": "SEC: 20-F de HDFC Bank, norma de EE.UU., «InterestIncomeExpenseNet» + «NoninterestIncome» (157.076,5 + 65.177,4 millones de rupias; https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json): ingresos netos de intereses y antes de provisiones, la misma definición que los años siguientes",
+  "resuelto": "25/12/2026"
+ },
+ "HDB|2014|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2014,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 263406600000,
+  "estado": "corrección a mano (antes de provisiones, como los años siguientes)",
+  "fuente": "SEC: 20-F de HDFC Bank, norma de EE.UU., «InterestIncomeExpenseNet» + «NoninterestIncome» (192.572,1 + 70.834,5 millones de rupias; https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json): ingresos netos de intereses y antes de provisiones, la misma definición que los años siguientes",
+  "resuelto": "25/12/2026"
+ },
+ "HDB|2015|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2015,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 315997800000,
+  "estado": "corrección a mano (antes de provisiones, como los años siguientes)",
+  "fuente": "SEC: 20-F de HDFC Bank, norma de EE.UU., «InterestIncomeExpenseNet» + «NoninterestIncome» (236.176,3 + 79.821,5 millones de rupias; https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json): ingresos netos de intereses y antes de provisiones, la misma definición que los años siguientes",
+  "resuelto": "25/12/2026"
+ },
+ "HDB|2016|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2016,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 389195400000,
+  "estado": "corrección a mano (antes de provisiones, como los años siguientes)",
+  "fuente": "SEC: 20-F de HDFC Bank, norma de EE.UU., «InterestIncomeExpenseNet» + «NoninterestIncome» (292.361,5 + 96.833,9 millones de rupias; https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json): ingresos netos de intereses y antes de provisiones, la misma definición que los años siguientes",
+  "resuelto": "25/12/2026"
+ },
+ "HDB|2017|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2017,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 462121700000,
+  "estado": "corrección a mano (antes de provisiones, como los años siguientes)",
+  "fuente": "SEC: 20-F de HDFC Bank, norma de EE.UU., «InterestIncomeExpenseNet» + «NoninterestIncome» (351.795,6 + 110.326,1 millones de rupias; https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json): ingresos netos de intereses y antes de provisiones, la misma definición que los años siguientes",
+  "resuelto": "25/12/2026"
+ },
+ "HDB|2018|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2018,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 567757600000,
+  "estado": "corrección a mano (antes de provisiones, como los años siguientes)",
+  "fuente": "SEC: 20-F de HDFC Bank, norma de EE.UU., «InterestIncomeExpenseNet» + «NoninterestIncome» (423.150,6 + 144.607,0 millones de rupias; https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json): ingresos netos de intereses y antes de provisiones, la misma definición que los años siguientes",
+  "resuelto": "25/12/2026"
+ },
+ "HDB|2019|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2019,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 667627800000,
+  "estado": "corrección a mano (antes de provisiones, como los años siguientes)",
+  "fuente": "SEC: 20-F de HDFC Bank, norma de EE.UU., «InterestIncomeExpenseNet» + «NoninterestIncome» (507.505,6 + 160.122,2 millones de rupias; https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json): ingresos netos de intereses y antes de provisiones, la misma definición que los años siguientes",
+  "resuelto": "25/12/2026"
+ },
+ "HDB|2020|Ingresos": {
+  "ticker": "HDB",
+  "anio": 2020,
+  "fila": "Ingresos",
+  "moneda": "INR",
+  "valor_final": 791746400000,
+  "estado": "corrección a mano (antes de provisiones, como los años siguientes)",
+  "fuente": "SEC: 20-F de HDFC Bank, norma de EE.UU., «InterestIncomeExpenseNet» + «NoninterestIncome» (593.527,4 + 198.219,0 millones de rupias; https://data.sec.gov/api/xbrl/companyfacts/CIK0001144967.json): ingresos netos de intereses y antes de provisiones, la misma definición que los años siguientes",
+  "resuelto": "25/12/2026"
+ },
+ "NU|2026-09-30|Caja e inversiones de corto plazo": {
+  "ticker": "NU",
+  "anio": "2026 (TTM)",
+  "fila": "Caja e inversiones de corto plazo",
+  "moneda": "USD",
+  "valor_final": 15446000000.0,
+  "estado": "corrección a mano (Stock Analysis, igual que los años: Guille 15/12/2026)",
+  "fuente": "Stock Analysis, balance por trimestre al 30/09/2026: «Cash & Investments» 15.446 millones de dólares (https://stockanalysis.com/stocks/nu/financials/balance-sheet/?p=quarterly); la misma fila da 16.332 a diciembre de 2025. Yahoo daba 22.290",
+  "resuelto": "25/12/2026",
+  "fin_12m": "2026-09-30"
+ },
+ "PCRF|2026|Depreciación y amortización": {
+  "ticker": "PCRF",
+  "anio": 2026,
+  "fila": "Depreciación y amortización",
+  "moneda": "JPY",
+  "valor_final": 404342000000.0,
+  "estado": "corrección a mano (Yahoo y Stock Analysis todavía no cargaron la depreciación del año fiscal 2026)",
+  "fuente": "Panasonic Holdings, «Fiscal 2026 Financial Results», 12/05/2026, estado de flujos consolidado: Depreciation and amortization 404.342 millones de yenes (y 405.729 en el año anterior, igual que Yahoo) (https://news.panasonic.com/uploads/tmg_block_page_image/file/38977/en260512-10-1.pdf)",
+  "resuelto": "25/12/2026"
+ },
+ "BAYN|2022|Depreciación y amortización": {
+  "ticker": "BAYN",
+  "anio": 2022,
+  "fila": "Depreciación y amortización",
+  "moneda": "EUR",
+  "valor_final": 4256000000.0,
+  "estado": "corrección a mano (Yahoo le suma los deterioros, que su resultado operativo ya deja afuera: se contaban dos veces)",
+  "fuente": "Bayer, informe anual 2025, «Five-Year Summary»: EBITDA antes de partidas especiales − EBIT antes de partidas especiales = 13.513 − 9.257 = 4.256 (https://reports.bayer.com/annual-report-2025/en/_assets/downloads/entire-bayer-ar25.pdf)",
+  "resuelto": "25/12/2026"
+ },
+ "BAYN|2023|Depreciación y amortización": {
+  "ticker": "BAYN",
+  "anio": 2023,
+  "fila": "Depreciación y amortización",
+  "moneda": "EUR",
+  "valor_final": 4117000000.0,
+  "estado": "corrección a mano (Yahoo le suma los deterioros, que su resultado operativo ya deja afuera: se contaban dos veces)",
+  "fuente": "Bayer, informe anual 2025, «Five-Year Summary»: EBITDA antes de partidas especiales − EBIT antes de partidas especiales = 11.706 − 7.589 = 4.117 (https://reports.bayer.com/annual-report-2025/en/_assets/downloads/entire-bayer-ar25.pdf)",
+  "resuelto": "25/12/2026"
+ },
+ "BAYN|2024|Depreciación y amortización": {
+  "ticker": "BAYN",
+  "anio": 2024,
+  "fila": "Depreciación y amortización",
+  "moneda": "EUR",
+  "valor_final": 4687000000.0,
+  "estado": "corrección a mano (Yahoo le suma los deterioros, que su resultado operativo ya deja afuera: se contaban dos veces)",
+  "fuente": "Bayer, informe anual 2025, «Five-Year Summary»: EBITDA antes de partidas especiales − EBIT antes de partidas especiales = 10.123 − 5.436 = 4.687 (https://reports.bayer.com/annual-report-2025/en/_assets/downloads/entire-bayer-ar25.pdf)",
+  "resuelto": "25/12/2026"
+ },
+ "BAYN|2025|Depreciación y amortización": {
+  "ticker": "BAYN",
+  "anio": 2025,
+  "fila": "Depreciación y amortización",
+  "moneda": "EUR",
+  "valor_final": 4561000000.0,
+  "estado": "corrección a mano (Yahoo le suma los deterioros, que su resultado operativo ya deja afuera: se contaban dos veces)",
+  "fuente": "Bayer, informe anual 2025, «Five-Year Summary»: EBITDA antes de partidas especiales − EBIT antes de partidas especiales = 9.669 − 5.108 = 4.561 (https://reports.bayer.com/annual-report-2025/en/_assets/downloads/entire-bayer-ar25.pdf)",
+  "resuelto": "25/12/2026"
+ },
+ "BAYN|2026 (TTM)|Depreciación y amortización": {
+  "ticker": "BAYN",
+  "anio": "2026 (TTM)",
+  "fila": "Depreciación y amortización",
+  "moneda": "EUR",
+  "valor_final": 4998000000.0,
+  "fin_12m": "2026-09-30",
+  "estado": "corrección a mano (Yahoo le suma los deterioros, que su resultado operativo ya deja afuera: se contaban dos veces)",
+  "fuente": "Bayer, informe anual 2025 y Quarterly Statement 3T 2026: 4.561 (2025) − 3.275 (9 meses 2025: 7.701 − 4.426) + 3.712 (9 meses 2026: 8.212 − 4.500) = 4.998 (https://bag-p-001.sitecorecontenthub.cloud/api/public/content/bayer-quarterly-statement-q3-2026)",
+  "resuelto": "25/12/2026"
  }
 }

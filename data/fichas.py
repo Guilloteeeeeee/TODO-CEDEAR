@@ -74,8 +74,8 @@ def mercado_en_vivo(ticker, timeout=6.0, obtener=None):
             if obtener is not None:
                 res["v"] = obtener(ticker)
                 return
-            import yfinance as yf
-            fi = yf.Ticker(str(ticker)).fast_info
+            from data import bolsas
+            fi = bolsas.Ticker(str(ticker)).fast_info
             res["v"] = fi["exchange"]
         except Exception:  # noqa: BLE001
             res["v"] = None
@@ -98,8 +98,8 @@ def ficha_en_vivo(ticker, timeout=12.0, obtener=None, traducir=True):
             if obtener is not None:
                 res["v"] = obtener(ticker)
                 return
-            import yfinance as yf
-            res["v"] = yf.Ticker(str(ticker)).info
+            from data import bolsas
+            res["v"] = bolsas.Ticker(str(ticker)).info
         except Exception:  # noqa: BLE001
             res["v"] = None
 
@@ -155,7 +155,10 @@ def ficha_en_vivo(ticker, timeout=12.0, obtener=None, traducir=True):
 def mercado_y_adr(ticker, ficha=None, codigo_en_vivo=None):
     """(texto del mercado o None, es_adr) para mostrar en la ficha: 'NYSE', 'Nasdaq'... y, si es ADR, True. El mercado sale de la ficha de
     Yahoo (data/fichas.json) y, si no esta, del codigo pedido en el momento."""
+    from data import bolsas
     ficha = ficha or {}
+    if bolsas.es(ticker):                         # tanda 4: cotiza en su país (o en el OTC); Yahoo da el código de esa bolsa
+        return bolsas.registro(ticker).bolsa, es_adr(ticker)
     m = mercado_texto(ficha.get("mercado_cod")) or mercado_texto(ficha.get("mercado_nombre")) or mercado_texto(codigo_en_vivo)
     return m, es_adr(ticker)
 

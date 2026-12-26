@@ -9,6 +9,7 @@ import re
 import unicodedata
 
 from data import carteras_modelo as CM
+from data.gemelos import GEMELOS
 
 CLASES = {"rf": "Renta Fija", "rv": "Renta Variable", "oro": "Oro", "cripto": "Criptoactivos", "efectivo": "Liquidez", "otros": "Otras materias primas"}
 
@@ -1043,7 +1044,8 @@ def _es_rf_ar(tk):
 
 
 # Tickers con que los brokers argentinos nombran CEDEARs que en la app figuran con otro símbolo (DISN = DIS, BRKB = BRK-B…; sale de data/cedears.csv) + algunos alias a mano.
-_ALIAS_BYMA = {"PETR3": "PBR"}
+# 25/12/2026 (error corregido): de las brasileñas con dos tickers solo se reconocía PETR3; VALE3, ITUB3, ABEV3… quedaban sin sector ni país (data/gemelos.py)
+_ALIAS_BYMA = {_loc: _adr for _adr, (_loc, _m) in GEMELOS.items()}
 # Empresas con CEDEAR/acción que no están en la lista de la app: sector (GICS de la app) y país, para poder ubicarlas igual.
 _EXTRA_EMPRESAS = {"VIST": ("Energía", "Argentina"), "B": ("Materiales Básicos", "Canadá")}
 

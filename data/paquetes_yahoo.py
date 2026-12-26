@@ -54,7 +54,8 @@ def cargar(ruta=None):
 
 
 def _vacio(v):
-    return v is None or (isinstance(v, (str, list, tuple, dict, set)) and len(v) == 0)
+    """Sin dato: None, lista o texto vacío, o un diccionario con todo en None (las métricas del dividendo cuando Yahoo no da el resumen)."""
+    return v is None or (isinstance(v, (str, list, tuple, dict, set)) and len(v) == 0) or (isinstance(v, dict) and all(x is None for x in v.values()))
 
 
 def completar(vivo, guardado):
@@ -72,7 +73,8 @@ def completar(vivo, guardado):
         if not v:
             res[k] = g
             usadas.append(k)
-        elif k == "gobierno" and isinstance(v, dict) and isinstance(g, dict):       # solo este: es el que Yahoo contesta a medias
+        elif k in ("gobierno", "dividendos") and isinstance(v, dict) and isinstance(g, dict):       # los que Yahoo contesta a medias (24/12/2026: dividendos,
+            # con los pagos pero sin las fechas ni el payout: la ficha mostraba guiones con el dato guardado)
             nuevo = dict(v)
             tomo = False
             for sub, sv in g.items():

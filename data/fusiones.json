@@ -4,6 +4,7 @@
   "KMB": {"fecha": "2026-11-02", "con": "Kenvue", "acciones_antes": 332.61, "acciones_emitidas": 281.06, "fuente": "Kimberly-Clark, 8-K del cierre: https://www.sec.gov/Archives/edgar/data/0000055785/000110465926120990/tm2628636d1_8k.htm; acciones de antes: portada del 10-Q (29/10/2026)"},
   "SYY": {"fecha": "2026-12-16", "con": "Jetro Restaurant Depot", "acciones_antes": 492.27, "acciones_emitidas": 91.5, "fuente": "Sysco, comunicado del cierre: https://www.sec.gov/Archives/edgar/data/0000096021/000110465926137621/tm2631345d29_ex99-1.htm; acciones de antes: portada del 10-Q (16/10/2026)"},
   "SWKS": {"fecha": "2026-10-05", "con": "Qorvo", "acciones_antes": 149.1, "acciones_emitidas": 85.75, "fuente": "Skyworks, 8-K del cierre: https://www.sec.gov/Archives/edgar/data/0000004127/000110465926113538/tm2626934d1_8k.htm; emitidas = 234,85 millones de la portada del 10-K (04/11/2026) menos las del balance (02/10/2026)"},
-  "GPRK": {"fecha": "2026-10-30", "con": "Bare Block (Grupo Gilinski)", "acciones_antes": 64.92, "acciones_emitidas": 42.14, "fuente": "GeoPark, 6-K del 02/11/2026: https://www.sec.gov/Archives/edgar/data/0001464591/000095010326016577/dp255970_6k.htm"}
+  "GPRK": {"fecha": "2026-10-30", "con": "Bare Block (Grupo Gilinski)", "acciones_antes": 64.92, "acciones_emitidas": 42.14, "fuente": "GeoPark, 6-K del 02/11/2026: https://www.sec.gov/Archives/edgar/data/0001464591/000095010326016577/dp255970_6k.htm"},
+  "NG": {"fecha": "2026-12-01", "con": "el 40 % de Donlin que tenía Paulson", "acciones_antes": 438.82, "acciones_emitidas": 243.94, "fuente": "NovaGold, 8-K12B del 01/12/2026: https://www.sec.gov/Archives/edgar/data/1173420/000110465926133121/tm2630730d9_8k12b.htm (514,41 millones con voto + 168,35 sin voto)"}
  }
 }

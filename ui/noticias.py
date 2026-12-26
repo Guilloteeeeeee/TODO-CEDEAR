@@ -234,6 +234,34 @@ ALIAS.update({   # Tanda 3 (v1.5.37)
     "XRX": ["Xerox"],
     "TRV": ["Travelers"],
 })
+ALIAS.update({   # tanda 4 (v1.5.141)
+    "SKHY": ["SK hynix", "SK Hynix", "Hynix"],
+    "SMSN": ["Samsung Electronics", "Samsung"],
+    "HHPD": ["Foxconn", "Hon Hai"],
+    "NEC1": ["NEC Corporation", "NEC Corp"],
+    "ADS": ["Adidas", "adidas"],
+    "MBG": ["Mercedes-Benz", "Mercedes Benz"],
+    "NSAN": ["Nissan"],
+    "PCRF": ["Panasonic"],
+    "LREN3": ["Lojas Renner", "Renner"],
+    "MGLU3": ["Magazine Luiza", "Magalu"],
+    "BSN": ["Danone"],
+    "NATU3": ["Natura Cosméticos", "Natura &Co", "Natura"],
+    "BAS": ["BASF"],
+    "BAYN": ["Bayer"],
+    "HAPV3": ["Hapvida"],
+    "EOAN": ["E.ON"],
+    "DTEA": ["Deutsche Telekom"],
+    "PRIO3": ["PetroRio", "PRIO"],
+    "RENT3": ["Localiza"],
+    "WEGE3": ["WEG"],
+    "BBAS3": ["Banco do Brasil"],
+    "BPA11": ["BTG Pactual"],
+    "ANT": ["Anthropic"],
+    "B3SA3": ["B3 S.A.", "Bolsa de São Paulo", "Bovespa"],
+    "RDOR3": ["Rede D'Or"],
+    "EQTL3": ["Equatorial Energia", "Equatorial"],
+})
 
 # Tickers que tambien son palabras o siglas comunes: no se buscan como ticker (si por nombre).
 _TICKER_NO_BUSCAR = {"NOW", "ARM", "CAT", "WELL", "COST", "DELL", "SNOW", "LIN", "ALL", "XYZ", "LAC", "PATH", "TRIP", "HOOD", "HOG"}

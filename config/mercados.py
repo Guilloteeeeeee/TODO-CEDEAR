@@ -30,6 +30,10 @@ ADR = ADR | frozenset(["ABEV", "AKO-B", "ASR", "BAK", "BBD", "BSBR", "CX", "E", 
 NO_ADR = NO_ADR | frozenset(["AGRO", "AEG", "ARCO", "BIOX", "CAAP", "CLS", "GLNG", "GLOB", "GPRK", "LAR", "NG", "SDA"])   # v1.5.37 (tanda 3): acciones ordinarias, no ADR
 NO_ADR = NO_ADR | frozenset(["BB", "MUX", "IREN"])   # v1.5.48: BlackBerry y McEwen (Canadá, NYSE) e IREN (Australia, Nasdaq) cotizan con acciones ordinarias; bajar_fichas avisaba por ellas
 
+ADR = ADR | frozenset(["SKHY", "DTEA", "NSAN"])   # v1.5.141 (tanda 4): SK hynix (Nasdaq desde julio de 2026) y los ADR del OTC de Deutsche Telekom y Nissan
+NO_ADR = NO_ADR | frozenset(["ADS", "BAS", "BAYN", "BSN", "EOAN", "MBG", "NEC1", "PCRF", "SMSN", "HHPD", "BBAS3", "BPA11", "HAPV3", "LREN3", "MGLU3", "NATU3",
+                             "PRIO3", "RENT3", "WEGE3", "B3SA3", "RDOR3", "EQTL3"])   # v1.5.141 (tanda 4): el CEDEAR es de la acción de su bolsa (Samsung y Hon Hai: del certificado de Londres)
+
 
 _MERCADOS = {
     "NMS": "Nasdaq", "NGM": "Nasdaq", "NCM": "Nasdaq", "NASDAQ": "Nasdaq", "NASDAQGS": "Nasdaq", "NASDAQGM": "Nasdaq", "NASDAQCM": "Nasdaq",

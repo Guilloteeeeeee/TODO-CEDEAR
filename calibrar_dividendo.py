@@ -57,8 +57,8 @@ TOPE_S = 30
 
 def estimacion_yahoo(ticker):
     """{"actual": EPS estimado del año en curso, "proximo": del año próximo, "analistas": n} (Yahoo, promedio de analistas) o None."""
-    import yfinance as yf
-    df = yf.Ticker(ticker).earnings_estimate
+    from data import bolsas
+    df = bolsas.Ticker(ticker).earnings_estimate
     if df is None or df.empty or "avg" not in df:
         return None
     idx = {str(i): i for i in df.index}

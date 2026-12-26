@@ -5,6 +5,8 @@ import html
 import json
 import os
 
+from ui.numeros import ar
+
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RUTA_LISTAS = os.path.join(os.path.dirname(AQUI), "data", "ideas_listas.json")
 
@@ -98,7 +100,10 @@ def miembros(clave, df, calidades=None, etfs=None, etfs_datos=None, listas=None,
             if v is not None and v >= UMBRAL_DY:
                 out.append({"tipo": "empresa", "ticker": t, "row": r, "dato": v, "dy": v})
         for e in etfs or []:
-            v = dy_etf((etfs_datos or {}).get(e.get("ticker")), (precios_etfs or {}).get(e.get("ticker")))
+            x = (etfs_datos or {}).get(e.get("ticker")) or {}
+            if (x.get("dividendos") or {}).get("pago_unico"):      # un reparto de una sola vez (ganancias de capital) no hace un dividendo alto, igual que
+                continue                                           # los extraordinarios de las empresas (24/12/2026)
+            v = dy_etf(x, (precios_etfs or {}).get(e.get("ticker")))
             if v is not None and v >= UMBRAL_DY:
                 out.append({"tipo": "etf", "ticker": e["ticker"], "row": e, "dato": v, "dy": v})
         out.sort(key=lambda x: (-x["dato"], x["ticker"]))
@@ -148,6 +153,7 @@ a.id-t:hover{box-shadow:0 10px 28px rgba(15,23,42,.12);transform:translateY(-2px
 .id-tab .tv-met{background:transparent!important;color:#6b7280;font-size:10.5px;line-height:12px}
 .id-tab th.id-c-tipo,.id-tab th.id-c-score,.id-tab th.id-c-dy,.id-tab th.id-c-anios{width:1%}
 .id-tab th.id-c-tipo a,.id-tab th.id-c-score a,.id-tab th.id-c-dy a,.id-tab th.id-c-anios a{white-space:nowrap}
+.id-tab th.id-c-seg{width:1%}.id-tab .sdv-box{width:78px;height:46px}.id-tab .sdv-n{font-size:18px}
 .id-nd{color:#9ca3af}
 .id-tipo{display:inline-block;font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;background:#eef2f7;color:#334155}
 .id-tipo-etf{background:#e0f2fe;color:#075985}
@@ -161,7 +167,13 @@ a.id-t:hover{box-shadow:0 10px 28px rgba(15,23,42,.12);transform:translateY(-2px
 .id-etf{font-size:.72rem;font-weight:800;background:#e0f2fe;color:#075985;border-radius:999px;padding:2px 7px;margin-left:6px}
 .id-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 2px}   /* v1.5.46: título (o «← Ideas») y la casita en la misma fila, más arriba */
 .id-top .vol-ini{flex:none}
-@media (max-width:900px){.id-g{grid-template-columns:1fr}.id-w{margin-top:-20px}.id-tw{overflow-x:auto}.id-tab .id-c-sector,.id-tab .id-c-score{display:none}.id-tab td,.id-tab thead th a{padding-left:6px;padding-right:6px;font-size:13px}}
+/* las listas en el celular entran sin correr la tabla: antes la primera columna ocupaba todo el ancho y el resto quedaba escondido a la derecha */
+@media (max-width:600px){.id-tw-cel .id-c-tipo,.id-tw-cel .tv2-lg,.id-tw-cel .etf-lg,.id-tw-cel .tv2-pt,.id-tw-cel .id-c-nombre .bnd,.id-tw-cel th:not(.id-on) .id-fl{display:none!important}
+.id-tw-cel .id-c-nombre .tv2-l1{flex-wrap:wrap;gap:0 5px!important}.id-tw-cel .id-c-nombre .tv2-nm{white-space:normal;flex-basis:100%;font-size:12.5px;line-height:1.25}
+.id-tw-cel .id-c-nombre .tv2-tk{font-size:11.5px}.id-tw-cel .id-tab .tv2-vc *{white-space:normal;font-size:10.5px;line-height:1.25}
+.id-tw-cel .id-tab .sdv-box{width:60px}.id-tw-cel .id-tab .sdv-c{font-size:8.5px}
+.id-tw-cel .id-tab thead th a{white-space:normal!important;font-size:10.5px!important;padding:4px 2px!important;gap:2px}.id-tw-cel .id-tab td{padding:8px 4px!important}}
+@media (max-width:900px){.id-g{grid-template-columns:1fr}.id-w{margin-top:6px}.id-tw{overflow-x:auto}.id-tab .id-c-sector,.id-tab .id-c-score{display:none}.id-tab td,.id-tab thead th a{padding-left:6px;padding-right:6px;font-size:13px}}
 """
 
 
@@ -200,6 +212,7 @@ AYUDAS = {
     "valoracion": ("Valoración", "Una estimación, no una recomendación: si la empresa cotiza barata, razonable o cara frente a sus propios múltiplos históricos."),
     "score": ("Puntaje de calidad", "De 0 (más cara) a 100 (más barata), el puntaje de la tabla principal. Abajo, cuántas métricas se pudieron usar."),
     "dy": ("Dividend Yield", "El dividendo anual dividido por el precio de hoy: cuánto rinde por año en dividendos lo que pagás hoy por la acción o el ETF."),
+    "seg": ("Seguridad del Dividendo", "Estima el riesgo de que la empresa recorte su dividendo, con un puntaje de 0 a 100. En los ETFs no se calcula."),
 }
 _ORDEN_CAL = {"Excelente": 3, "Muy buena": 2, "Buena": 1}
 
@@ -208,7 +221,7 @@ def columnas_lista(clave):
     """Columnas de cada lista, en orden (claves de AYUDAS)."""
     c = ["nombre"] + (["tipo"] if clave == "altos" else []) + ["sector"]
     c += {"reyes": ["anios"], "aristocratas": ["anios"], "fundamentales": ["calidad"]}.get(clave, [])
-    return c + ["valoracion", "score", "dy"]
+    return c + ["valoracion", "score", "dy"] + (["seg"] if clave == "altos" else [])
 
 
 def orden_inicial(clave):
@@ -233,6 +246,8 @@ def _valor_orden(col, f):
         return _n(r.get("score_total")) if f["tipo"] == "empresa" else None
     if col == "dy":
         return f.get("dy")
+    if col == "seg":
+        return _n(r.get("seg_div")) if f["tipo"] == "empresa" else None
     return None
 
 
@@ -245,7 +260,7 @@ def ordenar(filas, col, asc):
 
 
 def lista_html(clave, filas, listas=None, celda_empresa=None, celda_sector=None, celda_categoria=None, logo_etf=None, celda_puntaje=None,
-               orden=None, asc=None):
+               orden=None, asc=None, celda_seguridad=None):
     """Tabla de la lista. Las celdas de empresa, sector, valoración y puntaje se reciben de ui/tabla_visual.py (mismo aspecto que la tabla principal).
     `orden`/`asc`: columna y sentido (de ?orden=…&dir=asc|desc); al tocar un título se ordena por esa columna (y otra vez, al revés)."""
     x = _POR_CLAVE.get(clave)
@@ -257,7 +272,7 @@ def lista_html(clave, filas, listas=None, celda_empresa=None, celda_sector=None,
     orden = orden if orden in cols else o0
     asc = a0 if (asc is None or orden == o0 and asc is None) else bool(asc)
     filas = ordenar(filas, orden, asc)
-    pct = lambda v: (f"{v * 100:.2f}%" if v is not None else '<span class="id-nd">—</span>')   # noqa: E731
+    pct = lambda v: (ar(f"{v * 100:.2f}%") if v is not None else '<span class="id-nd">—</span>')   # noqa: E731
     cuerpo = []
     for f in filas:
         r = f["row"]
@@ -268,12 +283,13 @@ def lista_html(clave, filas, listas=None, celda_empresa=None, celda_sector=None,
             cel["nombre"] = (f'<a class="tv2-l1" href="?etf={t}" target="_self" style="display:flex;align-items:center;gap:10px">{logo_etf(r) if logo_etf else ""}'
                              f'<span class="tv2-nm">{html.escape(str(r.get("nombre") or t))}</span><span class="tv2-pt">·</span><span class="tv2-tk">{t}</span></a>')
             cel["sector"] = html.escape(str(r.get("categoria") or "—"))
-            cel["valoracion"] = cel["score"] = '<span class="id-nd">—</span>'
+            cel["valoracion"] = cel["score"] = cel["seg"] = '<span class="id-nd">—</span>'
         else:
             cel["nombre"] = celda_empresa(r) if celda_empresa else html.escape(f["ticker"])
             cel["sector"] = celda_sector(r) if celda_sector else ""
             cel["valoracion"] = celda_categoria(r) if celda_categoria else html.escape(str(r.get("categoria") or ""))
             cel["score"] = celda_puntaje(r) if celda_puntaje else html.escape(str(r.get("score_total") or "—"))
+            cel["seg"] = celda_seguridad(r) if celda_seguridad else html.escape(str(r.get("seg_div") or "—"))
         cel["tipo"] = f'<span class="id-tipo {"id-tipo-etf" if es_etf else ""}">{"ETF" if es_etf else "Empresa"}</span>'
         cel["anios"] = f'<b>{f["dato"]}</b>' if isinstance(f["dato"], (int, float)) else "—"
         cel["calidad"] = f'<b>{html.escape(str(f["dato"]))}</b>' if isinstance(f["dato"], str) else "—"
@@ -306,5 +322,5 @@ def lista_html(clave, filas, listas=None, celda_empresa=None, celda_sector=None,
     notas.append("Tocá el título de una columna para ordenar la tabla. Información con fines educativos: no es una recomendación de compra ni de venta.")
     return (f'<div class="id-w">'
             f'<div class="id-cab"><div class="id-ic">{_icono(clave)}</div><div><h2>{html.escape(x["titulo"])}</h2><p>{html.escape(x["desc"])}</p></div></div>'
-            f'<div class="id-tw"><table class="id-tab"><thead><tr>{"".join(cab)}</tr></thead>'
+            f'<div class="id-tw id-tw-cel"><table class="id-tab"><thead><tr>{"".join(cab)}</tr></thead>'
             f'<tbody>{"".join(cuerpo)}</tbody></table></div><p class="id-nota">{" ".join(notas)}</p></div>')

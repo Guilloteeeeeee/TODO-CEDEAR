@@ -227,7 +227,9 @@ def decidir_contexto(info: dict, precio: Optional[float], mc: Optional[float], e
     """
     ctx = {"activo": False, "qcur": None, "fin_cur": None, "fxr": 1.0, "fx_anio": {}, "n_inv": 1.0, "nota": ""}
     qcur = str(info.get("currency") or "USD")
-    fin_cur = str(info.get("financialCurrency") or qcur)
+    # 24/12/2026 (error corregido): los estados de Petrobras vienen en dólares y Yahoo los rotula en reales; la app los volvía a pasar a dólares y el
+    # EV/EBITDA daba 11,6 (es 2,9). La lista de las mal rotuladas vale para todo, no solo para el rótulo de la ficha.
+    fin_cur = str(moneda_estados(info.get("symbol"), info.get("financialCurrency") or qcur))
     ctx["qcur"], ctx["fin_cur"] = qcur, fin_cur
     pais = info.get("country")
     if not es_contexto_extranjero(pais, fin_cur, qcur):
@@ -266,7 +268,8 @@ def decidir_contexto(info: dict, precio: Optional[float], mc: Optional[float], e
 
 
 # v1.4.2: Yahoo rotula en reales (BRL) los estados de VALE, que ya vienen en dólares (Vale informa en dólares). Se corrige la etiqueta que se muestra.
-MONEDA_ESTADOS_CORREGIDA = {"VALE": "USD"}
+# 24/12/2026 (error corregido): lo mismo Petrobras y Embraer (la ficha decía «reales» con cifras en dólares; ingresos de Petrobras 2025: 89.200 millones).
+MONEDA_ESTADOS_CORREGIDA = {"VALE": "USD", "PBR": "USD", "EMBJ": "USD"}
 
 
 def moneda_estados(ticker, moneda):

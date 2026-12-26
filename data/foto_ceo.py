@@ -171,7 +171,7 @@ def _pedir(nombre, empresa):
 
 
 def diagnostico(nombre, empresa, obtener=None):
-    """Texto para entender por que no sale una foto (se ve con ?debug=1 y con probar_foto_ceo.bat). No cambia nada."""
+    """Texto para entender por que no sale una foto (se ve con probar_foto_ceo.bat). No cambia nada."""
     try:
         pags = (obtener or _pedir)(nombre, empresa)
     except Exception as e:  # noqa: BLE001

@@ -6,6 +6,7 @@ y en el buscador (al escribirlo se abre la ficha de la empresa). Pares tomados d
 GEMELOS = {
     "ABEV": ("ABEV3", "B3"), "BBD": ("BBDC3", "B3"), "ITUB": ("ITUB3", "B3"), "PBR": ("PETR3", "B3"), "SID": ("CSNA3", "B3"),
     "SUZ": ("SUZB3", "B3"), "TIMB": ("TIMS3", "B3"), "VALE": ("VALE3", "B3"), "VIV": ("VIVT3", "B3"),
+    "SBS": ("SBSP3", "B3"),      # 25/12/2026 (error corregido): Sabesp estaba en la app con su ADR y SBSP3 figuraba entre los CEDEARs sin cargar
 }
 
 

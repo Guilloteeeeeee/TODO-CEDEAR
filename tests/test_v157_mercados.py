@@ -68,8 +68,8 @@ chk("justify-content:center" not in M.CSS_BARRA and "mk-d" not in M.CSS_BARRA, "
 # v1.5.14: franja negra con Noticias, Calendario, Ideas y Evalúa tu Portfolio (en ese orden, sin buscador), panel del filtro desplegable
 from ui import marca as MA
 _b = MA.encabezado_html("TodoCedears", links=True, home=True)
-_orden = [_b.index(x) for x in ("Mapa de Calor</a>", "Noticias del Día</label>", "Calendario Financiero</label>", ">Ideas de Inversión</a>", "Evalúa tu Portfolio</a>")]
-chk(_orden == sorted(_orden), "franja: Mapa de Calor, Noticias del Día, Calendario Financiero, Ideas de Inversión y Evalúa tu Portfolio en ese orden")
+_orden = [_b.index(x) for x in ("Mapa de Calor</a>", "Noticias del Día</label>", "Calendario Financiero</label>", ">Ideas de Inversión</a>", "Evaluá tu Portfolio</a>")]
+chk(_orden == sorted(_orden), "franja: Mapa de Calor, Noticias del Día, Calendario Financiero, Ideas de Inversión y Evaluá tu Portfolio en ese orden")
 chk('for="bn-noticias"' in _b and 'for="bn-cal"' in _b and 'id="bn-filtro"' in _b and "buscador" not in _b, "franja: paneles sin recargar y sin buscador")
 _f = MA.encabezado_html("TodoCedears", links=True, home=False)
 chk("abrir=noticias" in _f and "abrir=cal" in _f, "fuera del inicio, Noticias y Calendario llevan al inicio con el panel abierto")
@@ -84,7 +84,9 @@ from data import gemelos as GM
 from ui import ficha as FI
 import json as _j
 _by = _j.load(open("data/byma_cedears.json", encoding="utf-8"))["cedears"]
-chk(len(GM.GEMELOS) == 9 and all(l in _by and a in _by for a, (l, _m) in GM.GEMELOS.items()), "los 9 pares están en la lista oficial de BYMA")
+_app = {x.split(";")[0] for x in open(os.path.join(ROOT, "data", "cedears.csv"), encoding="utf-8-sig").read().splitlines()[1:]}
+chk(len(GM.GEMELOS) == 10 and all(l in _by and a in _app for a, (l, _m) in GM.GEMELOS.items()), "los 10 tickers locales están en la lista oficial de BYMA y su ADR, en la app")
+chk(GM.principal("SBSP3") == "SBS", "Sabesp: SBSP3 abre la ficha del ADR (25/12/2026)")
 chk(GM.gemelo("PBR") == ("PETR3", "B3") and GM.principal("PETR3") == "PBR" and GM.gemelo("AAPL") is None, "gemelo / principal")
 _h = FI._encabezado({"ticker": "PBR", "nombre": "Petrobras"}, "NYSE", None, None, None)
 chk(">NYSE: PBR<" in _h and ">B3: PETR3<" in _h and _h.index("NYSE: PBR") < _h.index("B3: PETR3"), "ficha: debajo de «NYSE: PBR» va «B3: PETR3»")

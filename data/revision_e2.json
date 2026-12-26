@@ -594,6 +594,118 @@
     "motivo": "No es capital de trabajo: el negocio pasó a perder dinero e invierte más. El promedio de 3 años (28) la mostraría barata con años que ya no se repiten.",
     "fuente": "control del 23/12/2026 (Guille: «P/FCF de esas empresas resolvelo»)"
    }
+  },
+  "SMSN": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-25",
+    "motivo": "Ganancia de 12 meses igual en Yahoo y en Stock Analysis (189 billones de wones, 5,6 veces el promedio de 3 años, con el resultado operativo multiplicado por 9): es el auge de las memorias para inteligencia artificial, no un error.",
+    "fuente": "revisión de datos de Claude del 25/12/2026 al cargar la tanda 4 (Guille 21/12: «todo lo de índole datístico resolvelo vos y avisame»)"
+   },
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-25",
+    "motivo": "Flujo libre igual en las dos fuentes (201 billones de wones): mismo motivo que el P/E.",
+    "fuente": "revisión de datos de Claude del 25/12/2026 al cargar la tanda 4 (Guille 21/12: «todo lo de índole datístico resolvelo vos y avisame»)"
+   }
+  },
+  "NEC1": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-25",
+    "motivo": "Flujo libre igual en las dos fuentes (157.448 millones de yenes, −34 % contra el promedio) y el precio se multiplicó: la diferencia es del negocio y del precio.",
+    "fuente": "revisión de datos de Claude del 25/12/2026 al cargar la tanda 4 (Guille 21/12: «todo lo de índole datístico resolvelo vos y avisame»)"
+   }
+  },
+  "NSAN": {
+   "per": {
+    "decision": "excluir",
+    "fecha": "2026-12-25",
+    "hasta": "2027-05-31",
+    "motivo": "viene de perder plata y su ganancia sin extraordinarios es casi nula (37.501 millones de yenes, 0,3 % de sus ventas): el P/E de 27 no dice nada; con la ganancia que esperan los analistas es 8 este año y 3 el próximo, por debajo de su costumbre",
+    "fuente": "exclusión automática por la regla de Guille del 22/12/2026 (permite el puntaje, con el EV/EBITDA, y dura más de 4 meses; se revisa con el año fiscal a marzo de 2027)"
+   }
+  },
+  "ADS": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-25",
+    "motivo": "Ganancia de 12 meses confirmada (1.624 millones de euros; la que esperan los analistas da el mismo múltiplo, 17,0). La mediana sale alta porque 2022, 2023 y 2024 fueron años de ganancia muy baja (fin del acuerdo con Kanye West); el P/FCF y el EV/EBITDA dicen lo mismo.",
+    "fuente": "revisión de datos de Claude del 25/12/2026 al cargar la tanda 4 (Guille 21/12: «todo lo de índole datístico resolvelo vos y avisame»)"
+   }
+  },
+  "BAS": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-25",
+    "motivo": "Flujo libre confirmado (1.171 millones de euros): bajó por las inversiones de la planta de China; el resultado neto de 12 meses sube por la venta de negocios.",
+    "fuente": "revisión de datos de Claude del 25/12/2026 al cargar la tanda 4 (Guille 21/12: «todo lo de índole datístico resolvelo vos y avisame»)"
+   }
+  },
+  "BAYN": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-25",
+    "motivo": "Flujo libre confirmado (1.140 millones de euros): bajó por los pagos de los juicios del glifosato. Los otros dos múltiplos van con las cifras ajustadas de la empresa y dan la misma lectura.",
+    "fuente": "revisión de datos de Claude del 25/12/2026 al cargar la tanda 4 (Guille 21/12: «todo lo de índole datístico resolvelo vos y avisame»)"
+   }
+  },
+  "HAPV3": {
+   "ev_ebitda": {
+    "decision": "mantener",
+    "fecha": "2026-12-25",
+    "motivo": "EBITDA confirmado en las dos fuentes; la capitalización cayó de 6.877 a 434 millones de dólares en tres años: se movió el precio.",
+    "fuente": "revisión de datos de Claude del 25/12/2026 al cargar la tanda 4 (Guille 21/12: «todo lo de índole datístico resolvelo vos y avisame»)"
+   }
+  },
+  "LREN3": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-25",
+    "motivo": "Ganancia confirmada (1,49 reales por acción; los analistas esperan 1,50): ganó más y el precio bajó.",
+    "fuente": "revisión de datos de Claude del 25/12/2026 al cargar la tanda 4 (Guille 21/12: «todo lo de índole datístico resolvelo vos y avisame»)"
+   }
+  },
+  "MGLU3": {
+   "ev_ebitda": {
+    "decision": "mantener",
+    "fecha": "2026-12-25",
+    "motivo": "EBITDA confirmado; la mediana sale de años en que casi no ganaba (2022 y 2023) y la capitalización cayó de 8.559 a 1.231 millones de dólares.",
+    "fuente": "revisión de datos de Claude del 25/12/2026 al cargar la tanda 4 (Guille 21/12: «todo lo de índole datístico resolvelo vos y avisame»)"
+   }
+  },
+  "RENT3": {
+   "per": {
+    "decision": "mantener",
+    "fecha": "2026-12-25",
+    "motivo": "Ganancia confirmada (4.290 millones de reales; los analistas esperan 4,00 por acción y da el mismo múltiplo, 7,3): ganó más del doble y el precio bajó.",
+    "fuente": "revisión de datos de Claude del 25/12/2026 al cargar la tanda 4 (Guille 21/12: «todo lo de índole datístico resolvelo vos y avisame»)"
+   }
+  },
+  "MP": {
+   "ev_ebitda": {
+    "decision": "mantener",
+    "fecha": "2026-12-25",
+    "motivo": "El EBITDA de 12 meses recién vuelve a ser positivo (82 millones contra −60 y −91): el múltiplo alto es real.",
+    "fuente": "revisión de datos de Claude del 25/12/2026 al cargar la tanda 4 (Guille 21/12: «todo lo de índole datístico resolvelo vos y avisame»)"
+   }
+  },
+  "XRX": {
+   "p_fcf": {
+    "decision": "mantener",
+    "fecha": "2026-12-25",
+    "motivo": "El flujo libre cayó de verdad (37 millones contra un promedio de 416): el múltiplo alto es real.",
+    "fuente": "revisión de datos de Claude del 25/12/2026 al cargar la tanda 4 (Guille 21/12: «todo lo de índole datístico resolvelo vos y avisame»)"
+   }
+  },
+  "PCRF": {
+   "p_fcf": {
+    "decision": "excluir",
+    "fecha": "2026-12-25",
+    "hasta": "2027-05-31",
+    "motivo": "la mediana (148,6) sale de años con flujo libre casi cero (1.334 millones de yenes en 2026 y −67.287 en 2025) y no sirve de referencia: le regalaba 100 puntos con el flujo de hoy a 50 veces",
+    "fuente": "exclusión automática por la regla de Guille del 22/12/2026 (permite el puntaje y dura más de 4 meses; se revisa con el año fiscal a marzo de 2027)"
+   }
   }
  }
 }

@@ -87,5 +87,16 @@ r["precio_cache"], r["precio_actual"] = r["precio_actual"], r["precio_actual"] *
 res = E.rescorar_fila(r)
 chk(res is not None and "rend_total" not in res["detalle"] and "dividend_yield" not in res["detalle"], "AT&T con el precio de hoy sigue sin el dividendo")
 
+# 24/12/2026: la tabla de pesos del README es la vigente (tenía la de octubre)
+import re as _re  # noqa: E402
+from config import sectors as _S  # noqa: E402
+_N = {"EV/EBITDA": "ev_ebitda", "P/E": "per", "P/FCF": "p_fcf", "P/Book": "p_b", "PEG": "peg", "P/FFO": "p_ffo", "P/AFFO": "p_affo", "Dividendo": "dividend_yield"}
+_leido = {}
+for _l in open("README.md", encoding="utf-8").read().split("### Fuentes de datos")[0].splitlines():
+    _g = _l.split("|")[1].strip() if _l.startswith("| ") else ""
+    if _g in _S.SECTOR_CONFIG:
+        _leido[_g] = {_N[a]: int(b) / 100 for a, b in _re.findall(r"([A-Za-z/]+) \((\d+)%\)", _l)}
+chk(_leido == {k: dict(d["metrics"]) for k, d in _S.SECTOR_CONFIG.items()}, "README.md: la tabla de pesos no es la de config/sectors.py")
+
 print(f"OK {ok} MAL {mal}")
 sys.exit(1 if mal else 0)

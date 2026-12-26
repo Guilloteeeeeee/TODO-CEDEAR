@@ -49,7 +49,14 @@ chk(not ok and "pérdida" in det, "SONY sigue sin resolverse")
 # diferencia chica (KEP, +15 %): sigue «no cierra»
 e = est("KRW")
 ok, det = yx.completar_eps_ttm_sa(e, {"trailingEps": 2.47, "country": "South Korea"}, {"ttm": 7665.59, "moneda": "KRW"}, 0.000742391, ticker="KEP")
-chk(not ok and det.startswith("no cierra"), "KEP sigue no cierra")
+chk(ok and "decisión de Guille del 22/12/2026" in det, f"KEP: queda la de Stock Analysis (Guille 22/12/2026) ({det})")
+# sin esa decisión, la misma diferencia sigue «no cierra»… salvo que Stock Analysis dé lo mismo que el resultado neto ÷ acciones (dos contra uno, 24/12/2026)
+e = {"moneda": "KRW", "resultados": {"anios": ["2026 (TTM)", 2025], "filas": [["Resultado neto", [4921048e6, 1.0], "t"]]}}
+ok, det = yx.completar_eps_ttm_sa(e, {"trailingEps": 4.6, "country": "South Korea"}, {"ttm": 7665.59, "moneda": "KRW"}, 0.000742391, ticker="KB")
+chk(not ok and det.startswith("no cierra"), f"otra con esa diferencia sigue «no cierra» ({det})")
+e = {"moneda": "KRW", "resultados": {"anios": ["2026 (TTM)", 2025], "filas": [["Resultado neto", [4921048e6, 1.0], "t"]]}}
+ok, det = yx.completar_eps_ttm_sa(e, {"trailingEps": 4.6, "country": "South Korea"}, {"ttm": 7665.59, "moneda": "KRW", "acciones": {"ttm": 642e6}}, 0.000742391, ticker="KB")
+chk(ok and "cierra con el resultado neto" in det, f"dos contra uno: Stock Analysis y el resultado neto ({det})")
 
 # opción A: la SEC confirma a Stock Analysis (SATL 2025: −0,18 contra resultado ÷ acciones −0,04)
 sa = {"moneda": "USD", "anios": {2025: -0.18, 2024: -1.28}, "acciones": {"anios": {2025: 100e6, 2024: 100e6}}}

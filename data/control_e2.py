@@ -240,6 +240,39 @@ def _usd_por_moneda(fila):
     return _num(x.group(1).rstrip(".")) if x else None
 
 
+def usd_de_sa(fila, x, filas=None):
+    """Dólares por unidad de la moneda en que Stock Analysis publica los estados de esa empresa (`x["mon"]`, data/limpieza_sa.json). 24/12/2026 (error corregido):
+    Petrobras, Embraer y Vale presentan en dólares y Stock Analysis los pasa a reales; con el tipo de cambio de los estados de la app (1) el P/E de Petrobras
+    daba 0,7 y el de Embraer 6,8. El tipo de cambio es el «fx spot» que la bajada anotó en cualquier empresa que presenta en esa moneda."""
+    propia = (fila.get("moneda_estados") or "USD").upper()
+    mon = str((x or {}).get("mon") or propia).upper()
+    if mon == "USD":
+        return 1.0
+    if mon == propia:
+        return _usd_por_moneda(fila)
+    otras = lambda g: next((v for v in (_usd_por_moneda(f) for f in g if (f.get("moneda_estados") or "").upper() == mon) if v), None)      # noqa: E731
+    v = otras(filas or ())
+    if v is None:                                             # una empresa sola (actualizar_ticker.bat): el de la última corrida completa
+        try:
+            import json as _json
+            import os as _os
+            with open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "cache_datos.json"), encoding="utf-8") as f:
+                v = otras(_json.load(f).get("data") or [])
+        except (OSError, ValueError):
+            v = None
+    return v
+
+
+def _anotar(fila, m, texto):
+    """Lo hecho en fila["revision_e2"]. 24/12/2026 (error corregido): cuando una empresa queda con su dato anterior, la columna viene vacía (None) en todas
+    las filas y no se aplicaba NINGUNA decisión."""
+    d = fila.get("revision_e2")
+    if not isinstance(d, dict):
+        d = {}
+        fila["revision_e2"] = d
+    d[m] = texto
+
+
 def aplicar(filas, paquetes, hoy=None, registro=None):
     """Aplica en las filas (antes del puntaje) las decisiones vigentes de «promedio» y «corregir»: el múltiplo de hoy se rehace con el promedio de
     3 años o con el dato de la empresa (múltiplo × dato de 12 meses ÷ dato nuevo). Las exclusiones las aplica el motor (exclusiones()).
@@ -251,7 +284,7 @@ def aplicar(filas, paquetes, hoy=None, registro=None):
             dec = vigente(t, m, hoy, registro)
             if not dec or dec["decision"] not in ("promedio", "mediana", "corregir"):
                 if dec:
-                    r.setdefault("revision_e2", {})[m] = f"{dec['decision']} (revisado el {_ddmmaaaa(dec.get('fecha'))})"
+                    _anotar(r, m, f"{dec['decision']} (revisado el {_ddmmaaaa(dec.get('fecha'))})")
                 continue
             a = _num(r.get(f"{m}_actual"))
             dato = comparar_dato((paquetes or {}).get(t) or {}, *DATO[m][:2])
@@ -267,16 +300,16 @@ def aplicar(filas, paquetes, hoy=None, registro=None):
                 base = _num(r.get("precio_actual")) if m == "per" else _num(r.get("market_cap"))
                 fx = _usd_por_moneda(r)
                 if not fx or not base or not nuevo or nuevo <= 0:
-                    r.setdefault("revision_e2", {})[m] = (f"{dec['decision']}: no se pudo aplicar (el múltiplo sale de Stock Analysis y falta el "
-                                                         f"tipo de cambio de los estados o el dato nuevo)")
+                    _anotar(r, m, f"{dec['decision']}: no se pudo aplicar (el múltiplo sale de Stock Analysis y falta el "
+                                  f"tipo de cambio de los estados o el dato nuevo)")
                     continue
                 r[f"{m}_actual"] = round(base / (nuevo * fx), 3)
             elif not a or not dato["ttm"] or not nuevo or nuevo <= 0 or dato["ttm"] <= 0:
-                r.setdefault("revision_e2", {})[m] = f"{dec['decision']}: no se pudo aplicar (falta el dato de 12 meses o el dato nuevo)"
+                _anotar(r, m, f"{dec['decision']}: no se pudo aplicar (falta el dato de 12 meses o el dato nuevo)")
                 continue
             else:
                 r[f"{m}_actual"] = round(a * dato["ttm"] / nuevo, 3)
-            r.setdefault("revision_e2", {})[m] = (f"{dec['decision']} (revisado el {_ddmmaaaa(dec.get('fecha'))}, hasta el "
-                                                 f"{_ddmmaaaa(vencimiento(dec))}): {NOMBRE[m]} {_n(a)} → {_n(r[f'{m}_actual'])}")
+            _anotar(r, m, f"{dec['decision']} (revisado el {_ddmmaaaa(dec.get('fecha'))}, hasta el "
+                          f"{_ddmmaaaa(vencimiento(dec))}): {NOMBRE[m]} {_n(a)} → {_n(r[f'{m}_actual'])}")
             n += 1
     return n

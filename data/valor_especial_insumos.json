@@ -665,6 +665,39 @@
     "https://www.marketscreener.com/quote/stock/JUMIA-TECHNOLOGIES-AG-57025225/finances/"
    ],
    "nota": "industria: comercio minorista de países emergentes (Damodaran); resultado operativo estimado a partir de la pérdida neta del consenso; caja para poco más de un año al ritmo de los últimos 12 meses → quiebra 50 %"
+  },
+  "ANT": {
+   "metodo": "flujos",
+   "fecha": "2026-12-25",
+   "margen_industria": 33.0,
+   "costo_capital": 9.34,
+   "ventas_sobre_capital": 1.54,
+   "ventas": [
+    53783,
+    133588,
+    251232
+   ],
+   "resultado_operativo": [
+    -6300,
+    -39000,
+    -32000
+   ],
+   "inversion_neta": [
+    0,
+    22986,
+    27141
+   ],
+   "caja_neta": 244469,
+   "acciones": 17729,
+   "prob_quiebra": 0.1,
+   "grande": true,
+   "fuentes": [
+    "https://sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+    "https://uk.marketscreener.com/quote/stock/ANTHROPIC-PBC-209670355/finances/",
+    "https://seekingalpha.com/symbol/ANT/earnings/estimates",
+    "https://stockanalysis.com/stocks/ant/financials/"
+   ],
+   "nota": "Consenso 2026-2028 (49 analistas en 2026, 50 en 2027). Resultado operativo contable (con la compensación en acciones): el que surge de la ganancia neta del consenso (−33.982 y −28.809) sin los intereses que cobra por su caja (unos 5.000 y 3.000); inversión neta = resultado operativo del consenso (−8.863 y 18.273) menos el flujo de caja libre del consenso (−31.849 y −8.868). Caja del prospecto después de la salida a bolsa (232.351) más la opción de los colocadores (12.118), sin deuda financiera: las notas convertibles van como acciones. Acciones: 13.366,6 en circulación + 1.547,7 de las notas convertibles de Amazon (1.840,4 menos 292,8 ya convertidas) + 1.741 de opciones (1.774,3 a 2,91 dólares) + 1.073,7 de acciones restringidas. Misma cuenta y mismos topes de crecimiento que CoreWeave."
   }
  }
 }

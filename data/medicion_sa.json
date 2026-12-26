@@ -1,5 +1,5 @@
 {
-"fecha": "21/12/2026",
+"fecha": "25/12/2026",
 "comparaciones": [
 {
 "ticker": "AAL",
@@ -93405,6 +93405,7665 @@
 "sa": -103830000.0,
 "dif": 0.0979,
 "coincide": false
+},
+{
+"ticker": "SKHY",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 47206319000000.0,
+"sa": 47206319000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 23467319000000.0,
+"sa": 23467319000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": -7730313000000.0,
+"sa": -7730313000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": 6809417000000.0,
+"sa": 6809417000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 42919287000000.0,
+"sa": 42919287000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 19788681000000.0,
+"sa": 19788681000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": -9112428000000.0,
+"sa": -9112428000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": 2229560000000.0,
+"sa": 2229560000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 61136449000000.0,
+"sa": 61136449000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 36048856000000.0,
+"sa": 36048856000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 5943363000000.0,
+"sa": 5300545000000.0,
+"dif": 0.1082,
+"coincide": false
+},
+{
+"ticker": "SKHY",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 20960887000000.0,
+"sa": 20325873000000.0,
+"dif": 0.0303,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 923703000000.0,
+"sa": -923703000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 1345239000000.0,
+"sa": -1345239000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 1468273000000.0,
+"sa": -1468273000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 533114000000.0,
+"sa": -533114000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 35137512000000.0,
+"sa": 35137512000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 14201672000000.0,
+"sa": 14201672000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 9004668000000.0,
+"sa": 8774868000000.0,
+"dif": 0.0255,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2022,
+"yahoo": 6408992000000.0,
+"sa": 6079367000000.0,
+"dif": 0.0514,
+"coincide": false
+},
+{
+"ticker": "SKHY",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 24757848000000.0,
+"sa": 24757848000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 25452109000000.0,
+"sa": 25452109000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 32498506000000.0,
+"sa": 32498506000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 24791685000000.0,
+"sa": 24791685000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 53373126000000.0,
+"sa": 53373126000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 29795885000000.0,
+"sa": 29795885000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 4278191000000.0,
+"sa": 4278191000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 14780517000000.0,
+"sa": 14780517000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -28579343000000.0,
+"sa": -27518924000000.0,
+"dif": 0.0371,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -16662640000000.0,
+"sa": -15945534000000.0,
+"dif": 0.043,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -8779848000000.0,
+"sa": -8325138000000.0,
+"dif": 0.0518,
+"coincide": false
+},
+{
+"ticker": "SKHY",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -19748882000000.0,
+"sa": -19010261000000.0,
+"dif": 0.0374,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -825575000000.0,
+"sa": -825575000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SKHY",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -1680905000000.0,
+"sa": -1677821000000.0,
+"dif": 0.0018,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 43601051000000.0,
+"sa": 43601051000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 32725961000000.0,
+"sa": 32725961000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 6566976000000.0,
+"sa": 6566976000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": 43376630000000.0,
+"sa": 43376630000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 44260956000000.0,
+"sa": 44260956000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 33621363000000.0,
+"sa": 33621363000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 14473401000000.0,
+"sa": 14473401000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": 54730018000000.0,
+"sa": 54730018000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 90527643000000.0,
+"sa": 89259279000000.0,
+"dif": 0.014,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 75356783000000.0,
+"sa": 74140364000000.0,
+"dif": 0.0161,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 45233535000000.0,
+"sa": 44033523000000.0,
+"dif": 0.0265,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 82484289000000.0,
+"sa": 81285051000000.0,
+"dif": 0.0145,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 605783000000.0,
+"sa": -605783000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 903918000000.0,
+"sa": -903918000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 930253000000.0,
+"sa": -930253000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 763015000000.0,
+"sa": -763015000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 125847114000000.0,
+"sa": 125847114000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 112651790000000.0,
+"sa": 112651790000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 92407210000000.0,
+"sa": 92407210000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2022,
+"yahoo": 115227286000000.0,
+"sa": 115227286000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 25239139000000.0,
+"sa": 25239139000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 19330184000000.0,
+"sa": 19330184000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 12685944000000.0,
+"sa": 12685944000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 10333242000000.0,
+"sa": 10333242000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 85315148000000.0,
+"sa": 85315148000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 72982621000000.0,
+"sa": 72982621000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 44137427000000.0,
+"sa": 44137427000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 62181346000000.0,
+"sa": 62181346000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -52153149000000.0,
+"sa": -47522179000000.0,
+"dif": 0.0888,
+"coincide": false
+},
+{
+"ticker": "SMSN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -53741639000000.0,
+"sa": -51406355000000.0,
+"dif": 0.0435,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -60534167000000.0,
+"sa": -57611292000000.0,
+"dif": 0.0483,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -53126732000000.0,
+"sa": -49430428000000.0,
+"dif": 0.0696,
+"coincide": false
+},
+{
+"ticker": "SMSN",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -9897183000000.0,
+"sa": -9897183000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -10888749000000.0,
+"sa": -10888749000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -9864474000000.0,
+"sa": -9864474000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "SMSN",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -9814426000000.0,
+"sa": -9814426000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 259222960000.0,
+"sa": 259223000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 200607227000.0,
+"sa": 200607000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 166528495000.0,
+"sa": 166528000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": 173787842000.0,
+"sa": 173788000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 189353852000.0,
+"sa": 189354000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 152705066000.0,
+"sa": 152705000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 142098208000.0,
+"sa": 142098000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": 141482714000.0,
+"sa": 141483000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 356975997000.0,
+"sa": 344035000000.0,
+"dif": 0.0363,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 288488775000.0,
+"sa": 276375000000.0,
+"dif": 0.042,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 250934256000.0,
+"sa": 236788000000.0,
+"dif": 0.0564,
+"coincide": false
+},
+{
+"ticker": "HHPD",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 250248150000.0,
+"sa": 236369000000.0,
+"dif": 0.0555,
+"coincide": false
+},
+{
+"ticker": "HHPD",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 38096396000.0,
+"sa": -32629000000.0,
+"dif": 0.1435,
+"coincide": false
+},
+{
+"ticker": "HHPD",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 36795487000.0,
+"sa": -35030000000.0,
+"dif": 0.048,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 65543261000.0,
+"sa": -64341000000.0,
+"dif": 0.0183,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 34736195000.0,
+"sa": -34337000000.0,
+"dif": 0.0115,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 1596803562000.0,
+"sa": 1588972000000.0,
+"dif": 0.0049,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 1315819370000.0,
+"sa": 1310519000000.0,
+"dif": 0.004,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 1350077671000.0,
+"sa": 1346318000000.0,
+"dif": 0.0028,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2022,
+"yahoo": 1084731502000.0,
+"sa": 1084433000000.0,
+"dif": 0.0003,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 1286493270000.0,
+"sa": 1286493000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 961558418000.0,
+"sa": 961558000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 943072102000.0,
+"sa": 943669000000.0,
+"dif": 0.0006,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 974006292000.0,
+"sa": 974092000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 226852474000.0,
+"sa": 226852000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 166028839000.0,
+"sa": 166029000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 445552717000.0,
+"sa": 445553000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 109708366000.0,
+"sa": 109708000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -175512962000.0,
+"sa": -173763000000.0,
+"dif": 0.01,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -144041389000.0,
+"sa": -136339000000.0,
+"dif": 0.0535,
+"coincide": false
+},
+{
+"ticker": "HHPD",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -118950570000.0,
+"sa": -111745000000.0,
+"dif": 0.0606,
+"coincide": false
+},
+{
+"ticker": "HHPD",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -101659750000.0,
+"sa": -97935000000.0,
+"dif": 0.0366,
+"coincide": true
+},
+{
+"ticker": "HHPD",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -106731197000.0,
+"sa": -80572000000.0,
+"dif": 0.2451,
+"coincide": false
+},
+{
+"ticker": "HHPD",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -83133972000.0,
+"sa": -74860000000.0,
+"dif": 0.0995,
+"coincide": false
+},
+{
+"ticker": "HHPD",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -80721555000.0,
+"sa": -73474000000.0,
+"dif": 0.0898,
+"coincide": false
+},
+{
+"ticker": "HHPD",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -79025627000.0,
+"sa": -72088000000.0,
+"dif": 0.0878,
+"coincide": false
+},
+{
+"ticker": "NEC1",
+"fila": "Resultado operativo",
+"anio": 2026,
+"yahoo": 359913000000.0,
+"sa": 359913000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 256497000000.0,
+"sa": 256497000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 188012000000.0,
+"sa": 188012000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 170447000000.0,
+"sa": 170447000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Resultado neto",
+"anio": 2026,
+"yahoo": 270228000000.0,
+"sa": 270228000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 175183000000.0,
+"sa": 175183000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 149521000000.0,
+"sa": 149521000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 114500000000.0,
+"sa": 114500000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "EBITDA",
+"anio": 2026,
+"yahoo": 514415000000.0,
+"sa": 514415000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 414934000000.0,
+"sa": 414934000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 375712000000.0,
+"sa": 375712000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 353745000000.0,
+"sa": 353745000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Gasto por intereses",
+"anio": 2026,
+"yahoo": 18168000000.0,
+"sa": -9561000000.0,
+"dif": 0.4737,
+"coincide": false
+},
+{
+"ticker": "NEC1",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 16579000000.0,
+"sa": -9464000000.0,
+"dif": 0.4292,
+"coincide": false
+},
+{
+"ticker": "NEC1",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 18072000000.0,
+"sa": -12152000000.0,
+"dif": 0.3276,
+"coincide": false
+},
+{
+"ticker": "NEC1",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 17624000000.0,
+"sa": -8001000000.0,
+"dif": 0.546,
+"coincide": false
+},
+{
+"ticker": "NEC1",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2026,
+"yahoo": 687495000000.0,
+"sa": 659034000000.0,
+"dif": 0.0414,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 594445000000.0,
+"sa": 584615000000.0,
+"dif": 0.0165,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 492219000000.0,
+"sa": 476490000000.0,
+"dif": 0.032,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 435238000000.0,
+"sa": 419462000000.0,
+"dif": 0.0362,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Deuda total",
+"anio": 2026,
+"yahoo": 489215000000.0,
+"sa": 489215000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 666359000000.0,
+"sa": 666359000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 548644000000.0,
+"sa": 548644000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 608481000000.0,
+"sa": 608481000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Flujo de efectivo operativo",
+"anio": 2026,
+"yahoo": 438463000000.0,
+"sa": 438463000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 344408000000.0,
+"sa": 344408000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 271228000000.0,
+"sa": 271228000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 152127000000.0,
+"sa": 152127000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2026,
+"yahoo": -91556000000.0,
+"sa": -70325000000.0,
+"dif": 0.2319,
+"coincide": false
+},
+{
+"ticker": "NEC1",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -150625000000.0,
+"sa": -126410000000.0,
+"dif": 0.1608,
+"coincide": false
+},
+{
+"ticker": "NEC1",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -99767000000.0,
+"sa": -75176000000.0,
+"dif": 0.2465,
+"coincide": false
+},
+{
+"ticker": "NEC1",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -77714000000.0,
+"sa": -56391000000.0,
+"dif": 0.2744,
+"coincide": false
+},
+{
+"ticker": "NEC1",
+"fila": "Dividendos pagados",
+"anio": 2026,
+"yahoo": -40043000000.0,
+"sa": -40043000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -34682000000.0,
+"sa": -34682000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -30655000000.0,
+"sa": -30655000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NEC1",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -28522000000.0,
+"sa": -28522000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Resultado operativo",
+"anio": 2026,
+"yahoo": 209963000000.0,
+"sa": 455293000000.0,
+"dif": 0.5388,
+"coincide": false
+},
+{
+"ticker": "PCRF",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 406534000000.0,
+"sa": 443723000000.0,
+"dif": 0.0838,
+"coincide": false
+},
+{
+"ticker": "PCRF",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 356667000000.0,
+"sa": 371188000000.0,
+"dif": 0.0391,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 287138000000.0,
+"sa": 289802000000.0,
+"dif": 0.0092,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Resultado neto",
+"anio": 2026,
+"yahoo": 189540000000.0,
+"sa": 189540000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 366205000000.0,
+"sa": 366205000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 443994000000.0,
+"sa": 443994000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 265502000000.0,
+"sa": 265502000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 832219000000.0,
+"sa": 729057000000.0,
+"dif": 0.124,
+"coincide": false
+},
+{
+"ticker": "PCRF",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 760946000000.0,
+"sa": 651393000000.0,
+"dif": 0.144,
+"coincide": false
+},
+{
+"ticker": "PCRF",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 670859000000.0,
+"sa": 556769000000.0,
+"dif": 0.1701,
+"coincide": false
+},
+{
+"ticker": "PCRF",
+"fila": "Gasto por intereses",
+"anio": 2026,
+"yahoo": 41998000000.0,
+"sa": -39714000000.0,
+"dif": 0.0544,
+"coincide": false
+},
+{
+"ticker": "PCRF",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 28726000000.0,
+"sa": -27260000000.0,
+"dif": 0.051,
+"coincide": false
+},
+{
+"ticker": "PCRF",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 24695000000.0,
+"sa": -21859000000.0,
+"dif": 0.1148,
+"coincide": false
+},
+{
+"ticker": "PCRF",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 21133000000.0,
+"sa": -21043000000.0,
+"dif": 0.0043,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2026,
+"yahoo": 967278000000.0,
+"sa": 770179000000.0,
+"dif": 0.2038,
+"coincide": false
+},
+{
+"ticker": "PCRF",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 1013036000000.0,
+"sa": 847561000000.0,
+"dif": 0.1633,
+"coincide": false
+},
+{
+"ticker": "PCRF",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 1347081000000.0,
+"sa": 1347081000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 989164000000.0,
+"sa": 989164000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Deuda total",
+"anio": 2026,
+"yahoo": 1603197000000.0,
+"sa": 1603197000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 1568243000000.0,
+"sa": 1568243000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 1626279000000.0,
+"sa": 1626279000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 1457107000000.0,
+"sa": 1457107000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Flujo de efectivo operativo",
+"anio": 2026,
+"yahoo": 624289000000.0,
+"sa": 624289000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 796083000000.0,
+"sa": 796083000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 866898000000.0,
+"sa": 866898000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 520742000000.0,
+"sa": 520742000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 252630000000.0,
+"sa": 252630000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2026,
+"yahoo": -622955000000.0,
+"sa": -622955000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -863370000000.0,
+"sa": -772332000000.0,
+"dif": 0.1054,
+"coincide": false
+},
+{
+"ticker": "PCRF",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -647199000000.0,
+"sa": -547470000000.0,
+"dif": 0.1541,
+"coincide": false
+},
+{
+"ticker": "PCRF",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -369886000000.0,
+"sa": -289353000000.0,
+"dif": 0.2177,
+"coincide": false
+},
+{
+"ticker": "PCRF",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -297776000000.0,
+"sa": -233967000000.0,
+"dif": 0.2143,
+"coincide": false
+},
+{
+"ticker": "PCRF",
+"fila": "Dividendos pagados",
+"anio": 2026,
+"yahoo": -112062000000.0,
+"sa": -112062000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -87543000000.0,
+"sa": -87543000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -75862000000.0,
+"sa": -75862000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -70019000000.0,
+"sa": -70019000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PCRF",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -58339000000.0,
+"sa": -58339000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Resultado operativo",
+"anio": 2026,
+"yahoo": 58005000000.0,
+"sa": 58005000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 69798000000.0,
+"sa": 69798000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 568718000000.0,
+"sa": 568718000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 377109000000.0,
+"sa": 377109000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Resultado neto",
+"anio": 2026,
+"yahoo": -533095000000.0,
+"sa": -533095000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": -670898000000.0,
+"sa": -670898000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 426649000000.0,
+"sa": 426649000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 221900000000.0,
+"sa": 221900000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "EBITDA",
+"anio": 2026,
+"yahoo": 633527000000.0,
+"sa": 321655000000.0,
+"dif": 0.4923,
+"coincide": false
+},
+{
+"ticker": "NSAN",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 725492000000.0,
+"sa": 437744000000.0,
+"dif": 0.3966,
+"coincide": false
+},
+{
+"ticker": "NSAN",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 1207714000000.0,
+"sa": 920402000000.0,
+"dif": 0.2379,
+"coincide": false
+},
+{
+"ticker": "NSAN",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 1029655000000.0,
+"sa": 712351000000.0,
+"dif": 0.3082,
+"coincide": false
+},
+{
+"ticker": "NSAN",
+"fila": "Gasto por intereses",
+"anio": 2026,
+"yahoo": 113825000000.0,
+"sa": -113825000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 77369000000.0,
+"sa": -77369000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 78032000000.0,
+"sa": -78032000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 63045000000.0,
+"sa": -63045000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2026,
+"yahoo": 2264812000000.0,
+"sa": 2172130000000.0,
+"dif": 0.0409,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 2197513000000.0,
+"sa": 2160152000000.0,
+"dif": 0.017,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 2132146000000.0,
+"sa": 2020292000000.0,
+"dif": 0.0525,
+"coincide": false
+},
+{
+"ticker": "NSAN",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 2014387000000.0,
+"sa": 1900243000000.0,
+"dif": 0.0567,
+"coincide": false
+},
+{
+"ticker": "NSAN",
+"fila": "Deuda total",
+"anio": 2026,
+"yahoo": 8920122000000.0,
+"sa": 8920122000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 8099861000000.0,
+"sa": 8099861000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 7811393000000.0,
+"sa": 7811393000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 7039063000000.0,
+"sa": 7039063000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2026,
+"yahoo": 794674000000.0,
+"sa": 794674000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 753687000000.0,
+"sa": 753687000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 960899000000.0,
+"sa": 960899000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 1221051000000.0,
+"sa": 1221051000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2026,
+"yahoo": -1138917000000.0,
+"sa": -1633824000000.0,
+"dif": 0.3029,
+"coincide": false
+},
+{
+"ticker": "NSAN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -1378029000000.0,
+"sa": -1911741000000.0,
+"dif": 0.2792,
+"coincide": false
+},
+{
+"ticker": "NSAN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -1259505000000.0,
+"sa": -1627778000000.0,
+"dif": 0.2262,
+"coincide": false
+},
+{
+"ticker": "NSAN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -810777000000.0,
+"sa": -1133502000000.0,
+"dif": 0.2847,
+"coincide": false
+},
+{
+"ticker": "NSAN",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -56104000000.0,
+"sa": -56104000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -58760000000.0,
+"sa": -58760000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NSAN",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -19573000000.0,
+"sa": -19573000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 25612000000.0,
+"sa": 25778000000.0,
+"dif": 0.0064,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 24208000000.0,
+"sa": 24399000000.0,
+"dif": 0.0078,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 21166000000.0,
+"sa": 21994000000.0,
+"dif": 0.0376,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": 14066000000.0,
+"sa": 14546000000.0,
+"dif": 0.033,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 9609000000.0,
+"sa": 9609000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 11209000000.0,
+"sa": 11209000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 17788000000.0,
+"sa": 17788000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": 8001000000.0,
+"sa": 8001000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 48760000000.0,
+"sa": 42025000000.0,
+"dif": 0.1381,
+"coincide": false
+},
+{
+"ticker": "DTEA",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 50184000000.0,
+"sa": 40624000000.0,
+"dif": 0.1905,
+"coincide": false
+},
+{
+"ticker": "DTEA",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 44773000000.0,
+"sa": 40317000000.0,
+"dif": 0.0995,
+"coincide": false
+},
+{
+"ticker": "DTEA",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 43241000000.0,
+"sa": 34231000000.0,
+"dif": 0.2084,
+"coincide": false
+},
+{
+"ticker": "DTEA",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 6547000000.0,
+"sa": -6522000000.0,
+"dif": 0.0038,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 6755000000.0,
+"sa": -6613000000.0,
+"dif": 0.021,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 7124000000.0,
+"sa": -6588000000.0,
+"dif": 0.0752,
+"coincide": false
+},
+{
+"ticker": "DTEA",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 5679000000.0,
+"sa": -5679000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 7466000000.0,
+"sa": 7828000000.0,
+"dif": 0.0462,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 8249000000.0,
+"sa": 8478000000.0,
+"dif": 0.027,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 7241000000.0,
+"sa": 7280000000.0,
+"dif": 0.0054,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2022,
+"yahoo": 5619000000.0,
+"sa": 5772000000.0,
+"dif": 0.0265,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 140462000000.0,
+"sa": 146723000000.0,
+"dif": 0.0427,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 145146000000.0,
+"sa": 152439000000.0,
+"dif": 0.0478,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 138755000000.0,
+"sa": 145316000000.0,
+"dif": 0.0451,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 144242000000.0,
+"sa": 151822000000.0,
+"dif": 0.0499,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 40627000000.0,
+"sa": 40627000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 39874000000.0,
+"sa": 39874000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 37298000000.0,
+"sa": 37298000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 35819000000.0,
+"sa": 35819000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -19256000000.0,
+"sa": -12314000000.0,
+"dif": 0.3605,
+"coincide": false
+},
+{
+"ticker": "DTEA",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -19171000000.0,
+"sa": -11198000000.0,
+"dif": 0.4159,
+"coincide": false
+},
+{
+"ticker": "DTEA",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -17866000000.0,
+"sa": -12306000000.0,
+"dif": 0.3112,
+"coincide": false
+},
+{
+"ticker": "DTEA",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -24114000000.0,
+"sa": -16563000000.0,
+"dif": 0.3131,
+"coincide": false
+},
+{
+"ticker": "DTEA",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -6438000000.0,
+"sa": -6438000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -5592000000.0,
+"sa": -5592000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -4027000000.0,
+"sa": -4027000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "DTEA",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -3385000000.0,
+"sa": -3385000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 2061000000.0,
+"sa": 2052000000.0,
+"dif": 0.0044,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 1291000000.0,
+"sa": 1250000000.0,
+"dif": 0.0318,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 279000000.0,
+"sa": 280000000.0,
+"dif": 0.0036,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": 729000000.0,
+"sa": 682000000.0,
+"dif": 0.0645,
+"coincide": false
+},
+{
+"ticker": "ADS",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 1340000000.0,
+"sa": 1340000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 764000000.0,
+"sa": 764000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": -75000000.0,
+"sa": -75000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": 612000000.0,
+"sa": 612000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 3177000000.0,
+"sa": 2534000000.0,
+"dif": 0.2024,
+"coincide": false
+},
+{
+"ticker": "ADS",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 2508000000.0,
+"sa": 1780000000.0,
+"dif": 0.2903,
+"coincide": false
+},
+{
+"ticker": "ADS",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 1364000000.0,
+"sa": 785000000.0,
+"dif": 0.4245,
+"coincide": false
+},
+{
+"ticker": "ADS",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 2044000000.0,
+"sa": 1213000000.0,
+"dif": 0.4066,
+"coincide": false
+},
+{
+"ticker": "ADS",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 228000000.0,
+"sa": -228000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 221000000.0,
+"sa": -221000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 160000000.0,
+"sa": -160000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 137000000.0,
+"sa": -137000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 1520000000.0,
+"sa": 1640000000.0,
+"dif": 0.0732,
+"coincide": false
+},
+{
+"ticker": "ADS",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 2480000000.0,
+"sa": 2530000000.0,
+"dif": 0.0198,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 1409000000.0,
+"sa": 1479000000.0,
+"dif": 0.0473,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2022,
+"yahoo": 1812000000.0,
+"sa": 876000000.0,
+"dif": 0.5166,
+"coincide": false
+},
+{
+"ticker": "ADS",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 5556000000.0,
+"sa": 5554000000.0,
+"dif": 0.0004,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 5587000000.0,
+"sa": 5587000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 5563000000.0,
+"sa": 5563000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 6459000000.0,
+"sa": 6459000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 751000000.0,
+"sa": 751000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 2910000000.0,
+"sa": 2910000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 2550000000.0,
+"sa": 2550000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": -479000000.0,
+"sa": -479000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -477000000.0,
+"sa": -363000000.0,
+"dif": 0.239,
+"coincide": false
+},
+{
+"ticker": "ADS",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -540000000.0,
+"sa": -419000000.0,
+"dif": 0.2241,
+"coincide": false
+},
+{
+"ticker": "ADS",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -504000000.0,
+"sa": -363000000.0,
+"dif": 0.2798,
+"coincide": false
+},
+{
+"ticker": "ADS",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -695000000.0,
+"sa": -504000000.0,
+"dif": 0.2748,
+"coincide": false
+},
+{
+"ticker": "ADS",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -357000000.0,
+"sa": -357000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -125000000.0,
+"sa": -125000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -125000000.0,
+"sa": -125000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ADS",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -610000000.0,
+"sa": -610000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 2860000000.0,
+"sa": 2473000000.0,
+"dif": 0.1353,
+"coincide": false
+},
+{
+"ticker": "BAS",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 2970000000.0,
+"sa": 2484000000.0,
+"dif": 0.1636,
+"coincide": false
+},
+{
+"ticker": "BAS",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 3258000000.0,
+"sa": 2841000000.0,
+"dif": 0.128,
+"coincide": false
+},
+{
+"ticker": "BAS",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": 7361000000.0,
+"sa": 6856000000.0,
+"dif": 0.0686,
+"coincide": false
+},
+{
+"ticker": "BAS",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 1619000000.0,
+"sa": 1619000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 1298000000.0,
+"sa": 1298000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 225000000.0,
+"sa": 225000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": -627000000.0,
+"sa": -627000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 7026000000.0,
+"sa": 6053000000.0,
+"dif": 0.1385,
+"coincide": false
+},
+{
+"ticker": "BAS",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 7618000000.0,
+"sa": 6131000000.0,
+"dif": 0.1952,
+"coincide": false
+},
+{
+"ticker": "BAS",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 8199000000.0,
+"sa": 6186000000.0,
+"dif": 0.2455,
+"coincide": false
+},
+{
+"ticker": "BAS",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 11561000000.0,
+"sa": 10229000000.0,
+"dif": 0.1152,
+"coincide": false
+},
+{
+"ticker": "BAS",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 982000000.0,
+"sa": -924000000.0,
+"dif": 0.0591,
+"coincide": false
+},
+{
+"ticker": "BAS",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 1036000000.0,
+"sa": -929000000.0,
+"dif": 0.1033,
+"coincide": false
+},
+{
+"ticker": "BAS",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 971000000.0,
+"sa": -868000000.0,
+"dif": 0.1061,
+"coincide": false
+},
+{
+"ticker": "BAS",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 721000000.0,
+"sa": -631000000.0,
+"dif": 0.1248,
+"coincide": false
+},
+{
+"ticker": "BAS",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 2759000000.0,
+"sa": 4086000000.0,
+"dif": 0.3248,
+"coincide": false
+},
+{
+"ticker": "BAS",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 2981000000.0,
+"sa": 2981000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 2677000000.0,
+"sa": 3816000000.0,
+"dif": 0.2985,
+"coincide": false
+},
+{
+"ticker": "BAS",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2022,
+"yahoo": 2748000000.0,
+"sa": 4687000000.0,
+"dif": 0.4137,
+"coincide": false
+},
+{
+"ticker": "BAS",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 23209000000.0,
+"sa": 23209000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 23995000000.0,
+"sa": 23995000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 21347000000.0,
+"sa": 21347000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 20949000000.0,
+"sa": 20949000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 5610000000.0,
+"sa": 5610000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 6946000000.0,
+"sa": 6946000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 8111000000.0,
+"sa": 8111000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 7709000000.0,
+"sa": 7709000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -4267000000.0,
+"sa": -4267000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -6198000000.0,
+"sa": -6198000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -5395000000.0,
+"sa": -5395000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -4375000000.0,
+"sa": -4375000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -2086000000.0,
+"sa": -2086000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -3284000000.0,
+"sa": -3035000000.0,
+"dif": 0.0758,
+"coincide": false
+},
+{
+"ticker": "BAS",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -3094000000.0,
+"sa": -3034000000.0,
+"dif": 0.0194,
+"coincide": true
+},
+{
+"ticker": "BAS",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -3248000000.0,
+"sa": -3072000000.0,
+"dif": 0.0542,
+"coincide": false
+},
+{
+"ticker": "EOAN",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 6393000000.0,
+"sa": 3756000000.0,
+"dif": 0.4125,
+"coincide": false
+},
+{
+"ticker": "EOAN",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 8537000000.0,
+"sa": 8812000000.0,
+"dif": 0.0312,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 17891000000.0,
+"sa": 930000000.0,
+"dif": 0.948,
+"coincide": false
+},
+{
+"ticker": "EOAN",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": -3218000000.0,
+"sa": -691000000.0,
+"dif": 0.7853,
+"coincide": false
+},
+{
+"ticker": "EOAN",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 1734000000.0,
+"sa": 1734000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 4531000000.0,
+"sa": 4531000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 517000000.0,
+"sa": 517000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": 1831000000.0,
+"sa": 1831000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 10461000000.0,
+"sa": 7028000000.0,
+"dif": 0.3282,
+"coincide": false
+},
+{
+"ticker": "EOAN",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 12938000000.0,
+"sa": 11876000000.0,
+"dif": 0.0821,
+"coincide": false
+},
+{
+"ticker": "EOAN",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 21405000000.0,
+"sa": 3713000000.0,
+"dif": 0.8265,
+"coincide": false
+},
+{
+"ticker": "EOAN",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 160000000.0,
+"sa": 2101000000.0,
+"dif": 0.9238,
+"coincide": false
+},
+{
+"ticker": "EOAN",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 2202000000.0,
+"sa": -2081000000.0,
+"dif": 0.055,
+"coincide": false
+},
+{
+"ticker": "EOAN",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 2098000000.0,
+"sa": -1960000000.0,
+"dif": 0.0658,
+"coincide": false
+},
+{
+"ticker": "EOAN",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 2385000000.0,
+"sa": -2271000000.0,
+"dif": 0.0478,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 1625000000.0,
+"sa": -1574000000.0,
+"dif": 0.0314,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 38498000000.0,
+"sa": 38498000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 39064000000.0,
+"sa": 39064000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 35440000000.0,
+"sa": 35440000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 34151000000.0,
+"sa": 34151000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 7003000000.0,
+"sa": 7003000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 5673000000.0,
+"sa": 5673000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 5654000000.0,
+"sa": 5654000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 10045000000.0,
+"sa": 10045000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -7940000000.0,
+"sa": -7940000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -6971000000.0,
+"sa": -6971000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -6010000000.0,
+"sa": -6010000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -4576000000.0,
+"sa": -4576000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -1437000000.0,
+"sa": -1437000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -1384000000.0,
+"sa": -1384000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -1331000000.0,
+"sa": -1331000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EOAN",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -1278000000.0,
+"sa": -1278000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MBG",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 4870000000.0,
+"sa": 6949000000.0,
+"dif": 0.2992,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 12301000000.0,
+"sa": 12586000000.0,
+"dif": 0.0226,
+"coincide": true
+},
+{
+"ticker": "MBG",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 17522000000.0,
+"sa": 17491000000.0,
+"dif": 0.0018,
+"coincide": true
+},
+{
+"ticker": "MBG",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": 17884000000.0,
+"sa": 17333000000.0,
+"dif": 0.0308,
+"coincide": true
+},
+{
+"ticker": "MBG",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 5141000000.0,
+"sa": 5141000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MBG",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 10207000000.0,
+"sa": 10207000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MBG",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 14261000000.0,
+"sa": 14261000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MBG",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": 14501000000.0,
+"sa": 14501000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MBG",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 12093000000.0,
+"sa": 11208000000.0,
+"dif": 0.0732,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 19073000000.0,
+"sa": 16734000000.0,
+"dif": 0.1226,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 24185000000.0,
+"sa": 21349000000.0,
+"dif": 0.1173,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 24405000000.0,
+"sa": 21165000000.0,
+"dif": 0.1328,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 398000000.0,
+"sa": -124000000.0,
+"dif": 0.6884,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 586000000.0,
+"sa": -149000000.0,
+"dif": 0.7457,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 691000000.0,
+"sa": -212000000.0,
+"dif": 0.6932,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 427000000.0,
+"sa": -363000000.0,
+"dif": 0.1499,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 19422000000.0,
+"sa": 17058000000.0,
+"dif": 0.1217,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 21741000000.0,
+"sa": 18610000000.0,
+"dif": 0.144,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 22353000000.0,
+"sa": 19266000000.0,
+"dif": 0.1381,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2022,
+"yahoo": 24358000000.0,
+"sa": 20064000000.0,
+"dif": 0.1763,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 82267000000.0,
+"sa": 100280000000.0,
+"dif": 0.1796,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 93042000000.0,
+"sa": 113183000000.0,
+"dif": 0.178,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 87964000000.0,
+"sa": 109431000000.0,
+"dif": 0.1962,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 84414000000.0,
+"sa": 111837000000.0,
+"dif": 0.2452,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 18006000000.0,
+"sa": 18006000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MBG",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 17735000000.0,
+"sa": 17735000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MBG",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 14470000000.0,
+"sa": 14470000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MBG",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 16894000000.0,
+"sa": 16894000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MBG",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -9742000000.0,
+"sa": -5482000000.0,
+"dif": 0.4373,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -8665000000.0,
+"sa": -4039000000.0,
+"dif": 0.5339,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -8213000000.0,
+"sa": -3745000000.0,
+"dif": 0.544,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -6899000000.0,
+"sa": -3481000000.0,
+"dif": 0.4954,
+"coincide": false
+},
+{
+"ticker": "MBG",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -4140000000.0,
+"sa": -4140000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MBG",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -5486000000.0,
+"sa": -5486000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MBG",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -5556000000.0,
+"sa": -5556000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MBG",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -5349000000.0,
+"sa": -5349000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 3717000000.0,
+"sa": 3668000000.0,
+"dif": 0.0132,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 3466000000.0,
+"sa": 3560000000.0,
+"dif": 0.0264,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 3489000000.0,
+"sa": 3491000000.0,
+"dif": 0.0006,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": 3251000000.0,
+"sa": 3383000000.0,
+"dif": 0.039,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 1825000000.0,
+"sa": 1825000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 2021000000.0,
+"sa": 2021000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 881000000.0,
+"sa": 881000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": 959000000.0,
+"sa": 959000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 4295000000.0,
+"sa": 4470000000.0,
+"dif": 0.0391,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 4547000000.0,
+"sa": 4413000000.0,
+"dif": 0.0295,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 5100000000.0,
+"sa": 4750000000.0,
+"dif": 0.0686,
+"coincide": false
+},
+{
+"ticker": "BSN",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 5114000000.0,
+"sa": 4254000000.0,
+"dif": 0.1682,
+"coincide": false
+},
+{
+"ticker": "BSN",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 498000000.0,
+"sa": -498000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 600000000.0,
+"sa": -600000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 513000000.0,
+"sa": -513000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 308000000.0,
+"sa": -308000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 6571000000.0,
+"sa": 6571000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 6160000000.0,
+"sa": 6160000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 6001000000.0,
+"sa": 6001000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2022,
+"yahoo": 4682000000.0,
+"sa": 4682000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 14418000000.0,
+"sa": 15118000000.0,
+"dif": 0.0463,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 14191000000.0,
+"sa": 14802000000.0,
+"dif": 0.0413,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 15601000000.0,
+"sa": 16273000000.0,
+"dif": 0.0413,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 14164000000.0,
+"sa": 14866000000.0,
+"dif": 0.0472,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 3779000000.0,
+"sa": 3779000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 3831000000.0,
+"sa": 3831000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 3442000000.0,
+"sa": 3442000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 2964000000.0,
+"sa": 2964000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -1055000000.0,
+"sa": -1055000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -923000000.0,
+"sa": -923000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -847000000.0,
+"sa": -847000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -873000000.0,
+"sa": -873000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -1379000000.0,
+"sa": -1379000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -1348000000.0,
+"sa": -1348000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -1279000000.0,
+"sa": -1279000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BSN",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -1238000000.0,
+"sa": -1238000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BBAS3",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 13698124000.0,
+"sa": 17808000000.0,
+"dif": 0.2308,
+"coincide": false
+},
+{
+"ticker": "BBAS3",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 26358860000.0,
+"sa": 35440000000.0,
+"dif": 0.2562,
+"coincide": false
+},
+{
+"ticker": "BBAS3",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 29860965000.0,
+"sa": 33819000000.0,
+"dif": 0.117,
+"coincide": false
+},
+{
+"ticker": "BBAS3",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": 31112242000.0,
+"sa": 31112000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BBAS3",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 163432462000.0,
+"sa": 1034450000000.0,
+"dif": 0.842,
+"coincide": false
+},
+{
+"ticker": "BBAS3",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 170141590000.0,
+"sa": 1032465000000.0,
+"dif": 0.8352,
+"coincide": false
+},
+{
+"ticker": "BBAS3",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 142189152000.0,
+"sa": 913998000000.0,
+"dif": 0.8444,
+"coincide": false
+},
+{
+"ticker": "BBAS3",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 155199509000.0,
+"sa": 861631000000.0,
+"dif": 0.8199,
+"coincide": false
+},
+{
+"ticker": "BBAS3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 159254089000.0,
+"sa": 127173000000.0,
+"dif": 0.2014,
+"coincide": false
+},
+{
+"ticker": "BBAS3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 127208098000.0,
+"sa": 62313000000.0,
+"dif": 0.5101,
+"coincide": false
+},
+{
+"ticker": "BBAS3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 16740785000.0,
+"sa": -46259000000.0,
+"dif": 0.6381,
+"coincide": false
+},
+{
+"ticker": "BBAS3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 64694673000.0,
+"sa": -20739000000.0,
+"dif": 0.6794,
+"coincide": false
+},
+{
+"ticker": "BBAS3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -7366486000.0,
+"sa": -3626000000.0,
+"dif": 0.5078,
+"coincide": false
+},
+{
+"ticker": "BBAS3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -5746240000.0,
+"sa": -2892000000.0,
+"dif": 0.4967,
+"coincide": false
+},
+{
+"ticker": "BBAS3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -5031540000.0,
+"sa": -2896000000.0,
+"dif": 0.4244,
+"coincide": false
+},
+{
+"ticker": "BBAS3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -6592814000.0,
+"sa": -1737000000.0,
+"dif": 0.7365,
+"coincide": false
+},
+{
+"ticker": "BBAS3",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -6680889000.0,
+"sa": -6681000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BBAS3",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -14824290000.0,
+"sa": -14048000000.0,
+"dif": 0.0524,
+"coincide": false
+},
+{
+"ticker": "BBAS3",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -12956523000.0,
+"sa": -12665000000.0,
+"dif": 0.0225,
+"coincide": true
+},
+{
+"ticker": "BBAS3",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -11810305000.0,
+"sa": -5257000000.0,
+"dif": 0.5549,
+"coincide": false
+},
+{
+"ticker": "BPA11",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 15947050000.0,
+"sa": 15947000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BPA11",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 11789387000.0,
+"sa": 11789000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BPA11",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 9924566000.0,
+"sa": 9925000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BPA11",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": 7841837000.0,
+"sa": 7842000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BPA11",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 70749621000.0,
+"sa": 436528000000.0,
+"dif": 0.8379,
+"coincide": false
+},
+{
+"ticker": "BPA11",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 42279088000.0,
+"sa": 283816000000.0,
+"dif": 0.851,
+"coincide": false
+},
+{
+"ticker": "BPA11",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 37701586000.0,
+"sa": 233797000000.0,
+"dif": 0.8387,
+"coincide": false
+},
+{
+"ticker": "BPA11",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 25913938000.0,
+"sa": 194758000000.0,
+"dif": 0.8669,
+"coincide": false
+},
+{
+"ticker": "BPA11",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": -24669200000.0,
+"sa": -50946000000.0,
+"dif": 0.5158,
+"coincide": false
+},
+{
+"ticker": "BPA11",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 2934653000.0,
+"sa": -13682000000.0,
+"dif": 0.7855,
+"coincide": false
+},
+{
+"ticker": "BPA11",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": -18664572000.0,
+"sa": -36188000000.0,
+"dif": 0.4842,
+"coincide": false
+},
+{
+"ticker": "BPA11",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 21901441000.0,
+"sa": 15707000000.0,
+"dif": 0.2828,
+"coincide": false
+},
+{
+"ticker": "BPA11",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -1864079000.0,
+"sa": -263390000.0,
+"dif": 0.8587,
+"coincide": false
+},
+{
+"ticker": "BPA11",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -647524000.0,
+"sa": -245450000.0,
+"dif": 0.6209,
+"coincide": false
+},
+{
+"ticker": "BPA11",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -534173000.0,
+"sa": -138170000.0,
+"dif": 0.7413,
+"coincide": false
+},
+{
+"ticker": "BPA11",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -1573628000.0,
+"sa": -277180000.0,
+"dif": 0.8239,
+"coincide": false
+},
+{
+"ticker": "BPA11",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -4019818000.0,
+"sa": -4020000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BPA11",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -2995000000.0,
+"sa": -2995000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BPA11",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -2845000000.0,
+"sa": -2845000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BPA11",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -2025000000.0,
+"sa": -2025000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 1908017000.0,
+"sa": 1580000000.0,
+"dif": 0.1719,
+"coincide": false
+},
+{
+"ticker": "HAPV3",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 1733311000.0,
+"sa": 538410000.0,
+"dif": 0.6894,
+"coincide": false
+},
+{
+"ticker": "HAPV3",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 1687373000.0,
+"sa": 1277000000.0,
+"dif": 0.2432,
+"coincide": false
+},
+{
+"ticker": "HAPV3",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": 49110000.0,
+"sa": -1519000000.0,
+"dif": 0.9677,
+"coincide": false
+},
+{
+"ticker": "HAPV3",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": -141747000.0,
+"sa": -141750000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": -649301000.0,
+"sa": -649300000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": -615151000.0,
+"sa": -615150000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": -777234000.0,
+"sa": -1720000000.0,
+"dif": 0.5481,
+"coincide": false
+},
+{
+"ticker": "HAPV3",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 3470246000.0,
+"sa": 2681000000.0,
+"dif": 0.2274,
+"coincide": false
+},
+{
+"ticker": "HAPV3",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 3450028000.0,
+"sa": 1851000000.0,
+"dif": 0.4635,
+"coincide": false
+},
+{
+"ticker": "HAPV3",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 3312494000.0,
+"sa": 2593000000.0,
+"dif": 0.2172,
+"coincide": false
+},
+{
+"ticker": "HAPV3",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 2236393000.0,
+"sa": -64000000.0,
+"dif": 0.9714,
+"coincide": false
+},
+{
+"ticker": "HAPV3",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 2718592000.0,
+"sa": -2719000000.0,
+"dif": 0.0002,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 2059495000.0,
+"sa": -2059000000.0,
+"dif": 0.0002,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 2290059000.0,
+"sa": -2290000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 1606876000.0,
+"sa": -1889000000.0,
+"dif": 0.1494,
+"coincide": false
+},
+{
+"ticker": "HAPV3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 7863422000.0,
+"sa": 7863000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 8774375000.0,
+"sa": 8774000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 7003623000.0,
+"sa": 7004000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2022,
+"yahoo": 4599656000.0,
+"sa": 4600000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 15454114000.0,
+"sa": 15706000000.0,
+"dif": 0.016,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 16519683000.0,
+"sa": 16721000000.0,
+"dif": 0.012,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 14864423000.0,
+"sa": 14914000000.0,
+"dif": 0.0033,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 14067725000.0,
+"sa": 14128000000.0,
+"dif": 0.0043,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 2088566000.0,
+"sa": 2063000000.0,
+"dif": 0.0122,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 2726232000.0,
+"sa": 2711000000.0,
+"dif": 0.0056,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 2334666000.0,
+"sa": 2318000000.0,
+"dif": 0.0071,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 971907000.0,
+"sa": 971910000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -742890000.0,
+"sa": -742890000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -513480000.0,
+"sa": -513480000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -168270000.0,
+"sa": -168270000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -523720000.0,
+"sa": -523720000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "HAPV3",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -1017145000.0,
+"sa": -1017000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 1904000000.0,
+"sa": 1904000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 1403000000.0,
+"sa": 1403000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 1030000000.0,
+"sa": 1030000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": 1445000000.0,
+"sa": 1445000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 1457566000.0,
+"sa": 1458000000.0,
+"dif": 0.0003,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 1196668000.0,
+"sa": 1197000000.0,
+"dif": 0.0003,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 976259000.0,
+"sa": 976260000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": 1291704000.0,
+"sa": 1292000000.0,
+"dif": 0.0002,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 3194958000.0,
+"sa": 2354000000.0,
+"dif": 0.2632,
+"coincide": false
+},
+{
+"ticker": "LREN3",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 2647254000.0,
+"sa": 1854000000.0,
+"dif": 0.2997,
+"coincide": false
+},
+{
+"ticker": "LREN3",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 2128363000.0,
+"sa": 1401000000.0,
+"dif": 0.3417,
+"coincide": false
+},
+{
+"ticker": "LREN3",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 2486025000.0,
+"sa": 1788000000.0,
+"dif": 0.2808,
+"coincide": false
+},
+{
+"ticker": "LREN3",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 253979000.0,
+"sa": -253980000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 317520000.0,
+"sa": -317520000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 396276000.0,
+"sa": -396280000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 543132000.0,
+"sa": -543130000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 1902811000.0,
+"sa": 1903000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 2771307000.0,
+"sa": 2771000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 3103842000.0,
+"sa": 3104000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2022,
+"yahoo": 3503482000.0,
+"sa": 3503000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 2885366000.0,
+"sa": 2885000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 3576911000.0,
+"sa": 3577000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 4669167000.0,
+"sa": 4669000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 5315285000.0,
+"sa": 5315000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 2801957000.0,
+"sa": 2802000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 2487007000.0,
+"sa": 2487000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 2663364000.0,
+"sa": 2663000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 1536237000.0,
+"sa": 1536000000.0,
+"dif": 0.0002,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -799970000.0,
+"sa": -799970000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -679201000.0,
+"sa": -679200000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -892886000.0,
+"sa": -892890000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -1105271000.0,
+"sa": -1105000000.0,
+"dif": 0.0002,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -686480000.0,
+"sa": -686480000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -691880000.0,
+"sa": -691880000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -462100000.0,
+"sa": -462100000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "LREN3",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -764480000.0,
+"sa": -764480000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MGLU3",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 1661030000.0,
+"sa": 1191000000.0,
+"dif": 0.283,
+"coincide": false
+},
+{
+"ticker": "MGLU3",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 1270329000.0,
+"sa": 1480000000.0,
+"dif": 0.1417,
+"coincide": false
+},
+{
+"ticker": "MGLU3",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": -350248000.0,
+"sa": -482360000.0,
+"dif": 0.2739,
+"coincide": false
+},
+{
+"ticker": "MGLU3",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": 814871000.0,
+"sa": 905260000.0,
+"dif": 0.0998,
+"coincide": false
+},
+{
+"ticker": "MGLU3",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 204603000.0,
+"sa": 204600000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MGLU3",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 448717000.0,
+"sa": 448720000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MGLU3",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": -979104000.0,
+"sa": -979100000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MGLU3",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": -498975000.0,
+"sa": -498980000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MGLU3",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 3203470000.0,
+"sa": 1503000000.0,
+"dif": 0.5308,
+"coincide": false
+},
+{
+"ticker": "MGLU3",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 2895720000.0,
+"sa": 1855000000.0,
+"dif": 0.3594,
+"coincide": false
+},
+{
+"ticker": "MGLU3",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 870542000.0,
+"sa": -178150000.0,
+"dif": 0.7954,
+"coincide": false
+},
+{
+"ticker": "MGLU3",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 1935259000.0,
+"sa": 1215000000.0,
+"dif": 0.3722,
+"coincide": false
+},
+{
+"ticker": "MGLU3",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 1176904000.0,
+"sa": -1296000000.0,
+"dif": 0.0919,
+"coincide": false
+},
+{
+"ticker": "MGLU3",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 941283000.0,
+"sa": -1045000000.0,
+"dif": 0.0993,
+"coincide": false
+},
+{
+"ticker": "MGLU3",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 1295651000.0,
+"sa": -1368000000.0,
+"dif": 0.0529,
+"coincide": false
+},
+{
+"ticker": "MGLU3",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 1195645000.0,
+"sa": -1288000000.0,
+"dif": 0.0717,
+"coincide": false
+},
+{
+"ticker": "MGLU3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 2035764000.0,
+"sa": 2036000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "MGLU3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 2165091000.0,
+"sa": 2165000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MGLU3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 3372418000.0,
+"sa": 3372000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "MGLU3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2022,
+"yahoo": 2724343000.0,
+"sa": 2724000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "MGLU3",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 8528408000.0,
+"sa": 8528000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MGLU3",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 8115695000.0,
+"sa": 8116000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MGLU3",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 10933010000.0,
+"sa": 10933000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MGLU3",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 10802273000.0,
+"sa": 10802000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MGLU3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 15719373000.0,
+"sa": 15719000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MGLU3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 15835331000.0,
+"sa": 15835000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MGLU3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 15903221000.0,
+"sa": 15903000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MGLU3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 3064122000.0,
+"sa": 3064000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MGLU3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -891615000.0,
+"sa": -330690000.0,
+"dif": 0.6291,
+"coincide": false
+},
+{
+"ticker": "MGLU3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -729547000.0,
+"sa": -266600000.00000003,
+"dif": 0.6346,
+"coincide": false
+},
+{
+"ticker": "MGLU3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -640845000.0,
+"sa": -168230000.0,
+"dif": 0.7375,
+"coincide": false
+},
+{
+"ticker": "MGLU3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -695411000.0,
+"sa": -265130000.0,
+"dif": 0.6187,
+"coincide": false
+},
+{
+"ticker": "MGLU3",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -225000000.0,
+"sa": -225000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "MGLU3",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -99966000.0,
+"sa": -99970000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 1473714000.0,
+"sa": 2175000000.0,
+"dif": 0.3224,
+"coincide": false
+},
+{
+"ticker": "PRIO3",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 6714983000.0,
+"sa": 6656000000.0,
+"dif": 0.0088,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 6938778000.0,
+"sa": 7125000000.0,
+"dif": 0.0261,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": 3916213000.0,
+"sa": 3912000000.0,
+"dif": 0.0011,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 2251479000.0,
+"sa": 2251000000.0,
+"dif": 0.0002,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 10301606000.0,
+"sa": 10302000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 5179905000.0,
+"sa": 5180000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": 3427072000.0,
+"sa": 3427000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 7329632000.0,
+"sa": 7737000000.0,
+"dif": 0.0527,
+"coincide": false
+},
+{
+"ticker": "PRIO3",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 9209279000.0,
+"sa": 9151000000.0,
+"dif": 0.0063,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 8993363000.0,
+"sa": 9030000000.0,
+"dif": 0.0041,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 4770469000.0,
+"sa": 4694000000.0,
+"dif": 0.016,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 1394912000.0,
+"sa": -1521000000.0,
+"dif": 0.0829,
+"coincide": false
+},
+{
+"ticker": "PRIO3",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 1073618000.0,
+"sa": -1152000000.0,
+"dif": 0.068,
+"coincide": false
+},
+{
+"ticker": "PRIO3",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 671023000.0,
+"sa": -671020000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 398359000.0,
+"sa": -398360000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 3398291000.0,
+"sa": 3398000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 3993359000.0,
+"sa": 3993000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 2335761000.0,
+"sa": 2335000000.0,
+"dif": 0.0003,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2022,
+"yahoo": 9612961000.0,
+"sa": 9613000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 27755671000.0,
+"sa": 28438000000.0,
+"dif": 0.024,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 20950434000.0,
+"sa": 22434000000.0,
+"dif": 0.0661,
+"coincide": false
+},
+{
+"ticker": "PRIO3",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 9554402000.0,
+"sa": 9554000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 9133446000.0,
+"sa": 9223000000.0,
+"dif": 0.0097,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 8171569000.0,
+"sa": 8172000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 9669485000.0,
+"sa": 9669000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 7740287000.0,
+"sa": 7740000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 4927159000.0,
+"sa": 4927000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -17195029000.0,
+"sa": -17195000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -14814285000.0,
+"sa": -14802000000.0,
+"dif": 0.0008,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -13323637000.0,
+"sa": -13323000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -3731556000.0,
+"sa": -3731000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "PRIO3",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -60618000.0,
+"sa": -60620000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 8072400000.0,
+"sa": 7946000000.0,
+"dif": 0.0157,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 6003593000.0,
+"sa": 6150000000.0,
+"dif": 0.0238,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 5994084000.0,
+"sa": 6052000000.0,
+"dif": 0.0096,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": 4490538000.0,
+"sa": 4529000000.0,
+"dif": 0.0085,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 1875473000.0,
+"sa": 1875000000.0,
+"dif": 0.0003,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 1813627000.0,
+"sa": 1814000000.0,
+"dif": 0.0002,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 1805566000.0,
+"sa": 1806000000.0,
+"dif": 0.0002,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": 1844306000.0,
+"sa": 1844000000.0,
+"dif": 0.0002,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 14014149000.0,
+"sa": 8143000000.0,
+"dif": 0.4189,
+"coincide": false
+},
+{
+"ticker": "RENT3",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 12113141000.0,
+"sa": 6323000000.0,
+"dif": 0.478,
+"coincide": false
+},
+{
+"ticker": "RENT3",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 10618378000.0,
+"sa": 6178000000.0,
+"dif": 0.4182,
+"coincide": false
+},
+{
+"ticker": "RENT3",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 6554091000.0,
+"sa": 4644000000.0,
+"dif": 0.2914,
+"coincide": false
+},
+{
+"ticker": "RENT3",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 6199437000.0,
+"sa": -6199000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 5347891000.0,
+"sa": -5348000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 5120140000.0,
+"sa": -5120000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 3054826000.0,
+"sa": -2995000000.0,
+"dif": 0.0196,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 10592805000.0,
+"sa": 10593000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 11425562000.0,
+"sa": 11426000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 10322149000.0,
+"sa": 10322000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2022,
+"yahoo": 5559400000.0,
+"sa": 5559000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 44900288000.0,
+"sa": 45324000000.0,
+"dif": 0.0093,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 46103151000.0,
+"sa": 46207000000.0,
+"dif": 0.0022,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 41835736000.0,
+"sa": 42466000000.0,
+"dif": 0.0148,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 34183612000.0,
+"sa": 34581000000.0,
+"dif": 0.0115,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 2146418000.0,
+"sa": 2146000000.0,
+"dif": 0.0002,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 650353000.0,
+"sa": 650350000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": -9919348000.0,
+"sa": -9919000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": -9096645000.0,
+"sa": -9097000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -128752000.0,
+"sa": -306630000.0,
+"dif": 0.5801,
+"coincide": false
+},
+{
+"ticker": "RENT3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -121779000.0,
+"sa": -323270000.0,
+"dif": 0.6233,
+"coincide": false
+},
+{
+"ticker": "RENT3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -105920000.0,
+"sa": -281450000.0,
+"dif": 0.6237,
+"coincide": false
+},
+{
+"ticker": "RENT3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -191520000.0,
+"sa": -333950000.0,
+"dif": 0.4265,
+"coincide": false
+},
+{
+"ticker": "RENT3",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -1756000000.0,
+"sa": -1756000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -1294000000.0,
+"sa": -1294000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RENT3",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -631200000.0,
+"sa": -631200000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 7859202000.0,
+"sa": 7973000000.0,
+"dif": 0.0143,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 7548773000.0,
+"sa": 7680000000.0,
+"dif": 0.0171,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 6394022000.0,
+"sa": 6493000000.0,
+"dif": 0.0152,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": 4978008000.0,
+"sa": 5052000000.0,
+"dif": 0.0146,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 6376219000.0,
+"sa": 6376000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 6042593000.0,
+"sa": 6043000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 5731670000.0,
+"sa": 5732000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": 4208084000.0,
+"sa": 4208000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 8860498000.0,
+"sa": 8767000000.0,
+"dif": 0.0106,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 8361258000.0,
+"sa": 8338000000.0,
+"dif": 0.0028,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 7022064000.0,
+"sa": 6990000000.0,
+"dif": 0.0046,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 5543565000.0,
+"sa": 5617000000.0,
+"dif": 0.0131,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 179358000.0,
+"sa": -179360000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 166727000.0,
+"sa": -166730000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 150062000.0,
+"sa": -150060000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 78366000.0,
+"sa": -1133000000.0,
+"dif": 0.9308,
+"coincide": false
+},
+{
+"ticker": "WEGE3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 7279865000.0,
+"sa": 7280000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 7996076000.0,
+"sa": 7996000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 7081224000.0,
+"sa": 7081000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2022,
+"yahoo": 4982828000.0,
+"sa": 4983000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 5437975000.0,
+"sa": 5438000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 4418355000.0,
+"sa": 4418000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 3391960000.0,
+"sa": 3392000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 4009322000.0,
+"sa": 4009000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 6451033000.0,
+"sa": 6451000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 7252269000.0,
+"sa": 7252000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 7021823000.0,
+"sa": 7022000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 2936931000.0,
+"sa": 2937000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -2691321000.0,
+"sa": -2563000000.0,
+"dif": 0.0477,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -1850322000.0,
+"sa": -1781000000.0,
+"dif": 0.0375,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -1658625000.0,
+"sa": -1586000000.0,
+"dif": 0.0438,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -1174410000.0,
+"sa": -1111000000.0,
+"dif": 0.054,
+"coincide": false
+},
+{
+"ticker": "WEGE3",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -5384769000.0,
+"sa": -5385000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -2934611000.0,
+"sa": -2935000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -2308620000.0,
+"sa": -2309000000.0,
+"dif": 0.0002,
+"coincide": true
+},
+{
+"ticker": "WEGE3",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -1887512000.0,
+"sa": -1888000000.0,
+"dif": 0.0003,
+"coincide": true
+},
+{
+"ticker": "ANT",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": -6560000000.0,
+"sa": -8060000000.0,
+"dif": 0.1861,
+"coincide": false
+},
+{
+"ticker": "ANT",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": -2980000000.0,
+"sa": -2980000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ANT",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": -551000000.0,
+"sa": -551000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ANT",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": -41965000000.0,
+"sa": -41965000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ANT",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": -8309000000.0,
+"sa": -8309000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ANT",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": -1531000000.0,
+"sa": -1531000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ANT",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": -8020000000.0,
+"sa": -8020000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ANT",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": -2959000000.0,
+"sa": -2959000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ANT",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": -548000000.0,
+"sa": -548000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ANT",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 20277000000.0,
+"sa": 20277000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ANT",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 3141000000.0,
+"sa": 3141000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ANT",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 41794000000.0,
+"sa": 41794000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ANT",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 14168000000.0,
+"sa": 14168000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ANT",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": -2637000000.0,
+"sa": -2637000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ANT",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": -5692000000.0,
+"sa": -5692000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ANT",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": -1627000000.0,
+"sa": -1627000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ANT",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -185000000.0,
+"sa": -131000000.0,
+"dif": 0.2919,
+"coincide": false
+},
+{
+"ticker": "ANT",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -15000000.0,
+"sa": -15000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "ANT",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -2000000.0,
+"sa": -2000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 6539094000.0,
+"sa": 6644000000.0,
+"dif": 0.0158,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 6044745000.0,
+"sa": 6156000000.0,
+"dif": 0.0181,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 5160013000.0,
+"sa": 5266000000.0,
+"dif": 0.0201,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": 5493732000.0,
+"sa": 5624000000.0,
+"dif": 0.0232,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 4585619000.0,
+"sa": 4586000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 4576581000.0,
+"sa": 4577000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 4131929000.0,
+"sa": 4132000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": 4226057000.0,
+"sa": 4226000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 6926117000.0,
+"sa": 6797000000.0,
+"dif": 0.0186,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 6616494000.0,
+"sa": 6309000000.0,
+"dif": 0.0465,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 6250048000.0,
+"sa": 5420000000.0,
+"dif": 0.1328,
+"coincide": false
+},
+{
+"ticker": "B3SA3",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 6550036000.0,
+"sa": 5760000000.0,
+"dif": 0.1206,
+"coincide": false
+},
+{
+"ticker": "B3SA3",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 1720743000.0,
+"sa": -1721000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 1317894000.0,
+"sa": -1318000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 1284708000.0,
+"sa": -1285000000.0,
+"dif": 0.0002,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 1384627000.0,
+"sa": -1385000000.0,
+"dif": 0.0003,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 15529242000.0,
+"sa": 14277000000.0,
+"dif": 0.0806,
+"coincide": false
+},
+{
+"ticker": "B3SA3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 13298552000.0,
+"sa": 11980000000.0,
+"dif": 0.0992,
+"coincide": false
+},
+{
+"ticker": "B3SA3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 15949764000.0,
+"sa": 14439000000.0,
+"dif": 0.0947,
+"coincide": false
+},
+{
+"ticker": "B3SA3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2022,
+"yahoo": 14897039000.0,
+"sa": 12645000000.0,
+"dif": 0.1512,
+"coincide": false
+},
+{
+"ticker": "B3SA3",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 15388262000.0,
+"sa": 15392000000.0,
+"dif": 0.0002,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 13828230000.0,
+"sa": 13828000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 14707196000.0,
+"sa": 14707000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 12761169000.0,
+"sa": 12761000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 4358630000.0,
+"sa": 4359000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 9297325000.0,
+"sa": 9297000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 3760446000.0,
+"sa": 3760000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 9892906000.0,
+"sa": 9893000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -287273000.0,
+"sa": -145240000.0,
+"dif": 0.4944,
+"coincide": false
+},
+{
+"ticker": "B3SA3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -248735000.0,
+"sa": -97110000.0,
+"dif": 0.6096,
+"coincide": false
+},
+{
+"ticker": "B3SA3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -231573000.0,
+"sa": -74480000.0,
+"dif": 0.6784,
+"coincide": false
+},
+{
+"ticker": "B3SA3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -214535000.0,
+"sa": -136790000.0,
+"dif": 0.3624,
+"coincide": false
+},
+{
+"ticker": "B3SA3",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -1445000000.0,
+"sa": -1445000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -2044000000.0,
+"sa": -2044000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -1994000000.0,
+"sa": -1994000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "B3SA3",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -2610000000.0,
+"sa": -2610000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 9845070000.0,
+"sa": 10008000000.0,
+"dif": 0.0163,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 7230030000.0,
+"sa": 7389000000.0,
+"dif": 0.0215,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 5371900000.0,
+"sa": 5461000000.0,
+"dif": 0.0163,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": 3739210000.0,
+"sa": 3816000000.0,
+"dif": 0.0201,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 4688418000.0,
+"sa": 4688000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 3846945000.0,
+"sa": 3847000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 2040722000.0,
+"sa": 2041000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": 1194966000.0,
+"sa": 1195000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 10737167000.0,
+"sa": 11451000000.0,
+"dif": 0.0623,
+"coincide": false
+},
+{
+"ticker": "RDOR3",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 8121414000.0,
+"sa": 8686000000.0,
+"dif": 0.065,
+"coincide": false
+},
+{
+"ticker": "RDOR3",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 6206501000.0,
+"sa": 6606000000.0,
+"dif": 0.0605,
+"coincide": false
+},
+{
+"ticker": "RDOR3",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 5143352000.0,
+"sa": 4896000000.0,
+"dif": 0.0481,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 5286372000.0,
+"sa": -5286000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 4106044000.0,
+"sa": -4106000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 4000324000.0,
+"sa": -4000000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 3346193000.0,
+"sa": -3346000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 40560498000.0,
+"sa": 40560000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 38637754000.0,
+"sa": 38638000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 31731290000.0,
+"sa": 31731000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2022,
+"yahoo": 30346441000.0,
+"sa": 30346000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 49958575000.0,
+"sa": 52104000000.0,
+"dif": 0.0412,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 42473072000.0,
+"sa": 44692000000.0,
+"dif": 0.0496,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 37758574000.0,
+"sa": 38969000000.0,
+"dif": 0.0311,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 36215627000.0,
+"sa": 38175000000.0,
+"dif": 0.0513,
+"coincide": false
+},
+{
+"ticker": "RDOR3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": -2103328000.0,
+"sa": 538370000.0,
+"dif": 0.744,
+"coincide": false
+},
+{
+"ticker": "RDOR3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 1161927000.0,
+"sa": 6420000000.0,
+"dif": 0.819,
+"coincide": false
+},
+{
+"ticker": "RDOR3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": -1623315000.0,
+"sa": 395910000.0,
+"dif": 0.7561,
+"coincide": false
+},
+{
+"ticker": "RDOR3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 1318303000.0,
+"sa": 1318000000.0,
+"dif": 0.0002,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -212263000.0,
+"sa": -2991000000.0,
+"dif": 0.929,
+"coincide": false
+},
+{
+"ticker": "RDOR3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -123279000.0,
+"sa": -2812000000.0,
+"dif": 0.9562,
+"coincide": false
+},
+{
+"ticker": "RDOR3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -94717000.0,
+"sa": -2470000000.0,
+"dif": 0.9617,
+"coincide": false
+},
+{
+"ticker": "RDOR3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -81621000.0,
+"sa": -2476000000.0,
+"dif": 0.967,
+"coincide": false
+},
+{
+"ticker": "RDOR3",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -6337364000.0,
+"sa": -6562000000.0,
+"dif": 0.0342,
+"coincide": true
+},
+{
+"ticker": "RDOR3",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -1291185000.0,
+"sa": -1381000000.0,
+"dif": 0.065,
+"coincide": false
+},
+{
+"ticker": "RDOR3",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -785862000.0,
+"sa": -849190000.0,
+"dif": 0.0746,
+"coincide": false
+},
+{
+"ticker": "RDOR3",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -696426000.0,
+"sa": -696430000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 10825603000.0,
+"sa": 8836000000.0,
+"dif": 0.1838,
+"coincide": false
+},
+{
+"ticker": "EQTL3",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 7573098000.0,
+"sa": 7355000000.0,
+"dif": 0.0288,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 8220750000.0,
+"sa": 8180000000.0,
+"dif": 0.005,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": 5445168000.0,
+"sa": 5749000000.0,
+"dif": 0.0528,
+"coincide": false
+},
+{
+"ticker": "EQTL3",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": 1678352000.0,
+"sa": 1678000000.0,
+"dif": 0.0002,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 2811675000.0,
+"sa": 2812000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": 2075593000.0,
+"sa": 2076000000.0,
+"dif": 0.0002,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": 1373938000.0,
+"sa": 1374000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 13964255000.0,
+"sa": 11590000000.0,
+"dif": 0.17,
+"coincide": false
+},
+{
+"ticker": "EQTL3",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 10330288000.0,
+"sa": 9539000000.0,
+"dif": 0.0766,
+"coincide": false
+},
+{
+"ticker": "EQTL3",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 10667557000.0,
+"sa": 10054000000.0,
+"dif": 0.0575,
+"coincide": false
+},
+{
+"ticker": "EQTL3",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 7170286000.0,
+"sa": 6954000000.0,
+"dif": 0.0302,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 4975134000.0,
+"sa": -4975000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 4021005000.0,
+"sa": -4021000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 4238774000.0,
+"sa": -4239000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 2755932000.0,
+"sa": -2756000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 54571895000.0,
+"sa": 55207000000.0,
+"dif": 0.0115,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 55930933000.0,
+"sa": 56088000000.0,
+"dif": 0.0028,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 46556454000.0,
+"sa": 47103000000.0,
+"dif": 0.0116,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 41303400000.0,
+"sa": 41628000000.0,
+"dif": 0.0078,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 3973867000.0,
+"sa": 3974000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 4251207000.0,
+"sa": 4251000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 4349513000.0,
+"sa": 4350000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 3467507000.0,
+"sa": 3468000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -37507000.0,
+"sa": -198800000.0,
+"dif": 0.8113,
+"coincide": false
+},
+{
+"ticker": "EQTL3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -40688000.0,
+"sa": -404180000.0,
+"dif": 0.8993,
+"coincide": false
+},
+{
+"ticker": "EQTL3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -83072000.0,
+"sa": -2606000000.0,
+"dif": 0.9681,
+"coincide": false
+},
+{
+"ticker": "EQTL3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -4495115000.0,
+"sa": -4495000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -5372846000.0,
+"sa": -5373000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -1433959000.0,
+"sa": -1434000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -796686000.0,
+"sa": -796690000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "EQTL3",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -1091565000.0,
+"sa": -1092000000.0,
+"dif": 0.0004,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 6139000000.0,
+"sa": 5113000000.0,
+"dif": 0.1671,
+"coincide": false
+},
+{
+"ticker": "BAYN",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 3327000000.0,
+"sa": 3115000000.0,
+"dif": 0.0637,
+"coincide": false
+},
+{
+"ticker": "BAYN",
+"fila": "Resultado operativo",
+"anio": 2023,
+"yahoo": 8036000000.0,
+"sa": 7035000000.0,
+"dif": 0.1246,
+"coincide": false
+},
+{
+"ticker": "BAYN",
+"fila": "Resultado operativo",
+"anio": 2022,
+"yahoo": 7333000000.0,
+"sa": 9121000000.0,
+"dif": 0.196,
+"coincide": false
+},
+{
+"ticker": "BAYN",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": -3620000000.0,
+"sa": -3620000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": -2552000000.0,
+"sa": -2552000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Resultado neto",
+"anio": 2023,
+"yahoo": -2941000000.0,
+"sa": -2941000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Resultado neto",
+"anio": 2022,
+"yahoo": 4150000000.0,
+"sa": 4150000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 10700000000.0,
+"sa": 8869000000.0,
+"dif": 0.1711,
+"coincide": false
+},
+{
+"ticker": "BAYN",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 8014000000.0,
+"sa": 6806000000.0,
+"dif": 0.1507,
+"coincide": false
+},
+{
+"ticker": "BAYN",
+"fila": "EBITDA",
+"anio": 2023,
+"yahoo": 12153000000.0,
+"sa": 10567000000.0,
+"dif": 0.1305,
+"coincide": false
+},
+{
+"ticker": "BAYN",
+"fila": "EBITDA",
+"anio": 2022,
+"yahoo": 11589000000.0,
+"sa": 12705000000.0,
+"dif": 0.0878,
+"coincide": false
+},
+{
+"ticker": "BAYN",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 2265000000.0,
+"sa": -1929000000.0,
+"dif": 0.1483,
+"coincide": false
+},
+{
+"ticker": "BAYN",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 2358000000.0,
+"sa": -1946000000.0,
+"dif": 0.1747,
+"coincide": false
+},
+{
+"ticker": "BAYN",
+"fila": "Gasto por intereses",
+"anio": 2023,
+"yahoo": 2047000000.0,
+"sa": -1618000000.0,
+"dif": 0.2096,
+"coincide": false
+},
+{
+"ticker": "BAYN",
+"fila": "Gasto por intereses",
+"anio": 2022,
+"yahoo": 1857000000.0,
+"sa": -1058000000.0,
+"dif": 0.4303,
+"coincide": false
+},
+{
+"ticker": "BAYN",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 7856000000.0,
+"sa": 7856000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 8087000000.0,
+"sa": 8087000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2023,
+"yahoo": 10587000000.0,
+"sa": 10587000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2022,
+"yahoo": 10153000000.0,
+"sa": 10153000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 36453000000.0,
+"sa": 37579000000.0,
+"dif": 0.03,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 40697000000.0,
+"sa": 40811000000.0,
+"dif": 0.0028,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Deuda total",
+"anio": 2023,
+"yahoo": 42874000000.0,
+"sa": 45006000000.0,
+"dif": 0.0474,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Deuda total",
+"anio": 2022,
+"yahoo": 41320000000.0,
+"sa": 41652000000.0,
+"dif": 0.008,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": 5930000000.0,
+"sa": 5930000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 7368000000.0,
+"sa": 7368000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2023,
+"yahoo": 5117000000.0,
+"sa": 5117000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Flujo de efectivo operativo",
+"anio": 2022,
+"yahoo": 7093000000.0,
+"sa": 7093000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -2487000000.0,
+"sa": -2487000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -2778000000.0,
+"sa": -2778000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2023,
+"yahoo": -2751000000.0,
+"sa": -2751000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2022,
+"yahoo": -2949000000.0,
+"sa": -2949000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -127000000.0,
+"sa": -108000000.0,
+"dif": 0.1496,
+"coincide": false
+},
+{
+"ticker": "BAYN",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -131000000.0,
+"sa": -108000000.0,
+"dif": 0.1756,
+"coincide": false
+},
+{
+"ticker": "BAYN",
+"fila": "Dividendos pagados",
+"anio": 2023,
+"yahoo": -2379000000.0,
+"sa": -2358000000.0,
+"dif": 0.0088,
+"coincide": true
+},
+{
+"ticker": "BAYN",
+"fila": "Dividendos pagados",
+"anio": 2022,
+"yahoo": -1985000000.0,
+"sa": -1985000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NATU3",
+"fila": "Resultado operativo",
+"anio": 2025,
+"yahoo": 1797192000.0,
+"sa": 1781000000.0,
+"dif": 0.009,
+"coincide": true
+},
+{
+"ticker": "NATU3",
+"fila": "Resultado operativo",
+"anio": 2024,
+"yahoo": 2645728000.0,
+"sa": 2066000000.0,
+"dif": 0.2191,
+"coincide": false
+},
+{
+"ticker": "NATU3",
+"fila": "Resultado neto",
+"anio": 2025,
+"yahoo": -1785238000.0,
+"sa": -1785000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "NATU3",
+"fila": "Resultado neto",
+"anio": 2024,
+"yahoo": 760639000.0,
+"sa": 760640000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NATU3",
+"fila": "EBITDA",
+"anio": 2025,
+"yahoo": 2229900000.0,
+"sa": 2108000000.0,
+"dif": 0.0547,
+"coincide": false
+},
+{
+"ticker": "NATU3",
+"fila": "EBITDA",
+"anio": 2024,
+"yahoo": 3339778000.0,
+"sa": 2289000000.0,
+"dif": 0.3146,
+"coincide": false
+},
+{
+"ticker": "NATU3",
+"fila": "Gasto por intereses",
+"anio": 2025,
+"yahoo": 468151000.0,
+"sa": -577650000.0,
+"dif": 0.1896,
+"coincide": false
+},
+{
+"ticker": "NATU3",
+"fila": "Gasto por intereses",
+"anio": 2024,
+"yahoo": 301266000.0,
+"sa": -386000000.0,
+"dif": 0.2195,
+"coincide": false
+},
+{
+"ticker": "NATU3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2025,
+"yahoo": 2671253000.0,
+"sa": 2671000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "NATU3",
+"fila": "Caja e inversiones de corto plazo",
+"anio": 2024,
+"yahoo": 3407969000.0,
+"sa": 3408000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NATU3",
+"fila": "Deuda total",
+"anio": 2025,
+"yahoo": 6769284000.0,
+"sa": 6769000000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NATU3",
+"fila": "Deuda total",
+"anio": 2024,
+"yahoo": 3072549000.0,
+"sa": 3073000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "NATU3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2025,
+"yahoo": -114984000.0,
+"sa": -114980000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NATU3",
+"fila": "Flujo de efectivo operativo",
+"anio": 2024,
+"yahoo": 1909139000.0,
+"sa": 1909000000.0,
+"dif": 0.0001,
+"coincide": true
+},
+{
+"ticker": "NATU3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2025,
+"yahoo": -379474000.0,
+"sa": -379470000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NATU3",
+"fila": "Inversión en activos fijos (CAPEX)",
+"anio": 2024,
+"yahoo": -472811000.0,
+"sa": -472810000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NATU3",
+"fila": "Dividendos pagados",
+"anio": 2025,
+"yahoo": -144835000.0,
+"sa": -144840000.0,
+"dif": 0.0,
+"coincide": true
+},
+{
+"ticker": "NATU3",
+"fila": "Dividendos pagados",
+"anio": 2024,
+"yahoo": -1755731000.0,
+"sa": -1756000000.0,
+"dif": 0.0002,
+"coincide": true
 }
 ]
 }

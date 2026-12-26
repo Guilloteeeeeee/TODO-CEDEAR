@@ -12,6 +12,12 @@
    "hasta": "2027-08-31",
    "motivo": "un solo pago (corte 31/08/2026, pago 10/09/2026; 150 millones de dólares en total); Stock Analysis lo duplica (1,82) y no hay un segundo pago anunciado",
    "fuente": "6-K del 18/08/2026: https://www.sec.gov/Archives/edgar/data/0001717393/000110465926098141/tm2623166d2_ex99-1.htm; Guille 22/12/2026"
+  },
+  "XRX": {
+   "dividendo": 0,
+   "hasta": "2027-06-24",
+   "motivo": "suspendió el dividendo de las acciones comunes y de las preferidas (decisión del directorio de octubre de 2026, desde enero de 2027); el último fue el de 0,025 con corte el 30/09/2026",
+   "fuente": "10-Q al 30/09/2026: https://www.sec.gov/Archives/edgar/data/1770450/000177045026000051/xrx-20260930.htm; mismo criterio que Skyworks (Guille 22/12/2026), error corregido e informado el 24/12/2026"
   }
  }
 }

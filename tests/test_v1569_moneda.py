@@ -19,6 +19,9 @@ def chk(c, m):
 
 
 from data import moneda_dividendo as MD  # noqa: E402
+from data import pagos_sa as PS  # noqa: E402
+
+PS._CACHE.update({PS.RUTA: {}, "dividendos_locales.json": {}})      # 24/12/2026: acá los pagos son inventados; que no se mezclen con los verdaderos
 from data import historico as H  # noqa: E402
 from scoring import dividendo as SD  # noqa: E402
 

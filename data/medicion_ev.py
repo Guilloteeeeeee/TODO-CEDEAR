@@ -84,9 +84,26 @@ OPERATIVO = [("us-gaap", "OperatingIncomeLoss"), ("ifrs-full", "ProfitLossFromOp
 
 
 def norma(facts):
-    """«IFRS» si la empresa presenta con la taxonomía ifrs-full, si no «US GAAP»."""
-    f = facts.get("facts") or {}
+    """«IFRS» si el último informe anual está hecho con la taxonomía ifrs-full; si no, «US GAAP». 24/12/2026 (error corregido): se contaban los renglones de
+    toda la historia y ganaba la norma vieja: Toyota, Honda y Sony (con IFRS desde 2015-2021), Agnico Eagle y Gold Fields figuraban con US GAAP y la app les
+    sacaba los alquileres de la deuda, que en IFRS van adentro (Guille, 15/12/2026)."""
+    f, n = facts.get("facts") or {}, {}
+    for tax in ("us-gaap", "ifrs-full"):
+        for c in (f.get(tax) or {}).values():
+            for filas in (c.get("units") or {}).values():
+                for x in filas:
+                    if x.get("form") in S.FORMULARIOS and x.get("filed"):
+                        n.setdefault(x["filed"], {"us-gaap": 0, "ifrs-full": 0})[tax] += 1
+    if n:
+        u = n[max(n)]
+        return "IFRS" if u["ifrs-full"] > u["us-gaap"] else "US GAAP"
     return "IFRS" if len(f.get("ifrs-full") or {}) > len(f.get("us-gaap") or {}) else "US GAAP"
+
+
+def primero_la_norma(tags, nor):
+    """Los rótulos de la norma de la empresa antes que los de la otra (Honda tiene resultado operativo de EE.UU. solo hasta 2014)."""
+    tax = "ifrs-full" if nor == "IFRS" else "us-gaap"
+    return sorted(tags, key=lambda x: x[0] != tax)
 
 
 def _primero(facts, tags, inst=False):
@@ -294,11 +311,11 @@ def medir(facts, reg, mcap=None, hoy=None):
                         "anios_sec": sorted(deuda_regla_a)}
 
     # --- acciones, participación minoritaria y preferidas ---
-    acc, cacc = _primero(facts, ACCIONES)
+    acc, cacc = _primero(facts, primero_la_norma(ACCIONES, nor))
     y_acc = _yahoo(reg, "resultados", "Acciones promedio (diluidas)")
     r["acciones"] = {"concepto": cacc, "comparacion": _comparar(acc, y_acc, absoluto=True)}
-    mino, cmino = _primero(facts, MINORITARIA, True)
-    pref, cpref = _primero(facts, PREFERIDAS, True)
+    mino, cmino = _primero(facts, primero_la_norma(MINORITARIA, nor), True)
+    pref, cpref = _primero(facts, primero_la_norma(PREFERIDAS, nor), True)
     um, up = (max(mino) if mino else None), (max(pref) if pref else None)
     r["minoritaria"] = {"concepto": cmino, "anio": um, "valor": mino[um][0] if um else None, "moneda": mino[um][1] if um else None,
                         "pct_cap": round(100 * mino[um][0] / mcap, 1) if um and mcap and mino[um][1] == "USD" else None,
@@ -307,7 +324,7 @@ def medir(facts, reg, mcap=None, hoy=None):
                        "pct_cap": round(100 * pref[up][0] / mcap, 1) if up and mcap and pref[up][1] == "USD" else None}
 
     # --- años completos para la mediana (últimos 10; IFRS desde 2019) ---
-    op_sec = _primero(facts, OPERATIVO)[0]
+    op_sec = _primero(facts, primero_la_norma(OPERATIVO, nor))[0]
     arch = (reg or {}).get("anios") or {}
     # v1.5.127 (Guille 16/12, reglas 4A y 5A): los años viejos de la SEC entran solo si la fila coincide con Yahoo en TODOS los años en común
     da_ok = r["depreciacion"]["comun"] > 0 and r["depreciacion"]["coinciden"] == r["depreciacion"]["comun"]

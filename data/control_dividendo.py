@@ -57,10 +57,12 @@ def revisar(filas, fetch_sa, anterior=None):
         base = f"Yahoo: dividendo {d:g} ÷ precio {p:g} = {calc:.2f} % y Yahoo publica {y:.2f} % (se separan {abs(calc - y):.2f} puntos)"
         sa = fetch_sa(t) or {}
         if sa.get("dividendo") is not None:
-            r["annual_dividend"] = sa["dividendo"]
-            r.setdefault("fuentes", {})
-            if isinstance(r["fuentes"], dict):
-                r["fuentes"]["annual_dividend"] = f"Stock Analysis (Yahoo no cerraba: {d:g})"
+            r["annual_dividend"], r["dividendo_yahoo"] = sa["dividendo"], d      # el de Yahoo queda para data/rendimiento.py (Stock Analysis puede venir neto)
+            if not isinstance(r.get("fuentes"), dict):
+                r["fuentes"] = {}
+            r["fuentes"]["annual_dividend"] = f"Stock Analysis (Yahoo no cerraba: {d:g})"
+            if r["fuentes"].get("dividend_yield") == "Yahoo":            # 24/12/2026 (error corregido): cambiaba el dividendo y no el rendimiento
+                r["dividend_yield_actual"] = round(sa["dividendo"] / p, 4) if sa["dividendo"] else None      # (Carnival: 0,80 dólares y 1,95 %)
             alertas.append({"ticker": t, "tipo": "dividendo anual", "detalle": base + f"; se usa el de Stock Analysis: {sa['dividendo']:g}"})
             continue
         viejo = ((anterior or {}).get(t) or {}).get("annual_dividend")

@@ -18,6 +18,7 @@ la línea y el detalle aparece al pasar el mouse. Si la industria no tiene ese d
 import html
 
 from data import af_tablas as _T
+from ui.numeros import ar
 
 try:
     from data.af_v4 import NOMBRES_MONEDA
@@ -26,6 +27,9 @@ except Exception:  # noqa: BLE001
 
 INDUSTRIAS_FIN = ("Bank (Money Center)", "Banks (Regional)", "Insurance (General)", "Insurance (Life)", "Insurance (Prop/Cas.)", "Reinsurance",
                   "Brokerage & Investment Banking")
+# 25/12/2026 (error corregido): Marsh es corredora de seguros y consultora (en la app está en «Pagos y datos», no en «Bancos y seguros»): cobra comisiones, no presta ni
+# asegura. Damodaran la pone entre las aseguradoras y la ficha le ocultaba el margen operativo y el EBITDA con el aviso de los bancos.
+NO_FINANCIERAS = {"MRSH"}
 
 
 def _n(x):
@@ -46,6 +50,8 @@ def familia(ticker, est=None):
         pass
     if "REIT" in ind or "R.E.I.T" in ind:      # Damodaran usa «Retail (REITs)» y «R.E.I.T.»
         return "reit"
+    if str(ticker or "").upper() in NO_FINANCIERAS:
+        return "general"
     if ind in INDUSTRIAS_FIN:
         return "financiera"
     if est:      # sin resultado operativo informado (como los bancos): se trata como financiera aunque Damodaran la ponga en otra industria
@@ -208,7 +214,7 @@ def redondear_corte(v, tipo):
 def _fmt_corte(v, tipo):
     x = redondear_corte(v, tipo) * (100 if tipo == "pct" else 1)
     txt = f"{x:.0f}" if abs(x - round(x)) < 1e-9 else f"{x:.1f}"
-    return txt + ("%" if tipo == "pct" else "x")
+    return ar(txt) + ("%" if tipo == "pct" else "x")
 
 
 def frase_corte(clave, tipo, ref):
@@ -220,9 +226,10 @@ def frase_corte(clave, tipo, ref):
 
 
 def _escala(vals):
-    """(divisor, texto) para montos: miles de millones si algún valor pasa los mil millones; si no, millones."""
+    """(divisor, texto) para montos: miles de millones si algún valor pasa los mil millones; si no, millones. 24/12/2026 (error de pantalla corregido): billones
+    desde los diez billones (yenes y wones): «43,205» no entraba arriba de su barra y se pisaba con los de al lado."""
     m = max((abs(v) for v in vals if v is not None), default=0)
-    return (1e9, "miles de millones") if m >= 1e9 else (1e6, "millones")
+    return (1e12, "billones") if m >= 1e13 else (1e9, "miles de millones") if m >= 1e9 else (1e6, "millones")
 
 
 def _fmt(v, tipo, div=1.0):
@@ -230,15 +237,15 @@ def _fmt(v, tipo, div=1.0):
         return "—"
     if tipo == "pct":
         x = v * 100
-        return (f"{x:.1f}%" if abs(x) < 10 else f"{x:.0f}%").replace("-0%", "0%").replace("-0.0%", "0.0%")
+        return ar((f"{x:.1f}%" if abs(x) < 10 else f"{x:,.0f}%").replace("-0%", "0%").replace("-0.0%", "0.0%"))
     if tipo == "x":
-        return f"{v:.1f}x"
+        return ar(f"{v:.1f}x" if abs(v) < 100 else f"{v:,.0f}x")
     if tipo == "ps":
-        return f"{v:.2f}"
+        return ar(f"{v:.2f}" if abs(v) < 100 else f"{v:,.0f}")
     x = v / div
     if tipo == "acc" and abs(x) < 10:
-        return f"{x:.2f}"
-    return f"{x:,.1f}" if abs(x) < 100 else f"{x:,.0f}"
+        return ar(f"{x:.2f}")
+    return ar(f"{x:,.1f}" if abs(x) < 100 else f"{x:,.0f}")
 
 
 def tarjeta(clave, tit, txt, tipo, anios, ttm, s, moneda=None, ref=None, extra_txt=""):
@@ -284,7 +291,7 @@ def tarjeta(clave, tit, txt, tipo, anios, ttm, s, moneda=None, ref=None, extra_t
         h, z = abs(y(x) - y(0)), y(0)
         oscuro = a == ult and a == ttm
         color = "#f59e0b" if x < 0 else ("#0e7490" if oscuro else "#a5e3f3")
-        barras.append(f'<div class="ev-b"><div class="ev-v{" ev-vu" if oscuro else ""}">{_fmt(v, tipo, div)}</div>'
+        barras.append(f'<div class="ev-b{" ev-bu" if a == ttm else ""}"><div class="ev-v{" ev-vu" if oscuro else ""}">{_fmt(v, tipo, div)}</div>'
                       f'<div class="ev-c"><div class="ev-bb" style="height:{max(h, 1.5):.0f}px;bottom:{(z - h) if x < 0 else z:.0f}px;background:{color}"></div></div>'
                       f'<div class="ev-a">{etq}</div></div>')
     linea, frase = "", ""
@@ -342,6 +349,12 @@ CSS = """
 .ev-ref{position:absolute;left:30px;right:0;border-top:2px dashed #64748b;z-index:1;pointer-events:none}
 .ev-ref span{position:absolute;left:-34px;top:-9px;width:30px;text-align:right;font-size:11.5px;color:#334155;line-height:16px}
 .ev-cero{position:absolute;left:0;right:0;border-top:1px solid #cbd5e1}
+/* 24/12/2026 (error de pantalla corregido): con 10 años y los 12 meses, en pantallas de 1200 a 1366 px y en tabletas las barras no entraban en su tarjeta y pisaban
+   a la de al lado. Según el ancho de cada tarjeta (no el de la pantalla), letra y separación más chicas. */
+.ev-t{container-type:inline-size}
+.ev-b{min-width:0}
+@container (max-width:455px){.ev-g{gap:3px}.ev-v{font-size:10.5px;padding:0 1px}.ev-a{font-size:10px;white-space:nowrap}.ev-bu{flex:1.5}
+ .ev-gr{padding-left:28px}.ev-gr .ev-v{font-size:10px}.ev-ref{left:26px}.ev-ref span{left:-28px;width:26px;font-size:10.5px}}
 @media (max-width:1100px){.ev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.ev-grid{grid-template-columns:1fr}}
 """

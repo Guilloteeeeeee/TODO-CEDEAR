@@ -24,8 +24,8 @@ CADA CUANTO ACTUALIZAR EL CACHE (v1.2.15)
     es cuando cambian de verdad los balances (las medianas de 5 anios cambian una sola vez por anio).
     Lo que se mueve todos los meses es el PRECIO: con el cache de un mes de antiguedad, aprox. 1 de cada
     3 empresas queda en una categoria vecina a la de hoy; con 3 meses, aprox. 45% (estimacion hecha
-    con el motor real moviendo solo los precios; el panel "Seguimiento" lo va a medir de verdad).
-    DIAS_AVISO_CACHE_VIEJO: pasados estos dias la app muestra el cartel "es hora de actualizar".
+    con el motor real moviendo solo los precios; seguimiento_interno.py lo mide de verdad).
+    El aviso de datos viejos no va en la app (Guille, 25/12/2026): lo da el paso 4 de control_antes_de_publicar.py y el recordatorio mensual por mail.
 """
 
 STOCK_ANALYSIS_MODO = "principal"
@@ -46,7 +46,6 @@ AVISO_LEGAL = (
 import datetime as _dt
 
 MESES_ACTUALIZACION = (3, 6, 9, 12)   # se actualiza el dia 1 de estos meses (despues de la temporada de resultados)
-DIAS_AVISO_CACHE_VIEJO = 100          # un trimestre (~90 dias) mas un margen
 
 
 def proxima_actualizacion(hoy=None):

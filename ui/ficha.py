@@ -23,6 +23,7 @@ al puntaje ni al promedio. La escala es logaritmica (la mitad y el doble del pre
 No usa JavaScript (los desplegables son <details>). Los signos $ se escriben como &#36; para que el markdown no los tome como formulas.
 """
 import ast
+import datetime
 import html
 import math
 import re
@@ -30,9 +31,12 @@ from urllib.parse import quote_plus, urlparse
 
 from config.industrias import industria_de
 from config.sectors import metricas_de, partes_sector
+from data import bolsas as _bolsas
 from data import cedears as _cedears
+from data import cifras as _cifras
 from data import fichas as _fichas
 from ui.banderas import bandera_html
+from ui.numeros import ar
 from ui.tabla_visual import (_TEXTO_EN_RELLENO, _celda_categoria, pierde_sin_valor, _celda_dy, _clamp, _dy_datos, _mcap, _money, _n, _svg_dy, _texto_categoria, _txt, barra_52s_html, texto_categoria, var_html)
 
 ETIQUETAS_METODO = {"ev_ebitda": "EV/EBITDA", "per": "P/E", "p_fcf": "P/FCF", "p_b": "P/Book", "dividend_yield": "Dividend Yield",
@@ -108,6 +112,8 @@ CSS = """
 .pl-pt{position:absolute;width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #475569,0 1px 3px rgba(15,23,42,.35);transform:translateX(-50%);box-sizing:border-box}
 .pl-pl{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:12.5px;color:#111827;line-height:1.25}
 .pl-pl b{font-weight:700}
+.pl-zn{position:absolute;height:18px;border-radius:9px;background:#eab308;opacity:.42}
+.pl-zl{display:inline-block;width:18px;height:10px;border-radius:5px;background:#eab308;opacity:.55;margin-right:6px;vertical-align:-1px}
 .pl-leyenda{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 4px 0;font-size:12px;color:#4b5563}
 .pl-leyenda i{display:inline-block;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid var(--c);margin-right:6px;vertical-align:1px}
 .fch-hd{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between}
@@ -221,6 +227,7 @@ CSS = """
 .stats>div{text-align:center;padding:6px 14px;border-left:1px solid #e5e7eb}.stats>div:first-child{border-left:0}
 .stats .l{font-size:14px;color:#374151}.stats .v{font-size:30px;font-weight:700;color:#0f172a;line-height:1.25;margin-top:2px}
 .stats .v.c{font-size:24px}.stats .n{font-size:13px;color:#9ca3af;margin-top:2px}
+.stats .zr{display:inline-flex;flex-direction:column;align-items:center;margin-top:8px;padding:4px 14px 5px;border-radius:12px;background:#fdf0bd;color:#713f12;font-size:13px;line-height:1.35}.stats .zr b{font-size:14.5px;white-space:nowrap}
 .vbar{position:relative;margin:30px 0 4px;padding-top:34px}
 .vbar .br{position:absolute;top:0;height:26px;border:1px solid #9ca3af;border-bottom:0;text-align:center}
 .vbar .br b{position:absolute;left:50%;top:-24px;transform:translateX(-50%);font-size:16px;white-space:nowrap}
@@ -230,7 +237,7 @@ CSS = """
 @media (max-width:900px){.vr .y{display:none}}
 .valrow{display:flex;align-items:center;gap:10px 28px;flex-wrap:wrap}
 .valrow .fch-sub{margin:0;font-size:14px}
-.vr{text-align:center}.vr .n,.vr.hd .n{text-align:center}.vr .m{text-align:left}.vr.hd span:first-child{text-align:left}
+.vr{text-align:center}.vr .n,.vr.hd .n{text-align:center}.vr.hd .n{white-space:normal;line-height:1.25}.vr .m{text-align:left}.vr.hd span:first-child{text-align:left}
 .vr .d{justify-self:center}.vr.hd [title]{cursor:help;border-radius:4px;transition:background .15s}
 .fch-2c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;align-items:start}
 .fch-2c h4{margin:0 0 6px;font-size:13.5px;font-weight:700;color:#111827}
@@ -315,13 +322,11 @@ def _dict(x):
 
 
 def _ars(v):
-    """Pesos: $ 12.345 (sin decimales desde 100) o $ 85.5 (un decimal con punto)."""
+    """Pesos: $ 12.345 (sin decimales desde 100) o $ 85,5 (un decimal)."""
     v = _n(v)
     if v is None:
         return "—"
-    if v < 100:                      # v1.2.60: un decimal con punto ($ 85.5); desde 100 sin decimales y con punto de miles ($ 15.050)
-        return f"&#36;&nbsp;{v:.1f}"
-    return "&#36;&nbsp;" + f"{v:,.0f}".replace(",", ".")
+    return "&#36;&nbsp;" + ar(f"{v:.1f}" if v < 100 else f"{v:,.0f}")
 
 
 def _pct(precio, valor):
@@ -348,7 +353,7 @@ def metodos_fair_value(row):
             if 1 / PEG_RANGO_MAX <= r <= PEG_RANGO_MAX:
                 peg_info = impl
             else:
-                nota = f"El PEG (solo informativo) implicaría un precio de {r:.1f} veces el actual: queda fuera de la escala."
+                nota = f"El PEG (solo informativo) implicaría un precio de {ar(f'{r:.1f}')} veces el actual: queda fuera de la escala."
     return metodos, peg_info, nota
 
 
@@ -376,20 +381,21 @@ def linea_precios_html(row):
     precio, fv = _n(row.get("precio_actual")), _n(row.get("fair_value"))
     color = _txt(row.get("color_hex"), "#6e7781")
     titulo = "Precio contra el Fair Value de cada método"
-    if row.get("valor_especial") is True:                 # 23/12/2026: su valor no sale de múltiplos, no hay métodos para dibujar
+    if row.get("valor_especial") is True or row.get("por_ventas") is True:      # 23/12/2026: su valor no sale de múltiplos; por ventas (25/12): un solo método, ya está arriba
         return ""
     if not precio or precio <= 0:
         return _plegable("linea", titulo, '<div class="fch-sub">Sin precio para dibujar la línea.</div>', ac=AZUL, cls="s12 fch-pl")
     metodos, peg_info, peg_nota = metodos_fair_value(row)
-    items = [{"tipo": "m", "n": et, "v": p, "tit": f"{et}: precio que resulta de su múltiplo histórico (peso {w*100:.0f}%)"} for _, et, p, w in metodos]
+    items = [{"tipo": "m", "n": et, "v": p, "tit": f"{et}: precio que resulta de su múltiplo histórico"} for _, et, p, _w in metodos]     # 25/12/2026: sin el peso (regla de Guille)
     if fv and fv > 0 and metodos:
-        items.append({"tipo": "avg", "n": "Fair Value promedio", "v": fv, "tit": "Promedio de los métodos, con los pesos de su sector"})
+        items.append({"tipo": "avg", "n": "Fair Value promedio", "v": fv, "tit": "Promedio de los métodos"})
     if peg_info:
         items.append({"tipo": "peg", "n": "PEG", "v": peg_info, "tit": "El PEG no entra al puntaje ni al Fair Value: se muestra solo como dato"})
     if not items:
         sin = '<div class="fch-sub">Esta empresa no tiene un Fair Value calculado (faltan datos para sus métodos).</div>'
         return _plegable("linea", titulo, sin, ac=AZUL, cls="s12 fch-pl")
-    valores = [i["v"] for i in items] + [precio]
+    zona = zona_de(row)
+    valores = [i["v"] for i in items] + [precio] + list(zona or ())
     lo, hi = math.log(min(valores) / 1.12), math.log(max(valores) * 1.12)
     xs = lambda v: 100.0 * (math.log(v) - lo) / (hi - lo)
     for i in items:
@@ -401,6 +407,9 @@ def linea_precios_html(row):
     alto = linea_y + 64
     xp = xs(precio)
     partes = [f'<div class="pl-ln" style="top:{linea_y}px"></div>']
+    if zona:
+        za, zb = xs(zona[0]), xs(zona[1])
+        partes.append(f'<div class="pl-zn" style="left:{za:.1f}%;width:{zb - za:.1f}%;top:{linea_y - 7}px" title="Zona razonable"></div>')
     for it, n in colocados:
         c = {"m": CELESTE, "avg": AZUL, "peg": GRIS_PEG}[it["tipo"]]
         top_lb = (T - 1 - n) * ALTO_NIVEL
@@ -417,6 +426,7 @@ def linea_precios_html(row):
     ley = (f'<div class="pl-leyenda"><span style="--c:{CELESTE}"><i></i>Fair Value según cada método</span>'
            f'<span style="--c:{AZUL}"><i></i>Fair Value promedio</span>'
            + (f'<span style="--c:{GRIS_PEG}"><i></i>PEG: solo informativo, no entra al puntaje</span>' if peg_info else '')
+           + (f'<span><em class="pl-zl"></em>Zona razonable: {_money(zona[0])} a {_money(zona[1])}</span>' if zona else '')
            + '</div>')
     nota = f'<div class="fch-nota">{html.escape(peg_nota)}</div>' if peg_nota else ""
     cat = _txt(row.get("categoria"), "")
@@ -457,14 +467,14 @@ def _ayuda(texto):
 # ---------------------------------------------------------------------------
 
 def _abrev(x, prefijo=""):
-    """1.234.567.890 -> '1.2B' (M = millon, B = mil millones, T = billon), con un prefijo opcional ('US$ ')."""
+    """1.234.567.890 -> '1,2B' (M = millon, B = mil millones, T = billon), con un prefijo opcional ('US$ ')."""
     v = _n(x)
     if v is None or v <= 0:
         return "—"
     for lim, suf in ((1e12, "T"), (1e9, "B"), (1e6, "M")):
         if v >= lim:
-            return f"{prefijo}{v / lim:.1f}{suf}"
-    return f"{prefijo}{v:,.0f}"
+            return prefijo + ar(f"{v / lim:.1f}") + suf
+    return prefijo + ar(f"{v:,.0f}")
 
 
 def _usd_abrev(x):
@@ -473,11 +483,11 @@ def _usd_abrev(x):
 
 
 def _pct_sig(x):
-    """0.123 -> '+12.3%' (con color: verde si crece, rojo si cae)."""
+    """0.123 -> '+12,3%' (con color: verde si crece, rojo si cae)."""
     v = _n(x)
     if v is None:
         return None, ""
-    return f"{v * 100:+.1f}%", ("pos" if v > 0 else "neg" if v < 0 else "")
+    return ar(f"{v * 100:+,.1f}%"), ("pos" if v > 0 else "neg" if v < 0 else "")
 
 
 def _dominio(url):
@@ -597,12 +607,12 @@ def _fila_dy(row):
     score = _n(det.get("score")) if isinstance(det, dict) else None
     med = ""
     if m:
-        mtxt = f"{m:.1f}%" if m >= 1 else f"{m:.2f}%"
+        mtxt = ar(f"{m:.1f}%" if m >= 1 else f"{m:.2f}%")
         med = f'<span class="med">{html.escape(etiqueta)}<b>{mtxt}</b></span>'
     dib = _dibujo_metrica(pct, m, score, invertir=False) if m else ""
     tip = "Marca del centro: su mediana histórica. Punto: hoy. A la derecha, rinde más que lo habitual; a la izquierda, menos."
     dib = f'<span class="dib" title="{html.escape(tip)}">{dib}</span>' if dib else ""
-    return f'<div class="cf-fila"><span class="num">{pct:.2f}%</span>{med}{dib}</div>'
+    return f'<div class="cf-fila"><span class="num">{ar(f"{pct:.2f}")}%</span>{med}{dib}</div>'
 
 
 def _cambios_html(pares):
@@ -617,7 +627,7 @@ def _cambios_html(pares):
             cel.append(f'<div><div class="k">{nombre}</div><div class="v">—</div></div>')
         else:
             cls = "pos" if v > 0.0005 else "neg" if v < -0.0005 else ""
-            txt = f"{v * 100:+.1f}%" if round(v * 100, 1) != 0 else "0.0%"
+            txt = ar(f"{v * 100:+,.1f}%" if round(v * 100, 1) != 0 else "0.0%")
             cel.append(f'<div><div class="k">{nombre}</div><div class="v {cls}">{txt}</div></div>')
     return '<div class="cambios">' + "".join(cel) + '</div>'
 
@@ -669,18 +679,21 @@ def _links_empresa(row, ficha):
     dom, url = _dominio((ficha or {}).get("web"))
     q = quote_plus(f'"{nombre}" investor relations' + (f" site:{dom}" if dom else ""))
     tipo = "20-F" if _fichas.es_adr(t) else "10-K"
+    if t in _bolsas.PREVIA:                      # recién listada en EE.UU.: todavía no presentó su primer 20-F, van todos sus documentos
+        tipo = ""
     sec = f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={quote_plus(t)}&type={tipo}&dateb=&owner=include&count=40"
     enl = []
     if dom:
         enl.append((url, f"Sitio web · {dom}", "Sitio oficial de la empresa."))
-    enl.append((sec, "SEC Filings", "Informes oficiales que la empresa presenta ante la SEC (10-K anual, 10-Q trimestral; los ADR presentan 20-F). Solo figuran las que reportan a la SEC."))
+    if not _bolsas.es(t):                        # tanda 4: las que cotizan en su país (y los ADR del OTC) no presentan informes en la SEC
+        enl.append((sec, "SEC Filings", "Informes oficiales que la empresa presenta ante la SEC (10-K anual, 10-Q trimestral; los ADR presentan 20-F). Solo figuran las que reportan a la SEC."))
     enl.append((f"https://www.google.com/search?q={q}", "Relaciones con inversores", "Busca en Google la página de relaciones con inversores de la empresa (informes, presentaciones, resultados)."))
     return '<div class="fch-links">' + "".join(
         f'<a href="{html.escape(u, quote=True)}" target="_blank" rel="noopener noreferrer" title="{html.escape(tt, quote=True)}">{html.escape(n)} ↗</a>'
         for u, n, tt in enl) + '</div>'
 
 
-def _tiles_resumen(row, ficha, mercado, agenda=None):
+def _tiles_resumen(row, ficha, mercado, agenda=None, estados=None):
     """v1.2.52: tres mosaicos. Arriba, a todo el ancho, lo que hace la empresa (con sus links); abajo a la izquierda los datos cualitativos (nombre, CEO,
     sector, industria, foso, mercado, sede, empleados) y abajo a la derecha los cuantitativos (capitalizacion, Dividend Yield, rango de 52 semanas, EV,
     acciones, ingresos y crecimiento)."""
@@ -715,11 +728,11 @@ def _tiles_resumen(row, ficha, mercado, agenda=None):
                               "Lugar donde la empresa tiene su sede y tributa: define en qué país y moneda gana la mayor parte de su negocio y qué impuestos se le aplican."))
     emp = _n(f.get("empleados"))
     if emp:
-        filas.append(_fila_kv("Empleados", f"{emp:,.0f}", "Personas empleadas a tiempo completo."))
+        filas.append(_fila_kv("Empleados", ar(f"{emp:,.0f}"), "Personas empleadas a tiempo completo."))
     cual = '<div class="fch-kv" style="margin-top:0">' + "".join(filas) + "</div>"
     # cuantitativos (v1.2.54: todos como filas del mismo estilo; el rango de 52 semanas, en texto)
     dd = _dy_datos(row)
-    dy_txt = f"{dd[0]:.2f}%" if dd else "—"
+    dy_txt = ar(f"{dd[0]:.2f}%") if dd else "—"
     cuan = [_fila_kv("Capitalización bursátil", _mcap(row.get("market_cap")),
                      "Valor de mercado de la empresa: precio de la acción por la cantidad de acciones en circulación."),
             _fila_kv("Dividend Yield", dy_txt, "Dividendo anual que paga la empresa como porcentaje del precio. El detalle está en las solapas Dividendos y Valuación.")]
@@ -729,7 +742,7 @@ def _tiles_resumen(row, ficha, mercado, agenda=None):
     ag = agenda or {}
     beta = _n(ag.get("beta")) if ag.get("beta") is not None else _n(f.get("beta"))
     if beta is not None:
-        cuan.append(_fila_kv("Beta", f"{beta:.2f}", "Cuánto se mueve la acción respecto del mercado: 1 se mueve igual; más de 1, más que el mercado; menos de 1, menos."))
+        cuan.append(_fila_kv("Beta", ar(f"{beta:.2f}"), "Cuánto se mueve la acción respecto del mercado: 1 se mueve igual; más de 1, más que el mercado; menos de 1, menos."))
     res = ag.get("resultados")
     if res and res[0]:
         f0, f1 = res
@@ -745,15 +758,22 @@ def _tiles_resumen(row, ficha, mercado, agenda=None):
             mom = {"antes": " · antes de la apertura", "despues": " · después del cierre"}.get(ag.get("momento"), "")
             cuan.append(_fila_kv("Fecha de resultados (Earnings Date)", txt + mom,
                                  "Día en que la empresa presenta sus resultados trimestrales. Si todavía no la confirmó, es una estimación y puede cambiar."))
-    if _n(f.get("ev")):
-        cuan.append(_fila_kv("Valor de empresa (EV)", _usd_abrev(f.get("ev")), "Lo que costaría comprar toda la empresa: valor de mercado más deuda, menos caja."))
+    # 24/12/2026 (error corregido): EV, ingresos y crecimiento con las mismas cuentas que Valuación y Estados Financieros, en dólares (data/cifras.py);
+    # antes salían de data/fichas.json, que en las de afuera viene en otra moneda (Toyota: 52 billones de yenes con el signo de dólares)
+    ev = _cifras.ev(row)
+    if ev:
+        cuan.append(_fila_kv("Valor de empresa (EV)", _usd_abrev(ev), "Lo que costaría comprar toda la empresa: valor de mercado más deuda, menos caja."))
     if _n(f.get("acciones")):
         cuan.append(_fila_kv("Acciones en circulación", _abrev(f.get("acciones")), "Cantidad de acciones que hay en manos de los inversores."))
-    if _n(f.get("ingresos_ttm")):
-        cuan.append(_fila_kv("Ingresos (12 meses)", _usd_abrev(f.get("ingresos_ttm")), "Ventas de los últimos 12 meses."))
+    ing = _cifras.ingresos(row, estados)
+    if ing:
+        cuan.append(_fila_kv("Ingresos (12 meses)" if ing[1] else "Ingresos (último año fiscal)", _usd_abrev(ing[0]),
+                             "Ventas de los últimos 12 meses." if ing[1] else "Ventas del último año fiscal."))
+    crec = {"cagr_ingresos_3a": _cifras.crecimiento_3a(estados, "resultados", "Ingresos"),
+            "cagr_eps_3a": _cifras.crecimiento_3a(estados, "resultados", "Ganancia por acción (diluida)")}
     for clave, etiqueta in (("cagr_ingresos_3a", "Ingresos, 3 años (anual compuesto)"), ("cagr_eps_3a", "Ganancia por acción, 3 años (anual compuesto)"),
                             ("crec_ingresos_trim", "Ingresos, último trimestre vs año anterior"), ("crec_ganancias_trim", "Ganancias, último trimestre vs año anterior")):
-        txt, cls = _pct_sig(f.get(clave))
+        txt, cls = _pct_sig(crec.get(clave) if clave in crec else f.get(clave))
         if txt:
             cuan.append(_fila_kv(etiqueta, f'<span class="{cls}" style="font-weight:600">{txt}</span>'))
     cuan_h = '<div class="fch-kv" style="margin-top:0">' + "".join(cuan) + "</div>"
@@ -835,17 +855,19 @@ def _tile_estadisticas(row, ficha, anuales=None):
             continue
         if d.get("referencia") == "sector" and _n(d.get("mediana")):
             m = _n(d["mediana"])        # 23/12/2026: el número que acompaña a «de su industria/sector» es el que usa la cuenta, no la mediana propia (WDC, GE)
+        elif 0 < len(_dict(_dict(row.get("historia_anual")).get(clave))) < 3:
+            m = None                    # 24/12/2026: con 1 o 2 años no hay «mediana histórica» (la misma regla que el puntaje: CoreWeave, Boeing en P/Book)
         if clave in ("p_ffo", "p_affo", "ev_ventas", "rend_total") and clave not in esperados:
             continue            # P/FFO y P/AFFO solo tienen sentido en los REITs; EV/Ventas y Rendimiento total solo se muestran si la empresa los usa
         es_dy = clave in ("dividend_yield", "rend_total")
         if es_dy:                # el caché guarda el rendimiento como fraccion; la pantalla lo muestra en %
             a = a if a > 1 else a * 100
             m = (m if m > 1 else m * 100) if m and m > 0 else None
-            hoy = f"{a:.2f}%"
-            med = f"{m:.2f}%" if m else "—"
+            hoy = ar(f"{a:.2f}%")
+            med = ar(f"{m:.2f}%") if m else "—"
         else:
-            hoy = f"{a:.1f}x"
-            med = f"{m:.1f}x" if m and m > 0 else "—"
+            hoy = ar(f"{a:,.1f}x")
+            med = ar(f"{m:,.1f}x") if m and m > 0 else "—"
         sub = (('<small>de su industria</small>' if str(d.get("referencia_origen") or "").startswith("industria") else '<small>de su sector</small>')
                if d.get("referencia") == "sector" else "")      # v1.5.54: la referencia puede ser de su industria (GuruFocus / Finviz)
         dib = _dibujo_metrica(a, m, _n(d.get("score")), invertir=not es_dy)
@@ -865,9 +887,9 @@ def _tile_estadisticas(row, ficha, anuales=None):
         xs = (anuales or {}).get(clave) or {}
         ys = {}
         for an, v in xs.items():
-            if v is not None and v > 0:
+            if v is not None and 0 < v < 2000:      # 25/12/2026: un año con ganancia casi nula da múltiplos que no dicen nada (Hecla 16.742, Prio 44.394); la mediana ya no los cuenta
                 v2 = v * 100 if es_dy and v < 1 else v
-                ys[an] = f"{v2:.2f}%" if es_dy else f"{v2:.1f}x"
+                ys[an] = ar(f"{v2:.2f}%" if es_dy else f"{v2:,.1f}x")
         filas_v.append((etiqueta, ys, hoy, f'<span class="n md">{med}{sub}</span>{dib_html}{fv_html}'))
     val = ""
     if filas_v:
@@ -883,17 +905,16 @@ def _tile_estadisticas(row, ficha, anuales=None):
         for etiqueta, ys, hoy, resto in filas_v:
             cel_y = "".join(f'<span class="n y">{ys.get(a, "—")}</span>' for a in anios)
             filas_h.append(f'<div class="vr"{est}><span class="m">{etiqueta}</span>{cel_y}<span class="n h">{hoy}</span>{resto}</div>')
-        nota_moneda = row.get("moneda_nota")      # v1.2.50: antes se mostraba en la "Revisión de los métodos", que se quitó
-        moneda = f'<div class="fch-nota">Moneda: {html.escape(nota_moneda)}</div>' if isinstance(nota_moneda, str) and nota_moneda.strip() else ""
-        val = f'<div class="vscroll"><div class="vwrap">{cab}{"".join(filas_h)}</div>{moneda}</div>'
+        # 24/12/2026: sin la nota «Moneda: …» (era el registro interno de la conversión, «fx spot 0.05643», y salía en 119 fichas); queda en el cache
+        val = f'<div class="vscroll"><div class="vwrap">{cab}{"".join(filas_h)}</div></div>'
     cuerpo = f'<div class="fch-st2" style="grid-template-columns:1fr">{val}</div>' if val else '<div class="fch-sub">Sin múltiplos disponibles para esta empresa.</div>'
     return _plegable("estadisticas", "Múltiplos de la Empresa", cuerpo, ac="#3b82f6")
 
 
 def _tile_score(row):
     color = _txt(row.get("color_hex"), "#6e7781")
-    s = _n(row.get("score_total"))
-    num = f"{s:.0f}" if s is not None else "—"
+    from scoring.engine import puntaje_entero
+    num = puntaje_entero(_n(row.get("score_total")))
     txt = _TEXTO_EN_RELLENO.get(color.lower(), "#ffffff")
     u, t = _n(row.get("metricas_usadas")), _n(row.get("metricas_total"))
     met = f" Calculado con {int(u)} de {int(t)} métricas." if u is not None and t else ""
@@ -906,6 +927,31 @@ def _tile_score(row):
 LEYENDA_PIERDE = "Valoración poco confiable: la empresa pierde dinero."
 LEYENDA_POCA_HISTORIA = "Valoración poco confiable: la empresa tiene poca historia."
 LEYENDA_ESCISION = "Valoración poco confiable: escisión reciente."
+# Guille, 25/12/2026 (punto 3): «un solo múltiplo deberíamos poder usar; en todo caso la leyenda que diga por qué es poco confiable la valoración». La causa es la
+# del múltiplo que quedó afuera.
+LEYENDA_FLUJO_NEGATIVO = "Valoración poco confiable: su flujo de caja es negativo."
+LEYENDA_FLUJO_IRREGULAR = "Valoración poco confiable: su flujo de caja es muy irregular."
+LEYENDA_GANANCIA_IRREGULAR = "Valoración poco confiable: su ganancia es muy irregular."
+LEYENDA_GANANCIA_BAJA = "Valoración poco confiable: su ganancia de hoy es muy baja."
+LEYENDA_NO_COINCIDEN = "Valoración poco confiable: no hay concordancia entre sus múltiplos."      # texto de Guille, 26/12/2026: uno da un precio de más del triple que otro
+NO_COINCIDEN = 3.0
+LEYENDA_GANANCIA_BAJA_Y_FLUJO = "Valoración poco confiable: su ganancia de hoy es muy baja y su flujo de caja es negativo."      # Natura: Guille 26/12/2026, «poné la razón»
+
+
+def _causa_un_multiplo(row, det):
+    """Por qué la valoración sale de un solo múltiplo, o "" si alcanza con ese (Interactive Brokers: su P/B no se usa por la fuente, no por la empresa).
+    Se mira lo que quedó afuera: el P/FCF (flujo negativo, o con saltos que hacen inservible el múltiplo) y el P/E (ganancia casi nula, o muy despareja)."""
+    f, p = det.get("p_fcf"), det.get("per")
+    if isinstance(f, dict) and f.get("score") is None:
+        fcf = _n(row.get("fcf_12m"))
+        if fcf is not None and fcf < 0:           # si además el único múltiplo que queda es un P/E de más del doble del habitual, la ganancia tampoco sirve
+            a, m = (_n(p.get("actual")), _n(p.get("mediana"))) if isinstance(p, dict) and p.get("score") is not None else (None, None)
+            return LEYENDA_GANANCIA_BAJA_Y_FLUJO if a and m and a > 2 * m else LEYENDA_FLUJO_NEGATIVO
+        return LEYENDA_FLUJO_IRREGULAR
+    if isinstance(p, dict) and p.get("score") is None:
+        a, m = _n(p.get("actual")), _n(p.get("mediana"))
+        return LEYENDA_GANANCIA_BAJA if (p.get("estado") != "descartada" or "E2" not in str(p.get("motivo"))) and a and m and a > m else LEYENDA_GANANCIA_IRREGULAR
+    return ""
 
 
 def leyenda_menos_confiable(row):
@@ -921,7 +967,21 @@ def leyenda_menos_confiable(row):
     usados = [d for d in det.values() if isinstance(d, dict) and d.get("score") is not None] if isinstance(det, dict) else []
     if usados and all(d.get("referencia") == "sector" for d in usados):
         return LEYENDA_ESCISION if _n(row.get("escision_etapa")) else LEYENDA_POCA_HISTORIA
-    return ""
+    if len(usados) == 1:
+        return _causa_un_multiplo(row, det)
+    ps = [p for _, _, p, _ in metodos_fair_value(row)[0]]
+    return LEYENDA_NO_COINCIDEN if len(ps) > 1 and max(ps) > NO_COINCIDEN * min(ps) else ""
+
+
+AYUDA_ZONA = "Entre estos precios la consideramos Razonablemente Valuada. No es un pronóstico ni un margen de error."
+
+
+def zona_de(row):
+    """(desde, hasta) de la zona razonable, o None: no va en las que llevan la leyenda de valoración poco confiable."""
+    if leyenda_menos_confiable(row):
+        return None
+    from scoring.engine import zona_razonable
+    return zona_razonable(row)
 
 
 def _tile_valoracion(row):
@@ -937,11 +997,13 @@ def _tile_valoracion(row):
         cuerpo = f'<div class="stats">{bloque_cat}</div>{ley}<div class="fch-sub" style="margin:10px 0 0">Sin Fair Value: {"la empresa pierde dinero" if pierde else "faltan datos para calcularlo"}.</div>'
         return f'<div class="fch-t s12" style="--ac:{color}"><div class="fch-b">{cuerpo}</div></div>'
     dif = (fv - precio) / precio
+    zona = zona_de(row)
+    zona_txt = f'<div class="zr"><span>Zona razonable {_ayuda(AYUDA_ZONA)}</span><b>{_money(zona[0])} a {_money(zona[1])}</b></div>' if zona else ""
     dif_cls = "pos" if dif > 0.0005 else "neg" if dif < -0.0005 else ""
     dif_txt = f"{dif * 100:+.0f}%" if round(dif * 100) != 0 else "0%"
     stats = ('<div class="stats">'
              f'<div><div class="l">Precio de hoy</div><div class="v">{_money(precio)}</div><div class="n">Cotización actual</div></div>'
-             f'<div><div class="l">Fair Value</div><div class="v">{_money(fv)}</div><div class="n">Precio estimado{"" if especial else " según múltiplos históricos"}</div></div>'
+             f'<div><div class="l">Fair Value</div><div class="v">{_money(fv)}</div><div class="n">Precio estimado{"" if especial else " según múltiplos históricos"}</div>{zona_txt}</div>'
              f'<div><div class="l">Fair Value vs. precio</div><div class="v {dif_cls}">{dif_txt}</div></div>'
              + bloque_cat + '</div>')
     M = max(precio, fv) * 1.12
@@ -1007,8 +1069,8 @@ def _env(*partes):
     return '<div class="fch">' + "".join(p for p in partes if p) + "</div>"
 
 
-def tab_resumen(row, ficha, mercado, envolver=True, agenda=None):
-    t = _tiles_resumen(row, ficha, mercado, agenda)
+def tab_resumen(row, ficha, mercado, envolver=True, agenda=None, estados=None):
+    t = _tiles_resumen(row, ficha, mercado, agenda, estados)
     return _env(*t) if envolver else "".join(t)
 
 
@@ -1126,8 +1188,8 @@ def _lista_af(items, ordenada=False):
 def _score_af(row):
     """Columna derecha del Resumen: Score (por ahora, el puntaje del modelo) en color con el número en blanco o negro según el fondo."""
     color = _txt((row or {}).get("color_hex"), "#6e7781")
-    sc = _n((row or {}).get("score_total"))
-    num = f"{sc:.0f}" if sc is not None else "—"
+    from scoring.engine import puntaje_entero
+    num = puntaje_entero(_n((row or {}).get("score_total")))
     txt = _TEXTO_EN_RELLENO.get(color.lower(), "#ffffff")
     return (f'<div class="af-sc"><div class="l">Score de calidad</div><div class="num" style="background:{color};color:{txt}">{num}</div>'
             '<div class="s"><b>De 0 a 100.</b> Por ahora mide el precio contra el valor estimado por múltiplos (0 = más cara, 100 = más barata); luego sumará la calidad del negocio.</div></div>')
@@ -1370,7 +1432,7 @@ def rendimientos_html(pares):
             cel.append(f'<div><div class="k">{m}</div><div class="v">—</div></div>')
         else:
             cls = "pos" if v > 0.0005 else "neg" if v < -0.0005 else ""
-            txt = f"{v * 100:+.1f}%" if round(v * 100, 1) != 0 else "0.0%"
+            txt = ar(f"{v * 100:+,.1f}%" if round(v * 100, 1) != 0 else "0.0%")
             cel.append(f'<div><div class="k">{m}</div><div class="v {cls}">{txt}</div></div>')
     return '<div class="cambios cambios8">' + "".join(cel) + '</div>'
 
@@ -1384,11 +1446,23 @@ def _fmt_fecha(f):
     return f.strftime("%d/%m/%Y") if f else "—"
 
 
+def _fecha_dt(f):
+    """date de una fecha (date, datetime o texto AAAA-MM-DD); None si no hay."""
+    if hasattr(f, "hour"):
+        return f.date()
+    if hasattr(f, "strftime"):
+        return f
+    try:
+        return datetime.date.fromisoformat(str(f)[:10])
+    except ValueError:
+        return None
+
+
 def _money_dec(m):
     v = _n(m)
     if v is None:
         return "—"
-    return f"US&#36;&nbsp;{v:,.2f}" if v >= 0.1 else f"US&#36;&nbsp;{v:,.4f}"
+    return "US&#36;&nbsp;" + ar(f"{v:,.2f}" if v >= 0.1 else f"{v:,.4f}")
 
 
 def _svg_dps(anuales):
@@ -1407,7 +1481,7 @@ def _svg_dps(anuales):
     for k in range(5):
         v = vmax * k / 4
         yy = Y(v)
-        grid += f'<line x1="{ml}" y1="{yy:.1f}" x2="{W - mr}" y2="{yy:.1f}" stroke="#e5e7eb" stroke-dasharray="2 3"/><text x="{ml - 6}" y="{yy + 4:.1f}" font-size="11" text-anchor="end" fill="#9ca3af">${v:.2f}</text>'
+        grid += f'<line x1="{ml}" y1="{yy:.1f}" x2="{W - mr}" y2="{yy:.1f}" stroke="#e5e7eb" stroke-dasharray="2 3"/><text x="{ml - 6}" y="{yy + 4:.1f}" font-size="11" text-anchor="end" fill="#9ca3af">${ar(f"{v:,.2f}")}</text>'
     paso = max(1, round((y1 - y0) / 6))
     ejes = "".join(f'<text x="{X(y):.1f}" y="{H - 8}" font-size="11" text-anchor="middle" fill="#9ca3af">{y}</text>' for y in range(y0, y1 + 1, paso))
     puntos = ""
@@ -1416,9 +1490,9 @@ def _svg_dps(anuales):
         ancho = 62
         tx = min(max(cx, ml + ancho / 2), W - mr - ancho / 2)
         puntos += (f'<g class="pt"><line x1="{cx:.1f}" y1="{mt}" x2="{cx:.1f}" y2="{H - mb}" class="gu"/>'
-                   f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3" fill="#374151"/><circle cx="{cx:.1f}" cy="{cy:.1f}" r="16" fill="transparent"><title>{y}: US$ {v:.2f}</title></circle>'
+                   f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3" fill="#374151"/><circle cx="{cx:.1f}" cy="{cy:.1f}" r="16" fill="transparent"><title>{y}: US$ {ar(f"{v:,.2f}")}</title></circle>'
                    f'<g class="lb"><rect x="{tx - ancho / 2:.1f}" y="{max(0, cy - 34):.1f}" width="{ancho}" height="22" rx="5" fill="#111827"/>'
-                   f'<text x="{tx:.1f}" y="{max(0, cy - 34) + 15:.1f}" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">{y} · ${v:.2f}</text></g></g>')
+                   f'<text x="{tx:.1f}" y="{max(0, cy - 34) + 15:.1f}" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">{y} · ${ar(f"{v:,.2f}")}</text></g></g>')
     return (f'<svg class="dps" viewBox="0 0 {W} {H}" role="img" aria-label="Dividendo anual por acción">{grid}{ejes}'
             f'<polygon points="{area}" fill="#16a34a" fill-opacity=".10"/><polyline points="{linea}" fill="none" stroke="#16a34a" stroke-width="2"/>{puntos}</svg>')
 
@@ -1431,7 +1505,7 @@ def _frecuencia(tray):
     if not n:
         return None
     nombre = {1: "Anual", 2: "Semestral", 4: "Trimestral", 12: "Mensual"}.get(n, f"{n} pagos por año")
-    meses = ", ".join(_MESES[m - 1] for m in (tray.get("meses_pago") or []) if 1 <= m <= 12)
+    meses = "" if n == 12 else ", ".join(_MESES[m - 1] for m in (tray.get("meses_pago") or []) if 1 <= m <= 12)
     return nombre, meses
 
 
@@ -1442,7 +1516,8 @@ def _tile_recesion(rec):
     txt = {"aumento": "Aumentó", "igual": "Se mantuvo", "recorte": "Recortó", "no_pagaba": "No pagaba"}.get(d)
     if not txt:
         return ""
-    bl = f'<div><div class="l">Dividendo en la recesión</div><div class="v c">{txt}</div><div class="n">Total pagado en 2009 contra el de 2007</div></div>'
+    propia = ", en la moneda de la empresa" if (rec.get("moneda") or "USD") != "USD" else ""      # 24/12/2026: en dólares, una devaluación parecía un recorte
+    bl = f'<div><div class="l">Dividendo en la recesión</div><div class="v c">{txt}</div><div class="n">Total pagado en 2009 contra el de 2007{propia}</div></div>'
     return _tile("s12", "Comportamiento en la recesión 2007-09", '<div class="stats">' + bl + "</div>", ac="#16a34a")
 
 
@@ -1457,7 +1532,6 @@ def seguridad_html(row, nombre=None):
     reg = SDV.de(tk)
     if not reg:
         return ""
-    fecha = SDV.cargar().get("fecha") or ""
     s = reg.get("score")
     cat = SDV.categoria(s) if s is not None else None
     if cat:
@@ -1478,7 +1552,7 @@ def seguridad_html(row, nombre=None):
             f'<div class="sdv-cat" style="background:{color};color:{txt}">{html.escape(nom)}</div></div>'
             f'<div class="sdv-der">{frase_html}<div class="sdv-barra">{flecha}<div class="sdv-tramos">{tramos}</div>'
             f'<div class="sdv-nombres">{nombres}</div></div></div></div>{ley}'
-            f'<div class="sdv-pie"><span>Puntaje de 0 a 100{" · Actualizado al " + html.escape(fecha) if fecha else ""}</span>'
+            f'<div class="sdv-pie"><span>Puntaje de 0 a 100</span>'
             '<span>Herramienta de filtrado inicial, no es una recomendación de inversión.</span></div></div>')
 
 
@@ -1490,35 +1564,65 @@ def tab_dividendos(row, div, rec=None):
     sdv = seguridad_html(row)
     if not div:
         return _env(sdv, dy, _tile("s12", "Fechas y montos", '<div class="fch-sub" style="margin:0">Datos de dividendos no disponibles por ahora (la empresa no paga, o no hubo respuesta).</div>', ac="#16a34a"), _tile_recesion(rec))
-    filas = [_fila_kv("Última fecha ex-dividendo", _fmt_fecha(div.get("ex_fecha")),
+    # 24/12/2026 (error corregido): el recuadro decía siempre «Próximo pago» y en 153 de 247 empresas mostraba uno que ya pasó
+    hoy = datetime.date.today()
+
+    def _fut(x):
+        return bool(_fecha_dt(x) and _fecha_dt(x) >= hoy)
+    ex, pago = _fecha_dt(div.get("ex_fecha")), _fecha_dt(div.get("pago_fecha"))
+    # 25/12/2026 (error corregido): Yahoo a veces deja la fecha de corte del pago anterior; si la lista de abajo tiene uno más nuevo, va ese
+    nuevo = max((d for d in (_fecha_dt(f) for f, m in div.get("ultimos") or [] if m) if d and d <= hoy), default=None)
+    if nuevo and (ex is None or ex < nuevo):
+        ex = nuevo
+    pago = None if (ex and pago and pago < ex) else pago
+    es_proximo = _fut(pago) or _fut(ex)
+    filas = [_fila_kv("Fecha ex-dividendo" if _fut(ex) else "Última fecha ex-dividendo", _fmt_fecha(ex),
                       "Si comprás la acción antes de esta fecha, cobrás ese dividendo; si comprás desde esa fecha, no."),
-             _fila_kv("Fecha de pago", _fmt_fecha(div.get("pago_fecha")), "Día en que la empresa deposita el dividendo."),
-             _fila_kv("Monto por acción (último)", _money_dec(div.get("monto")), "Dólares por acción del último pago.")]
-    if div.get("tasa_anual"):
-        filas.append(_fila_kv("Dividendo anual por acción", _money_dec(div["tasa_anual"]), "Lo que se estima que paga en un año."))
+             # 24/12/2026: Yahoo a veces da la fecha de pago del dividendo anterior (Andina: corte 11/12 y pago 09/11): esa no va
+             _fila_kv("Fecha de pago", _fmt_fecha(pago), "Día en que la empresa deposita el dividendo."),
+             # 25/12/2026: el mismo número que la lista de «Últimos pagos» (en las que solo cotizan en su país diferían por el tipo de cambio de hoy y el de ese día)
+             _fila_kv("Monto por acción (último)", _money_dec(next((m for f, m in div.get("ultimos") or [] if ex and _fecha_dt(f) == ex and m), div.get("monto"))),
+                      "Dólares por acción del último pago.")]
+    # 24/12/2026 (error corregido): Yahoo multiplica el último pago por la cantidad de pagos del año y en las que pagan desparejo no es lo que pagan
+    # (HSBC: 2,00 dólares contra 3,75). Si difiere más de 10 % del dividendo anual con que se saca el rendimiento, va este.
+    anual, app = _n(div.get("tasa_anual")), _n(row.get("dividendo_anual_app"))
+    if app and (not anual or abs(anual / app - 1) > 0.10):
+        anual = app
+    if anual:
+        filas.append(_fila_kv("Dividendo anual por acción", _money_dec(anual), "Lo que se estima que paga en un año."))
     fr = _frecuencia(div.get("trayectoria"))
     if fr:
-        filas.append(_fila_kv("Frecuencia", fr[0] + (f" ({fr[1]})" if fr[1] else ""), "Cada cuánto paga, según los pagos del último año completo."))
+        filas.append(_fila_kv("Frecuencia", fr[0] + (f" ({fr[1]})" if fr[1] else ""), "Cada cuánto paga, según los pagos del último año."))
     cuerpo_izq = '<div class="fch-kv" style="margin-top:0">' + "".join(filas) + "</div>"
     if div.get("ultimos"):
         tip = "Fechas y montos de los pagos; si la empresa no anunció el próximo pago, se ve el último."
         cuerpo_izq += (f'<div class="hv fch-k" title="{html.escape(tip, quote=True)}" style="margin:14px 0 4px;font-size:11.5px;font-weight:600;letter-spacing:.4px;'
                        'text-transform:uppercase;color:#6b7280;display:inline-block">Últimos pagos</div>'
                        '<div class="fch-kv" style="margin-top:0">' + "".join(_fila_kv(_fmt_fecha(f), _money_dec(m)) for f, m in div["ultimos"]) + "</div>")
-    izq = _tile("s4", "Próximo pago", cuerpo_izq, ac="#16a34a")
+    izq = _tile("s4", "Próximo pago" if es_proximo else "Último pago", cuerpo_izq, ac="#16a34a")
     tr = div.get("trayectoria") or {}
     fil2 = []
+    from data import score_dividendo as SDV
+    cif = (SDV.de(str(row.get("ticker") or "").upper()) or {}).get("cifras") or {}
+    crec = {int(k): x / 100 for k, x in (cif.get("crec") or {}).items()} or tr.get("cagr") or {}      # 24/12/2026: el del score (sin extraordinarios), como los años de aumentos
     for n, rot in ((1, "1 año"), (3, "3 años"), (5, "5 años"), (10, "10 años")):
-        v = (tr.get("cagr") or {}).get(n)
+        v = crec.get(n)
         if v is not None:
             txt, cls = _pct_sig(v)
             fil2.append(_fila_kv(f"Crecimiento anual, {rot}", f'<span class="{cls}" style="font-weight:600">{txt}</span>',
-                                 "Cuánto creció por año, en promedio (anual compuesto), el total de dividendos pagados por acción en ese plazo."))
+                                 "Cuánto creció por año, en promedio (anual compuesto), el dividendo por acción en ese plazo, sin los pagos extraordinarios y en la "
+                                 "moneda en que paga la empresa."))
     if not fil2:
         fil2 = [_fila_kv("Historial", "sin datos suficientes")]
     der = _tile("s4", "Crecimiento del dividendo", '<div class="fch-kv" style="margin-top:0">' + "".join(fil2) + "</div>", ac="#16a34a")
     tiles = [sdv, dy, izq, der]
-    m = div.get("metricas") or {}
+    m = dict(div.get("metricas") or {})
+    # 24/12/2026 (error corregido): el payout de flujo de caja y la deuda, con la misma cuenta que el Score de Seguridad del Dividendo de arriba
+    # (data/score_dividendo.json → "cifras"); con el resumen de Yahoo se contradecían en la misma pantalla (Microsoft: 45 % arriba y 972 % abajo)
+    if SDV.de(str(row.get("ticker") or "").upper()):          # el de ganancias también (Yahoo toma un solo pago en las semestrales: Toyota 14 % en lugar de 29 %)
+        m["payout_eps"] = cif["eps"] / 100 if cif.get("eps") is not None else None
+    m["payout_fcf"] = cif["fcf"] / 100 if cif.get("fcf") is not None else None
+    m["deuda_neta_ebitda"] = cif.get("deuda")
     def _pc(v):
         return f"{v * 100:.0f}%" if v is not None else "—"
     bloques = []
@@ -1527,10 +1631,15 @@ def tab_dividendos(row, div, rec=None):
     if m.get("payout_fcf") is not None:
         bloques.append(f'<div><div class="l">Payout de flujo de caja</div><div class="v">{_pc(m["payout_fcf"])}</div><div class="n">Parte del flujo de caja libre que se paga como dividendo</div></div>')
     if m.get("deuda_neta_ebitda") is not None:
-        bloques.append(f'<div><div class="l">Deuda neta / EBITDA</div><div class="v">{m["deuda_neta_ebitda"]:.2f}</div><div class="n">Años de EBITDA que haría falta para pagar la deuda neta</div></div>')
+        bloques.append(f'<div><div class="l">Deuda neta / EBITDA</div><div class="v">{ar(format(m["deuda_neta_ebitda"], ".2f"))}</div><div class="n">Años de EBITDA que haría falta para pagar la deuda neta</div></div>')
     if tr.get("anios_pagando"):
-        bloques.append(f'<div><div class="l">Racha de pagos</div><div class="v">{tr["anios_pagando"]} {"año" if tr["anios_pagando"] == 1 else "años"}</div><div class="n">Pagando dividendos, según el historial disponible</div></div>')
-        bloques.append(f'<div><div class="l">Aumentos seguidos</div><div class="v">{tr.get("anios_crece", 0)} {"año" if tr.get("anios_crece", 0) == 1 else "años"}</div><div class="n">Años consecutivos con aumento del total anual</div></div>')
+        # 24/12/2026 (error corregido): los años de aumentos son los del score y los de las listas de Ideas (data/aumentos.py); antes Coca-Cola decía 23 en
+        # lugar de 64. En las que se separaron de otra (AbbVie) la lista cuenta también los años de la empresa original, así que los pagos no pueden ser menos
+        sube = cif["aumentos"] if cif.get("aumentos") is not None else tr.get("anios_crece", 0)
+        paga = max(tr["anios_pagando"], sube)
+        hasta = f', hasta {cif["aumentos_hasta"]}' if cif.get("aumentos_hasta") else ""       # las que hoy lo están recortando (NetEase, Honeywell…)
+        bloques.append(f'<div><div class="l">Racha de pagos</div><div class="v">{paga} {"año" if paga == 1 else "años"}</div><div class="n">Pagando dividendos, según el historial disponible</div></div>')
+        bloques.append(f'<div><div class="l">Aumentos seguidos</div><div class="v">{sube} {"año" if sube == 1 else "años"}</div><div class="n">Años consecutivos con aumento del total anual{hasta}</div></div>')
     if bloques:
         tiles.append(_tile("s12", "Métricas clave del dividendo", '<div class="stats">' + "".join(bloques) + "</div>", ac="#16a34a"))
     graf = _svg_dps(tr.get("anuales"))
@@ -1540,16 +1649,18 @@ def tab_dividendos(row, div, rec=None):
     return _env(*tiles)
 
 
-def metricas_competidor(estados):
+def metricas_competidor(estados, ticker=None):
     """v1.5.46: los cinco números de la tabla de competidores, de los estados guardados (data/paquetes_yahoo.json):
     crecimiento anual de las ventas y de la ganancia por acción en los últimos 3 años fiscales (anual compuesto), y el último dato de margen
-    operativo, ROIC y deuda neta / EBITDA. None donde no hay dato (o el crecimiento no se puede calcular: ganancia negativa al principio o al final)."""
+    operativo, ROIC y deuda neta / EBITDA. None donde no hay dato (o el crecimiento no se puede calcular: ganancia negativa al principio o al final).
+    25/12/2026 (error corregido): en bancos, aseguradoras y brókers esos tres no van, como dicen el pie de la tabla y la solapa Estados Financieros
+    (Interactive Brokers mostraba un ROIC de 146 % y un margen de 86 %; XP, un margen de −55 %)."""
     from data import af_tablas as _T
     if not estados:
         return {}
     try:      # v1.5.52: ROIC con el capital invertido arreglado (ASML 12 meses daba 642%)
         from data import yahoo_extra as _yx
-        estados = _yx.reparar_roic(_yx.operativo_unico(estados))
+        estados = _yx.deuda_neta_unica(_yx.reparar_roic(_yx.operativo_unico(estados)))
     except Exception:  # noqa: BLE001
         pass
     fy, ttm = _T._anios(estados)
@@ -1565,9 +1676,11 @@ def metricas_competidor(estados):
             return None
         v0, v1 = sr.get(fy[-4]), sr.get(fy[-1])
         return (v1 / v0) ** (1 / 3) - 1 if (v0 and v1 and v0 > 0 and v1 > 0) else None
+    from ui import estados_visual as _ev
+    fin = bool(ticker) and _ev.familia(ticker, estados) == "financiera"
     return {"ventas": cagr("resultados", "Ingresos"), "eps": cagr("resultados", "Ganancia por acción (diluida)"),
-            "mop": ult("ratios", "Margen operativo"), "roic": ult("ratios", "Retorno sobre el capital invertido (ROIC)"),
-            "dne": ult("ratios", "Deuda neta / EBITDA")}
+            "mop": None if fin else ult("ratios", "Margen operativo"), "roic": None if fin else ult("ratios", "Retorno sobre el capital invertido (ROIC)"),
+            "dne": None if fin else ult("ratios", "Deuda neta / EBITDA")}
 
 
 def _tercios(valores, alto_es_bueno=True):
@@ -1604,7 +1717,7 @@ def tab_competidores(row, df, paquetes=None):
     met = {}
     for _, r in tabla.iterrows():
         tk = str(r.get("ticker"))
-        m = dict(metricas_competidor((paquetes.get(tk) or {}).get("estados")))
+        m = dict(metricas_competidor((paquetes.get(tk) or {}).get("estados"), tk))
         d = _n(r.get("dividend_yield_actual"))
         m["dy"] = (d if d <= 1 else d / 100) if d and d > 0 else None
         met[tk] = m
@@ -1620,9 +1733,9 @@ def tab_competidores(row, df, paquetes=None):
         if v is None:
             return '<td style="color:#9ca3af">—</td>'
         if c == "dne":
-            txt = "Caja neta" if v < 0 else f"{v:.1f}x"
+            txt = "Caja neta" if v < 0 else ar(f"{v:,.1f}x")
         else:
-            txt = f"{v * 100:.1f}%".replace("-0.0%", "0.0%")
+            txt = ar(f"{v * 100:,.1f}%".replace("-0.0%", "0.0%"))
         bueno, malo = lim[c]
         col = ""
         if bueno is not None:
@@ -1631,6 +1744,7 @@ def tab_competidores(row, df, paquetes=None):
             elif (v <= malo) if alto else (v >= malo):
                 col = "color:#b91c1c;font-weight:700"
         return f'<td style="{col}">{txt}</td>' if col else f"<td>{txt}</td>"
+    from scoring.engine import puntaje_entero
     filas = []
     for _, r in tabla.iterrows():
         tk = str(r.get("ticker"))
@@ -1639,13 +1753,13 @@ def tab_competidores(row, df, paquetes=None):
         cat_h = f'<span style="color:{texto_categoria(color)};font-weight:700">{_texto_plano_categoria(cat)}</span>' if cat else "—"
         sc = _n(r.get("score_total"))
         sc_h = (f'<span style="display:inline-block;min-width:34px;padding:2px 8px;border-radius:999px;font-weight:700;background:{color};'
-                f'color:{_TEXTO_EN_RELLENO.get(color.lower(), "#ffffff")}">{sc:.0f}</span>') if sc is not None else "—"
+                f'color:{_TEXTO_EN_RELLENO.get(color.lower(), "#ffffff")}">{puntaje_entero(sc)}</span>') if sc is not None else "—"
         me = ' style="background:#f1f5f9"' if tk == t else ""
         filas.append(f'<tr{me}><td><a href="?empresa={html.escape(tk, quote=True)}" target="_self">{html.escape(str(r.get("nombre") or tk))}</a> <span class="tkc">{html.escape(tk)}</span></td>'
                      + "".join(celda(c, met[tk].get(c), alto) for c, _, alto, _ in cols) + f"<td>{sc_h}</td><td>{cat_h}</td></tr>")
     cab = ("<tr><th>Empresa</th>" + "".join(f'<th title="{html.escape(tip, quote=True)}">{tit}</th>' for _, tit, _, tip in cols)
            + "<th>Score de<br>calidad</th><th>Valoración</th></tr>")
-    cuerpo = (f'<div class="fch-sub" style="margin:0 0 8px">Comparación contra empresas de {html.escape(base)}, de mayor a menor capitalización. '
+    cuerpo = (f'<div class="fch-sub" style="margin:0 0 8px">Comparación contra empresas {"del " + html.escape(base[3:]) if base.startswith("el ") else "de " + html.escape(base)}, de mayor a menor capitalización. '
               'En verde, el mejor tercio del grupo en cada columna; en rojo, el peor tercio: así cada empresa se compara con las de su mismo negocio. «—»: sin dato, o no aplica (por ejemplo, el margen operativo, el ROIC y la deuda neta / EBITDA en los bancos).</div>'
               f'<div class="comp-w"><table class="comp comp2">{cab}{"".join(filas)}</table></div>')
     return _env(_tile("s12", "Competidores", cuerpo, ac="#f59e0b"))
@@ -1673,13 +1787,23 @@ def nombre_ceo(g):
     return ""
 
 
-def tab_directivos(g, foto=None):
-    """Directivos (v1.2.53): el CEO en un mosaico grande a la izquierda y el resto del equipo a la derecha. Yahoo no da fotos: el CEO lleva sus iniciales."""
+def _palabras(nombre):
+    import unicodedata
+    t = unicodedata.normalize("NFKD", _sin_honorifico(str(nombre or ""))).encode("ascii", "ignore").decode().lower()
+    return {p for p in re.findall(r"[a-z]+", t) if len(p) > 2}
+
+
+def tab_directivos(g, foto=None, ceo_nombre=None):
+    """Directivos (v1.2.53): el CEO en un mosaico grande a la izquierda y el resto del equipo a la derecha. Yahoo no da fotos: el CEO lleva sus iniciales.
+    `ceo_nombre`: el de la ficha, para cuando Yahoo no le pone «CEO» al cargo (B3: «President of Statutory Auditors»)."""
     dirs = (g or {}).get("directivos") or []
     if not dirs:
         return _env(_tile("s12", "Directivos", '<div class="fch-sub" style="margin:0">No disponible por ahora.</div>', ac="#64748b"))
     ceo = next((d for d in dirs if _es_ceo(d.get("cargo"))), None)
-    resto = [d for d in dirs if d is not ceo]
+    otro = next((d for d in dirs if len(_palabras(d.get("nombre")) & _palabras(ceo_nombre)) >= 2), None) if not ceo and ceo_nombre else None
+    resto = [d for d in dirs if d is not ceo and d is not otro]
+    if otro:
+        ceo = dict(otro, cargo="CEO")
     tiles = []
     if ceo:
         det = []
@@ -1704,13 +1828,13 @@ def tab_accionariado(g):
     g = g or {}
     acc = []
     if g.get("insiders") is not None:
-        acc.append(_fila_kv("En manos de directivos (insiders)", f'{g["insiders"] * 100:.1f}%', "Porcentaje de las acciones que tienen los directivos y miembros del directorio."))
+        acc.append(_fila_kv("En manos de directivos (insiders)", ar(f'{g["insiders"] * 100:.1f}%'), "Porcentaje de las acciones que tienen los directivos y miembros del directorio."))
     if g.get("instituciones") is not None:
-        acc.append(_fila_kv("En manos de instituciones", f'{g["instituciones"] * 100:.1f}%', "Fondos, bancos y otras instituciones."))
+        acc.append(_fila_kv("En manos de instituciones", ar(f'{g["instituciones"] * 100:.1f}%'), "Fondos, bancos y otras instituciones."))
     cuerpo = '<div class="fch-kv" style="margin-top:0">' + "".join(acc) + "</div>" if acc else ""
     if g.get("principales"):
         def _pc(p):
-            return f"{p['pct'] * 100:.2f}%" if p.get("pct") is not None else "—"
+            return ar(f"{p['pct'] * 100:.2f}%") if p.get("pct") is not None else "—"
         fil = "".join(f'<tr><td>{html.escape(p["nombre"])}</td><td>{_pc(p)}</td></tr>' for p in g["principales"])
         cuerpo += f'<div class="comp-w" style="margin-top:12px"><table class="comp"><tr><th>Mayores accionistas institucionales</th><th>% de la empresa</th></tr>{fil}</table></div>'
     if not cuerpo:
@@ -1722,18 +1846,18 @@ def _monto_estado(v, tipo, moneda):
     if v is None:
         return "—"
     if tipo == "pct":
-        return f"{v * 100:.1f}%"
+        return ar(f"{v * 100:,.1f}%")
     if tipo == "x":
-        return f"{v:.2f}x"
+        return ar(f"{v:,.2f}x")
     if tipo == "eps":
-        return f"{v:.2f}"
+        return ar(f"{v:,.2f}")
     a = abs(v)
     for lim, suf in ((1e12, "T"), (1e9, "B"), (1e6, "M")):
         if a >= lim:
-            txt = f"{a / lim:,.2f}{suf}"
+            txt = ar(f"{a / lim:,.2f}") + suf
             break
     else:
-        txt = f"{a:,.0f}"
+        txt = ar(f"{a:,.0f}")
     pre = "US&#36; " if (tipo != "n" and (moneda in (None, "", "USD"))) else ""
     return ("-" if v < 0 else "") + pre + txt
 
@@ -1786,13 +1910,34 @@ SOLO_SCORE = {"Resultado operativo oficial", "Resultado neto para accionistas co
               "Participación minoritaria", "Acciones preferidas"}   # filas que se bajan para el score de dividendos v1
 
 
-def _tabla_estado_html(t, moneda, industria=None):
-    """industria (v1.2.88): {rótulo de la fila: valor} -> suma una última columna con el promedio de la industria (Damodaran); en las filas sin dato queda en blanco."""
+# 24/12/2026 (error corregido): el aviso de los bancos y aseguradoras dice que estas filas no se muestran, y la tabla las mostraba (JPMorgan, margen de flujo
+# libre de −81 %)
+SIN_FINANCIERAS = {"Costo de ventas", "Utilidad bruta", "Resultado operativo", "EBITDA", "Flujo de efectivo libre", "Margen bruto", "Margen operativo",
+                   "Margen de flujo de efectivo libre", "Deuda neta / EBITDA", "Cobertura de intereses (resultado operativo / intereses)",
+                   "Retorno sobre el capital invertido (ROIC)"}      # 25/12/2026: sale del resultado operativo, que en estas empresas no se muestra
+
+
+def _sin_puntas_en_blanco(t, ocultas=()):
+    """24/12/2026 (error de pantalla corregido): en unas 50 fichas la tabla terminaba con un año entero de guiones, porque ese año solo tenía datos en otra de las
+    tablas (Nu 2018, Robinhood 2018), y en algunas empezaba así (Ratios de 12 meses de Vodafone). Saca las columnas en blanco de las dos puntas; una del medio se
+    deja: dice que ese año no hay datos (Talen 2023, el año en que salió de la quiebra)."""
+    ver = [f for f in t["filas"] if f[0] not in ocultas]
+    hay = [any(f[1][i] is not None for f in ver) for i in range(len(t["anios"]))]
+    if not any(hay) or all(hay):
+        return t
+    a, b = hay.index(True), len(hay) - hay[::-1].index(True)
+    return {**t, "anios": list(t["anios"])[a:b], "filas": [[f[0], list(f[1])[a:b], *f[2:]] for f in t["filas"]]}
+
+
+def _tabla_estado_html(t, moneda, industria=None, sin=()):
+    """industria (v1.2.88): {rótulo de la fila: valor} -> suma una última columna con el promedio de la industria (Damodaran); en las filas sin dato queda en blanco.
+    sin: rótulos que no van en esta empresa (SIN_FINANCIERAS en bancos y aseguradoras)."""
+    t = _sin_puntas_en_blanco(t, SOLO_SCORE | set(sin))
     cab = ("<tr><th>Concepto</th>" + "".join(f"<th>{a}</th>" for a in t["anios"])
            + ('<th class="ind-d" title="Promedio de la industria (Damodaran, ene-2026)">Industria</th>' if industria else "") + "</tr>")
     filas = ""
     for rot, vals, tipo in t["filas"]:
-        if rot in SOLO_SCORE:
+        if rot in SOLO_SCORE or rot in sin:
             continue
         negrita = ' class="tot"' if tipo == "t" else ""
         tip = AYUDA_ESTADOS.get(rot)
@@ -1893,8 +2038,12 @@ def tab_estados_parte(est, clave, ticker=None):
         if nota_ind:
             post += f'<div class="fch-nota" style="margin:6px 0 0">{nota_ind}</div>'
     graf = _ev.graficos_html(est, clave, ticker)
+    sin = SIN_FINANCIERAS if ticker and _ev.familia(ticker, est) == "financiera" else ()
+    if sin and clave == "ratios":            # el ROIC y la cobertura no se muestran en los bancos: tampoco su explicación
+        post = post.replace("ROIC = resultado operativo × (1 − tasa de impuesto) ÷ capital invertido (deuda + patrimonio, según Yahoo): "
+                            "cuánto gana la empresa por cada dólar puesto en el negocio. ", "")
     return (f"<style>{_ev.CSS}</style>" + f'<div class="fch-nota" style="margin:0 0 10px">{nota}</div>' + graf
-            + _env(_tile("s12", titulo, _tabla_estado_html(est[clave], moneda, ind) + post, ac=color)))
+            + _env(_tile("s12", titulo, _tabla_estado_html(est[clave], moneda, ind, sin) + post, ac=color)))
 
 
 def tab_gobierno(g):
@@ -1904,8 +2053,10 @@ def tab_gobierno(g):
 
 def tab_noticias(ticker, items):
     """Noticias de la empresa: titulares de Yahoo Finance y links a Yahoo Finance (primero) y CNBC."""
-    t = quote_plus(str(ticker))
+    t = quote_plus(_bolsas.simbolo(ticker))
     enl = [(f"https://finance.yahoo.com/quote/{t}/news/", "Ver más noticias en Yahoo Finance"), (f"https://www.cnbc.com/quotes/{t}?tab=news", "Ver más noticias en CNBC")]
+    if _bolsas.es(ticker):                       # CNBC escribe distinto los símbolos de otras bolsas
+        enl = enl[:1]
     botones = '<div class="fch-links">' + "".join(f'<a href="{html.escape(u, quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(n)} ↗</a>' for u, n in enl) + "</div>"
     if items:
         li = "".join(f'<li><a href="{html.escape(i["link"], quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(i["titulo"])}</a>'

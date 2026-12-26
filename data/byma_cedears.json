@@ -2659,6 +2659,108 @@
    "monto_maximo": 3720000,
    "alcance": "Calificado y No Calificado",
    "fuente": "Nota de BYMA \"Nuevo CEDEAR de ETF habilitado en BYMA\" y ficha de Banco Comafi (emisor); no figura en el PDF del 16/09/2026"
+  },
+  "ANT": {
+   "nombre": "Anthropic, PBC",
+   "mercado": "NASDAQ",
+   "ratio": "15:1"
+  },
+  "CQQQ": {
+   "nombre": "Invesco China Technology ETF",
+   "mercado": "NYSE",
+   "ratio": "10:1"
+  },
+  "IGPT": {
+   "nombre": "Invesco AI and Next Gen Software ETF",
+   "mercado": "NYSE",
+   "ratio": "10:1"
+  },
+  "INDA": {
+   "nombre": "iShares MSCI India ETF",
+   "mercado": "CBOE",
+   "ratio": "10:1"
+  },
+  "XSMO": {
+   "nombre": "Invesco S&P SmallCap Momentum ETF",
+   "mercado": "NYSE",
+   "ratio": "15:1"
+  },
+  "ILIT": {
+   "nombre": "iShares Lithium Miners and Producers ETF",
+   "mercado": "NASDAQ GM",
+   "ratio": "3:1"
+  },
+  "REMX": {
+   "nombre": "VanEck Rare Earth and Strategic Metals ETF",
+   "mercado": "NYSE Arca",
+   "ratio": "13:1"
+  },
+  "DBB": {
+   "nombre": "Invesco DB Base Metals Fund",
+   "mercado": "NYSE Arca",
+   "ratio": "5:1"
+  },
+  "DBA": {
+   "nombre": "Invesco DB Agriculture Fund",
+   "mercado": "NYSE Arca",
+   "ratio": "6:1"
+  },
+  "WEAT": {
+   "nombre": "Teucrium Wheat Fund",
+   "mercado": "NYSE Arca",
+   "ratio": "5:1"
+  },
+  "JMOM": {
+   "nombre": "JPMorgan US Momentum Factor ETF",
+   "mercado": "NYSE Arca",
+   "ratio": "17:1"
+  },
+  "NU": {
+   "nombre": "NU Holdings Ltd/Cayman Islands",
+   "mercado": "NYSE",
+   "ratio": "2:1"
+  },
+  "SBS": {
+   "nombre": "Sabesp ADR",
+   "mercado": "NYSE",
+   "ratio": "1:2"
+  },
+  "QLD": {
+   "nombre": "ProShares Ultra QQQ",
+   "mercado": "NYSE Arca",
+   "ratio": "15:1"
+  },
+  "SSO": {
+   "nombre": "ProShares Ultra S&P 500",
+   "mercado": "NYSE Arca",
+   "ratio": "15:1"
+  },
+  "B3SA3": {
+   "nombre": "B3 S.A. - Brasil, Bolsa, Balcão",
+   "mercado": "B3",
+   "ratio": "1:1"
+  },
+  "RDOR3": {
+   "nombre": "Rede D'Or São Luiz S.A.",
+   "mercado": "B3",
+   "ratio": "1:1"
+  },
+  "EQTL3": {
+   "nombre": "Equatorial S.A.",
+   "mercado": "B3",
+   "ratio": "1:1"
   }
- }
+ },
+ "actualizaciones": [
+  {
+   "fecha": "30/11/2026",
+   "que": "PDF «CEDEARs Negociables en BYMA» actualizado al 30/11/2026: se suman ANT, CQQQ, IGPT, INDA, XSMO, ILIT, REMX, DBB, DBA, WEAT, JMOM, NU y SBS; ningún ratio cambió. CORN, GSG, SOYB e IWDA no figuran en ese PDF, pero siguen operando (Yahoo, precios en pesos del 24/12/2026).",
+   "fuente": "https://cdn.prod.website-files.com/6697a441a50c6b926e1972e0/6b0dd19e7f95b3edaf319a6b_BYMA-CEDEARs-2026_11_30.pdf"
+  },
+  {
+   "fecha": "21/12/2026",
+   "que": "QLD y SSO (15:1), B3SA3, RDOR3 y EQTL3 (1:1)",
+   "fuente": "https://www.byma.com.ar/newsroom/byma-incorpora-5-nuevos-cedears-etf-y-acciones-brasilenas ; ratios 1:1: https://dolarhoy.com/mercado/la-cnv-autoriza-cinco-nuevos-cedears-llegan-dos-etfs-de-ee-uu-y-tres-empresas-brasilenas-2026121113580"
+  }
+ ]
 }

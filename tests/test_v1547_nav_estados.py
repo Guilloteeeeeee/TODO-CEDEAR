@@ -13,7 +13,8 @@ n = M.nav_html("?pagina=ideas")
 chk("Atrás" in n and "Inicio" in n and 'href="?pagina=ideas"' in n and 'href="?inicio=0"' in n and "<svg" in n, "Atrás (con su página madre) e Inicio, con flechita y casita")
 chk("#1d4ed8" in M.CSS_NAV and "history.back()" in M.SCRIPT_ATRAS and "location.origin" in M.SCRIPT_ATRAS, "en azul; Atrás usa el historial solo dentro del sitio")
 app = open("app.py", encoding="utf-8").read()
-chk("{SCRIPT_ATRAS}" in app and "if en_quienes or en_cartera or en_ideas or en_mapa:" in app and 'class="emp-vol">{nav_html(' in app, "Atrás · Inicio en todas las páginas")
+chk("{SCRIPT_ATRAS}" in app and "if en_cartera or en_ideas or en_mapa:" in app and 'st.query_params.get("empresa") or en_quienes:' in app
+    and 'class="emp-vol">{nav_html(' in app, "Atrás · Inicio en todas las páginas (Quiénes somos, en la misma fila que el buscador)")
 chk("Volver al inicio</a>" not in app and ">← Volver a" not in app, "sin los «Volver» viejos")
 df = pd.DataFrame(json.load(open("data/cache_datos.json", encoding="utf-8"))["data"])
 L = I.cargar_listas()
@@ -25,8 +26,8 @@ chk([x["dy"] for x in o] == sorted(x["dy"] for x in o), "ordenar de menor a mayo
 chk("id-c-tipo" not in I.lista_html("reyes", I.miembros("reyes", df, listas=L), L), "Tipo solo donde hay ETFs")
 chk("#d3e6fa" in I.CSS and "text-align:center" in I.CSS, "títulos celestes y centrados como la tabla principal")
 P = PY.cargar()[0]
-chk(len(P) == 323 and all(v.get("estados") for v in P.values()), "estados de las 323 empresas")
-chk(len(json.load(open("data/fichas.json", encoding="utf-8"))["datos"]) == 323, "fichas de las 323")
+chk(len(P) == 348 and all(v.get("estados") for v in P.values()), f"estados de las 348 empresas ({len(P)})")
+chk(len(json.load(open("data/fichas.json", encoding="utf-8"))["datos"]) == 348, "fichas de las 348")
 chk([k for k, _, _ in F.PARTES_ESTADOS] == ["resultados", "balance", "flujo", "ratios"], "subsolapas en orden")
 for k in ("resultados", "balance", "flujo"):
     g = EV.graficos_html(P["KO"]["estados"], k)

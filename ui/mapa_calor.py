@@ -130,6 +130,16 @@ def _var_grupo(lst):
     return num / den if den else None
 
 
+# 24/12/2026 (error de pantalla corregido): con la letra Inter (21/12), más ancha que la anterior, 37 de 435 textos se salían de su recuadro.
+# Ancho de cada letra (en veces el tamaño de la letra), medido en la página.
+_ANCHO_LETRA = {**dict.fromkeys("0123456789", .63), "+": .64, "-": .47, "−": .64, ",": .29, ".": .31, "%": .88, "W": 1.06, "M": .93, "I": .31, "J": .6, "L": .6,
+                "E": .64, "F": .62, "T": .69, "P": .69, "S": .69, "B": .7, "R": .7, "Z": .67, "Q": .8, "O": .8, "G": .79, "N": .78, "H": .77, "C": .77, "A": .77}
+
+
+def _ancho_texto(s):
+    return sum(_ANCHO_LETRA.get(c, .75) for c in str(s or "")) or 1.0
+
+
 def _layout(grupos, ancho, alto, banda, px_min):
     """Dos niveles: primero los grupos (sectores) y adentro sus recuadros. Devuelve las piezas HTML de un mapa de `ancho` x `alto` unidades.
     `banda`: alto (en unidades) del rótulo de cada sector. `px_min`: tamaño mínimo de letra (en unidades) para escribir algo en un recuadro."""
@@ -152,9 +162,11 @@ def _layout(grupos, ancho, alto, banda, px_min):
                 continue
             tk = str(z.get("tk") or "")
             fs = min(tw / (max(len(tk), 3) * 0.64), th / 2.5, banda * 1.6) * 0.84      # v1.5.34: letra un 16% más chica, con aire alrededor (queda más prolija)
+            fs = min(fs, tw * 0.94 / _ancho_texto(tk))
             txt = ""
             if fs >= px_min:
-                v2 = f'<span class="mpc-v" style="font-size:{fs * 0.78:.3f}cqw">{_fmt_var(z.get("var"))}</span>' if th >= fs * 2.35 else ""
+                fv = min(fs * 0.78, tw * 0.94 / _ancho_texto(_fmt_var(z.get("var"))))
+                v2 = f'<span class="mpc-v" style="font-size:{fv:.3f}cqw">{_fmt_var(z.get("var"))}</span>' if th >= fs * 2.35 else ""
                 txt = f'<span class="mpc-k" style="font-size:{fs:.3f}cqw">{html.escape(tk)}</span>{v2}'
             tip = " · ".join(x for x in (str(z.get("nombre") or tk), _fmt_precio(z.get("precio")), _fmt_var(z.get("var"))) if x)
             tiles.append(f'<a class="mpc-t" href="{html.escape(z.get("href") or "#", quote=True)}" target="_self" title="{html.escape(tip, quote=True)}" '
@@ -207,7 +219,7 @@ CSS = """
 """
 
 
-def mapa_html(items, titulo, activo, hay_var=True, texto_precios=None, nota_tam="", sin_cabecera=False):
+def mapa_html(items, titulo, activo, hay_var=True, nota_tam="", sin_cabecera=False):
     """La pantalla completa: título, interruptor Empresas | ETFs, leyenda de colores, el mapa (versión de compu y versión de celular) y una nota al pie."""
     grupos = armar_grupos(items)
     sw = "".join(f'<a href="?pagina=mapa&tipo={k}" target="_self"{" class=on" if k == activo else ""}>{t}</a>' for k, t in (("empresas", "Empresas"), ("etfs", "ETFs")))
@@ -223,9 +235,8 @@ def mapa_html(items, titulo, activo, hay_var=True, texto_precios=None, nota_tam=
     if not hay_var:
         aviso = ('<p class="mpc-nota" style="color:#b45309">Por ahora no pudimos traer la variación de hoy: los recuadros se ven en gris. '
                  'Se actualiza sola en la próxima carga.</p>')
-    hora = f" Datos al {texto_precios}." if texto_precios else ""
     nota = (f'<p class="mpc-nota">Cada recuadro es una {"empresa" if activo == "empresas" else "ETF"}; el color muestra cuánto subió o bajó hoy respecto del cierre anterior '
-            f'(rojo = baja, verde = suba, gris = sin cambios o sin dato). {nota_tam}{hora} Tocá un recuadro para abrir su ficha. '
+            f'(rojo = baja, verde = suba, gris = sin cambios o sin dato). {nota_tam} Tocá un recuadro para abrir su ficha. '
             f'Es información de mercado, no una recomendación.</p>')
     if sin_cabecera:      # v1.5.43: el título, el interruptor y la leyenda van en la fila de Streamlit, junto al buscador (ver cabecera_html)
         return f'<div class="mpc-w mpc-w2">{aviso}{cuerpo}{nota}</div>'

@@ -8,6 +8,7 @@ from urllib.parse import quote, quote_plus
 from ui import etf_iconos as _ic
 from ui import ficha as F
 from ui.banderas import bandera_html
+from ui.numeros import ar
 from ui.tabla_visual import _money, _n, barra_52s_html, var_html
 
 INTRO = ("Un ETF es una canasta de activos (acciones, bonos o materias primas) que se compra como si fuera una sola acción. "
@@ -120,8 +121,13 @@ div[data-testid="stElementContainer"]:has(.etf-t){margin-top:0!important}
 # --- numeros ---------------------------------------------------------------------------------------------------------------
 
 def _usd(v):
-    """US$ 580.1 (un decimal, punto) o '—'."""
+    """US$ 580,1 (un decimal) o '—'."""
     return _money(v) if _n(v) else "—"
+
+
+def _pago(v):
+    """Un dividendo: los de menos de diez centavos, con cuatro decimales (CQQQ pagó 0,0030 dólares y decía 0,00)."""
+    return F._money_dec(v) if _n(v) and 0 < _n(v) < 0.1 else _usd(v)
 
 
 def aum_texto(v):
@@ -132,12 +138,12 @@ def comision_texto(v):
     x = _n(v)
     if x is None:
         return "—"
-    return f"{x:.2f}%" if x >= 0.1 else f"{x:.3f}%"
+    return ar(f"{x:.2f}%" if x >= 0.1 else f"{x:.3f}%")
 
 
 def _pct(v, dec=2):
     x = _n(v)
-    return f"{x:.{dec}f}%" if x is not None else "—"
+    return ar(f"{x:.{dec}f}%") if x is not None else "—"
 
 
 def _fecha(f):
@@ -398,7 +404,7 @@ def _barras(items, vacio, universo=None):
                 sim = f"<b>{sim}</b>"
             nom = f'{sim} · {nom}' if nom else sim
         col = COLORES[k % len(COLORES)]
-        out.append(f'<div class="nm">{nom}</div><div class="pc">{i["pct"]:.1f}%</div>'
+        out.append(f'<div class="nm">{nom}</div><div class="pc">{ar(format(i["pct"], ".1f"))}%</div>'
                    f'<div class="bar"><i style="width:{max(2.0, i["pct"] / tope * 100):.0f}%;background:{col}"></i></div>')
     return '<div class="etf-hold">' + "".join(out) + "</div>"
 
@@ -420,7 +426,7 @@ def torta_html(items):
         ini = fin
         bnd = bandera_html(i["nombre"], chica=True) if not i.get("_gris") else ""
         bnd = "" if bnd in ("—", html.escape(i["nombre"])) else bnd + " "
-        filas.append(f'<div class="lg"><i style="background:{col}"></i><span class="nm">{bnd}{html.escape(i["nombre"])}</span><span class="pc">{i["pct"]:.1f}%</span></div>')
+        filas.append(f'<div class="lg"><i style="background:{col}"></i><span class="nm">{bnd}{html.escape(i["nombre"])}</span><span class="pc">{ar(format(i["pct"], ".1f"))}%</span></div>')
     return (f'<div class="etf-torta"><div class="pie" role="img" aria-label="Gráfico de torta por país" style="background:conic-gradient({", ".join(tramos)})"></div>'
             f'<div class="lgs">{"".join(filas)}</div></div>')
 
@@ -503,9 +509,10 @@ def tab_resumen(e, d, precio, cedear=None):
     nav = _n(d.get("nav"))
     c = [k("Precio", _usd(p), "Precio al que cotiza una unidad del ETF en el mercado.")]
     c.append(k("NAV (valor por unidad)", _usd(nav), "Net Asset Value: lo que valen realmente los activos que tiene el ETF, dividido por la cantidad de unidades emitidas. El precio de mercado suele estar muy cerca."))
-    if p and nav and nav > 0:
-        dif = (p / nav - 1) * 100
-        c.append(k("Precio vs NAV", f"{dif:+.2f}%", "Si es positivo, el ETF cotiza con prima (más caro que sus activos); si es negativo, con descuento. En los ETFs grandes suele ser mínimo."))
+    p_nav = _n(d.get("precio_nav")) or p          # el precio del mismo día que el NAV (ver _extras_etf en app.py)
+    if p_nav and nav and nav > 0:
+        dif = (p_nav / nav - 1) * 100
+        c.append(k("Precio vs NAV", ar(f"{dif:+.2f}%"), "Si es positivo, el ETF cotiza con prima (más caro que sus activos); si es negativo, con descuento. En los ETFs grandes suele ser mínimo."))
     c.append(k("AUM (patrimonio)", aum_texto(d.get("aum")), "Activos bajo gestión: el dinero total que tiene invertido el ETF."))
     com = _n(d.get("comision"))
     c.append(k("Comisión anual", comision_texto(com), "Lo que cobra el ETF por año (expense ratio), como porcentaje de lo invertido. Ya está descontada del precio; no se paga aparte."))
@@ -516,17 +523,17 @@ def tab_resumen(e, d, precio, cedear=None):
         if _n(d.get("rendimiento")):
             c.append(k("Rendimiento por dividendo", _pct(d["rendimiento"]), "Dividendos pagados en el último año como porcentaje del precio actual."))
         if _n(d.get("dividendo_anual")) or _n(div.get("total_12m")):
-            c.append(k("Dividendo anual por unidad", _usd(d.get("dividendo_anual") or div.get("total_12m")), "Suma de lo pagado en los últimos 12 meses por cada unidad del ETF."))
+            c.append(k("Dividendo anual por unidad", _pago(d.get("dividendo_anual") or div.get("total_12m")), "Suma de lo pagado en los últimos 12 meses por cada unidad del ETF."))
         if div.get("frecuencia"):
             c.append(k("Frecuencia de pago", html.escape(div["frecuencia"]), "Cada cuánto paga: mensual, trimestral, semestral o anual."))
         if div.get("ultimo") and div["ultimo"].get("fecha"):
             u = div["ultimo"]
-            c.append(k("Último pago", f'{_usd(u.get("monto"))} · {_fecha(u["fecha"])}', "Monto por unidad y fecha del último dividendo."))
+            c.append(k("Último pago", f'{_pago(u.get("monto"))} · {_fecha(u["fecha"])}', "Monto por unidad y fecha del último dividendo."))
     lo, hi = _n(d.get("min_52s")), _n(d.get("max_52s"))
     if lo and hi and hi > lo:
         c.append(k("Rango de 52 semanas", f"{_money(lo)} – {_money(hi)}", "Del precio más bajo al más alto de los últimos 12 meses."))
     if _n(d.get("beta")):
-        c.append(k("Beta (3 años)", f"{d['beta']:.2f}", "Cuánto se mueve el ETF respecto del mercado: 1 se mueve igual; más de 1, más que el mercado; menos de 1, menos."))
+        c.append(k("Beta (3 años)", ar(f"{d['beta']:.2f}"), "Cuánto se mueve el ETF respecto del mercado: 1 se mueve igual; más de 1, más que el mercado; menos de 1, menos."))
     cuerpo = '<div class="fch-kv" style="margin-top:0">' + "".join(c) + "</div>"
     cifras = F._tile("s6", "Cifras", cuerpo, ac="#0369a1")
     return F._env(arriba, datos_h, cifras)

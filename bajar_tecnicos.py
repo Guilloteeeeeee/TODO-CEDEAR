@@ -63,6 +63,7 @@ def _lote(yf, simbolos):
 
 def main(elegidos=None):
     import yfinance as yf
+    from data import bolsas
     mapa = {t: t for t in _tickers_empresas()}                                  # ticker de la app -> simbolo de Yahoo
     for e in et.cargar():
         mapa.setdefault(e["ticker"], et.simbolo_yahoo(e))
@@ -76,12 +77,13 @@ def main(elegidos=None):
     print(f"Bajando el historial de {len(items)} empresas y ETFs (de a {LOTE}, con pausa; no cierres la ventana)...")
     for i in range(0, len(items), LOTE):
         grupo = items[i:i + LOTE]
-        dfs = _lote(yf, [s for _, s in grupo])
+        dfs = _lote(yf, [s for t, s in grupo if not bolsas.es(t)])           # las de otra bolsa van de a una, en dólares
         for t, s in grupo:
             df = dfs.get(s)
             if df is None or len(df) < 30:                                       # reintento uno por uno
                 try:
-                    df = yf.Ticker(s).history(period="14mo", interval="1d", auto_adjust=False)
+                    df = bolsas.Ticker(t).history(period="14mo", interval="1d", auto_adjust=False) if bolsas.es(t) else yf.Ticker(s).history(
+                        period="14mo", interval="1d", auto_adjust=False)
                 except Exception:  # noqa: BLE001
                     df = None
             pares, vol = _series(df)

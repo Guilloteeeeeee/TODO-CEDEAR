@@ -169,6 +169,36 @@ _G_TANDA3 = {
 for _ind, _tks in _G_TANDA3.items():
     _G[_ind] = (_G.get(_ind, "") + " " + _tks).strip()
 
+# Tanda 4 (v1.5.141): los CEDEARs que faltaban
+_G_TANDA4 = {
+    "Semiconductor": "SKHY",
+    "Computers/Peripherals": "SMSN",
+    "Electronics (General)": "HHPD",
+    "Computer Services": "NEC1",
+    "Shoe": "ADS",
+    "Auto & Truck": "MBG NSAN",
+    "Electronics (Consumer & Office)": "PCRF",
+    "Retail (Special Lines)": "LREN3",
+    "Retail (General)": "MGLU3",
+    "Food Processing": "BSN",
+    "Household Products": "NATU3",
+    "Chemical (Diversified)": "BAS",
+    "Drugs (Pharmaceutical)": "BAYN",
+    "Healthcare Support Services": "HAPV3",
+    "Utility (General)": "EOAN EQTL3",
+    "Software (System & Application)": "ANT",
+    "Information Services": "B3SA3",
+    "Hospitals/Healthcare Facilities": "RDOR3",
+    "Telecom. Services": "DTEA",
+    "Oil/Gas (Production and Exploration)": "PRIO3",
+    "Transportation": "RENT3",
+    "Electrical Equipment": "WEGE3",
+    "Banks (Regional)": "BBAS3",
+    "Brokerage & Investment Banking": "BPA11",
+}
+for _ind, _tks in _G_TANDA4.items():
+    _G[_ind] = (_G.get(_ind, "") + " " + _tks).strip()
+
 MAPA = {t: ind for ind, tks in _G.items() for t in tks.split()}
 
 # Industrias donde los márgenes/EV de Damodaran NO se pueden comparar con una empresa común (financieras): en la ficha se muestran solo PER, P/B, ROE y margen neto.
@@ -186,6 +216,9 @@ _R = {
 }
 for _r3, _t3 in {"emergentes": "ABEV AGRO AKO-B ARCO ASR BAK BBD BIOX BSBR CAAP CX EMBJ GGB GLOB GPRK JMIA JOYY KEP KOF LAR LND PAC PKX SBS SDA SID SUZ TS TIMB TV TX UGP VIST VIV WB ", "europa": "AEG E NOK", "aus_nz_canada": "BB CLS NG", "japon": "MFG NMR"}.items():   # Tanda 3 (v1.5.37)
     _R[_r3] = _R[_r3] + " " + _t3
+for _r4, _t4 in {"emergentes": "SKHY SMSN HHPD BBAS3 BPA11 HAPV3 LREN3 MGLU3 NATU3 PRIO3 RENT3 WEGE3 B3SA3 RDOR3 EQTL3", "europa": "ADS BAS BAYN BSN DTEA EOAN MBG",
+                 "japon": "NEC1 NSAN PCRF"}.items():   # Tanda 4 (v1.5.141)
+    _R[_r4] = _R[_r4] + " " + _t4
 REGION = {t: r for r, tks in _R.items() for t in tks.split()}
 REGION_TXT = {"us": "empresas de EE.UU.", "emergentes": "empresas de mercados emergentes", "europa": "empresas de Europa", "aus_nz_canada": "empresas de Australia, Nueva Zelanda y Canadá",
               "japon": "empresas de EE.UU. (no hay planilla de Japón)"}

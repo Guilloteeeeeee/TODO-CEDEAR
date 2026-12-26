@@ -171,7 +171,8 @@ def _parrafos(frases):
 
 def _tarjeta_html(x):
     k, t = tarjeta(x)
-    return f'<div class="cv-tj">{_md(t).replace("<b>", f"<b style=\"color:{COL_CLASE.get(k, "#0f172a")}\">", 1)}</div>'
+    color = COL_CLASE.get(k, "#0f172a")
+    return '<div class="cv-tj">' + _md(t).replace("<b>", f'<b style="color:{color}">', 1) + "</div>"
 
 
 def _cuerpo(frases):
@@ -246,7 +247,8 @@ def visual_html(res, edad, perfil, nombre="", fecha="", previa=None):
             lis = ""
             while j < len(fr) and re.match(r"^\d+\. ", fr[j]):
                 n_ += 1
-                lis += f"<li><span>{n_}.</span><div>{_ajuste(re.sub(r'^\d+\. ', '', fr[j]))}</div></li>"
+                punto = re.sub(r"^\d+\. ", "", fr[j])
+                lis += f"<li><span>{n_}.</span><div>{_ajuste(punto)}</div></li>"
                 j += 1
             cuerpo += f'<ol class="cv-pasos">{lis}</ol>'
             i = j

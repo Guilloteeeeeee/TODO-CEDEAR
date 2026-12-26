@@ -32,10 +32,16 @@ def cargar(ruta=None):
     return _CACHE[ruta]
 
 
-def corregir_pagos(ticker, pagos, serie, reg=None):
-    """Pagos [[fecha, monto], ...] con las correcciones del registro para esa serie («dolares» o «local»)."""
+def corregir_pagos(ticker, pagos, serie, reg=None, solo_errores=False):
+    """Pagos [[fecha, monto], ...] con las correcciones del registro para esa serie («dolares» o «local»). `solo_errores`: para lo que se muestra
+    en la ficha, que es el total pagado; las de tipo «extraordinario» son para medir el dividendo regular en el score."""
     reg = reg if reg is not None else cargar()
-    cs = [c for c in reg.get("pagos", []) if c.get("ticker") == ticker and c.get("serie") == serie]
+    if serie == "dolares" and pagos:
+        # 24/12/2026: los pagos que Yahoo perdió, desde el segundo registro (data/pagos_sa.py); antes de corregir, para que un pago borrado a mano no vuelva
+        from data import pagos_sa
+        pagos = pagos_sa.completos(ticker, pagos)
+    cs = [c for c in reg.get("pagos", []) if c.get("ticker") == ticker and c.get("serie") == serie
+          and not (solo_errores and c.get("tipo") == "extraordinario")]
     if not cs or not pagos:
         return pagos
     out = []

@@ -113,6 +113,11 @@ Los colores de las categorías del Score de Seguridad del Dividendo salen de `da
 - Con íconos de línea, el mismo juego en los dos modos. La elegida se ilumina igual que el título elegido de la tabla: letra, ícono y subrayado en `#0F6FB8` (claro) y `#74ACDF` (oscuro). También las solapas de adentro (Estados Financieros).
 - «Análisis Fundamental» pasa a **«Nuestro Análisis»** (lupa con barritas) y «Análisis Técnico y Rendimiento» pasa a **«Técnico»**.
 
+### Zona razonable, en la solapa Valuación (Guille, 26/12/2026: «me gusta, de acuerdo»)
+
+- Debajo del Fair Value: cartelito de dos renglones, «Zona razonable» con su «?» (13 px) y el rango en negrita (14,5 px). Fondo `#FDF0BD`, letra `#713F12`, esquinas de 12 px.
+- En «Precio contra el Fair Value de cada método»: franja de 18 px de alto detrás de la línea, `#EAB308` al 42 %, con su renglón en la leyenda. En el modo oscuro se invierte con el resto de la ficha.
+
 ## 11. Pendiente (no decidido)
 
 - El modo oscuro propio de lo que falta: fichas, mapa, ideas, cartera y los paneles (Filtro, Noticias, Calendario, menú). Hoy se invierten los colores.

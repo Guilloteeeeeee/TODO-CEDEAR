@@ -340,6 +340,44 @@
       ],
       "cargado": "2026-11-23",
       "sin_requisito": "XP no publica el requisito regulatorio de su CET1 de grupo (medida de gestión): queda No clasificable (Guille 08/12/2026)."
+    },
+    "PAGS": {
+      "cet1": 16.6,
+      "hasta": "2026-09-30",
+      "medida": "Índice de Basilea prudencial del conglomerado PagBank en Brasil (6-K del 3T26: «prudential Basel ratio of 16.6%»; el de gestión es 25,2 %). Es CET1 porque «o capital regulatório do conglomerado é composto exclusivamente por capital principal» (Moody's Local, 19/01/2026).",
+      "fuentes": [
+        "https://www.sec.gov/Archives/edgar/data/1712807/000155485526002394/MainDocument.htm",
+        "https://moodyslocal.com.br/wp-content/uploads/2026/01/RelatorioDeCredito_PagBank_Jan26_MLBR.pdf"
+      ],
+      "cargado": "2026-12-25",
+      "requisito": 10.5,
+      "requisito_cargado": "2026-12-25",
+      "requisito_nota": "10,5 % es el mínimo de Basilea total con el adicional de conservación (Moody's Local); como no tiene otro capital que el principal, lo tiene que cubrir todo con ese."
+    },
+    "BBAS3": {
+      "cet1": 10.8,
+      "hasta": "2026-09-30",
+      "medida": "Capital principal (Brasil)",
+      "fuentes": [
+        "https://filemanager-cdn.mziq.com/published/5760dff3-15e1-4962-9e81-322a0b3d0bbd/b93e763e-674c-4ec2-8bbc-324ef8f0fe51",
+        "https://investidor10.com.br/acoes/link_comunicado/BBAS3/52510/"
+      ],
+      "cargado": "2026-12-25",
+      "requisito": 8.0,
+      "requisito_cargado": "2026-12-25",
+      "requisito_nota": "4,5 % + adicionales 3,5 % (conservación 2,5, contracíclico 0, sistémico 1,0), informe de Pilar 3 del 3T25: https://api.mziq.com/mzfilemanager/v2/d/5760dff3-15e1-4962-9e81-322a0b3d0bbd/c6e0e8ad-d475-8f62-08f1-15ca0bbbeab6?origin=1"
+    },
+    "BPA11": {
+      "cet1": 11.64,
+      "hasta": "2026-09-30",
+      "medida": "Capital principal (Brasil), IF.data del Banco Central: capital principal 76,8 mil millones de reales ÷ activos ponderados por riesgo 660,2",
+      "fuentes": [
+        "https://dadosbancarios.com.br/instituicao/btg-pactual-prudencial-1000080336/"
+      ],
+      "cargado": "2026-12-25",
+      "requisito": 8.0,
+      "requisito_cargado": "2026-12-25",
+      "requisito_nota": "4,5 % + adicionales 3,5 % de los bancos del segmento S1 (el mínimo de Basilea total que publica la misma página es 11,5 % = 8,0 + 3,5)"
     }
   }
 }

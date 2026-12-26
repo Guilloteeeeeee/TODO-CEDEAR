@@ -237,3 +237,33 @@ INDUSTRIA.update({
     "XRX": "Equipos y servicios de oficina",
     "TRV": "Seguros de propiedad y accidentes",
 })
+
+# Tanda 4 (v1.5.141): los CEDEARs que faltaban
+INDUSTRIA.update({
+    "SKHY": "Semiconductores",
+    "SMSN": "Electrónica de consumo",
+    "HHPD": "Componentes electrónicos",
+    "NEC1": "Servicios de TI y consultoría",
+    "ADS": "Calzado y ropa deportiva",
+    "MBG": "Fabricantes de autos",
+    "NSAN": "Fabricantes de autos",
+    "PCRF": "Electrónica de consumo",
+    "LREN3": "Indumentaria (comercio minorista)",
+    "MGLU3": "Comercio electrónico",
+    "BSN": "Alimentos envasados",
+    "NATU3": "Cuidado personal y del hogar",
+    "BAS": "Químicos",
+    "BAYN": "Farmacéuticas",
+    "HAPV3": "Seguros de salud",
+    "EOAN": "Servicios eléctricos",
+    "DTEA": "Servicios de telecomunicaciones",
+    "PRIO3": "Exploración y producción de petróleo",
+    "RENT3": "Alquiler de autos",
+    "WEGE3": "Equipos eléctricos y energía",
+    "BBAS3": "Bancos diversificados",
+    "BPA11": "Banca de inversión",
+    "ANT": "Software de aplicaciones",
+    "B3SA3": "Bolsa de valores",
+    "RDOR3": "Hospitales y clínicas",
+    "EQTL3": "Servicios eléctricos",
+})

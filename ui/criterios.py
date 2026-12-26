@@ -18,6 +18,8 @@ import math
 
 import pandas as pd
 
+from ui.numeros import ar
+
 
 
 def _n(x):
@@ -33,7 +35,7 @@ def _money(x):
     v = _n(x)
     if v is None:
         return "—"
-    return f"US&#36;&nbsp;{v:,.1f}" if abs(v) >= 1 else f"US&#36;&nbsp;{v:,.2f}"      # v1.2.60: un decimal con punto (US$ 192.3)
+    return "US&#36;&nbsp;" + ar(f"{v:,.1f}" if abs(v) >= 10 else f"{v:,.2f}")      # un decimal (US$ 192,3); debajo de 10 dólares, dos (US$ 1,53; Guille 26/12/2026)
 
 
 CRITERIOS = [
@@ -54,7 +56,7 @@ CRITERIOS = [
     {"clave": "ps_actual", "nombre": "P/S (precio / ventas)", "col": "ps_actual", "escala": 1.0, "unidad": "x", "paso": 0.5,
      "ayuda": "Cuántas veces las ventas de un año paga el mercado por la empresa."},
     {"clave": "peg_actual", "nombre": "PEG", "col": "peg_actual", "escala": 1.0, "unidad": "x", "paso": 0.5,
-     "ayuda": "El P/E dividido el crecimiento esperado de las ganancias. Solo informativo: no entra al puntaje."},
+     "ayuda": "El P/E dividido el crecimiento esperado de las ganancias. Más bajo = más barata."},
     {"clave": "posicion_52s", "nombre": "Posición en el rango de 52 semanas", "col": "posicion_52s", "escala": 100.0, "unidad": "%", "paso": 10.0,
      "ayuda": "Dónde está el precio entre el mínimo (0%) y el máximo (100%) de las últimas 52 semanas."},
 ]
@@ -139,8 +141,8 @@ def fmt_valor(c, v):
     if c["unidad"] == "%":
         if c["clave"] in CLAVES_TECNICOS:
             return f"{v:+.0f}%" if round(v) else "0%"
-        return f"{v:.2f}%" if c["clave"] == "dividend_yield_actual" else f"{v:.0f}%"
-    return f"{v:.1f}x"
+        return ar(f"{v:.2f}%" if c["clave"] == "dividend_yield_actual" else f"{v:.0f}%")
+    return ar(f"{v:,.1f}x")
 
 
 def celda(c, row):
@@ -158,7 +160,7 @@ def celda(c, row):
         if not x or x <= 0:
             return '<span class="tv2-pr" style="color:#9ca3af" title="No paga dividendo o no hay dato">—</span>'
         pct = x if x > 1 else x * 100
-        return f'<span class="tv2-pr">{pct:.2f}%</span>'
+        return f'<span class="tv2-pr">{ar(f"{pct:.2f}")}%</span>'
     if clave == "posicion_52s":      # v1.2.52: barrita gris con el precio de hoy arriba y minimo / medio / maximo abajo (ui/tabla_visual.py)
         from ui.tabla_visual import barra_52s_html
         return barra_52s_html(row) or '<span class="tv2-pr" style="color:#9ca3af">—</span>'

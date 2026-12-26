@@ -76,6 +76,28 @@ try:
         print(f"  Dividendo anual que no cerraba con Yahoo: {len(_alertas_cache)} empresas (van por mail)")
 except Exception as _ex:  # noqa: BLE001
     _alertas_cache = [{"ticker": "-", "tipo": "error", "detalle": f"no se pudo controlar el dividendo anual: {_ex}"}]
+# 24/12/2026 (error corregido): Yahoo no mandó los precios viejos de alguna → su mediana de la bajada anterior, con aviso (data/cache_seguro.py)
+try:
+    import pandas as pd
+    from data.cache_seguro import conservar_medianas as _cons
+    _filas = _limpiar(df.to_dict(orient="records"))
+    _med = _cons(_filas, _respaldo)
+    if _med:
+        df = pd.DataFrame(_filas)
+        _alertas_cache.extend(_med)
+        print(f"  Medianas que quedaron de la bajada anterior (Yahoo no mandó los precios viejos): {', '.join(sorted({x['ticker'] for x in _med}))}")
+except Exception as _ex:  # noqa: BLE001
+    _alertas_cache.append({"ticker": "-", "tipo": "error", "detalle": f"no se pudo controlar las medianas propias: {_ex}"})
+# 24/12/2026 (error corregido): el rendimiento de hoy de las empresas de afuera, en bruto como su mediana (data/rendimiento.py)
+try:
+    import pandas as pd
+    from data import rendimiento as _RD
+    _filas = _limpiar(df.to_dict(orient="records"))
+    _tocadas = _RD.corregir(_filas, _RD.pagos_yahoo)
+    df = pd.DataFrame(_filas)
+    print(f"  Rendimiento por dividendo en bruto: {len(_tocadas)} empresas de afuera")
+except Exception as _ex:  # noqa: BLE001
+    _alertas_cache.append({"ticker": "-", "tipo": "error", "detalle": f"no se pudo poner en bruto el rendimiento por dividendo: {_ex}"})
 # v1.5.127 (Guille 19/12/2026, blindaje de B1): aviso cuando una empresa cambia de resultado operativo (oficial ↔ Yahoo) en la valuación
 try:
     with open(os.path.join("data", "cache_datos.json"), encoding="utf-8") as _f:

@@ -102,7 +102,7 @@ def filas(df, extras=(), visibles=None):
     return out
 
 
-def excel_bytes(df, fecha_datos=None, aviso="", version="", extras=(), visibles=None):
+def excel_bytes(df, aviso="", version="", extras=(), visibles=None):
     """Contenido del .xlsx (bytes). Hoja "Empresas" con la tabla y hoja "Aviso" con el texto legal, la fecha de los datos y la version."""
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
@@ -133,8 +133,7 @@ def excel_bytes(df, fecha_datos=None, aviso="", version="", extras=(), visibles=
     av.column_dimensions["A"].width = 120
     av["A1"] = "TodoCedears"
     av["A1"].font = Font(bold=True, size=14)
-    av["A2"] = f"Datos al {fecha_datos}" if fecha_datos else "Fecha de los datos no disponible"
-    av["A3"] = f"Versión {version}" if version else ""
+    av["A2"] = f"Versión {version}" if version else ""
     av["A5"] = "Aviso:"
     av["A5"].font = Font(bold=True)
     av["A6"] = aviso or ""
@@ -172,7 +171,7 @@ def filas_etfs(etfs, datos=None, precios=None):
     return out
 
 
-def excel_etfs_bytes(etfs, datos=None, precios=None, fecha_datos=None, aviso="", version=""):
+def excel_etfs_bytes(etfs, datos=None, precios=None, aviso="", version=""):
     """Contenido del .xlsx (bytes) con la tabla de ETFs tal como se ve (filtros y orden elegidos). Misma forma que el de Empresas."""
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
@@ -201,8 +200,7 @@ def excel_etfs_bytes(etfs, datos=None, precios=None, fecha_datos=None, aviso="",
     av.column_dimensions["A"].width = 120
     av["A1"] = "TodoCedears · ETFs"
     av["A1"].font = Font(bold=True, size=14)
-    av["A2"] = f"Datos al {fecha_datos}" if fecha_datos else "Fecha de los datos no disponible"
-    av["A3"] = f"Versión {version}" if version else ""
+    av["A2"] = f"Versión {version}" if version else ""
     av["A5"] = "Aviso:"
     av["A5"].font = Font(bold=True)
     av["A6"] = aviso or ""

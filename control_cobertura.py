@@ -17,13 +17,14 @@ PENDIENTES = {}   # v1.5.39: HWM (ratio 52:1, dato de Guille) y VXX (categoría 
 # No se cargan (o se cargan distinto), con el motivo
 EXCLUIDAS = {
     "Segundo ticker de una empresa que ya tiene ficha (se muestra como segunda línea en la ficha del ADR)":
-        "ABEV3 BBDC3 ITUB3 CSNA3 SUZB3 TIMS3 VALE3 VIVT3 PETR3".split(),
+        "ABEV3 BBDC3 ITUB3 CSNA3 SUZB3 TIMS3 VALE3 VIVT3 PETR3 SBSP3".split(),
     "Ya no cotiza (cerrada, comprada o fusionada)": "AABA TWTR CS SI EA WBA ROKU".split(),   # ROKU: Fox la compró el 06/11/2026 (Guille 15/12: «sacala»)
     "Empresa rusa: sin datos confiables": "ATAD LKOD OGZD NLM MBT".split(),
     "Símbolo mal escrito en la lista de BYMA (hay que confirmarlo con BYMA)": "NYSE UN".split(),
     "No se carga (decisión de Guille, 06/11/2026): el ADR ya no cotiza en EE.UU., no figura en Balanz o no hay datos confiables": "BRFS CAJ CBRD EBR ELP AOCA AUY FMCC FNMA HNPIY SHPW YZCA LFC PTR SNP ORAN TTM PSO TIIAY".split(),
-    "A decidir: acción que cotiza solo en Brasil (reporta en reales, otra fuente de datos)": "BBAS3 BPA11 HAPV3 LREN3 MGLU3 NATU3 PRIO3 RCTB4 RENT3 SBSP3 WEGE3".split(),
-    "A decidir: cotiza en bolsa de Europa o Asia (otra moneda, otra fuente de datos)": "ADS BAS BAYN BSN DTEA EOAN MBG NEC1 SKHY SMSN HHPD PCRF NSAN".split(),
+    # tanda 4 (Guille 25/12/2026): cargadas las 22 de Europa, Asia y Brasil; queda afuera la única sin una relación confiable
+    "Sin datos confiables: BYMA publica 1 CEDEAR = 1.000 acciones, de antes de que Telebras agrupara sus acciones dos veces (10 a 1 en 2011 y en 2016)":
+        "RCTB4".split(),
 }
 # En la app y no en el PDF del 16/09/2026 (nuevos CEDEARs que entran): se dejan
 EXTRAS_APP = {"NU", "JMOM", "ILIT", "REMX", "DBB", "DBA", "WEAT"}

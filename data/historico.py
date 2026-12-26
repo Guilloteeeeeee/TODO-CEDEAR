@@ -80,9 +80,10 @@ def escribir(nombre, datos, carpeta=None):
     """Escribe a un temporal y recién ahí reemplaza (si se corta a la mitad, el archivo bueno no se pierde)."""
     ruta = _ruta(nombre, carpeta)
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    texto = json.dumps(datos, ensure_ascii=False, separators=(",", ":"))      # primero el texto: si algo no se puede guardar, no queda un archivo a medias
     tmp = ruta + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(datos, f, ensure_ascii=False, separators=(",", ":"))
+        f.write(texto)
     os.replace(tmp, ruta)
 
 
@@ -445,7 +446,7 @@ def _ajustar_por_splits(grupos, factor):
     return out
 
 
-def estados_completos(ticker, estados=None, carpeta=None, archivo=None, splits=None, max_anios=10):
+def estados_completos(ticker, estados=None, carpeta=None, archivo=None, splits=None, max_anios=10, misma_definicion=False):
     """Estados para mostrar: los de Yahoo (si hay) más los años guardados que Yahoo ya no trae (misma moneda), ajustados por splits posteriores a su
     captura. Mismo formato que paquetes_yahoo (el más nuevo a la izquierda). Si Yahoo no trajo nada, se arman solo con lo guardado (y su TTM)."""
     tk = str(ticker).upper()
@@ -464,6 +465,8 @@ def estados_completos(ticker, estados=None, carpeta=None, archivo=None, splits=N
     for a, rec in reg["anios"].items():
         if a in actuales or rec.get("moneda", moneda) != moneda:
             continue
+        if misma_definicion and rec.get("fuente") == "SEC" and reg.get("otra_definicion"):      # 24/12/2026: la ficha no mezcla dos definiciones en una fila
+            rec = {k: ({r: x for r, x in v.items() if r not in reg["otra_definicion"]} if k in GRUPOS else v) for k, v in rec.items()}
         extra[a] = _ajustar_por_splits(rec, factor_despues(sp, rec.get("captura_acc", rec.get("captura", ""))))
     if estados and not extra:
         return estados
@@ -511,6 +514,8 @@ def archivar_multiplos(datos, carpeta=None):
 # FOTOS MENSUALES
 # ---------------------------------------------------------------------------------------------------------------------
 def _limpio(v):
+    if isinstance(v, _dt.date):                     # 25/12/2026: las fechas de los dividendos de los ETFs (la foto del mes no se guardaba)
+        return v.isoformat()[:10]
     if isinstance(v, float):
         return None if v != v else round(v, 6)
     if isinstance(v, dict):

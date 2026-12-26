@@ -8,6 +8,8 @@ Compara cuánto cambió el precio de la acción con cuánto cambió el negocio, 
   en «Hoy», los últimos 12 meses informados (estados_completos, también ajustados por splits).
 - Un solo eje (nunca dos escalas). El cambio de vista es solo con CSS (no recarga la página).
 """
+import datetime
+import functools
 import html
 
 from data import af_tablas as _T
@@ -37,24 +39,50 @@ def _precio_en(cierres, anio, mes):
     return None
 
 
+@functools.lru_cache(maxsize=None)
+def _serie_fx(moneda):
+    """((fecha, dólares por unidad), …) de data/historico/monedas.json; () si no está."""
+    from data import historico as _h
+    s = ((_h.leer("monedas.json", {}) or {}).get("monedas") or {}).get(moneda) or {}
+    return tuple(sorted((k, float(x)) for k, x in (s.get("usd_por_unidad") or {}).items() if _n(x)))
+
+
+def _fx(moneda, anio=None, mes=None):
+    """Dólares por unidad de `moneda` al fin de ese mes (sin año: el último guardado); None si no hay dato de esos 45 días."""
+    if (moneda or "USD") == "USD":
+        return 1.0
+    serie = _serie_fx(moneda)
+    if not serie:
+        return None
+    if anio is None:
+        return serie[-1][1]
+    fin = datetime.date(int(anio) + (int(mes) == 12), int(mes) % 12 + 1, 1)
+    antes = [x for x in serie if x[0] < fin.isoformat()]
+    return antes[-1][1] if antes and (fin - datetime.date.fromisoformat(antes[-1][0])).days <= 45 else None
+
+
 def puntos(estados, cierres, precio_hoy, mes_cierre=12):
-    """[(etiqueta, precio, {eps, vps, fps})] de los años fiscales con precio, más «Hoy» (últimos 12 meses y precio de hoy)."""
+    """[(etiqueta, precio, {eps, vps, fps})] de los años fiscales con precio, más «Hoy» (últimos 12 meses y precio de hoy).
+    24/12/2026 (error corregido): el precio está en dólares y las de afuera informan en su moneda; el negocio se pasa a dólares con el tipo de cambio de
+    cada cierre (antes Toyota mostraba «el PER quedó en 0,1» y se comparaba un precio en dólares con una ganancia en yenes)."""
     if not estados or not cierres:
         return []
+    moneda, mes_c = estados.get("moneda") or "USD", int(mes_cierre or 12)
     fy, ttm = _T._anios(estados)
     S = lambda g, r: _T._serie(estados, g, r)      # noqa: E731
     eps, ing, acc, fcf = S("resultados", "Ganancia por acción (diluida)"), S("resultados", "Ingresos"), S("resultados", "Acciones promedio (diluidas)"), S("flujo", "Flujo de efectivo libre")
 
-    def neg(a):
-        return {"eps": _n(eps.get(a)), "vps": (ing[a] / acc[a]) if ing.get(a) is not None and acc.get(a) else None,
-                "fps": (fcf[a] / acc[a]) if fcf.get(a) is not None and acc.get(a) else None}
+    def neg(a, fx):
+        d = {"eps": _n(eps.get(a)), "vps": (ing[a] / acc[a]) if ing.get(a) is not None and acc.get(a) else None,
+             "fps": (fcf[a] / acc[a]) if fcf.get(a) is not None and acc.get(a) else None}
+        return {k: (x * fx if x is not None and fx else None) for k, x in d.items()}
     out = []
     for a in fy:
-        p = _precio_en(cierres, int(a), int(mes_cierre or 12))
+        p = _precio_en(cierres, int(a), mes_c)
         if p:
-            out.append((f"{_MES[int(mes_cierre or 12)]} {a}", p, neg(a)))
+            out.append((f"{_MES[mes_c]} {a}", p, neg(a, _fx(moneda, a, mes_c))))
     if ttm and _n(precio_hoy):
-        out.append(("Hoy", float(precio_hoy), neg(ttm)))
+        out.append(("Hoy", float(precio_hoy), neg(ttm, _fx(moneda))))
     return out
 
 
@@ -67,11 +95,26 @@ def cambios(pts, clave):
     base = vals[0] if vals else None
     if not base or base <= 0:
         return None
-    return [(v / base - 1) if v is not None else None for v in vals]
+    # 25/12/2026 (error corregido): nada cae más de 100 %. Si la ganancia o el flujo pasan a ser negativos, el punto va al piso (−100 %) y dice «negativa»: antes
+    # se leía «la ganancia por acción, −1312%» y esa línea aplastaba a la del precio
+    return [(NEGATIVO if v <= 0 else v / base - 1) if v is not None else None for v in vals]
+
+
+def primero(pts, clave):
+    """Lugar del primer punto donde la métrica existe y es positiva (desde ahí se puede medir el cambio); None si no hay."""
+    return next((i for i, p in enumerate(pts) if (p[2].get(clave) or 0) > 0), None)
+
+
+NEGATIVO = -1.0
 
 
 def _fmt_pct(x):
     return f"{x * 100:+.0f}%".replace("+-", "-")
+
+
+def _fmt_dato(x, nombre):
+    """El cambio de una línea; donde la empresa pierde, «negativa» (ganancia) o «negativo» (flujo libre)."""
+    return _fmt_pct(x) if x != NEGATIVO else "negativo" if nombre.startswith("Flujo") else "negativa"
 
 
 def _grafico(pts, series, ancho=880, alto=300):
@@ -100,15 +143,19 @@ def _grafico(pts, series, ancho=880, alto=300):
             continue
         g.append(f'<polyline points="{" ".join(f"{X(i):.1f},{Y(x):.1f}" for i, x in tramo)}" fill="none" stroke="{color}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
         for i, x in tramo:
-            g.append(f'<circle cx="{X(i):.1f}" cy="{Y(x):.1f}" r="4.5" fill="{color}" stroke="#fff" stroke-width="2"><title>{html.escape(nombre)} · {html.escape(pts[i][0])}: {_fmt_pct(x)}</title></circle>')
+            g.append(f'<circle cx="{X(i):.1f}" cy="{Y(x):.1f}" r="4.5" fill="{color}" stroke="#fff" stroke-width="2"><title>{html.escape(nombre)} · {html.escape(pts[i][0])}: {_fmt_dato(x, nombre)}</title></circle>')
         finales.append([Y(tramo[-1][1]), nombre, tramo[-1][1]])
     finales.sort()
     for k in range(1, len(finales)):
         if finales[k][0] - finales[k - 1][0] < 36:
             finales[k][0] = finales[k - 1][0] + 36
+    if finales and finales[-1][0] > alto - B - 16:           # 25/12/2026: el último rótulo no pisa los años de abajo
+        finales[-1][0] = alto - B - 16
+        for k in range(len(finales) - 2, -1, -1):
+            finales[k][0] = min(finales[k][0], finales[k + 1][0] - 36)
     for y, nombre, x in finales:
         g.append(f'<text x="{ancho - R + 12}" y="{y - 2:.1f}" font-size="13" font-weight="700" fill="#0f172a">{html.escape(nombre)}</text>'
-                 f'<text x="{ancho - R + 12}" y="{y + 14:.1f}" font-size="12.5" fill="#475569">{_fmt_pct(x)}</text>')
+                 f'<text x="{ancho - R + 12}" y="{y + 14:.1f}" font-size="12.5" fill="#475569">{_fmt_dato(x, nombre)}</text>')
     return f'<svg viewBox="0 0 {ancho} {alto}" width="100%" role="img" font-family="inherit">{"".join(g)}</svg>'
 
 
@@ -124,16 +171,23 @@ def _lectura(pts, cp, cm, nombre_m):
     if not cp or not cm or cp[-1] is None or cm[-1] is None:
         return ""
     desde = pts[0][0].lower()
-    txt = f"Desde {desde}, el precio cambió {_fmt_pct(cp[-1])} y la {nombre_m.lower()}, {_fmt_pct(cm[-1])}."
+    art = {"Ventas por acción": "las", "Flujo libre por acción": "el"}.get(nombre_m, "la")      # 24/12/2026: decía «la ventas por acción» y «la flujo libre»
+    if cm[-1] == NEGATIVO:                                   # 25/12/2026: hoy pierde: no hay un porcentaje que diga eso
+        return f"Desde {desde}, el precio cambió {_fmt_pct(cp[-1])} y {art} {nombre_m.lower()} pasó a ser {_fmt_dato(cm[-1], nombre_m)}."
+    txt = f"Desde {desde}, el precio cambió {_fmt_pct(cp[-1])} y {art} {nombre_m.lower()}, {_fmt_pct(cm[-1])}."
     if nombre_m == "Ganancia por acción":
         e0, e1 = pts[0][2].get("eps"), pts[-1][2].get("eps")
         if e0 and e1 and e0 > 0 and e1 > 0:
-            txt += (f" Por eso el PER (cuántos años de ganancia pagás) pasó de {pts[0][1] / e0:.0f} a {pts[-1][1] / e1:.0f}: "
-                    + ("la acción se abarató respecto de lo que gana." if pts[-1][1] / e1 < pts[0][1] / e0 else "la acción se encareció respecto de lo que gana."))
-    elif cp[-1] < cm[-1]:
-        txt += " El negocio creció más que el precio: la acción se abarató respecto de ese número."
+            a, b = pts[0][1] / e0, pts[-1][1] / e1
+            d = 0 if f"{a:.0f}" != f"{b:.0f}" else 1          # 24/12/2026: con un decimal si redondeados dan igual («pasó de 28 a 28: se abarató»)
+            ta, tb = f"{a:.{d}f}".replace(".", ","), f"{b:.{d}f}".replace(".", ",")
+            txt += (f" El PER (cuántos años de ganancia pagás) quedó casi igual, en {tb}." if ta == tb else
+                    f" Por eso el PER (cuántos años de ganancia pagás) pasó de {ta} a {tb}: "
+                    + ("la acción se abarató respecto de lo que gana." if b < a else "la acción se encareció respecto de lo que gana."))
+    elif cp[-1] < cm[-1]:                                   # 25/12/2026: si los dos bajaron, ninguno «creció más»
+        txt += f" El negocio {'cayó menos' if cm[-1] < 0 else 'creció más'} que el precio: la acción se abarató respecto de ese número."
     elif cp[-1] > cm[-1]:
-        txt += " El precio creció más que el negocio: la acción se encareció respecto de ese número."
+        txt += f" El precio {'cayó menos' if cp[-1] < 0 else 'creció más'} que el negocio: la acción se encareció respecto de ese número."
     return txt
 
 
@@ -143,26 +197,34 @@ def precio_vs_html(ticker, estados, cierres, precio_hoy, mes_cierre=None):
     pts = puntos(estados, cierres, precio_hoy, mes)
     if len(pts) < 2:
         return ""
-    cp = cambios(pts, "precio")
-    if not cp:
-        return ""
-    disponibles = [(k, nm, cambios(pts, k)) for k, nm in METRICAS]
-    disponibles = [(k, nm, c) for k, nm, c in disponibles if c and sum(x is not None for x in c) >= 2]
+    # 24/12/2026 (error corregido): cada comparación arranca en el primer año en que el negocio tiene ese dato y es positivo. Antes todas arrancaban en el
+    # primer año guardado y, si ahí faltaba (los años de la SEC no traen todo) o había pérdida, desaparecía: 143 de las 322 fichas no tenían este recuadro
+    # y casi todas las demás mostraban solo la ganancia por acción.
+    disponibles = []
+    for k, nm in METRICAS:
+        ini = primero(pts, k)
+        tramo = pts[ini:] if ini is not None else []
+        c = cambios(tramo, k) if len(tramo) >= 2 else None
+        if c and sum(x is not None for x in c) >= 2 and cambios(tramo, "precio"):
+            disponibles.append((k, nm, c, tramo))
     if not disponibles:
         return ""
     uid = "pv" + "".join(ch for ch in str(ticker) if ch.isalnum())
     radios, vistas = [], []
-    opciones = disponibles + ([("todos", "Las tres", None)] if len(disponibles) > 1 else [])
-    for i, (k, nm, c) in enumerate(opciones):
+    ini = next((i for i, p in enumerate(pts) if all((p[2].get(k) or 0) > 0 for k, _n2, _c, _t in disponibles)), None)      # el primer año con todas
+    juntas = pts[ini:] if ini is not None else []
+    opciones = disponibles + ([("todos", "Las tres" if len(disponibles) == 3 else "Las dos", None, juntas)] if len(disponibles) > 1 and len(juntas) >= 2 else [])
+    for i, (k, nm, c, tramo) in enumerate(opciones):
+        cp = cambios(tramo, "precio")
         radios.append(f'<input type="radio" name="{uid}" id="{uid}-{k}" class="pv-r pv-r-{k}"{" checked" if i == 0 else ""}><label for="{uid}-{k}">{html.escape(nm)}</label>')
         if k == "todos":
-            series = [("Precio de la acción", cp, COLORES["precio"], 3.2)] + [(n2, c2, COLORES[k2], 2) for k2, n2, c2 in disponibles]
+            series = [("Precio de la acción", cp, COLORES["precio"], 3.2)] + [(n2, cambios(tramo, k2), COLORES[k2], 2) for k2, n2, _c, _t in disponibles]
             lectura = ""
         else:
             series = [("Precio de la acción", cp, COLORES["precio"], 3.2), (nm, c, COLORES[k], 2.2)]
-            lectura = _lectura(pts, cp, c, nm)
-        vistas.append(f'<div class="pv-v pv-v-{k}">{_grafico(pts, series)}' + (f'<p class="pv-l">{html.escape(lectura)}</p>' if lectura else "") + "</div>")
-    css_sel = "".join(f".pv-w:has(.pv-r-{k}:checked) .pv-v-{k}{{display:block}}" for k, _, _ in opciones)
+            lectura = _lectura(tramo, cp, c, nm)
+        vistas.append(f'<div class="pv-v pv-v-{k}">{_grafico(tramo, series)}' + (f'<p class="pv-l">{html.escape(lectura)}</p>' if lectura else "") + "</div>")
+    css_sel = "".join(f".pv-w:has(.pv-r-{k}:checked) .pv-v-{k}{{display:block}}" for k, _, _, _ in opciones)
     nota = ("Todas las líneas arrancan en 0% al cierre del primer año fiscal y muestran cuánto cambió cada una desde ahí. Si el precio sube más que el negocio, "
             "la acción se encarece; si sube menos, se abarata. Precio: cierre del mes en que termina cada año fiscal y el de hoy (ajustados por splits). "
             "Negocio: cada año fiscal y, en «Hoy», los últimos 12 meses informados; van por acción para que se puedan comparar con el precio. "

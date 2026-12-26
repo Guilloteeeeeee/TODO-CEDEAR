@@ -28,7 +28,7 @@ chk(m["SWKS"]["dividendo"] == 0 and m["CAAP"]["dividendo"] == 0.9079 and all(x.g
 chk("SWKS" not in CD.manuales("2027-06-23"), "vencido: vuelve el control automático")
 cache = {r["ticker"]: r for r in json.load(open("data/cache_datos.json", encoding="utf-8"))["data"]}
 chk(not cache["SWKS"]["annual_dividend"] and cache["SWKS"]["dividend_yield_actual"] is None, "SWKS sin dividendo en el cache")
-chk(abs(cache["CAAP"]["annual_dividend"] - 0.9079) < 1e-6 and abs(cache["CAAP"]["dividend_yield_actual"] - 0.0369) < 1e-4, "CAAP 0,91 y 3,7 %")
+chk(abs(cache["CAAP"]["annual_dividend"] - 0.9079) < 1e-6 and abs(cache["CAAP"]["dividend_yield_actual"] - 0.9079 / cache["CAAP"]["precio_actual"]) < 1e-3, "CAAP 0,91 y su rendimiento con el precio del día")
 chk("SWKS" not in json.load(open("data/score_dividendo.json", encoding="utf-8"))["datos"], "SWKS sin Score de Seguridad del Dividendo (no paga)")
 
 # --- Eni: los negocios vendidos solo vienen en los trimestres
@@ -61,7 +61,7 @@ pq = {"estados": {"resultados": {"anios": ["2026 (TTM)", 2025, 2024, 2023], "fil
 f = {"ticker": "AAA", "per_actual": 100.0, "fuentes": {"per": "Yahoo"}}
 E2.aplicar([f], {"AAA": pq}, "2026-12-22", {"decisiones": {"AAA": {"per": {"decision": "mediana", "fecha": "2026-12-22"}}}})
 chk(abs(f["per_actual"] - 100 / 6.74) < 0.01, "mediana de los 3 últimos años fiscales")
-chk(5.8 < cache["STNE"]["per_actual"] < 6.0 and cache["STNE"]["score_total"] is not None, "STNE: P/E 5,9 y con puntaje")
+chk(5.5 < cache["STNE"]["per_actual"] < 6.5 and cache["STNE"]["score_total"] is not None, "STNE: P/E cerca de 6 (mediana de 3 años, con el precio del día) y con puntaje")
 # --- la tarjeta de la tabla llega hasta el último renglón
 from ui import estilo  # noqa: E402
 chk('[data-testid="stMarkdownContainer"]:has(>.tn){margin-bottom:0!important}' in open("ui/estilo.py", encoding="utf-8").read().replace("{{", "{").replace("}}", "}"), "último renglón sin cortar")

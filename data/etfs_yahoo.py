@@ -58,18 +58,35 @@ def frecuencia(cantidad_12m):
 
 
 def analizar_dividendos(serie, hoy=None):
-    """serie: [(fecha, monto)] -> {'pagos_12m', 'frecuencia', 'ultimo': {'fecha','monto'}, 'total_12m'} ({} si no hay pagos en el ultimo anio)."""
+    """serie: [(fecha, monto)] -> {'pagos_12m', 'frecuencia', 'ultimo': {'fecha','monto'}, 'total_12m', 'pago_unico'} ({} si nunca pago).
+    24/12/2026 (error corregido): se contaban los pagos de los 365 dias antes de HOY. Los ETFs pagan en diciembre en fechas que se corren unos dias, asi que segun
+    el dia entraban dos diciembres o ninguno: VWO figuraba «Semestral» (paga cada tres meses) y DBA «En el ultimo año no pago dividendos» (paga cada diciembre).
+    Ahora la frecuencia sale de los dias que hay entre un pago y el siguiente (ultimos 3 años) y el total son los 12 meses que terminan en el ultimo pago.
+    pago_unico: uno de esos pagos es mas del triple del mayor de los 3 años anteriores (ganancias de capital: EWY 16,08 dolares contra 2,04)."""
     hoy = hoy or _dt.date.today()
     pagos = sorted(((_fecha(f), _num(m)) for f, m in (serie or [])), key=lambda x: (x[0] is None, x[0]))
     pagos = [(f, m) for f, m in pagos if f and m and m > 0]
     if not pagos:
         return {}
     ult = pagos[-1]
-    desde = hoy - _dt.timedelta(days=365)
-    ult12 = [(f, m) for f, m in pagos if f > desde]
-    if not ult12:
-        return {"pagos_12m": 0, "frecuencia": None, "ultimo": {"fecha": ult[0], "monto": ult[1]}, "total_12m": 0.0}
-    return {"pagos_12m": len(ult12), "frecuencia": frecuencia(len(ult12)), "ultimo": {"fecha": ult[0], "monto": ult[1]}, "total_12m": sum(m for _, m in ult12)}
+    ultimo = {"fecha": ult[0], "monto": ult[1]}
+    dias = lambda n: _dt.timedelta(days=n)                                     # noqa: E731
+    rec = [f for f, _ in pagos if f > ult[0] - dias(3 * 365 + 60)]
+    sep = sorted(x for x in ((g - f).days for f, g in zip(rec, rec[1:])) if x > 10)       # dos pagos pegados (el de enero adelantado) no miden la frecuencia
+    ult12 = [(f, m) for f, m in pagos if f > ult[0] - dias(350)]
+    if len(sep) >= 2:
+        m = sep[len(sep) // 2]
+        n = 12 if m <= 45 else 4 if m <= 135 else 2 if m <= 270 else 1
+    else:
+        n = {"Mensual": 12, "Trimestral": 4, "Semestral": 2}.get(frecuencia(len(ult12)), 1)
+    if (hoy - ult[0]).days > 365 / n + 100:                                    # dejo de pagar
+        return {"pagos_12m": 0, "frecuencia": None, "ultimo": ultimo, "total_12m": 0.0}
+    antes = [m for f, m in pagos if ult[0] - dias(350 + 3 * 365) < f <= ult[0] - dias(350)]
+    out = {"pagos_12m": len(ult12), "frecuencia": {12: "Mensual", 4: "Trimestral", 2: "Semestral", 1: "Anual"}[n], "ultimo": ultimo,
+           "total_12m": round(sum(m for _, m in ult12), 5)}
+    if antes and max(m for _, m in ult12) > 3 * max(antes):
+        out["pago_unico"] = True
+    return out
 
 
 def analizar(info, dividendos=None, fondo=None, hoy=None):
@@ -110,6 +127,14 @@ def analizar(info, dividendos=None, fondo=None, hoy=None):
     poner("resumen_en", str(info.get("longBusinessSummary") or "").strip())
     div = analizar_dividendos(dividendos, hoy)
     poner("dividendos", div)
+    # 24/12/2026 (error corregido): el rendimiento y el dividendo anual son lo que se pago en 12 meses, como dice la pantalla. Los de Yahoo quedan viejos meses
+    # enteros (SPY 5,66 dolares por año contra 7,93 pagados; BITO 21,3 % contra 2,6 %, y con eso encabezaba «Dividendos Altos»)
+    if div and div.get("total_12m") and out.get("precio"):
+        out["rendimiento_yahoo"], out["dividendo_anual_yahoo"] = out.get("rendimiento"), out.get("dividendo_anual")
+        out["rendimiento"], out["dividendo_anual"] = div["total_12m"] / out["precio"] * 100, div["total_12m"]
+    elif div and not div.get("pagos_12m"):
+        out.pop("rendimiento", None)
+        out.pop("dividendo_anual", None)
     hold = []
     for h in fondo.get("holdings") or []:
         try:

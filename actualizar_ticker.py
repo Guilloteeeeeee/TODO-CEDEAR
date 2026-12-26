@@ -81,9 +81,18 @@ def main(tickers):
     try:
         from config.sectors import SECTOR_CONFIG
         from data import limpieza, paquetes_yahoo
+        from data import control_dividendo, control_e2, rendimiento, stockanalysis
         limpieza.renovar(list(ok["ticker"]), datetime.now().date().isoformat())
         _f = _limpiar(ok.to_dict(orient="records"))
-        limpieza.aplicar(_f, paquetes_yahoo.cargar()[0] or {}, SECTOR_CONFIG)
+        # 24/12/2026 (error corregido): los mismos pasos que generar_cache.py; antes una empresa actualizada sola perdía lo decidido a mano
+        from data.cache_seguro import conservar_medianas
+        for x in conservar_medianas(_f, {r["ticker"]: r for r in filas}):
+            print(f"  ! {x['ticker']}: {x['detalle']}")
+        control_dividendo.revisar(_f, stockanalysis.fetch_dividendo_anual, {r["ticker"]: r for r in filas})
+        rendimiento.corregir(_f, rendimiento.pagos_yahoo)
+        _paq = paquetes_yahoo.cargar()[0] or {}
+        limpieza.aplicar(_f, _paq, SECTOR_CONFIG)
+        control_e2.aplicar(_f, _paq)
         ok = pd.DataFrame(_f)
     except Exception as e:  # noqa: BLE001
         print(f"  ! No se pudo aplicar la limpieza de lo extraordinario ({e}).")
@@ -145,5 +154,8 @@ if __name__ == "__main__":
         args = extranjeras_del_cache() + [a for a in args if a not in extranjeras_del_cache()]
     args = args or ["BNY"]
     code = main(args)
-    input("\nPresiona Enter para cerrar...")
+    try:
+        input("\nPresiona Enter para cerrar...")
+    except EOFError:                       # corrido desde otro programa, sin teclado
+        pass
     sys.exit(code)

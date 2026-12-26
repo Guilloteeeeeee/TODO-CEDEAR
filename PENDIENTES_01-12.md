@@ -1,12 +1,34 @@
 # Lista maestra de pendientes para el 01/12/2026 (TodoCedears)
 
-## Para la próxima charla (v1.5.139 publicada en TODO-CEDEAR el 23/12/2026 con el OK de Guille)
-- **Score de Calidad:** próximo paso decidido; falta definir el método con Guille («trampa de valor» se usa ahí). Hoy la columna «Calidad» muestra el puntaje de precio.
+## Para la próxima charla (v1.5.141 publicada el 26/12/2026 con el OK de Guille: «listo, publicá todo como 141»)
+- **Respondió los 16 puntos el 25/12/2026** (lo hecho está en README.md, «Respuestas de Guille a los 16 puntos» y «Tanda 4»). Quedan abiertos:
+  1. ~~Rango de valor (punto 4)~~: aplicado el 26/12/2026 como «Zona razonable» («me gusta, de acuerdo»).
+  2. ~~Natura~~: decidida el 26/12/2026 («ok, pero poné la razón»): queda como sale, con la leyenda de las dos causas.
+  3. **Categoría y Fair Value que no se llevan bien** (Snap, Hapvida, Golar): desde el 26/12/2026 las tres llevan su leyenda de valoración poco confiable. Si algún día se quiere corregir de fondo: la categoría promedia puntajes y el Fair Value, precios; es metodología, decide Guille.
+  4. **Pasar TODO-CEDEAR a privado** («perentorio al final»; investigado el 26/12/2026, sin ejecutar). Hoy es público, con 0 copias (forks) y 0 estrellas en GitHub. Los clics los hace él, en este orden:
+     1. **Respaldo:** el zip de la versión publicada, en su PC y en Drive.
+     2. **Antes de tocar GitHub, darle a Streamlit permiso para repositorios privados:** en share.streamlit.io, su usuario (arriba a la izquierda) › Settings › Linked accounts › Source control › «Connect here» › «Authorize streamlit» (docs.streamlit.io, «Connect your GitHub account»). Sin esto, la app no va a poder leer el repositorio.
+     3. **GitHub:** repositorio TODO-CEDEAR › Settings › abajo de todo, cambiar la visibilidad a privado (la página de ayuda de GitHub no se pudo leer desde la nube: los nombres exactos de los botones, al hacerlo).
+     4. **Streamlit:** App settings › Sharing › «This app is public and searchable». La documentación dice que la app «hereda» el permiso del repositorio: puede quedar cerrada hasta este paso.
+     5. **Probar** en una ventana de incógnito y desde el celular.
+     - **Lo que no está escrito en ningún lado:** qué le pasa a una app ya publicada cuando su repositorio pasa a privado (si sigue, se reinicia o se cae). Si falla, se vuelve a público y queda como estaba. Hacerlo en un momento tranquilo y con Claude conectado.
+     - **No cambiar el nombre del repositorio ni de la cuenta:** Streamlit reconoce la app por esos datos y se pierde el manejo.
+     - Cupo: una sola app privada por cuenta; una app de repositorio privado abierta al público no debería ocuparlo (deducido de la documentación, no dicho).
+     - Mientras sea público, cualquiera puede copiar el código entero, con los pesos: GitHub lo permite y Streamlit pone un botón «Fork» en las apps públicas.
+  5. **Logos nuevos:** las 25 que no estaban muestran el ícono de su sitio; con `descargar_logos.bat` quedan nítidos.
+  6. ~~Tareas programadas (punto 14)~~: listas; la vieja del valor estimado quedó apagada el 26/12/2026 («punto 14 ok»).
+  7. ~~Dos decimales en los precios de menos de 10 dólares~~: aplicado el 26/12/2026 («ok»).
+  8. **Al terminar, mandarle de nuevo el manual y la copia para usuarios en versión final** (Guille 26/12/2026).
+- **Próximo paso decidido: Score de Calidad** (falta definir el método; «trampa de valor» se usa ahí) y, después, un valor intrínseco propio probado antes de mostrarlo. Hoy la columna «Calidad» muestra el puntaje de precio.
+- **Tipo de cambio de los años viejos** en las medianas de las de afuera: se usa el promedio del año; el del día del cierre es más exacto. Medido el 24/12: entre −5 % y +5 %, sin efecto importante. Se deja así salvo que Guille diga otra cosa.
+- **Fusiones** (KMB, SYY, SWKS, GPRK, NG): revisar con el primer balance que ya incluya a la empresa comprada (enero a marzo de 2027).
 - **International Paper:** cuando publique los 4 trimestres sin DS Smith, reemplazar la estimación de 12 meses (hoy 9 meses llevados a 12).
-- **EBITDA de 12 meses en la solapa Estados** (y en la deuda ÷ EBITDA del Score de Seguridad del Dividendo): cuando Yahoo no trae la depreciación de 12 meses queda el EBITDA de Yahoo, distinto del que usa la valuación (BABA 206.700 contra 101.200 millones de yuanes). Encontrado el 23/12; falta medir a cuántas les cambia el score y consultarlo con Guille.
-- **Fusiones** (KMB, SYY, SWKS, GPRK): revisar con el primer balance que ya incluya a la empresa comprada (enero a marzo de 2027).
-- `actualizar_ticker.py` no aplica los dividendos a mano ni las decisiones del control E2 (generar_cache.py sí).
-- **Valor estimado de las 20 y escisiones con números propios:** la primera renovación trimestral corre sola el 02/03/2027; la publicación necesita el OK de Guille.
+- **Balances recién presentados:** los Estados Financieros de la ficha van un trimestre atrás en 32 empresas (las 31 de la lista y BBAS3); comprobado el 25/12: Yahoo todavía no cargó el último balance ni el último flujo (ACN, ADBE, ADI, AI, ANF, AVGO, BB, CCL, COST, CRM, DE, DELL, DOCU, FDX, HDB, HPQ, ING, MDT, MRVL, MU, NIO, NKE, ORCL, PATH, PKX, SAN, SDA, SNOW, TCOM, URBN, ZM; las lista el paso 13 del control). Casi todos sus múltiplos ya usan el balance nuevo, y también la ganancia por acción de 12 meses, que por eso no cierra con el resultado neto de esa columna. Volver a correr `bajar_paquetes_yahoo.bat` en enero. Petrobras: balance de junio.
+- **ADI y HPQ:** les falta el año fiscal de octubre de 2026 en el score de dividendos (Yahoo no lo cargó).
+- **Datos a mano que hay que renovar cada trimestre** (`data/correcciones_estados.json`): los 12 meses de MUFG (norma japonesa) y la caja del trimestre de Nu. Si vencen, quedan vacíos: no muestran un dato viejo.
+- **Honda:** Yahoo no trae su deuda de largo plazo; va a mano desde el 20-F y el 6-K (`data/correcciones_estados.json`). Sumar el ejercicio nuevo en junio de 2027 y el semestre en noviembre. Sin eso, su EV/EBITDA queda vacío y avisa.
+- **Valor estimado de las 21, escisiones con números propios y cifras ajustadas de la empresa:** la primera renovación corre sola el 02/03/2027 y publica los datos si pasan los controles.
+- **Con fecha:** P/FCF de Panasonic y P/E de Nissan excluidos hasta el 31/05/2027 (año fiscal a marzo); ejercicio 2026 de Banco do Brasil, BTG, WEG y SK hynix en `registro_dividendos.json` (febrero o marzo de 2027).
 
 Esta es la lista de verdad. Los recordatorios programados del 1/12 mandan a leer este archivo. Regla de oro: **no se cambia ningún método sin la decisión explícita de Guille** (primero problema, teoría y pros y contras). Y hay que decirle siempre la verdad cruda; con ~40 días de datos nada es concluyente.
 
