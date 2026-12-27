@@ -1395,16 +1395,28 @@ EPS_GROSERO = 2.0                 # v1.5.127: el doble o más = error de unidad 
 NETO_COMUN = "Resultado neto para accionistas comunes"
 
 
-def eps_ttm_contra_resultado(estados, sa=None):
+EPS_DEL_PER = 0.02                # el resumen de Yahoo se contradice solo: su ganancia por acción y la que sale de su propio P/E (dos lecturas iguales: hasta 2 %)
+
+
+def eps_ttm_contra_resultado(estados, sa=None, info=None):
     """24/12/2026 (error corregido): la ganancia por acción de 12 meses del resumen de Yahoo a veces quedó vieja y contradice el resultado neto de la misma
     columna: SpaceX figuraba con +0,23 por acción y 2.760 millones de pérdida; Nebius y Ondas, al revés. Si el signo no coincide, o es el doble o la mitad de
     resultado ÷ acciones, va la de Stock Analysis y, si tampoco cierra, la cuenta. Solo estados en dólares (las otras tienen su control con el ADR).
+    27/12/2026 (error corregido): otras veces el resumen se contradice solo, con una ganancia por acción y un P/E que sale de otra (y los da cruzados según el
+    momento). Nike figuraba con 1,78; la otra lectura es 1,91, lo mismo que da Stock Analysis y que suman sus cuatro trimestres. Va la que coincide con
+    Stock Analysis.
     -> texto con lo que cambió, o None."""
     res = (estados or {}).get("resultados") or {}
     ttm = _ttm_col(res.get("anios") or [])
     if ttm is None or (estados.get("moneda") or "USD") != "USD" or ((estados.get("fuentes") or {}).get(EPS_ROT) or {}).get(ttm) != FUENTE_EPS_RESUMEN:
         return None
     e = _celda(estados, "resultados", EPS_ROT, ttm)
+    pr = _num((info or {}).get("currentPrice")) or _num((info or {}).get("regularMarketPrice"))
+    pe, s = _num((info or {}).get("trailingPE")), (sa or {}).get("ttm") if ((sa or {}).get("moneda") or "USD") == "USD" else None
+    otras = [x for x in (pr / pe if pr and pe and pe > 0 else None, _num((info or {}).get("trailingEps"))) if x]
+    if e and s and s > 0 and abs(e / s - 1) > EPS_DEL_PER and abs(e - s) > 0.011 and any(abs(x / s - 1) <= EPS_DEL_PER for x in otras):
+        _poner(estados, "resultados", EPS_ROT, ttm, s, f"{FUENTE_EPS_SA} (el resumen de Yahoo daba {e:g} y, en otra lectura, lo mismo que Stock Analysis)", "eps")
+        return f"12 meses: {e:g} → {s:g}"
     n = _celda(estados, "resultados", NETO_COMUN, ttm)
     n = n if n is not None else _celda(estados, "resultados", "Resultado neto", ttm)
     a = _celda(estados, "resultados", ACC_ROT, ttm)
@@ -1750,7 +1762,7 @@ def bajar_paquete(ticker, timeout=25.0, ticker_obj=None, estados=True):
         if not en_dolares:
             out["por_accion_sa"] = completar_por_accion_sa(out["estados"], info, sa, str(ticker), usd_por_unidad=fx)    # v1.5.125 / v1.5.127
         if out.get("estados"):
-            eps_ttm_contra_resultado(out["estados"], sa)                 # 24/12/2026
+            eps_ttm_contra_resultado(out["estados"], sa, info)           # 24/12/2026
             out["eps_continuas"] = eps_continuas(out["estados"])         # Guille 21/12/2026, opción 2
         html_res = (sa or {}).pop("_html", None)
         if en_dolares and fx:                             # los controles comparan contra Stock Analysis pasado a dólares

@@ -1,6 +1,6 @@
 import json,requests,time,sys
 from concurrent.futures import ThreadPoolExecutor
-S=sys.argv[1]; H={'User-Agent':'TodoCedears finanzas.medicos@gmail.com'}
+S=sys.argv[1]; H={'User-Agent':'TodoCedears app'}
 T={v['ticker']:v['cik_str'] for v in json.load(open('data/sec_company_tickers.json')).values()}
 R=[r['ticker'] for r in json.load(open('data/cache_datos.json'))['data']]
 W={'ni':['NetIncomeLoss','NetIncomeLossAvailableToCommonStockholdersBasic','ProfitLoss'],'ocf':['NetCashProvidedByUsedInOperatingActivities','NetCashProvidedByUsedInOperatingActivitiesContinuingOperations'],'capex':['PaymentsToAcquirePropertyPlantAndEquipment','PaymentsToAcquireProductiveAssets'],'op':['OperatingIncomeLoss'],'da':['DepreciationDepletionAndAmortization','DepreciationAmortizationAndAccretionNet','DepreciationAndAmortization'],'rev':['RevenueFromContractWithCustomerExcludingAssessedTax','Revenues','SalesRevenueNet'],'eq':['StockholdersEquity','StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest'],'as':['Assets'],'cash':['CashAndCashEquivalentsAtCarryingValue'],'ltd':['LongTermDebt','LongTermDebtNoncurrent'],'gp':['GrossProfit']}

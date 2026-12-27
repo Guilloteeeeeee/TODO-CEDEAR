@@ -738,6 +738,11 @@ Guille, 24/12/2026: «Todo lo que sean correcciones de datos, pantalla, etc. y q
 - `control_antes_de_publicar.py`: pasos 7 (recortes), 8 (fechas), 9 (nivel de cada múltiplo contra Stock Analysis) y 10 (acciones contra la portada de la SEC). `control_coherencia.py`: el mismo dato en dos pantallas tiene que dar lo mismo, y el precio dividido la ganancia por acción de la ficha tiene que dar el P/E.
 - Pruebas nuevas: `test_tabla_completa`, `test_fichas_todas` (arma las 322 fichas enteras), `test_ingresos_12m`, `test_12m_mezclados`, `test_lecturas_24dic`, `test_etfs_dividendos`, `test_renglones_vacios`, `test_deuda_e_intereses`, `test_cuentas_que_cierran`…
 
+**Errores de datos corregidos después de publicar (27/12/2026; Guille: «error, ok, publicado»; misma versión)**
+- **Ganancia por acción de 12 meses en 12 fichas:** Yahoo contesta dos números distintos según el momento, cruzados entre su ganancia por acción y su P/E, y se había guardado el que no es. Va el que confirma Stock Analysis (`yahoo_extra.eps_ttm_contra_resultado`): Nike 1,78 → 1,91, y entre 2 y 7 % en RTX, Baker Hughes, eBay, ConocoPhillips, Palantir, Target, Pitney Bowes, Sea, Sandisk, Twilio y Zoom. No cambió ningún puntaje, categoría ni Fair Value. En Nike, el dividendo es 86 % de la ganancia y no 92 %.
+- **Pronósticos de los analistas al día en 344 empresas** (antes, 255), con sus dos cuentas por separado (contable y ajustada). El Score de Seguridad del Dividendo de GeoPark pasa de 8 a 17, siempre «Muy inseguro», porque ahora tiene pronóstico.
+- **Control 14 corregido:** multiplicaba dos veces por las acciones del ADR cuando el pronóstico tenía su unidad guardada; ahora compara 290 empresas (antes, 239).
+
 ### v1.5.140 — Embraer corregida y control antes de publicar (Guille, 23/12/2026)
 - Embraer: el P/E de hoy salía con la relación vieja de su ADR (9,6 en lugar de 38). El control queda fijo para todas las empresas.
 - P/FCF de Cameco, Hims y Nokia revisado: el dato es correcto y queda como está.

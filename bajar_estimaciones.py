@@ -1,8 +1,10 @@
 """
 v1.5.62 (Guille, 10/11/2026: una vez por trimestre, «cuando terminen los earnings», con recordatorio por mail): baja de Yahoo (gratis) la
-ganancia por acción que esperan los analistas para el año en curso y el próximo, de todas las empresas de la app que pagan dividendo.
+ganancia por acción que esperan los analistas para el año en curso y el próximo. Desde el 26/12/2026 (Guille: «tenés que bajar los
+pronósticos de las 348, sí»), de TODAS las empresas de la app, y no solo de las que pagan dividendo: los que no se guardan hoy después no se
+consiguen gratis, y son los que van a permitir medir cuánto exageran los analistas y probar el valor intrínseco.
 
-La usa el Score de Seguridad del Dividendo (scoring/dividendo.py):
+La usa el Score de Seguridad del Dividendo (scoring/dividendo.py), solo en las que pagan:
 - tendencia (pilar 5): estimación del año próximo contra la del año en curso;
 - excepción del payout (pilar 1): si los analistas esperan 1,5 veces o más la ganancia contable (o la contable fue pérdida), el payout se mide
   contra la estimada (con al menos 5 analistas y el dividendo cubierto por el flujo de caja libre).
@@ -13,7 +15,7 @@ Guarda data/estimaciones_analistas.json (la última de cada empresa) y suma cada
 solo se agrega). Si Yahoo no responde para una empresa, queda la estimación anterior (y el score deja de usarla cuando pase de 130 días).
 
 Uso (desde la carpeta del proyecto):
-    python bajar_estimaciones.py           (todas las que pagan dividendo, unos 5 a 10 minutos)
+    python bajar_estimaciones.py           (todas las empresas de la app, unos 10 a 15 minutos)
     python bajar_estimaciones.py KO PEP    (solo esas)
 """
 import datetime as dt
@@ -27,13 +29,17 @@ sys.path.insert(0, AQUI)
 from data import historico as H  # noqa: E402
 
 
-def _empresas():
+CAMPOS = ("actual", "proximo", "analistas", "anterior", "bajo", "alto", "hace_90", "ventas", "moneda", "contable", "ajustado", "cierre")     # lo que se archiva
+
+
+def _empresas(solo_pagan=False):
     cache = json.load(open(os.path.join(AQUI, "data", "cache_datos.json"), encoding="utf-8"))["data"]
-    return [r["ticker"] for r in cache if (r.get("annual_dividend") or 0) > 0]
+    return [r["ticker"] for r in cache if not solo_pagan or (r.get("annual_dividend") or 0) > 0]
 
 
 def archivar(nuevas, archivo):
-    """Suma las estimaciones al histórico {ticker: {fecha: {actual, proximo, analistas}}}. Solo agrega; devuelve cuántas sumó."""
+    """Suma las estimaciones al histórico {ticker: {fecha: {actual, proximo, analistas y, desde el 26/12/2026, lo demás de CAMPOS}}}. Solo agrega;
+    devuelve cuántas sumó."""
     n = 0
     for t, r in (nuevas or {}).items():
         f = r.get("fecha")
@@ -41,7 +47,7 @@ def archivar(nuevas, archivo):
             continue
         reg = archivo.setdefault(t, {})
         if f not in reg:
-            reg[f] = {k: r.get(k) for k in ("actual", "proximo", "analistas")}
+            reg[f] = {k: r.get(k) for k in CAMPOS if k in CAMPOS[:3] or r.get(k) is not None}
             n += 1
     return n
 
@@ -81,7 +87,8 @@ def main(tickers=None):
     out, fallas = _estimaciones(tickers)
     hoy = dt.date.today().isoformat()
     nuevas = {t: r for t, r in out.items() if r.get("fecha") == hoy}
-    reconocidas, sin_lectura = guardar_base(list(nuevas))
+    pagan = set(_empresas(solo_pagan=True))              # la moneda se reconoce con el score de dividendos: solo en las que pagan
+    reconocidas, sin_lectura = guardar_base([t for t in nuevas if t in pagan])
     hist = H.leer("estimaciones.json", {})
     sumadas = archivar(nuevas, hist)
     H.escribir("estimaciones.json", dict(sorted(hist.items())))

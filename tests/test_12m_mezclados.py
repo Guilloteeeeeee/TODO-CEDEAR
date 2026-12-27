@@ -97,6 +97,18 @@ w = {"moneda": "USD", "resultados": {"anios": ["2026 (TTM)", 2026], "filas": [["
      "fuentes": {"Ganancia por acción (diluida)": {"2026 (TTM)": YE.FUENTE_EPS_RESUMEN}}}
 YE.eps_ttm_contra_resultado(w, {"ttm": 2.62, "moneda": "USD"})
 chk(w["resultados"]["filas"][1][1][0] == 2.62, f"Walmart: dos contra uno ({w['resultados']['filas'][1][1]})")
+# 7 bis) Nike (27/12/2026): Yahoo contesta 1,78 o 1,91 según el momento, cruzados entre la ganancia por acción y el P/E; vale la que confirma Stock Analysis
+def _nike(v):
+    return {"moneda": "USD", "resultados": {"anios": ["2026 (TTM)", 2026], "filas": [["Resultado neto", [3093e6, 3108e6], "t"], ["Ganancia por acción (diluida)", [v, 2.10], "eps"],
+                                                                                    ["Acciones promedio (diluidas)", [1484e6, 1481e6], "n"]]},
+            "fuentes": {"Ganancia por acción (diluida)": {"2026 (TTM)": YE.FUENTE_EPS_RESUMEN}}}
+for info in ({"trailingEps": 1.78, "currentPrice": 33.29, "trailingPE": 17.42932}, {"trailingEps": 1.91, "currentPrice": 33.29, "trailingPE": 18.702248}):
+    nk = _nike(1.78)
+    YE.eps_ttm_contra_resultado(nk, {"ttm": 1.91, "moneda": "USD"}, info)
+    chk(nk["resultados"]["filas"][1][1][0] == 1.91, f"Nike: 1,78 → 1,91 ({info['trailingEps']} y P/E {info['trailingPE']:.1f})")
+nk = _nike(1.78)
+YE.eps_ttm_contra_resultado(nk, {"ttm": 1.91, "moneda": "USD"}, {"trailingEps": 1.78, "currentPrice": 33.29, "trailingPE": 18.70})
+chk(nk["resultados"]["filas"][1][1][0] == 1.78, "si las dos lecturas de Yahoo dicen lo mismo, no se toca")
 # 8) Petrobras: presenta en dólares y Stock Analysis publica en reales: el P/E no se rehace mal
 fila = {"ticker": "PBR", "moneda_estados": "USD", "per_actual": 4.3, "fuentes": {"per": "Stock Analysis"}}
 x = {"mon": "BRL", "inc": {"Net Income to Common": {"hoy": 140421.0}}, "cap": {"hoy": 106e9}}

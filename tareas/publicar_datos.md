@@ -2,6 +2,8 @@
 
 Guille, 25/12/2026, punto 14: «¿Por qué esperaría mi OK? ¿Acaso no es información que debería estar en la app?» y «14 ok». Las renovaciones trimestrales de **datos** se publican solas si pasan los controles, y el mail le cuenta qué cambió. Todo lo demás (código, textos, diseño, metodología, versiones) sigue necesitando su sí expreso.
 
+Guille, 27/12/2026: «Todo lo que es error de datos: corregido, publicado y después me avisás, no esperes mi ok». Las correcciones de **errores de datos** (una cifra mal leída, una unidad, una moneda, un período) se publican igual, con los puntos 2 a 4, aunque para corregirlas haya que tocar el código que lee el dato y su prueba. No entra acá lo que cambie una definición, un puntaje a propósito, un texto o el diseño. Después se le cuenta qué era, qué quedó y si cambió algún puntaje.
+
 1. **Solo datos.** El cambio toca únicamente los archivos de `data/` que nombra el instructivo de la tarea, más `data/score_dividendo.json` y `data/cache_datos.json`. Si para que cierre hubo que tocar código, un texto o una prueba, no se publica: se avisa.
 2. **Mismo código en los dos lados.** Conseguí también el repo TODO-CEDEAR (add_repo, access «push», en `/home/claude/todo-cedear`). `APP_VERSION` tiene que ser la misma en los dos `app.py` y `diff -rq --exclude=data --exclude=.git --exclude=control_publicacion screener-cedear todo-cedear` no tiene que marcar ningún `.py` distinto. Si difieren, hay trabajo sin publicar: dejá los datos en `main` de SCREENER-CEDEAR, no toques TODO-CEDEAR y decilo.
 3. **Pruebas y control.** `python correr_pruebas.py` (todas en verde) y `python control_antes_de_publicar.py` completo (unos 20 minutos).

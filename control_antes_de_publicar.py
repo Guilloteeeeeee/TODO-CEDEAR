@@ -591,6 +591,18 @@ def control_cuentas(b, sa, P, sec=None):
 
 ANALISTAS_MIN, ANALISTAS_MAX = 0.45, 1.35      # P/E con la ganancia esperada ÷ P/E de la app (con estos límites salían E.ON y Equatorial, y otras 7 de 239)
 ANALISTAS_EXPLICADOS = {
+    # 27/12/2026: con los pronósticos de las 348 (antes, solo las que pagan dividendo) aparecieron las tecnológicas. Causa comprobada con el flujo de efectivo de Yahoo: los
+    # analistas no descuentan lo que la empresa paga en acciones a sus empleados. Entre paréntesis, nuestra ganancia por acción sumándole ese gasto (sin impuesto) contra la de ellos
+    "ARM": "los analistas no descuentan el pago en acciones, 1.265 millones en 12 meses (1,80 contra 2,26)",
+    "DOCU": "los analistas no descuentan el pago en acciones, 606 millones en 12 meses (4,27 contra 4,69)",
+    "INTC": "piso del ciclo; los analistas no descuentan el pago en acciones (2.432 millones) ni las amortizaciones (900) (1,16 contra 1,49)",
+    "PANW": "los analistas no descuentan el pago en acciones, 2.000 millones en 12 meses (2,14 contra 2,16 del año próximo)",
+    "PINS": "los analistas no descuentan el pago en acciones, 1.078 millones en 12 meses (1,95 contra 1,94)",
+    "TRIP": "los analistas no descuentan el pago en acciones, 74 millones en 12 meses (0,58 contra 0,53)",
+    "TWLO": "los analistas no descuentan el pago en acciones, 586 millones en 12 meses (4,89 contra 4,89 del último año cerrado)",
+    "UPST": "los analistas no descuentan el pago en acciones, 152 millones en 12 meses (1,57 contra 1,85)",
+    "XYZ": "los analistas no descuentan el pago en acciones, 1.165 millones en 12 meses (2,43 contra 2,37 del último año cerrado)",
+    "BRK-B": "la ganancia contable suma lo que sube su cartera de acciones (77.084 millones en 12 meses); los analistas esperan solo la de sus negocios, unos 49.000",
     "AEG": "un solo analista, con 0,27 por acción; la aseguradora ganó 0,63 euros en los últimos 12 meses",
     "DOW": "ganancia limpia casi nula en 12 meses (piso del ciclo químico); los analistas esperan que se recupere",
     "MRVL": "la ganancia contable descuenta la amortización de lo que compró; los analistas esperan la ajustada, y en fuerte suba",
@@ -599,6 +611,16 @@ ANALISTAS_EXPLICADOS = {
     "NATU3": "ganancia limpia casi nula en 12 meses (integración de Avon); dos analistas esperan que se recupere",
     "NSAN": "viene de perder plata (reestructuración); un analista espera que se recupere",
 }
+
+
+def _usd_de(moneda):
+    """Dólares por unidad de una moneda, el último valor guardado (data/historico/monedas.json)."""
+    try:
+        with open("data/historico/monedas.json", encoding="utf-8") as f:
+            v = json.load(f)["monedas"][moneda]["usd_por_unidad"]
+        return float(v[max(v)])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
 
 
 def control_analistas(b, estim):
@@ -611,17 +633,21 @@ def control_analistas(b, estim):
             continue
         m = re.search(r"fx spot ([\d.]+)", str(r.get("moneda_nota") or ""))
         fx, k, base = float(m[1]) if m else 1.0, adr.relacion(t) or 1, e.get("base") or ""
-        qs = []
+        qs, su = [], _usd_de(e.get("moneda")) if not base and e.get("moneda") not in (None, "USD", r.get("moneda_estados")) else None
         for g in (_n(e.get("actual")), _n(e.get("proximo"))):
             if not g or g <= 0:
                 continue
+            # «por acción» en la base guardada es la misma unidad que la ganancia contable de la app, que en las de afuera ya viene por ADR (27/12/2026: el control la
+            # volvía a multiplicar por las acciones del ADR; no se veía porque casi ninguna tenía la base guardada): valen las dos unidades y manda la que cierra
             c = {"usd": 1.0, "usd acción": k, "local ADR": fx, "local acción": fx * k}
-            if "estados por acción" in base:
-                c = {"": fx * k}
-            elif "estados por ADR" in base:
+            if "estados por ADR" in base:
                 c = {"": fx}
+            elif "estados por acción" in base:
+                c = {"por ADR": fx, "por acción": fx * k}
             elif base or ((r.get("moneda_estados") or "USD") == "USD" and k == 1):
-                c = {"": 1.0}
+                c = {"por ADR": 1.0, "por acción": k}
+            if su:                                   # Yahoo dice en qué moneda la da (Vista, en pesos mexicanos)
+                c.update({"su moneda": su, "su moneda, por acción": su * k})
             qs.append(min((r["precio_actual"] / (g * x) / pe for x in c.values()), key=lambda q: abs(q - 1) if q >= 1 else abs(1 / q - 1)))
         if not qs:
             continue

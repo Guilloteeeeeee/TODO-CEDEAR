@@ -55,20 +55,72 @@ except (OSError, ValueError, KeyError):
 TOPE_S = 30
 
 
+def _celda(df, fila, col):
+    """Un número de una tabla de pronósticos de Yahoo o None."""
+    try:
+        v = float(df.loc[{str(i): i for i in df.index}[fila], col])
+        return round(v, 5) if v == v else None
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return None
+
+
+def _dos_cuentas(tk, df):
+    """27/12/2026: Yahoo publica dos pronósticos, el contable (la ganancia que la empresa informa) y el ajustado (sin el pago en acciones ni lo de una
+    sola vez). Compararlos mezclados con la ganancia de la app hacía creer que los analistas exageran o que se contradicen (Pepsi, Medtronic).
+    -> {"contable": {anterior, actual, proximo, analistas}, "ajustado": {…}, "cierre": fecha en que termina el ejercicio en curso}, lo que se pueda (una
+    versión vieja de yfinance no los distingue)."""
+    r = {}
+    m = str(df["methodology"].dropna().iloc[0]) if "methodology" in df and len(df["methodology"].dropna()) else None
+    for nombre, metodo in (("contable", "gaap"), ("ajustado", "normalized")):
+        x = df if m == metodo else tk.get_earnings_estimate(methodology=metodo) if m else None
+        if x is None or x.empty or "avg" not in x:
+            continue
+        v = {"anterior": _celda(x, "0y", "yearAgoEps"), "actual": _celda(x, "0y", "avg"), "proximo": _celda(x, "+1y", "avg"), "analistas": _celda(x, "+1y", "numberOfAnalysts")}
+        if v["proximo"] is not None:
+            r[nombre] = {k: int(z) if k == "analistas" else z for k, z in v.items() if z is not None}
+    if r.get("ajustado") and r["ajustado"] == r.get("contable"):      # Yahoo no tiene el ajustado y repite el contable (Toyota): es una sola cuenta
+        r.pop("ajustado")
+    crudo = getattr(getattr(tk, "_analysis", None), "_earnings_trend", None)
+    crudo = crudo.get(None) if isinstance(crudo, dict) and None in crudo else crudo
+    crudo = crudo.get("trend") if isinstance(crudo, dict) else crudo
+    r["cierre"] = next((str(z["endDate"])[:10] for z in crudo or [] if z.get("period") == "0y" and z.get("endDate")), None)
+    return {k: v for k, v in r.items() if v}
+
+
 def estimacion_yahoo(ticker):
-    """{"actual": EPS estimado del año en curso, "proximo": del año próximo, "analistas": n} (Yahoo, promedio de analistas) o None."""
+    """{"actual": EPS estimado del año en curso, "proximo": del año próximo, "analistas": n, "fecha"} (Yahoo, promedio de analistas) o None.
+
+    26/12/2026 (Guille: «tenés que bajar los pronósticos de las 348, sí»): además guarda lo que hace falta para tamizar a los analistas:
+    "anterior" (la ganancia del último año cerrado, con la misma cuenta que usan ellos), "bajo" y "alto" (el más pesimista y el
+    más optimista del año próximo), "hace_90" (qué esperaban hace 90 días para los dos años), "ventas" (las del último año y las esperadas), "moneda" y,
+    desde el 27/12/2026, los dos pronósticos por separado y el cierre del ejercicio (_dos_cuentas).
+    No entra en ningún puntaje: el Score de Seguridad del Dividendo sigue usando "actual", "proximo" y "analistas"."""
     from data import bolsas
-    df = bolsas.Ticker(ticker).earnings_estimate
+    tk = bolsas.Ticker(ticker)
+    df = tk.earnings_estimate
     if df is None or df.empty or "avg" not in df:
         return None
-    idx = {str(i): i for i in df.index}
-    if "0y" not in idx or "+1y" not in idx:
+    a, p, n = _celda(df, "0y", "avg"), _celda(df, "+1y", "avg"), _celda(df, "+1y", "numberOfAnalysts")
+    if a is None or p is None:
         return None
-    a, p = df.loc[idx["0y"], "avg"], df.loc[idx["+1y"], "avg"]
-    n = df.loc[idx["+1y"], "numberOfAnalysts"] if "numberOfAnalysts" in df else None
-    if a != a or p != p:
-        return None
-    return {"actual": float(a), "proximo": float(p), "analistas": int(n) if n == n and n is not None else None, "fecha": dt.date.today().isoformat()}
+    r = {"actual": a, "proximo": p, "analistas": int(n) if n is not None else None, "fecha": dt.date.today().isoformat()}
+    mas = {"anterior": _celda(df, "0y", "yearAgoEps"), "bajo": _celda(df, "+1y", "low"), "alto": _celda(df, "+1y", "high")}
+    try:
+        t, v = tk.eps_trend, tk.revenue_estimate
+        mas["hace_90"] = {"actual": _celda(t, "0y", "90daysAgo"), "proximo": _celda(t, "+1y", "90daysAgo")}
+        mas["ventas"] = {"anterior": _celda(v, "0y", "yearAgoRevenue"), "actual": _celda(v, "0y", "avg"), "proximo": _celda(v, "+1y", "avg")}
+        mas["moneda"] = str(df["currency"].dropna().iloc[0]) if "currency" in df and len(df["currency"].dropna()) else None
+    except Exception:  # noqa: BLE001 — lo de más no puede hacer perder el pronóstico
+        pass
+    try:
+        mas.update(_dos_cuentas(tk, df))
+    except Exception:  # noqa: BLE001
+        pass
+    for k, x in mas.items():
+        x = {q: z for q, z in x.items() if z is not None} if isinstance(x, dict) else x
+        if x not in (None, {}):
+            r[k] = x
+    return r
 
 
 def _estimaciones(tickers):

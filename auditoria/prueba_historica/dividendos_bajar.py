@@ -1,6 +1,6 @@
 import json,requests,time,sys
 from concurrent.futures import ThreadPoolExecutor
-S=sys.argv[1]; H={'User-Agent':'TodoCedears finanzas.medicos@gmail.com'}
+S=sys.argv[1]; H={'User-Agent':'TodoCedears app'}
 T={v['ticker']:v['cik_str'] for v in json.load(open('data/sec_company_tickers.json')).values()}
 R=list(json.load(open('data/score_dividendo.json'))['datos'])
 W={'div':['PaymentsOfDividendsCommonStock','PaymentsOfDividends','PaymentsOfOrdinaryDividends','DividendsCommonStockCash'],'ni':['NetIncomeLoss','ProfitLoss'],'ocf':['NetCashProvidedByUsedInOperatingActivities','NetCashProvidedByUsedInOperatingActivitiesContinuingOperations'],'capex':['PaymentsToAcquirePropertyPlantAndEquipment','PaymentsToAcquireProductiveAssets'],'op':['OperatingIncomeLoss'],'int':['InterestExpense','InterestExpenseNonoperating','InterestExpenseDebt','InterestPaidNet','InterestPaid'],'da':['DepreciationDepletionAndAmortization','DepreciationAmortizationAndAccretionNet','DepreciationAndAmortization'],'rev':['RevenueFromContractWithCustomerExcludingAssessedTax','Revenues','SalesRevenueNet']}
