@@ -63,8 +63,9 @@ TEXTO_VALORACION_ANALISTAS = (
     "Es un modelo basado en múltiplos: toma lo que los analistas esperan que la empresa gane en los próximos 12 meses, mira a cuántas veces eso cotiza hoy y lo compara con lo que "
     "solía valer históricamente. Lo resume en una escala que va de «Significativamente infravalorada» a «Significativamente sobrevalorada». Ejemplo: si suele cotizar a 20 veces "
     "su ganancia y hoy cotiza a 15 veces la que esperan, está más barata que lo habitual. El Fair Value es el precio que resultaría si volviera a cotizar como suele hacerlo. "
-    "Es una estimación de analistas financieros basada en preceptos futuros que pueden no cumplirse.")
+    "Es una estimación de analistas financieros basada en supuestos futuros que pueden no cumplirse.")
 FV_PROYECTADO, FV_HISTORICO = "Fair Value estimado según múltiplos proyectados", "Fair Value estimado según múltiplos históricos"
+FV_ESPECIAL = "Fair Value estimado"      # las de data/valor_especial.json (Guille, 28/12/2026; antes «Precio estimado»)
 RANGO_FV = "Rango de Fair Value razonable"
 
 # Mensaje "Aguarde mientras se cargan los datos..." (pagina de la empresa y, desde la v1.2.59, tambien el inicio)
@@ -988,7 +989,7 @@ LEYENDA_ESCISION = "Valoración poco confiable: escisión reciente."
 LEYENDA_FLUJO_NEGATIVO = "Valoración poco confiable: su flujo de caja es negativo."
 LEYENDA_FLUJO_IRREGULAR = "Valoración poco confiable: su flujo de caja es muy irregular."
 LEYENDA_GANANCIA_IRREGULAR = "Valoración poco confiable: su ganancia es muy irregular."
-LEYENDA_GANANCIA_BAJA = "Valoración poco confiable: su ganancia de hoy es muy baja."
+LEYENDA_GANANCIA_BAJA = "Valoración poco confiable: ganancia muy baja que amplifica artificialmente el múltiplo."      # texto de Guille, 28/12/2026
 LEYENDA_NO_COINCIDEN = "Valoración poco confiable: no hay concordancia entre sus múltiplos."      # texto de Guille, 26/12/2026: uno da un precio de más del triple que otro
 NO_COINCIDEN = 3.0
 
@@ -1021,6 +1022,17 @@ def _causa_un_multiplo(row, det):
     return ""
 
 
+def _ganancia_baja(row, det):
+    """True si gana la mitad o menos que en un año normal suyo y por eso su P/E es el doble o más del habitual (los mismos topes del control E2). Solo contra su propia
+    historia: contra la industria no dice nada de la empresa. Guille, 28/12/2026: «a todas las que tengan este problema habría que ponerles la misma frase»."""
+    from data import control_e2 as E2
+    p = det.get("per") if isinstance(det, dict) else None
+    if not isinstance(p, dict) or p.get("score") is None or p.get("referencia") != "propia":
+        return False
+    a, m, g = _n(p.get("actual")), _n(p.get("mediana")), _n(row.get("ganancia_vs_normal"))
+    return bool(a and m and g is not None and a / m >= E2.ALTO and g <= E2.BAJO)
+
+
 def leyenda_menos_confiable(row):
     """La leyenda con SU causa (Guille 23/12/2026: «o pierde dinero o tiene poca historia»), o "" si no lleva. Pierde dinero manda; poca historia = todos sus
     múltiplos se comparan con la industria porque no llega a 3 años de historia propia (GE y WDC: por la escisión; texto de Guille)."""
@@ -1036,8 +1048,10 @@ def leyenda_menos_confiable(row):
         return LEYENDA_FLUJO_NEGATIVO
     if usados and all(d.get("referencia") == "sector" for d in usados):
         return LEYENDA_ESCISION if _n(row.get("escision_etapa")) else LEYENDA_POCA_HISTORIA
-    if len(usados) == 1:
+    if len(usados) == 1 and _causa_un_multiplo(row, det):
         return _causa_un_multiplo(row, det)
+    if _ganancia_baja(row, det):
+        return LEYENDA_GANANCIA_BAJA
     ps = [p for _, _, p, _ in metodos_fair_value(row)[0]]
     if len(ps) > 1 and max(ps) > NO_COINCIDEN * min(ps):
         return LEYENDA_NO_COINCIDEN
@@ -1084,7 +1098,7 @@ def _tile_valoracion(row):
     dif_txt = f"{dif * 100:+.0f}%" if round(dif * 100) != 0 else "0%"
     stats = ('<div class="stats">'
              f'<div><div class="l">Precio de hoy</div><div class="v">{_money(precio)}</div><div class="n">Cotización actual</div></div>'
-             f'<div><div class="l">Fair Value</div><div class="v">{_money(fv)}</div><div class="n">{"Precio estimado" if especial else FV_PROYECTADO if usa_analistas(row) else FV_HISTORICO}</div>{zona_txt}</div>'
+             f'<div><div class="l">Fair Value</div><div class="v">{_money(fv)}</div><div class="n">{FV_ESPECIAL if especial else FV_PROYECTADO if usa_analistas(row) else FV_HISTORICO}</div>{zona_txt}</div>'
              f'<div><div class="l">Fair Value vs. precio</div><div class="v {dif_cls}">{dif_txt}</div></div>'
              + bloque_cat + '</div>')
     M = max(precio, fv) * 1.12

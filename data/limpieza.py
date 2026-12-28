@@ -216,6 +216,20 @@ def pierde(x, con_limpia=True):
     return bool((op is not None and op < 0) or (g is not None and g < 0))
 
 
+def ganancia_contra_normal(x, con_limpia=True):
+    """Ganancia de 12 meses ÷ la de un año normal suyo (mediana de los años con ganancia entre los 5 últimos: los que forman su P/E histórico), sin lo extraordinario
+    cuando lo informado se aleja, como el P/E. None si hoy pierde o si no llega a 3 años con ganancia. Guille, 28/12/2026: la leyenda «ganancia muy baja que amplifica
+    artificialmente el múltiplo» va en todas las que tengan ese problema (`ficha._ganancia_baja`)."""
+    x = x or {}
+    if (x.get("inc") or {}).get("EBT Excluding Unusual Items"):
+        g = {k: (b if con_limpia and b is not None and se_aleja(a, b) else a) for k, (a, b) in ganancias(x).items()}
+    else:
+        s = x.get("sin") or {}
+        g = dict(s.get("Net Income to Common") or s.get("Net Income") or {})
+    ys = [g[k] for k in sorted((k for k in g if k != "hoy"), reverse=True)[:ULTIMOS] if g[k] is not None and g[k] > 0]
+    return round(g["hoy"] / _st.median(ys), 3) if (g.get("hoy") or 0) > 0 and len(ys) >= MIN_ANIOS else None
+
+
 def se_aleja(informado, limpio, umbral=UMBRAL):
     if informado is None or limpio is None:
         return False
@@ -413,6 +427,7 @@ def aplicar(filas, paquetes, sector_config, datos=None, registro=None, hoy=None)
         ESC.ajustar(r)
         CAP.ajustar_hoy(r, x)
         CE.aplicar(r, empresas=propias)      # 25/12/2026 (E.ON): las cifras ajustadas que publica la empresa mandan sobre las contables
+        r["ganancia_vs_normal"] = None if r.get("cifras_empresa") else ganancia_contra_normal(x, t not in NO_LIMPIAR)
     return hecho
 
 

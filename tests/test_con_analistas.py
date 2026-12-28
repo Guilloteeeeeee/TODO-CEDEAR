@@ -93,6 +93,7 @@ for t, r in con.items():
     texto = re.sub(r"<[^>]+>", " ", re.sub(r"<style.*?</style>", " ", h))
     fr = F.frase_analistas(r)
     ver((F.FV_PROYECTADO in h) == usa and (F.FV_HISTORICO in h) == (not usa and r.get("valor_especial") is not True), f"{t}: el rótulo del Fair Value no coincide con la cuenta")
+    ver((f'<div class="n">{F.FV_ESPECIAL}</div>' in h) == (r.get("valor_especial") is True) and "Precio estimado" not in h, f"{t}: el rótulo de las de valor estimado")
     ver((h.count("Esperado por analistas <span class=\"fch-q\"") == 2) == bool(fr) and h.count(fr) == (2 if fr else h.count("")), f"{t}: la columna «Esperado por analistas» lleva su «?» con la frase, y nada más")
     ver("Con lo que esperan los analistas" not in h, f"{t}: quedó la segunda opinión")
     ver(not re.search(r"\bNone\b|\bnan\b|\{|\}", texto), f"{t}: texto roto")

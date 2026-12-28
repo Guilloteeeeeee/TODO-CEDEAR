@@ -45,7 +45,21 @@ chk(not [t for t in C if " y su " in FI.leyenda_menos_confiable(C[t])], "ninguna
 from ui import criterios as CRI      # noqa: E402
 for v, t in ((1.53, "1,53"), (9.96, "9,96"), (0.7, "0,70"), (12.75, "12,8"), (94.07, "94,1"), (1529.8, "1.529,8")):
     chk(TV._money(v).endswith(t) and CRI._money(v).endswith(t), f"{v}: {TV._money(v)}")
-chk(all(C[t].get("metricas_usadas") == 1 for t, r in C.items() if (_l := FI.leyenda_menos_confiable(r)) != FI.LEYENDA_ANALISTAS and ("flujo de caja" in _l or "ganancia" in _l)), "la causa va solo en las que usan uno")
+chk(all(C[t].get("metricas_usadas") == 1 for t, r in C.items() if (_l := FI.leyenda_menos_confiable(r)) != FI.LEYENDA_ANALISTAS and ("flujo de caja" in _l or "ganancia" in _l) and _l != FI.LEYENDA_GANANCIA_BAJA), "la causa va solo en las que usan uno")
+# Guille, 28/12/2026: «a todas las que tengan este problema habría que ponerles la misma frase»: ganan la mitad o menos que en un año normal suyo y su P/E es el doble o más
+from data import limpieza as LI      # noqa: E402
+chk(FI.LEYENDA_GANANCIA_BAJA == "Valoración poco confiable: ganancia muy baja que amplifica artificialmente el múltiplo.", FI.LEYENDA_GANANCIA_BAJA)
+_b = {t for t, r in C.items() if FI.leyenda_menos_confiable(r) == FI.LEYENDA_GANANCIA_BAJA}
+chk(_b == {"PANW", "DOW", "TRIP", "TSLA", "TX"}, f"las de ganancia muy baja: {sorted(_b)}")
+for t, r in C.items():      # ninguna que cumpla la regla queda con otra frase que no sea una causa peor
+    p, g = (r.get("detalle") or {}).get("per") or {}, r.get("ganancia_vs_normal")
+    if p.get("referencia") == "propia" and p.get("actual") and p.get("mediana") and g is not None and g <= 0.5 and p["actual"] / p["mediana"] >= 2:
+        chk(FI.leyenda_menos_confiable(r) in (FI.LEYENDA_GANANCIA_BAJA, FI.LEYENDA_FLUJO_NEGATIVO, FI.LEYENDA_PIERDE, FI.LEYENDA_ESCISION), f"{t}: {FI.leyenda_menos_confiable(r)!r}")
+chk(all(FI.zona_de(C[t]) is None for t in _b), "sin rango razonable en las poco confiables")
+_x = {"inc": {"EBT Excluding Unusual Items": {"hoy": 100.0, "2025": 200.0, "2024": 300.0, "2023": 400.0, "2022": -50.0}, "Net Income to Common": {"hoy": 40.0, "2025": 80.0, "2024": 120.0, "2023": 160.0, "2022": -20.0},
+              "Pretax Income": {"hoy": 100.0, "2025": 200.0, "2024": 300.0, "2023": 400.0}, "Income Tax Expense": {"hoy": 60.0, "2025": 120.0, "2024": 180.0, "2023": 240.0}}}
+chk(LI.ganancia_contra_normal(_x) in (0.333, round(40 / 120, 3)), LI.ganancia_contra_normal(_x))
+chk(LI.ganancia_contra_normal({}) is None and LI.ganancia_contra_normal(None) is None, "sin datos, nada")
 # 5) Flujo libre sin la financiera (GM, Toyota, Honda)
 fp = json.load(open("data/financieras_propias.json", encoding="utf-8"))
 fp = fp.get("datos", fp)

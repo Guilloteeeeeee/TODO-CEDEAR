@@ -581,9 +581,16 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.144 — tres textos de la valuación (28/12/2026; Guille: «Listo, publica todo como versión 144»)
+
+- **Las 21 con valor estimado** (pierden dinero o no tienen historia): debajo del Fair Value dicen «Fair Value estimado» (antes, «Precio estimado»; `ficha.FV_ESPECIAL`).
+- **«Valoración poco confiable: ganancia muy baja que amplifica artificialmente el múltiplo.»** (`LEYENDA_GANANCIA_BAJA`), en todas las que tienen ese problema (Guille: «a todas las que tengan este problema habría que ponerles la misma frase»): Palo Alto (antes, «su ganancia de hoy es muy baja»), Dow y TripAdvisor (antes, «no hay concordancia entre sus múltiplos»), Tesla y Ternium (no llevaban leyenda; dejan de mostrar el rango de Fair Value razonable, como todas las poco confiables). Regla (`ficha._ganancia_baja`): gana la mitad o menos que en un año normal suyo (`limpieza.ganancia_contra_normal`: mediana de los años con ganancia entre los 5 últimos, sin extraordinarios) y su P/E es el doble o más del habitual, contra su propia historia. Son los topes del control E2 (`ALTO` 2, `BAJO` 0,5). Natura y Nissan también la cumplen, pero llevan una causa peor: su flujo de caja es negativo.
+- **Apagado con la valoración de los analistas:** el «?» dice «supuestos futuros» en lugar de «preceptos futuros».
+- Ninguna empresa cambia de puntaje, categoría ni Fair Value. `data/cache_datos.json` suma un solo campo, `ganancia_vs_normal`.
+
 ### v1.5.143 — textos de la valuación decididos por Guille y Johnson & Johnson corregida (28/12/2026; Guille: «publicá todo», «lo de encenderlo no todavía»)
 
-- **Debajo del Fair Value:** «Fair Value estimado según múltiplos históricos» (antes, «Precio estimado según múltiplos históricos»). Las 21 con valor estimado siguen diciendo «Precio estimado».
+- **Debajo del Fair Value:** «Fair Value estimado según múltiplos históricos» (antes, «Precio estimado según múltiplos históricos»). Las 21 con valor estimado siguen diciendo «Precio estimado» (cambió en la 1.5.144).
 - **La zona razonable** se llama «Rango de Fair Value razonable según nuestras estimaciones», en el recuadro amarillo y en el gráfico de los métodos. Los números son los mismos.
 - **«Valoración poco confiable»:** se nombra una sola causa, la peor. Natura y Upstart pasan a «su flujo de caja es negativo».
 - **Johnson & Johnson (error de dato, corregido el 28/12/2026):** Stock Analysis cargó el juicio del talco de 2023 como una ganancia de 11.500 millones; fue una pérdida de 7.152 (comunicado de la empresa del 23/01/2024). El P/E de ese año salía 74,5; con la cifra oficial es 18,0. Mediana 23,4 → 18,3; puntaje 31 → 24, Fair Value 204 → 181, Moderadamente → Significativamente Sobrevalorada (`limpieza.CORREGIDO`).
