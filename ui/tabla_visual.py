@@ -94,6 +94,9 @@ def escala_valoracion_html(mostrar_gris=False):
 # Ayuda de cada titulo de la tabla: se ve al pasar el mouse por el titulo (v1.2.47; antes habia un signo de pregunta al lado de cada uno).
 # clave de columna -> (titulo, texto). Las columnas que se suman desde "Variables a ver en la tabla" usan el texto de ui/criterios.py.
 # Empresa (v1.2.49) va sin titulo adelante: es la frase tal cual, con la ultima oracion en azul.
+# TALLER (27/12/2026, propuesta de Guille, sin aprobar): config/ajustes.VALORACION_CON_ANALISTAS
+from config import ajustes as _aj                                                    # noqa: E402
+_CON_ANALISTAS = bool(getattr(_aj, "VALORACION_CON_ANALISTAS", False))
 AYUDA_COLUMNAS = {
     "nombre": ("Empresa", "Presioná en la empresa para información detallada."),
     "sector_txt": ("Sector e Industria", "A qué se dedica la empresa: su sector y su industria. Es solo información: no cambia la valoración ni el puntaje."),
@@ -102,7 +105,7 @@ AYUDA_COLUMNAS = {
                                 "No es el precio del CEDEAR en pesos: ese está en la página de cada empresa."),
     "market_cap": ("Capitalización bursátil", "Lo que vale la empresa entera en la bolsa (precio × cantidad de acciones), en dólares (US$). "
                                               "M = millón, B = mil millones, T = un billón."),
-    "fv_upside": ("Valoración", "Una estimación, no una recomendación: si la empresa cotiza barata, razonable o cara frente a sus propios múltiplos históricos. "
+    "fv_upside": ("Valoración", "Una estimación, no una recomendación: si la empresa cotiza barata, razonable o cara frente a sus propios múltiplos históricos" + (", contando lo que los analistas esperan para los próximos 12 meses" if _CON_ANALISTAS else "") + ". "
                                 "El Fair Value (el precio que resultaría de esos múltiplos) está en la página de cada empresa; también lo podés sumar a la tabla "
                                 "desde “Variables a ver en la tabla”, en el Filtro de empresas."),
     "ticker": ("Ticker", "El código con el que la empresa cotiza en su bolsa de origen."),

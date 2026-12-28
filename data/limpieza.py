@@ -90,6 +90,12 @@ def compacto(inc, rat):
     return c
 
 
+def per_adelantado(rat):
+    """{"hoy", "2025", …}: el P/E con la ganancia que esperaban los analistas en cada cierre (fila «Forward PE»), para la segunda opinión (data/adelantado.py)."""
+    d = {_periodo(c): _num(v) for c, v in ((rat or {}).get("Forward PE") or {}).items() if _periodo(c)}
+    return {k: v for k, v in d.items() if v}
+
+
 def capitalizaciones(rat):
     """{cierre del año fiscal (y «hoy»): dólares} de la fila «Market Capitalization» (data/capitalizacion.py)."""
     o = {}
@@ -122,6 +128,7 @@ def bajar(ticker, session=None):
         from data import bolsas
         c["cap"] = {k: v for k, v in ((k, bolsas.sa_a_dolares(ticker, v, None if k == "hoy" else k)) for k, v in capitalizaciones(pags[1]).items()) if v}
         c["mon"] = mon or "USD"                       # 24/12/2026: la moneda en que Stock Analysis publica (Petrobras presenta en dólares y acá está en reales)
+        c["pea"] = per_adelantado(pags[1])
     return c
 
 

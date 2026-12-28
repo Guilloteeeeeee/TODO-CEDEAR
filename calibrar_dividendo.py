@@ -80,6 +80,14 @@ def _dos_cuentas(tk, df):
             r[nombre] = {k: int(z) if k == "analistas" else z for k, z in v.items() if z is not None}
     if r.get("ajustado") and r["ajustado"] == r.get("contable"):      # Yahoo no tiene el ajustado y repite el contable (Toyota): es una sola cuenta
         r.pop("ajustado")
+    for nombre, metodo in (("contable", "gaap"), ("ajustado", "normalized")):      # lo que ya informó en los últimos trimestres, con cada cuenta: los 12 meses exactos
+        try:
+            h = tk.get_earnings_history(methodology=metodo) if nombre in r else None
+            q = {str(i)[:10]: float(z) for i, z in h["epsActual"].dropna().items()} if h is not None and not h.empty and "epsActual" in h else {}
+            if q:
+                r[nombre]["informados"] = q
+        except Exception:  # noqa: BLE001 — sin los trimestres la cuenta se hace por el tiempo
+            pass
     crudo = getattr(getattr(tk, "_analysis", None), "_earnings_trend", None)
     crudo = crudo.get(None) if isinstance(crudo, dict) and None in crudo else crudo
     crudo = crudo.get("trend") if isinstance(crudo, dict) else crudo
@@ -87,7 +95,7 @@ def _dos_cuentas(tk, df):
     return {k: v for k, v in r.items() if v}
 
 
-def estimacion_yahoo(ticker):
+def estimacion_yahoo(ticker, tk=None):
     """{"actual": EPS estimado del año en curso, "proximo": del año próximo, "analistas": n, "fecha"} (Yahoo, promedio de analistas) o None.
 
     26/12/2026 (Guille: «tenés que bajar los pronósticos de las 348, sí»): además guarda lo que hace falta para tamizar a los analistas:
@@ -96,7 +104,7 @@ def estimacion_yahoo(ticker):
     desde el 27/12/2026, los dos pronósticos por separado y el cierre del ejercicio (_dos_cuentas).
     No entra en ningún puntaje: el Score de Seguridad del Dividendo sigue usando "actual", "proximo" y "analistas"."""
     from data import bolsas
-    tk = bolsas.Ticker(ticker)
+    tk = tk or bolsas.Ticker(ticker)
     df = tk.earnings_estimate
     if df is None or df.empty or "avg" not in df:
         return None
@@ -123,6 +131,21 @@ def estimacion_yahoo(ticker):
     return r
 
 
+POCOS_ANALISTAS = 8
+
+
+def _origen(ticker, tengo):
+    """27/12/2026 (Guille: «¿los conseguimos en todas?»): el certificado de Nueva York suele tener 1 o 2 analistas y la acción, en su bolsa, 10 o 30 (HSBC: 2 y 13).
+    Con menos de POCOS_ANALISTAS se baja también el pronóstico de la bolsa de origen. No entra en ningún puntaje: lo usa la segunda opinión (data/adelantado.py)."""
+    import yfinance as yf
+    from data import adelantado as AD
+    y = AD.bolsa_de_origen(ticker)
+    if not y or (tengo or 0) >= POCOS_ANALISTAS:
+        return None
+    r = estimacion_yahoo(ticker, tk=yf.Ticker(y))
+    return {"simbolo": y, **{k: v for k, v in r.items() if k != "fecha"}} if r else None
+
+
 def _estimaciones(tickers):
     from data.fetcher import _con_tope
     ruta = os.path.join(AQUI, "data", "estimaciones_analistas.json")
@@ -137,6 +160,12 @@ def _estimaciones(tickers):
         except Exception:  # noqa: BLE001
             termino, r = True, None
         if termino and r:
+            try:
+                bien, o = _con_tope(_origen, (t, r.get("analistas")), TOPE_S)
+            except Exception:  # noqa: BLE001 — lo de más no puede hacer perder el pronóstico
+                bien, o = True, None
+            if bien and o:
+                r["origen"] = o
             out[t] = r
             print(f"  {i:3d}/{len(tickers)} {t:6} estimación: {r['actual']:.2f} → {r['proximo']:.2f}")
         else:

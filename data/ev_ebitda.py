@@ -27,7 +27,7 @@ TOL = 0.05                   # coincidencia SEC contra Yahoo (la misma de siempr
 SIN_DEUDA_MAX = ME.SIN_DEUDA_MAX
 ANIOS_SEC = 12               # años de la SEC que se guardan
 ARCHIVO_SEC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "historico", "ev_sec.json")
-VAL_MAX = 200                # EV/EBITDA fuera de (0, 200) no cuenta (como antes)
+VAL_MAX = 2000               # años de la mediana: EV/EBITDA fuera de (0, 2.000) no cuenta. Es el tope del P/E (Guille 27/12/2026, ARM «B»; antes 200 y a ARM le quedaban dos años)
 
 OFICIAL_Y = "Total Operating Income As Reported"
 OPERATIVO_Y = "Operating Income"
@@ -881,6 +881,9 @@ def valuacion(ticker, income0, balance0, cashflow0, qi, qc, qb, hist, mc, sec=No
             info_y = {}                                # Yahoo sin su propio dato de esos 12 meses: no hay con qué comparar
         if info_y and info_y.get("fuente_op") == info.get("fuente_op") == "último año fiscal" and info_y.get("fin") != info.get("fin"):
             info_y = {}                                # otro período: no se compara
+        if info_y and "sin el último trimestre" in str(info.get("fuente_op")):
+            info_y = {}                                # 27/12/2026 (error corregido): la SEC ya tiene el último trimestre y Yahoo no: son otros 12 meses. AVGO, MU y
+            #                                            DELL ganaron más en el trimestre nuevo, se tomaba como extraordinario y el dato de hoy volvía al de Yahoo, atrasado
         if info_y and extraordinario(info["op"], info_y["op"]):
             out["detalle"]["extraordinario_hoy"] = (info["op"], info_y["op"])
             out["alertas"].append(f"extraordinario en los últimos 12 meses: resultado operativo oficial {info['op'] / 1e6:,.0f} contra Yahoo "

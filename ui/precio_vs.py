@@ -13,6 +13,7 @@ import functools
 import html
 
 from data import af_tablas as _T
+from ui.numeros import ar
 
 METRICAS = [("eps", "Ganancia por acción"), ("vps", "Ventas por acción"), ("fps", "Flujo libre por acción")]
 COLORES = {"precio": "#2a78d6", "eps": "#1baf7a", "vps": "#eb6834", "fps": "#eda100"}
@@ -109,7 +110,7 @@ NEGATIVO = -1.0
 
 
 def _fmt_pct(x):
-    return f"{x * 100:+.0f}%".replace("+-", "-")
+    return ar(f"{x * 100:+,.0f}%").replace("+-", "-")      # 27/12/2026: con punto de miles, como toda la app («+1415%» → «+1.415%»)
 
 
 def _fmt_dato(x, nombre):
@@ -124,6 +125,7 @@ def _grafico(pts, series, ancho=880, alto=300):
     lo, hi = min(todos), max(todos)
     pad = (hi - lo) * 0.08 or 0.1
     lo, hi = lo - pad, hi + pad
+    L = max(L, 14 + round(7.4 * max(len(_fmt_pct(lo)), len(_fmt_pct(hi)))))      # 27/12/2026: con miles, el rótulo del eje salía cortado («·3000%»)
     X = lambda i: L + (i * (ancho - L - R) / max(1, len(pts) - 1))      # noqa: E731
     Y = lambda v: T + (alto - T - B) * (1 - (v - lo) / (hi - lo))       # noqa: E731
     g = []

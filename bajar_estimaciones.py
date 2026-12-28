@@ -29,7 +29,7 @@ sys.path.insert(0, AQUI)
 from data import historico as H  # noqa: E402
 
 
-CAMPOS = ("actual", "proximo", "analistas", "anterior", "bajo", "alto", "hace_90", "ventas", "moneda", "contable", "ajustado", "cierre")     # lo que se archiva
+CAMPOS = ("actual", "proximo", "analistas", "anterior", "bajo", "alto", "hace_90", "ventas", "moneda", "contable", "ajustado", "cierre", "origen")     # lo que se archiva
 
 
 def _empresas(solo_pagan=False):

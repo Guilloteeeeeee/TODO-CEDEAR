@@ -157,5 +157,25 @@ chk(r4["familia"] == "yahoo" and abs(r4["actual"] - ev / (4 * 320 * M)) < 0.01 a
 fam, mot = YX.familia_valuacion({"income_stmt": inc_d, "q_income_stmt": qi_ok}, None, HOY)
 chk(fam == "yahoo", "la ficha y el score siguen a la valuación")
 
+# 27/12/2026 (error corregido): Yahoo sin el último trimestre y la SEC con él. Son otros 12 meses: ganar 40 % más en el trimestre nuevo no es un extraordinario (AVGO, MU, DELL)
+Q_V = [pd.Timestamp(x) for x in ("2026-07-31", "2026-04-30", "2026-01-31", "2025-10-31")]
+qi_v = df({"Total Operating Income As Reported": [260 * M] * 4, "Operating Income": [270 * M] * 4}, Q_V)
+qc_v = df({"Depreciation And Amortization": [50 * M] * 4}, Q_V)
+qb_v = df({"Total Debt": [600 * M], "Cash Cash Equivalents And Short Term Investments": [300 * M], "Ordinary Shares Number": [100 * M]}, Q_V[:1])
+sec_v = {"ttm_oficial": {"valor": 1500 * M, "fin": "2026-10-31", "motivo": None}}
+r5 = EV.valuacion("XX", inc_ok, bal, cf, qi_v, qc_v, qb_v, hist, mc, sec=sec_v, precio_hoy=100.0, hoy=HOY)
+chk("sin el último trimestre" in (r5.get("fuente_actual") or "") and abs(r5["actual"] - ev / (1700 * M)) < 0.01, f"SEC con el trimestre nuevo: {r5['actual']} {r5.get('fuente_actual')}")
+chk("extraordinario_hoy" not in r5["detalle"], "otros 12 meses: no se comparan")
+
+# 27/12/2026 (Guille, ARM «B»): un año con un EV/EBITDA muy alto (ARM 2024, 466 veces) cuenta en la mediana, igual que en el P/E; el tope es 2.000
+v, m = EV.ev_ebitda_anio({"operativo": 111 * M, "da": 162 * M, "deuda": 0, "mino": 0, "pref": 0, "caja": 2923 * M, "acciones": 1028 * M}, 125.0)
+chk(v is not None and 400 < v < 500, f"ARM 2024 cuenta: {v} {m}")
+v, m = EV.ev_ebitda_anio({"operativo": 1 * M, "da": 0, "deuda": 0, "mino": 0, "pref": 0, "caja": 0, "acciones": 100 * M}, 50.0)
+chk(v is None and "fuera de rango" in m, f"5.000 veces no cuenta: {v} {m}")
+# Berkshire (Guille 27/12/2026): con la ganancia operativa que publica, no con la contable
+from data import cifras_empresa as CE
+b = CE.multiplos(CE.leer()["BRK-B"], 587.84)
+chk(b["per"][0] == 26.44 and b["per"][1] == 22.1 and len(b["per"][2]) == 5 and "ev_ebitda" not in b, f"Berkshire: {b}")
+
 print(f"OK {ok} MAL {mal}")
 sys.exit(1 if mal else 0)

@@ -38,12 +38,15 @@ def _money(x):
     return "US&#36;&nbsp;" + ar(f"{v:,.1f}" if abs(v) >= 10 else f"{v:,.2f}")      # un decimal (US$ 192,3); debajo de 10 dólares, dos (US$ 1,53; Guille 26/12/2026)
 
 
+# TALLER (27/12/2026, propuesta de Guille, sin aprobar): config/ajustes.VALORACION_CON_ANALISTAS
+from config import ajustes as _aj                                                    # noqa: E402
+_CON_ANALISTAS = bool(getattr(_aj, "VALORACION_CON_ANALISTAS", False))
 CRITERIOS = [
     {"clave": "dividend_yield_actual", "nombre": "Dividend Yield", "col": "dividend_yield_actual", "escala": 100.0, "unidad": "%", "paso": 0.5,
      "ayuda": "Lo que paga por año en dividendos, como porcentaje del precio de hoy. Sin dato o sin dividendo: —. "
               "En la página de cada empresa lo ves comparado con su mediana histórica."},
     {"clave": "fv_dist", "nombre": "Fair Value", "col": "fv_dist", "escala": 100.0, "unidad": "%", "paso": 5.0,
-     "ayuda": "El precio que resultaría de aplicar a la empresa sus propios múltiplos históricos y, entre paréntesis, cuánto más (+) o menos (−) "
+     "ayuda": "El precio que resultaría de aplicar a la empresa sus propios múltiplos históricos" + (" (con lo que los analistas esperan que gane)" if _CON_ANALISTAS else "") + " y, entre paréntesis, cuánto más (+) o menos (−) "
               "que el de hoy. Es una estimación, no una recomendación. Al filtrar, el mínimo y el máximo son esa diferencia en %."},
     {"clave": "per_actual", "nombre": "P/E (precio / ganancias)", "col": "per_actual", "escala": 1.0, "unidad": "x", "paso": 1.0,
      "ayuda": "Cuántas veces las ganancias de un año paga el mercado por la empresa. Más bajo = más barata frente a lo que gana."},

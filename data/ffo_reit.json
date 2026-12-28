@@ -1,5 +1,5 @@
 {
-  "nota": "FFO por acción que informa cada REIT en su comunicado de resultados (v1.5.68, Guille 11/11/2026: «claro! esto sí»). Se usa en el Score de Seguridad del Dividendo en lugar del FFO de Stock Analysis (que es el FFO NAREIT y se hunde con gastos extraordinarios: Welltower 2025 = 2,68 contra 5,29 normalizado). Medida: el FFO sin extraordinarios de cada empresa (normalized FFO o core FFO), no el AFFO. ffo_12m = suma de los últimos cuatro trimestres informados; ffo_anual = último año fiscal completo. Renovar cada trimestre, después de los resultados (fin de febrero, mayo, agosto y noviembre). Si 'hasta' tiene más de 200 días, el score vuelve al dato de Stock Analysis. v1.5.72 (Guille 17/11/2026: «nada de FFO provisorio, carguemos el AFFO y usémoslo»): para el score de dividendos v1, el AFFO que informa la empresa, mismos 12 meses que el FFO (hasta). affo_payout_12m = dividendos pagados ÷ AFFO de esos 12 meses, en % (por acción o en totales, como lo informe la empresa); affo_12m = AFFO por acción (si la empresa lo informa así); affo_detalle = cómo se sumó; affo_fuentes. Si la empresa no informa AFFO: affo_no_informa con el motivo (la métrica no cuenta para esa empresa). v1.5.75 (Guille 17/11/2026): usar_ffo_como_affo = la empresa no publica AFFO y el score v1 usa su ffo_12m en ese lugar, sin aclaración en lo que se muestre (hoy: WELL).",
+  "nota": "FFO por acción que informa cada REIT en su comunicado de resultados (v1.5.68, Guille 11/11/2026: «claro! esto sí»). Se usa en el Score de Seguridad del Dividendo en lugar del FFO de Stock Analysis (que es el FFO NAREIT y se hunde con gastos extraordinarios: Welltower 2025 = 2,68 contra 5,29 normalizado). Medida: el FFO sin extraordinarios de cada empresa (normalized FFO o core FFO), no el AFFO. ffo_12m = suma de los últimos cuatro trimestres informados; ffo_anual = último año fiscal completo. Renovar cada trimestre, después de los resultados (fin de febrero, mayo, agosto y noviembre). Si 'hasta' tiene más de 200 días, el score vuelve al dato de Stock Analysis. v1.5.72 (Guille 17/11/2026: «nada de FFO provisorio, carguemos el AFFO y usémoslo»): para el score de dividendos v1, el AFFO que informa la empresa, mismos 12 meses que el FFO (hasta). affo_payout_12m = dividendos pagados ÷ AFFO de esos 12 meses, en % (por acción o en totales, como lo informe la empresa); affo_12m = AFFO por acción (si la empresa lo informa así); affo_detalle = cómo se sumó; affo_fuentes. Si la empresa no informa AFFO: affo_no_informa con el motivo (la métrica no cuenta para esa empresa). v1.5.75 (Guille 17/11/2026): usar_ffo_como_affo = la empresa no publica AFFO y el score v1 usa su ffo_12m en ese lugar, sin aclaración en lo que se muestre (hoy: WELL). 27/12/2026 (segunda opinión, data/adelantado.py): esperado = cuánto crecería el FFO o el AFFO por acción en los próximos 12 meses contra los últimos 12 publicados (crecimiento, 0,039 = 3,9 %), con la guía de la empresa para el ejercicio en curso y el consenso de los analistas para el que viene. En un REIT la ganancia por acción no sirve para esto: sube y baja con la venta de propiedades (Prologis: se espera que gane menos y que su FFO crezca). Vence a los 130 días.",
   "datos": {
     "WELL": {
       "medida": "Normalized FFO por acción diluida",
@@ -20,7 +20,16 @@
       ],
       "cargado_affo": "2026-11-17",
       "usar_ffo_como_affo": true,
-      "decision_affo": "Guille, 17/11/2026: «WELL con FFO, pero no aclares». El score v1 usa ffo_12m en el lugar del AFFO, sin aclaración en lo que se muestre."
+      "decision_affo": "Guille, 17/11/2026: «WELL con FFO, pero no aclares». El score v1 usa ffo_12m en el lugar del AFFO, sin aclaración en lo que se muestre.",
+      "esperado": {
+        "crecimiento": 0.05,
+        "detalle": "FFO normalizado: 2026, guía de la empresa 6,47 a 6,53. Contra 6,19 de los últimos 12 meses. Para 2027 solo se encontró la opinión de un analista (RBC: 15 % o más), que no alcanza.",
+        "fuentes": [
+          "https://finance.yahoo.com/markets/stocks/articles/why-welltower-stock-rising-2-114131634.html",
+          "https://www.marketscreener.com/news/welltower-s-senior-housing-portfolio-should-help-deliver-ffo-growth-in-2027-2028-rbc-says-ce785edade81f023"
+        ],
+        "cargado": "2026-12-27"
+      }
     },
     "O": {
       "medida": "Normalized FFO por acción diluida",
@@ -44,7 +53,16 @@
         "https://www.sec.gov/Archives/edgar/data/726728/000072672826000009/o-991q42025.htm",
         "https://fintool.com/app/research/companies/O/earnings/Q4 2025"
       ],
-      "cargado_affo": "2026-11-17"
+      "cargado_affo": "2026-11-17",
+      "esperado": {
+        "crecimiento": 0.039,
+        "detalle": "AFFO: 2026, guía de la empresa 4,45 a 4,46; 2027, los analistas esperan 3,35 % más = 4,60. Contra 4,43 de los últimos 12 meses.",
+        "fuentes": [
+          "https://www.sec.gov/Archives/edgar/data/0000726728/000072672826000056/o-991q32026.htm",
+          "https://finance.yahoo.com/real-estate/articles/higher-rates-bigger-opportunity-realty-144000000.html"
+        ],
+        "cargado": "2026-12-27"
+      }
     },
     "PLD": {
       "medida": "Core FFO por acción diluida",
@@ -67,7 +85,17 @@
         "https://ir.prologis.com/news-events/press-releases/detail/1055/prologis-reports-third-quarter-2026-results",
         "https://ir.prologis.com/press-releases/detail/1029/prologis-reports-fourth-quarter-and-full-year-2025-results"
       ],
-      "cargado_affo": "2026-11-17"
+      "cargado_affo": "2026-11-17",
+      "esperado": {
+        "crecimiento": 0.089,
+        "detalle": "Core FFO: 2026, guía de la empresa 6,25 a 6,29 (los analistas, 6,28); 2027, los analistas esperan alrededor de 7 % más = 6,72. Contra 6,17 de los últimos 12 meses.",
+        "fuentes": [
+          "https://www.stocktitan.net/news/PLD/prologis-reports-third-quarter-2026-fimktrflilmi.html",
+          "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-predicting-prologis-112546348.html",
+          "https://finance.yahoo.com/markets/stocks/articles/pld-vs-frt-reit-better-151500335.html"
+        ],
+        "cargado": "2026-12-27"
+      }
     }
   }
 }

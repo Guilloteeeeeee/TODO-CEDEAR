@@ -575,17 +575,33 @@ def _por_ventas(datos, resultado, k=1.0):
     if not isinstance(d0, dict) or not d0.get("mediana"):
         return resultado
     e = d0.get("ev_cap") if _num_ok(d0.get("ev_cap")) else datos.get("ev_sobre_cap")
-    d = dict(d0, hoy=d0["hoy"] * factor_metrica("ev_ventas", k, e), mediana=_VV.referencia(d0))
+    ref = dict(d0, mediana=d0.get("adelantada") or d0["mediana"])      # TALLER 27/12/2026: con lo que los analistas esperan que venda (data/precio_justo.py)
+    d = dict(ref, hoy=d0["hoy"] * factor_metrica("ev_ventas", k, e), mediana=_VV.referencia(ref))
     s, _x = _VV.puntaje({"ventas_ev": d}, _score_metrica)
     if s is None:
         return resultado
+    esp = {"esperado": round(d["hoy"] / d0["crece"], 3), "cuenta": round(d0["mediana"] * d["hoy"] / d["mediana"], 3)} if d0.get("adelantada") else {}
     cat = next(c for c in CATEGORIAS if s >= c[0])
     resultado.update({"score_fundamental": s, "score_total": s, "categoria": cat[1], "color_hex": cat[2], "emoji": cat[3], "metricas_usadas": 1,
                       "metricas_total": 1, "por_ventas": True,
-                      "detalle": {"ev_ventas": {"actual": round(d["hoy"], 3), "mediana": d0["mediana"], "score": s, "estado": "ok", "motivo": None}}})
+                      "detalle": {"ev_ventas": {"actual": round(d["hoy"], 3), "mediana": d0["mediana"], "score": s, "estado": "ok", "motivo": None, **esp}}})
     if k == 1.0:
-        resultado["fair_value"] = _VV.fair_value(datos.get("precio_actual"), dict(d0, ev_cap=e))
+        resultado["fair_value"] = _VV.fair_value(datos.get("precio_actual"), dict(ref, ev_cap=e))
     return resultado
+
+
+def _con_lo_que_esperan(fila, resultado, a, precio, k=1.0):
+    """TALLER (27/12/2026, propuesta de Guille): cambia en `resultado` (calcular_score con ese precio) el puntaje y la categoría por los que salen con lo que los analistas
+    esperan para los próximos 12 meses. `a` = fila["adelanto"]; k = precio ÷ precio del caché. Devuelve los precios por método, para el Fair Value."""
+    from data import precio_justo as _PJ
+    e = _PJ._k(fila)
+    r = _PJ.aplicar(fila, resultado["detalle"], a, precio, (k + e - 1.0) / k)
+    if not r:
+        return {}
+    s, precios = r
+    cat = next(c for c in CATEGORIAS if s >= c[0])
+    resultado.update({"score_fundamental": s, "score_total": s, "categoria": cat[1], "color_hex": cat[2], "emoji": cat[3]})
+    return precios
 
 
 def _solo_con_la_industria(resultado, usados):
@@ -634,6 +650,12 @@ def score_dataframe(df: pd.DataFrame, ticker_to_sector: dict = None,
     df_calc, sin_div = _sin_dividendo_inseguro(df)
     ref_calc = _sin_dividendo_inseguro(referencia)[0] if referencia is not None else None
 
+    try:                                 # TALLER (27/12/2026): lo que esperan los analistas, apagado hasta que lo apruebe Guille
+        from config.ajustes import VALORACION_CON_ANALISTAS as _analistas
+    except ImportError:
+        _analistas = False
+    from data import precio_justo as _PJ
+
     refs = referencias_sector(df_calc, grupos, ref_calc)
     pool_sombra = valores_actuales_por_sector(df_calc, grupos, ref_calc)
 
@@ -645,6 +667,12 @@ def score_dataframe(df: pd.DataFrame, ticker_to_sector: dict = None,
         datos = row.to_dict()
         base_calc = row_calc.to_dict()
         calc = dict(base_calc)
+        a_an = _PJ.de(datos) if _analistas else None
+        datos.pop("adelanto", None)
+        if isinstance(datos.get("ventas_ev"), dict):
+            datos["ventas_ev"] = {c: v for c, v in datos["ventas_ev"].items() if c not in ("adelantada", "crece")}
+            if a_an and (v_an := _PJ.ventas_adelantadas(datos["ventas_ev"], a_an, float(datos["precio_actual"]))):
+                datos["ventas_ev"].update(adelantada=round(v_an, 4), crece=a_an["crece"]["ev_ventas"])
         # v1.2.28: metricas excluidas a mano para esta empresa (ver METRICAS_EXCLUIDAS)
         excluidas = excluidas_de(ticker)
         for m in excluidas:
@@ -699,6 +727,15 @@ def score_dataframe(df: pd.DataFrame, ticker_to_sector: dict = None,
                     fv_resultado["fair_value"] = r_ve.pop("fair_value")
                     r_ve.pop("detalle", None)
                     resultado.update(r_ve)
+        if a_an and (resultado["score_total"] is None or resultado.get("valor_especial") is True
+                     or (resultado.get("por_ventas") is True and not datos["ventas_ev"].get("adelantada"))):
+            a_an = None
+        if a_an and resultado.get("por_ventas") is not True:
+            fvd = fv_resultado.get("fair_value_detalle") or {}
+            pr = _con_lo_que_esperan({**datos, "fair_value_detalle": fvd}, resultado, a_an, float(datos["precio_actual"]))
+            if pr:
+                fvd = {m: {"precio": pr.get(m, d["precio"]), "peso": d["peso"]} if m in pr else d for m, d in fvd.items()}
+                fv_resultado.update(fair_value_detalle=fvd, fair_value=round(sum(d["precio"] * d["peso"] for d in fvd.values()) / sum(d["peso"] for d in fvd.values()), 2))
         fuentes = _fuentes_de(row)
         for m, d in resultado["detalle"].items():
             d["fuente"] = fuentes.get(m)
@@ -713,7 +750,8 @@ def score_dataframe(df: pd.DataFrame, ticker_to_sector: dict = None,
         datos.pop("por_ventas", None)
         datos.pop("valor_especial", None)
         rows.append({**datos, "por_ventas": False, "valor_especial": False, **resultado, **fv_resultado, "sector": sector_pantalla, "grupo_valuacion": sector,
-                     "sin_dividendo_seguridad": ticker in sin_div, "respaldo_sector": usados, **sombra})
+                     "sin_dividendo_seguridad": ticker in sin_div, "respaldo_sector": usados, **sombra,
+                     **({"adelanto": a_an, "sin_adelanto": None if a_an else _PJ.porque_no(ticker)} if _analistas else {})})
 
     return pd.DataFrame(rows)
 
@@ -792,6 +830,8 @@ def rescorar_fila(row: dict, monedas: dict = None) -> Optional[dict]:
         if viejo.get("estado") == "descartada":
             d.update({"actual": viejo.get("actual"), "mediana": viejo.get("mediana"), "score": None,
                       "estado": "descartada", "motivo": viejo.get("motivo")})
+    if isinstance(row.get("adelanto"), dict):
+        _con_lo_que_esperan(row, r, row["adelanto"], p1, k)
     return r
 
 

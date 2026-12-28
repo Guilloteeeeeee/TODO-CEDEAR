@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engranajes de la valuación</title>
+<meta name="claude:search" content="Explicación interactiva de tres maneras de valuar una acción: contra su historia (la app de hoy), contando una parte de la suba que esperan los analistas y contando toda (la propuesta de Guille, la que más acierta). Gráfico de aciertos de 0 a 100 % de la suba. Se elige una de 21 empresas reales, se mueven dos perillas (la ganancia esperada y el precio) y se ven los pesos de cada método, los años de cada múltiplo, la cuenta renglón por renglón y cuántas veces acertó cada una en ese escenario. Fondo celeste muy claro, tarjetas blancas; simulador, calculadora de Fair Value.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Sans+3:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#F5F9FD,#0B101B);--ink:light-dark(#111827,#F3F4F6);--gris:light-dark(#4B5563,#A9B1BD);--linea:light-dark(#DFE5EC,rgba(255,255,255,.14));--carta:light-dark(#fff,#162130);
+ --azul:light-dark(#0F6FB8,#74ACDF);--vivo:light-dark(#1A8FE0,#74ACDF);--suave:light-dark(#E8F4FD,rgba(116,172,223,.14));--apagado:light-dark(#A9B4C0,#5B6876);--pista:light-dark(#E5EAF0,rgba(255,255,255,.12));
+ --c0:light-dark(#DC2626,#EF4444);--c1:#F97316;--c2:#EAB308;--c3:#82B93F;--c4:light-dark(#15803D,#22C55E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:radial-gradient(620px 460px at 100% 150px,light-dark(rgba(42,151,230,.20),rgba(116,172,223,.16)),transparent 70%),radial-gradient(640px 480px at 0 900px,light-dark(rgba(246,180,14,.12),rgba(246,180,14,.07)),transparent 70%),var(--bg);color:var(--ink);font:16px/1.55 Inter,"Source Sans 3",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+.franja{height:4px;background:linear-gradient(90deg,#74ACDF 0 33.3%,#fff 33.3% 66.6%,#74ACDF 66.6%)}
+main,header,nav{max-width:1120px;margin-inline:auto;padding-inline:max(4vw,16px)}
+header{padding-top:18px}
+.marca{margin:0 0 22px;font-size:14px;color:var(--gris)}.marca b{font:800 24px/1 "Source Sans 3",Inter,sans-serif;letter-spacing:-.6px;color:var(--ink);margin-inline-end:8px}.marca b span{color:var(--vivo)}
+h1{font-size:clamp(30px,5.2vw,46px);line-height:1.06;letter-spacing:-1.2px;margin:0 0 12px;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(22px,3.2vw,30px);line-height:1.15;letter-spacing:-.6px;margin:0 0 8px;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;margin:26px 0 6px}
+p{margin:0 0 12px;max-width:74ch;text-align:justify;hyphens:auto}
+b,strong{font-weight:650}
+section{padding-block:clamp(26px,4.5vw,48px) 0}
+.tapa{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(18px,3.4vw,44px);align-items:start;padding-bottom:8px}
+.tapa li{margin-bottom:9px}.tapa ul{padding-inline-start:18px;margin:6px 0 0;max-width:62ch}
+.carta{background:var(--carta);border:1px solid var(--linea);border-radius:14px;box-shadow:0 10px 30px light-dark(rgba(15,40,70,.06),rgba(0,0,0,.25))}
+.aros{padding:14px 14px 10px}.aros table{width:100%;border-collapse:collapse}.aros th{font-size:14px;font-weight:600;line-height:1.25;padding:4px 4px 8px;text-align:center;vertical-align:bottom}.aros tbody th{text-align:start;font-weight:500;padding:6px 4px;vertical-align:middle}.aros td{text-align:center;padding:5px 2px}.aros small{display:block;color:var(--gris);font-weight:400;font-size:13px}
+.aros svg{width:58px;height:58px;display:block;margin:auto}.aros text{font:650 19px Inter,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.aros caption{caption-side:top;text-align:start;font-weight:650;font-size:16px;line-height:1.3;padding:0 4px 8px}
+nav{display:flex;gap:8px;overflow-x:auto;padding-block:18px 0;scrollbar-width:thin}
+@media(min-width:821px){nav{flex-wrap:wrap}}
+nav a{flex:none;color:var(--azul);background:var(--carta);border:1px solid var(--linea);border-radius:99px;padding:9px 15px;text-decoration:none;font-size:15px;font-weight:500}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--vivo);outline-offset:2px}
+.elige{display:flex;gap:8px;margin:14px 0 16px;max-width:560px}
+select,button{font:inherit;color:inherit}
+.elige select{flex:1;height:48px;border:1px solid var(--linea);border-radius:12px;background:var(--carta);padding-inline:14px;font-weight:600;font-size:16px}
+.elige button{width:48px;height:48px;flex:none;border:1px solid var(--linea);border-radius:12px;background:var(--carta);font-size:22px;line-height:1;cursor:pointer;color:var(--azul)}
+.quien{display:flex;flex-wrap:wrap;gap:2px 26px;align-items:baseline;margin-bottom:4px}.quien strong{font-size:22px;letter-spacing:-.3px}.quien span{color:var(--gris);font-size:15px}.quien span b{color:var(--ink)}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.tres article{padding:14px 16px 13px;display:flex;flex-direction:column}.tres .gana{border:2px solid var(--vivo)}
+.tres h3{margin:0;font-size:17px}.tres .sub{color:var(--gris);font-size:14px;line-height:1.35;margin:0 0 8px;text-align:start;min-height:2.7em}
+.plata{font-size:31px;font-weight:700;letter-spacing:-1px;line-height:1.1}.plata small{font-size:14px;font-weight:400;letter-spacing:0;color:var(--gris);display:block;line-height:1.35;margin-top:3px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dos .plata{font-size:26px}.tres article>.plata,.dos{min-height:82px}
+.recta{height:14px;position:relative;margin:13px 7px 3px}.recta::before{content:"";position:absolute;inset:6px -7px;height:2px;background:light-dark(#C3CAD4,rgba(255,255,255,.28))}.recta i{position:absolute;top:0;width:14px;height:14px;border-radius:50%;margin-inline-start:-7px;box-shadow:0 0 0 2px var(--carta);transition:left .25s}
+.pts{display:flex;justify-content:space-between;font-size:13px;color:var(--gris)}
+.cat{font-weight:600;margin:5px 0 10px;font-size:15px;line-height:1.3}
+.pega{margin-top:auto;border-top:1px solid var(--linea);padding-top:9px;font-size:15px;line-height:1.35}.pega b{font-size:19px}.pega small{color:var(--gris);font-size:13px;display:block}
+.escena{background:var(--suave);border-radius:12px;padding:12px 16px;margin:0 0 14px;max-width:none}
+.perillas{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;padding:16px}
+.perillas label,.perillas .lb{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15px;line-height:1.35}.perillas output{color:var(--azul);white-space:nowrap;flex:none}
+input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:var(--pista)}input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:var(--pista)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--vivo);border:3px solid var(--carta);box-shadow:0 1px 5px rgba(0,0,0,.35)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--vivo);border:3px solid var(--carta);box-shadow:0 1px 5px rgba(0,0,0,.35)}
+input:disabled{opacity:.4}
+.ancho{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.seg{display:flex;border:1px solid var(--linea);border-radius:11px;overflow:hidden;flex-wrap:wrap}.seg button{border:0;background:none;min-height:44px;padding:0 15px;cursor:pointer;font-size:15px}.seg button+button{border-inline-start:1px solid var(--linea)}.seg [aria-pressed=true]{background:var(--suave);color:var(--azul);font-weight:650}
+.volver{border:1px solid var(--linea);background:none;border-radius:11px;min-height:44px;padding:0 16px;cursor:pointer;color:var(--azul);font-weight:600;font-size:15px}
+.scroll{overflow-x:auto;margin:8px 0 14px}
+.scroll table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.35}
+.scroll th,.scroll td{padding:9px 10px;border-bottom:1px solid var(--linea);text-align:end;vertical-align:top;white-space:nowrap}
+.scroll thead th{font-size:14px;font-weight:600;color:var(--gris);vertical-align:bottom;white-space:normal;line-height:1.25}
+.scroll th:first-child,.scroll td:first-child{text-align:start}#p2 .scroll th{white-space:normal}.scroll tbody th{font-weight:600}.scroll td small,.scroll th small{display:block;color:var(--gris);font-size:13px;font-weight:400;white-space:normal}
+.scroll .izq{text-align:start;white-space:normal}.total td,.total th{border-top:2px solid var(--ink);font-weight:700}.total+.total td,.total+.total th{border-top:0}
+tr.hoy{background:var(--suave)}.bloque caption{display:none}
+.pt{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:6px;vertical-align:-.5px}
+.anios{display:flex;gap:4px 12px;flex-wrap:wrap}.anios span{white-space:nowrap}.anios i{font-style:normal;color:var(--gris);font-size:13px;margin-inline-end:4px}.anios .med{color:var(--azul);font-weight:700}
+.medidas{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.medidas span{border:1px solid var(--linea);border-radius:10px;padding:7px 12px;background:var(--carta);font-size:15px}.medidas b{font-size:17px;margin-inline-start:5px}.medidas .usa{border:2px solid var(--vivo);background:var(--suave)}
+.cuentas{list-style:none;padding:0;margin:6px 0 10px}.cuentas li{display:grid;grid-template-columns:minmax(0,25em) minmax(0,1fr);gap:2px 16px;padding:9px 0;border-bottom:1px solid var(--linea)}.cuentas span:first-child{color:var(--gris)}.cuentas b{white-space:nowrap}
+.link{border:0;background:none;padding:0;color:var(--azul);font-weight:600;cursor:pointer;text-align:start;min-height:28px}
+.mejor{font-weight:700}.peor{color:var(--gris)}
+tr.grupo th{background:var(--suave);font-weight:650;padding-block:8px}.nw{white-space:nowrap}.col2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,48px)}.col2 h3{margin-top:14px}
+.nota{font-size:14px;color:var(--gris);max-width:80ch}
+.decide{border:2px solid var(--vivo);padding:18px 20px;margin-top:10px}
+.grafico{padding:14px 16px 12px;margin:10px 0 8px}.grafico .eje{font-size:14px;color:var(--gris);margin:0 0 4px}.grafico svg{display:block;width:100%;touch-action:pan-y;border-radius:8px}.grafico svg:focus-visible{outline:3px solid var(--vivo);outline-offset:2px}.grafico text{font:14px Inter,sans-serif;fill:var(--gris)}.grafico .fte{font-weight:650;fill:var(--ink)}.lee{margin:8px 0 0;min-height:3em;font-size:15px;line-height:1.5}
+details{margin:0 0 6px}summary{cursor:pointer;color:var(--azul);font-weight:600;min-height:32px}details .scroll{max-width:460px}
+ul.casos{margin:0 0 12px;padding-inline-start:18px;max-width:74ch}ul.casos li{margin-bottom:6px}a{color:var(--azul)}
+footer{padding:40px 0 56px;color:var(--gris);font-size:14px}
+@media(max-width:820px){.tapa{grid-template-columns:minmax(0,1fr)}.tres{grid-template-columns:minmax(0,1fr)}.tres .sub{min-height:0}.perillas,.col2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.scroll table{font-size:14px}.scroll th,.scroll td{padding:8px 7px}.pegada th:first-child,.pegada td:first-child{position:sticky;inset-inline-start:0;background:var(--carta2,light-dark(#F5F9FD,#0E1624));z-index:1;max-width:38vw;white-space:normal}.pegada tr.hoy th:first-child{background:light-dark(#E8F4FD,#1B2A3B)}.cuentas li{grid-template-columns:minmax(0,1fr)}.seg{width:100%;flex-wrap:nowrap}.seg button{flex:1 1 auto;padding:0 4px;font-size:14px}#p2 .scroll th,#t10 th,#t11 th{white-space:normal}#t11 th,#t11 td{padding-inline:5px}#t9 td.izq{min-width:104px}#t9 th[scope=row]{hyphens:auto;max-width:31vw}#t8 td:last-child{font-size:13px}#t8 th:nth-child(2):not([colspan]),#t8 td:nth-child(2){display:none}
+.bloque thead{display:none}.bloque caption{display:block;text-align:start;font-weight:650;font-size:16px;padding:4px 0}.bloque tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px;padding:11px 0;border-bottom:1px solid var(--linea)}.b4 tr{grid-template-columns:repeat(4,minmax(0,1fr))}.bloque tbody th{grid-column:1/-1;border:0;padding:0 0 5px}.bloque th small{display:inline;margin-inline-start:9px}.bloque tr.hoy{padding-inline:8px;margin-inline:-8px;border-radius:8px}#t8 th,#t8 td{padding-inline:5px}.bloque td{border:0!important;padding:0;text-align:start;white-space:normal}.bloque td::before{content:attr(data-l);display:block;font-size:13px;color:var(--gris);font-weight:400}.bloque .total{border-top:2px solid var(--ink)}.bloque .total+.total{border-top:0}.b4 td{font-size:14px}.b4 .pt{width:9px;height:9px;margin-inline-end:4px}.aros svg{width:52px;height:52px}p{text-align:start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="franja"></div>
+<header>
+<p class="marca"><b>Todo<span>Cedears</span></b> Hoja interna, solo para vos. Nada de esto está en la app.</p>
+<div class="tapa">
+<div>
+<h1>Tu propuesta es la que más acierta</h1>
+<p>Contando toda la suba que esperan los analistas, la etiqueta acierta <b>67</b> de cada 100 veces. La app de hoy, <b>62</b>. La diferencia es firme: el intervalo de confianza va de 3 a 8.</p>
+<ul>
+<li><b>Si esperan que gane menos,</b> los aciertos suben de 46 a 63.</li>
+<li><b>Si esperan que gane mucho más,</b> suben de 44 a 68. Esperaban +74 % y pasó +65 %.</li>
+<li><b>Me corrijo.</b> Te había recomendado contar solo un cuarto de la suba, y estaba mal medido. Comparaba la ganancia que esperan los analistas con la nuestra, que se cuenta distinto, y miraba nueve meses en lugar de doce. El primer error lo destapó tu pregunta sobre extrapolar; el segundo, una revisión aparte.</li>
+</ul>
+</div>
+<div class="carta aros" id="aros"></div>
+</div>
+</header>
+<nav aria-label="Secciones"><a href="#cuanto">Cuánto de la suba</a><a href="#ejemplos">Ejemplos y perillas</a><a href="#aparato">El aparato</a><a href="#simulaciones">Simulaciones</a><a href="#todos">Los 21 juntos</a><a href="#escenarios">Los 12 escenarios</a><a href="#pesos">Peso por sector</a><a href="#limites">Hasta dónde llega</a><a href="#decidir">Qué decidís vos</a></nav>
+<main>
+<section id="cuanto">
+<h2>¿Y si se cuenta solo una parte de la suba?</h2>
+<p>Probé de 5 en 5, desde nada hasta toda. <b>Cuanto más se cuenta, más acierta.</b> En la medición vieja, la línea gris, un cuarto parecía lo mejor.</p>
+<div class="carta grafico"><p class="eje">Aciertos de cada 100, según la parte de la suba que se cuenta</p><div id="curva"></div><p class="lee" id="curva-t" aria-live="polite"></p></div>
+<details><summary>Ver los números</summary><div class="scroll" id="t0"></div></details>
+<p>Entre 10 y 70 % casi no cambia. Contar toda le gana a un cuarto por 1,5 de cada 100, con un intervalo de 0,2 a 2,7: es poco, pero no parece casualidad.</p>
+</section>
+
+<section id="ejemplos">
+<h2>Elegí una empresa y mové las perillas</h2>
+<p><b>Acertar</b> quiere decir esto: un año después rehago la cuenta con lo que la empresa ganó de verdad y me da la misma etiqueta (barata, razonable o cara). No quiere decir que la acción haya subido. Para comparar: diciendo siempre «cara», que fue lo más común, acertarías 38 de cada 100.</p>
+<div class="elige"><button id="antes" type="button" aria-label="Empresa anterior">‹</button><select id="empresa" aria-label="Empresa"></select><button id="despues" type="button" aria-label="Empresa siguiente">›</button></div>
+<div id="quien"></div>
+<div class="tres" id="tres"></div>
+<p class="escena" id="escena" aria-live="polite"></p>
+<div class="carta perillas">
+<div><label for="esperan"><span id="esperan-t">¿Y si esperaran otra cosa?</span><output id="esperan-v"></output></label><input id="esperan" type="range" min="-60" max="120" step="1"></div>
+<div><label for="precio">¿Y si la acción costara otra cosa?<output id="precio-v"></output></label><input id="precio" type="range" min="-40" max="40" step="1"></div>
+<div class="ancho"><div class="lb">En la columna del medio, de la suba cuenta:</div><div class="seg" id="parte" role="group" aria-label="Cuánto de la suba cuenta"></div><button class="volver" id="volver" type="button">Volver a lo que esperan hoy</button></div>
+</div>
+</section>
+
+<section id="aparato">
+<h2>El aparato, paso por paso: <span class="nom"></span></h2>
+<h3>1. Qué métodos usa su sector, cuánto pesa cada uno y cuál es su vara</h3>
+<p id="p1"></p>
+<div class="scroll" id="t1"></div>
+<h3>2. Qué esperan los analistas</h3>
+<div id="p2"></div>
+<h3>3. Una cuenta entera, renglón por renglón</h3>
+<ul class="cuentas" id="p3"></ul>
+<h3>4. Todos los métodos y la ponderación</h3>
+<p id="p4"></p>
+<div class="scroll bloque b4" id="t4"></div>
+<p class="nota">Puntos: 50 es estar justo en su múltiplo habitual. De 58 para arriba, barata; de 42 a 58, razonable; menos de 42, cara. Es la misma escala de la app.</p>
+</section>
+
+<section id="simulaciones">
+<h2>Simulaciones con <span class="nom"></span></h2>
+<p>El mismo aparato, si esperaran otra cosa o si la acción costara otra cosa. Debajo de cada precio, cuántas veces de cada 100 acertó esa manera en ese escenario.</p>
+<div class="scroll bloque" id="t5"></div>
+<div class="scroll bloque" id="t6"></div>
+<p class="nota" id="n5"></p>
+</section>
+
+<section id="todos">
+<h2>Los 21 ejemplos, con lo que esperan hoy</h2>
+<p>Una empresa por cada grupo de la app y tres casos especiales. Tocá el nombre para ver sus engranajes. El color es la etiqueta y «acierta», cuántas veces de cada 100 en ese escenario.</p>
+<div class="scroll bloque" id="t7"></div>
+<p class="nota">* Medido en otros sectores. GeoPark no tiene pronóstico: las tres son la app de hoy.</p>
+</section>
+
+<section id="escenarios">
+<h2>Cuántas veces acertó cada una, escenario por escenario</h2>
+<p>Son 1.021 compras de 310 empresas de Estados Unidos, de junio de 2022 a junio de 2025, con el pronóstico que ya se conocía ese día y los pesos de cada sector de la app.</p>
+<div class="scroll" id="t8"></div>
+<p class="nota">En negrita, la que más acertó en ese escenario y las que quedaron a 2 o menos.</p>
+<p>Tu propuesta iguala o supera a la app en 10 de los 12. En los otros dos queda a una o dos compras: 168 aciertos contra 169, y 162 contra 164.</p>
+<p><b>Tu ejemplo, la cara que en realidad no lo era.</b> De 83 que la app daba por caras y los analistas veían ganar más de 15 % más, un año después 39 no lo eran: 18 estaban baratas y 21 razonables. Lo que mejor las separó fue cuán caras estaban: entre las apenas caras, 75 de cada 100 no lo eran; entre las muy caras, 25.</p>
+<h3>Cuando tu propuesta cambió la etiqueta, ¿quién tuvo razón?</h3>
+<div class="scroll" id="t11"></div>
+<p>De las 34 caras que rescató, 26 no lo eran. Y de las 38 que pasó de razonables a baratas, solo una terminó cara. La última columna dice cuántas cambiarían hoy.</p>
+</section>
+
+<section id="pesos">
+<h2>Cuánto pesa cada método en cada sector</h2>
+<p>Son los pesos que ya aprobaste. Si a una empresa le falta un método, su peso se reparte entre los demás; por eso en Citi el P/E pesa 56 y no 45. El dividendo entra solo si su Score de Seguridad es Seguro o Muy seguro, y casi siempre como rendimiento total: dividendo más recompras.</p>
+<div class="scroll" id="t9"></div>
+<p class="nota">Aciertos de cada 100. Con menos de 40 compras no lo muestro: con tan pocas, la diferencia es azar.</p>
+</section>
+
+<section id="limites">
+<h2>Hasta dónde llega esto</h2>
+<div class="col2"><div>
+<h3>Comprobado</h3>
+<p>Lo medí con tres programas hechos por separado: la app da 61 o 62 y tu propuesta, 67. Si en vez del ejercicio entero tomo el pronóstico del trimestre de la compra, la ventaja es de 4 de cada 100 en lugar de 6, con un intervalo de 1 a 6,5.</p>
+<p><b>Año por año,</b> la app y tu propuesta: 2022, 63 y 67; 2023, 53 y 63; 2024, 61 y 70; 2025, 71 y 70. En 2025 empataron.</p>
+<p><b>Lo que esperan se cumple, en promedio.</b> En 3.084 pronósticos de 319 empresas: cuando esperaban +10 %, pasó +10 %; con +21 %, +24 %; con −25 %, −33 %.</p>
+<p><b>Salvo cuando lo vienen bajando.</b> Si en 90 días bajaron el pronóstico más de 10 %, esperaban +39 % y pasó +6 % (43 casos). Por eso ahí la suba no cuenta. En los aciertos casi no se nota, porque son pocas.</p>
+<p><b>Acertar la etiqueta no fue ganar plata.</b> Un año después, 100 dólares puestos en las que tu propuesta daba por baratas eran 116; en las caras, 125. Con la app, 115 y 126.</p>
+<h3>Tu cuenta, sin traerla a hoy</h3>
+<p>Contesta otra pregunta: cuánto valdría dentro de un año. Contra esa vara acertó 67 de cada 100 y la app 59. Por eso en los ejemplos ves los dos números.</p>
+<h3>Estimado</h3>
+<p>Cuánto cambian el EBITDA y la caja lo saco de la ganancia que esperan, porque nuestras fuentes no publican esos pronósticos. En las simulaciones mantengo la proporción del pronóstico de hoy.</p>
+</div><div>
+<h3>Lo que puede fallar</h3>
+<p><b>Una crisis.</b> En los años que pude medir, 2022 a 2025, no hubo recesión. En 25 años los analistas se pasaron 6 % en promedio, y casi todo viene de cuatro: 2001 (36 %), 2008 (43 %), 2009 (29 %) y 2020 (27 %). Sin esos cuatro, menos de 1 % (<a href="https://insight.factset.com/are-industry-analysts-overestimating-sp-500-eps-for-2027">FactSet, 4/12/2026</a>).</p>
+<p><b>Los semiconductores.</b> Son los más difíciles: el error típico de los analistas fue de 12 %, contra 7 % en el resto. En 2022 esperaban que NVIDIA ganara 27 % más y ganó 25 % menos. De las 8 que hoy pasarían de cara a barata, 6 son de semiconductores.</p>
+<h3>Lo que no está medido</h3>
+<p><b>Bancos, aseguradoras, REIT y eléctricas.</b> Llevan la misma regla, como acordamos. No hay pronósticos viejos para medir el acierto: Stock Analysis no los publica en 48 de las 49 y Yahoo solo da el de hoy. Lo que sí pude ver: en los últimos cuatro balances los analistas erraron 5,4 % en los bancos y 8,0 % en las aseguradoras, contra 7,0 % en el resto.</p>
+<p><b>Las tres mediciones.</b> La historia trae un solo pronóstico por empresa y por año, así que la regla de la del medio no entró en esta prueba.</p>
+<h3>Las 30 que siguen contra su historia</h3>
+<p>Seis tienen menos de 3 analistas. A las otras 24 no se les puede aplicar la suba todavía: pierden plata, ganan casi nada o sus cuentas no cierran con las de los analistas. A 7 de ellas, que hoy pierden y esperan que ganen, les probé el P/E habitual con lo que esperan: solo cambiaría Coinbase, de barata a cara.</p>
+</div></div>
+</section>
+
+<section id="decidir">
+<h2>Lo que te toca decidir</h2>
+<p>Si la suba cuenta entera. La baja cuenta entera siempre.</p>
+<div class="scroll" id="t10"></div>
+<h3>Las 49 que cambian hoy con tu propuesta</h3>
+<ul class="casos">
+<li><b>De cara a barata (8):</b> Applied Materials, AMD, Broadcom, Hon Hai, KLA, Lam Research, Marvell y Western Digital.</li>
+<li><b>De cara a razonable (15):</b> Aeropuertos del Sureste, Airbnb, Arista, Celestica, Citi, Corning, Ecolab, Embraer, Eni, FedEx, ING, Linde, Petrobras, Sabesp y TotalEnergies.</li>
+<li><b>De razonable a barata (17):</b> Alibaba, Analog Devices, BTG Pactual, Carnival, Freeport, Halliburton, Honeywell, JD, Marsh, National Grid, POSCO, SAP, Snap, Snowflake, Texas Instruments, TSMC y WEG.</li>
+<li><b>De barata a razonable (5):</b> BP, Goldman Sachs, Ross, Southern Copper y Travelers.</li>
+<li><b>De razonable a cara (4):</b> Golar, Spotify, Target y Toyota.</li>
+</ul>
+<div class="carta decide"><p><b>Yo elegiría la tuya:</b> toda la baja y toda la suba, salvo cuando vienen bajando el pronóstico. Es la que más acierta, ganó en tres de los cuatro años y es la que más caras rescata.</p>
+<p><b>Lo que hay que saber antes:</b> cambia más etiquetas que las otras y, si viene una crisis, los analistas se van a equivocar todos juntos.</p>
+<p style="margin:0">Hasta que decidas, la app sigue igual.</p></div>
+</section>
+<footer>Precios del 24 al 26 de diciembre de 2026. Pronósticos del 27. Es material de trabajo para revisar el método, no una recomendación de compra o venta.</footer>
+</main>
+<script type="application/json" id="datos">/*DATOS*/</script>
+<script>
+/*MOTOR*/
+{
+const D=JSON.parse(document.getElementById('datos').textContent), A=D.aciertos, E=D.empresas, $=i=>document.getElementById(i);
+const num=(x,d=0)=>x.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−');
+const plata=x=>num(x,x>=1000?0:2), por=(x,d=0)=>{const v=num(Math.abs(100*x),d);return (+v.replace(',','.')===0?'':x>0?'+':'−')+v+' %'}, cien=(a,n)=>Math.round(100*a/n);
+const CAT=['Significativamente sobrevalorada','Moderadamente sobrevalorada','Razonablemente valuada','Moderadamente infravalorada','Significativamente infravalorada'], cat=s=>s<30?0:s<42?1:s<58?2:s<70?3:4;
+const LADO=['cara','razonable','barata'], TR=['que gane menos (más de 5 % abajo)','que gane parecido (de −5 a +15 %)','que gane más (de +15 a +40 %)','que gane mucho más (más de +40 %)'];
+const PARTES=[[0,'Nada','x0'],[.25,'Un cuarto','x25'],[.5,'La mitad','x50'],[.75,'Tres cuartos','x75']], NP={0:'Sin contar la suba',.25:'Con un cuarto de la suba',.5:'Con la mitad de la suba',.75:'Con tres cuartos de la suba'}, CORTO={0:'Sin la suba',.25:'Un cuarto',.5:'La mitad',.75:'Tres cuartos'};
+const SIN=['Bancos','Seguros, brokers y gestoras','REITs','Utilities'], HIST={
+KLAC:'Cara por su historia y esperan que gane casi la mitad más: es el caso que te preocupa. Con tu propuesta pasa a barata; con un cuarto de la suba seguiría cara.',
+LIN:'Estaba cara por dos puntos. Con toda la suba pasa a razonable; con un cuarto no le alcanza por tres décimas.',
+C:'En los bancos mandan el P/E y el P/Book. Esperan que gane 24 % más, pero el patrimonio por acción casi no se mueve y ese método la frena: llega a razonable.',
+MA:'Las tres mediciones dan casi lo mismo, entre +14 y +16 %. Queda razonable con las tres maneras.',
+BABA:'Los tres cálculos no coincidían (+17, +68 y +104 %). Uso lo máximo que alguien espera: +17 %. Pasa de razonable a barata.',
+GOOGL:'El PEG pesa 35 % y no se adelanta, porque ya mira el crecimiento. Queda a un punto de ser barata.',
+VZ:'Esperan que gane 17 % más, pero su caja y su EBITDA crecerían 4 o 5 %. Mejora un poco y sigue cara.',
+CAT:'Muy cara por su historia. Esperan +20 % y mejora, pero sigue cara con las tres maneras.',
+MSFT:'Barata con las tres maneras.',
+SHOP:'Barata con las tres, pero con una vara muy alta: su P/E habitual es 289.',
+AAPL:'Esperan +5 %, menos que el 9 % que se le pide por año a una acción. Por eso el valor baja un poco.',
+HAL:'Estaba a dos puntos de barata. Con toda la suba llega; con un cuarto, no.',
+O:'En un REIT la ganancia no sirve y va el FFO, lo que dejan los alquileres. Esperan +4 %: no cambia nada.',
+PFE:'La app la ve muy barata, pero esperan que gane 17 % menos. Vale 5 dólares menos de lo que parecía y queda barata por medio punto.',
+TGT:'Estaba razonable. Con la baja que esperan pasa a cara.',
+TRV:'Viene de 12 meses muy buenos: ganó 38 dólares por acción y esperan 33. Pasa de barata a razonable.',
+NEE:'Su P/E de hoy parece bajo porque viene de una ganancia alta: 5,55 dólares, y esperan 4,32. Vale 24 dólares menos de lo que parecía y sigue barata.',
+NKE:'La app la ve muy barata. En 90 días bajaron su pronóstico de 2,14 a 1,22 dólares: vale 14 dólares menos de lo que parecía.',
+INTC:'Esperan +26 %, pero en 90 días bajaron su pronóstico más de 10 %. La suba no cuenta y queda como en la app.',
+GPRK:'La siguen 2 analistas. Con menos de 3 no se usa y queda contra su historia, como hoy.',
+RBLX:'Pierde plata, así que se valora por sus ventas, con el tope de un escalón que ya aprobaste.'};
+const GRUPOS=[['Esperan que gane más','KLAC LIN C MA BABA GOOGL VZ CAT MSFT SHOP AAPL HAL O'],['Esperan que gane menos','PFE TGT TRV NEE NKE'],['Casos especiales','INTC GPRK RBLX']], ORDEN=GRUPOS.flatMap(g=>g[1].split(' ')), por_t=Object.fromEntries(E.map(e=>[e.t,e]));
+const esp=e=>e.porventas?e.gv:e.ffo!=null?e.ffo:e.g, que=e=>e.porventas?'las ventas':e.ffo!=null?'el FFO':'la ganancia', punto=s=>`<i class="pt" style="background:var(--c${cat(s)})"></i>`;
+const casilla=(e,r,g)=>g==null?null:A.casillas[`${lado(r.sh)}${tramo(g)}`], sinMedir=e=>SIN.includes(e.grupo)||e.porventas;
+const clave=x=>x===1?'x100':PARTES.find(p=>p[0]===x)[2], claveFin=(e,x)=>e.bajaron?'x0':clave(x); // si lo vienen bajando, la suba no cuenta en ninguna de las dos
+let S={e:'KLAC',g:null,p:0,x:.25};
+
+function aro(v,on){const r=24,c=2*Math.PI*r;return `<svg viewBox="0 0 60 60" role="img" aria-label="${v} de cada 100"><circle cx="30" cy="30" r="${r}" fill="none" stroke="var(--pista)" stroke-width="7"/><circle cx="30" cy="30" r="${r}" fill="none" stroke="${on?'var(--vivo)':'var(--apagado)'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*v/100} ${c}" transform="rotate(-90 30 30)"/><text x="30" y="31">${v}</text></svg>`}
+$('aros').innerHTML=`<table><caption>Aciertos de cada 100, según lo que esperaban los analistas<small>En azul, la mejor y las que quedaron a 2 o menos</small></caption><thead><tr><th></th><th>App hoy</th><th>Un cuarto<small>de la suba</small></th><th>Tu propuesta<small>toda la suba</small></th></tr></thead><tbody>${[['En total','todas las compras'],['Que gane menos','más de 5 % abajo'],['Parecido','de −5 a +15 %'],['Que gane más','de +15 a +40 %'],['Mucho más','más de +40 %']].map(([a,b],k)=>{const z=k?A.esp[k-1]:A.total,v=['app','x25','x100'].map(c=>cien(z[c],z.n)),m=Math.max(...v);return `<tr><th scope="row">${a}<small>${b}</small><small>${num(z.n)} compras</small></th>${v.map(q=>`<td>${aro(q,q>=m-2)}</td>`).join('')}</tr>`}).join('')}</tbody></table>`;
+
+$('empresa').innerHTML=GRUPOS.map(([g,l])=>`<optgroup label="${g}">${l.split(' ').map(t=>{const e=por_t[t],v=esp(e);return `<option value="${t}">${e.corto}${v==null?' (2 analistas)':` (${por(v)})`}</option>`}).join('')}</optgroup>`).join('');
+$('parte').innerHTML=PARTES.map(p=>`<button type="button" data-x="${p[0]}">${p[1]}</button>`).join('');
+
+const celda=(s,v,extra,ac)=>`<td>${punto(s)}<b>${v}</b>${extra||''}${ac?`<small>${ac}</small>`:''}</td>`;
+const aciertos=(e,z,k)=>z?`acierta ${cien(z[k],z.n)}${sinMedir(e)?'*':''}`:'';
+
+function pinta(){
+  const e=por_t[S.e], g0=esp(e), g=S.g==null?g0:S.g, r=cuenta(e,g,S.p,S.x), R=cuenta(e,g,S.p,1), z=casilla(e,r,g), kf=claveFin(e,S.x), corta=e.bajaron&&g>0, hoy=S.g==null&&S.p===0, Q=que(e);
+  $('empresa').value=S.e; document.querySelectorAll('.nom').forEach(n=>n.textContent=e.corto);
+  $('quien').innerHTML=`<div class="quien"><strong>${e.corto}</strong><span>${e.grupo}</span><span>Precio <b>${plata(r.px)}</b></span><span><b>${e.n}</b> analistas</span>${g==null?'':`<span>${S.g==null?'Esperan':'Si esperaran'} que ${Q} cambie <b>${por(g,Math.abs(g)<.1?1:0)}</b> en 12 meses</span>`}</div><p>${hoy?HIST[e.t]:'Estás simulando: moviste '+(S.g!=null&&S.p?'las dos perillas.':S.g!=null?'lo que esperan.':'el precio.')}</p>`;
+  const dif=v=>{const d=v/r.px-1;return Math.abs(d)<.005?'igual que su precio':`${num(Math.abs(100*d))} % ${d>0?'más':'menos'} que su precio`};
+  const tarjeta=(t,sub,cuerpo,s,k,gana)=>`<article class="carta${gana?' gana':''}"><h3>${t}</h3><p class="sub">${sub}</p>${cuerpo}<div class="recta"><i style="left:${100-Math.min(Math.max(s,2),98)}%;background:var(--c${cat(s)})"></i></div><div class="pts"><span>barata</span><span>${num(s,1)} puntos</span><span>cara</span></div><div class="cat">${CAT[cat(s)]}</div><div class="pega">${z?`<b>Acierta ${cien(z[k],z.n)} de cada 100</b>${sinMedir(e)?'*':''}<small>${z[k]} de ${z.n} casos parecidos</small>`:`<b>${cien(A.total.app,A.total.n)} de cada 100</b> en general<small>sin pronóstico, las tres son la app de hoy</small>`}</div></article>`;
+  $('tres').innerHTML=tarjeta('App hoy','Contra su propia historia',`<div class="plata">${plata(r.hoy)}<small>${dif(r.hoy)}</small></div>`,r.sh,'app')
+   +tarjeta(NP[S.x],g==null?'Sin pronóstico: queda como la app':corta?'Lo vienen bajando: la suba no cuenta':r.fin<=r.hoy?'La baja cuenta entera':S.x===0?'Lo que mejora no cuenta':`Toma ${{.25:'un cuarto',.5:'la mitad',.75:'tres cuartos'}[S.x]} de lo que mejora la tuya`,`<div class="plata">${plata(r.fin)}<small>${dif(r.fin)}</small></div>`,r.sf,kf)
+   +tarjeta('Tu propuesta',g==null?'Sin pronóstico: queda como la app':corta?'Lo vienen bajando: la suba no cuenta':'Su múltiplo habitual por lo que esperan',`<div class="dos"><div class="plata">${plata(r.un)}<small>dentro de un año</small></div><div class="plata">${plata(R.fin)}<small>${corta?'sin la suba':'traído a hoy'}: ${dif(R.fin)}</small></div></div>`,R.sf,claveFin(e,1),1);
+  $('escena').innerHTML=z?`<b>Este escenario:</b> la app la ve ${LADO[lado(r.sh)]} y esperan ${TR[tramo(g)]}. Pasó ${z.n} veces. Un año después, ${z.v[2]} estaban caras, ${z.v[1]} razonables y ${z.v[0]} baratas.${z.n<40?' Son pocos casos: tomalo como una pista.':''}${sinMedir(e)?` <b>*</b> Medido en otros sectores; en ${e.porventas?'las que se valoran por ventas':e.grupo==='REITs'?'los REIT':e.grupo==='Bancos'?'los bancos':e.grupo==='Utilities'?'las eléctricas':'las aseguradoras'} no hay pronósticos viejos para probarlo.`:''}`:`<b>Este escenario:</b> con 2 analistas no hay pronóstico que valga. Las tres maneras dan lo mismo.`;
+  // perillas
+  $('esperan').disabled=g==null; $('esperan').value=g==null?0:Math.round(100*g); $('esperan-v').textContent=g==null?'sin pronóstico':por(g,S.g==null&&Math.abs(g)<.1?1:0); $('esperan-t').textContent=`¿Y si esperaran otra cosa? (cuánto cambia ${Q})`;
+  $('precio').value=Math.round(100*S.p); $('precio-v').textContent=`${plata(r.px)}${S.p?` (${por(S.p)})`:''}`;
+  document.querySelectorAll('#parte button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.x===S.x)); $('volver').disabled=hoy; $('volver').style.opacity=hoy?.45:1;
+  aparato(e,g,r,R); simula(e,g,g0,Q);
+}
+
+function aparato(e,g,r,R){
+  const W=D.pesos[e.grupo], N={per:'P/E',ev_ebitda:'EV/EBITDA',p_fcf:'P/FCF',p_b:'P/Book',peg:'PEG',dividend_yield:'dividendo',rend_total:'rendimiento total',p_ffo:'P/FFO',p_affo:'P/AFFO'};
+  $('p1').innerHTML=e.porventas?`En ${e.grupo} se usan ${Object.entries(W).map(([m,w])=>`${N[m]} ${num(100*w)} %`).join(', ')}, pero ${e.corto} pierde plata y ninguno sirve. Va por sus ventas.`:`En <b>${e.grupo}</b> pesan ${Object.entries(W).map(([m,w])=>`${N[m]==='dividendo'?'el dividendo':N[m]} ${num(100*w)} %`).join(', ')}. La vara de cada método es su múltiplo habitual: el del medio de sus últimos años, en azul (si son cuatro, el promedio de los dos del medio).${e.sin_div&&W.dividend_yield?` En ${e.corto} el dividendo no entra, porque su Score de Seguridad no llega a Seguro, y su ${num(100*W.dividend_yield)} % se reparte.`:''}${e.metodos.filter(m=>W[m.m]&&m.peso<.75*W[m.m]).map(m=>` En ${e.corto} el ${m.nom} tiene solo tres años con ganancia, y con tres años un método pesa la mitad.`).join('')}`;
+  const pc=m=>m==='dividend_yield'||m==='rend_total', v=(m,x)=>pc(m)?num(100*x,2)+' %':num(x,x>=100?0:m==='p_b'||m==='peg'?2:1);
+  $('t1').innerHTML=`<table><thead><tr><th>Método</th><th>Peso</th><th>Hoy</th><th>Habitual</th><th class="izq">Los años que lo forman</th></tr></thead><tbody>${r.m.map(o=>{const m=o.m,a=Object.entries(m.anios),md=m.mediana,or=a.map(q=>q[1]).sort((x,y)=>x-y),dos=or.length%2?[or[or.length>>1]]:[or[or.length/2-1],or[or.length/2]];return `<tr><th scope="row">${m.nom}</th><td>${num(100*m.peso/r.w)} %</td><td>${v(m.m,o.act)}</td><td><b>${v(m.m,md)}</b></td><td class="izq">${m.ref==='propia'?`<div class="anios">${a.map(([y,x])=>`<span class="${dos.includes(x)?'med':''}"><i>${y}</i>${v(m.m,x)}</span>`).join('')}</div>`:'Contra su industria: la caja le dio negativa casi todos los años'}</td></tr>`}).join('')}</tbody></table>`;
+  // 2) analistas
+  const s=e.est, mon=s.moneda==='CNY'?'en yuanes':'en dólares', f=(q,n)=>q?`<tr><th scope="row">${n}<small>${q.analistas} analistas</small></th><td>${q.anterior==null?'—':num(q.anterior,2)}</td><td>${q.actual==null?'—':num(q.actual,2)}</td><td>${num(q.proximo,2)}</td></tr>`:'', fecha=s.cierre?s.cierre.split('-').reverse().join('/'):'';
+  let h='';
+  if(e.ffo!=null) h=`<p>En los REIT miro el AFFO, el efectivo que dejan los alquileres. En los últimos 12 meses fue de 4,43 dólares por acción. La empresa espera entre 4,45 y 4,46 para 2026 y los analistas, 4,60 para 2027. Son <b>+3,9 %</b> en 12 meses.</p>`;
+  else if(e.porventas) h=`<p>Los analistas no pronostican las ventas contables de Roblox (4.891 millones de dólares en 2025) sino lo que los jugadores compran en el año: ${num(s.ventas.anterior/1e6)} millones en 2025, ${num(s.ventas.actual/1e6)} en el que corre y ${num(s.ventas.proximo/1e6)} en el que viene. Ese ritmo, <b>${por(e.gv,1)}</b>, es el que uso para sus ventas.</p>`;
+  else{
+    h=`<div class="scroll"><table><thead><tr><th>Ganancia por acción, ${mon}</th><th>Último ejercicio</th><th>El que corre<small>cierra el ${fecha}</small></th><th>El que viene</th></tr></thead><tbody>${f(s.ajustado&&s.ajustado.anterior!=null?s.ajustado:null,'Sin gastos de una sola vez')}${f(s.contable,'Cuenta oficial')}</tbody></table></div>`;
+    if(e.g==null) h+=`<p>Son ${e.n} analistas. Con 1 o 2, el error típico fue de 55 %; con 3 o 4, de 10 %. Por eso con menos de 3 no se usa.</p>`;
+    else{
+      const M=e.med, NM={ajustada:'Sin gastos de una sola vez, contra lo que ya ganó',contable:'Cuenta oficial, contra la ganancia del P/E',cruzada:'Lo que crece desde el último ejercicio, menos lo que ya creció'}, L=Object.entries(M), o=L.map(q=>q[1]).sort((a,b)=>a-b), med=o[o.length>>1], igual=(a,b)=>Math.abs(a-b)<.002, [c,a]=e.ganaria, max=Math.max(c||0,a||0);
+      let u; if(L.length===3) u=igual(med,e.g)?`Uso la del medio: <b>${por(e.g)}</b>.`:med<e.g?`Las tres no se parecen, así que la del medio no sirve. Lo que sí es claro: nadie espera más de ${num(max,2)} dólares por acción en 12 meses, y la ganancia del P/E de hoy es ${num(e.eps_pe,2)}. Uso eso: <b>${por(e.g)}</b>.`:`La del medio da ${por(med)}, pero nadie espera más de ${num(max,2)} dólares por acción en 12 meses, y la ganancia del P/E de hoy es ${num(e.eps_pe,2)}. Uso eso: <b>${por(e.g)}</b>.`; else if(L.length===2) u=`Hay dos y uso la más chica: <b>${por(e.g)}</b>.`; else u=`Hay una sola: <b>${por(e.g)}</b>.`;
+      const dd=s.desde.split('-').reverse().join('/'), da=c!=null&&a!=null?`${num(c,2)} dólares por acción con la cuenta oficial y ${num(a,2)} sin gastos de una sola vez`:`${num(c!=null?c:a,2)} dólares por acción`;
+      const usa=L.map(q=>Math.abs(q[1]-e.g)).reduce((a,x,i,v)=>x<v[a]?i:a,0); h+=`<p>Cuento los 12 meses que siguen al último balance (${dd}): lo que falta del ejercicio que corre y la parte que toca del que viene. Da ${da}.</p><p>Lo mido de ${L.length===3?'tres maneras, como la presión':L.length===2?'dos maneras':'una manera, porque falta el dato para las otras dos'}:</p><div class="medidas">${L.map(([k,q],i)=>`<span class="${i===usa&&igual(q,e.g)?'usa':''}">${NM[k]} <b>${por(q)}</b></span>`).join('')}</div><p>${u}</p>`;
+      const b=s.h90&&s.h90.proximo, p=s.proximo; if(b>0&&p>0){const d=p/b-1; h+=`<p>Hace 90 días esperaban ${num(b,2)} para el ejercicio que viene y hoy ${num(p,2)} (${por(d)}).${e.bajaron?(e.g>0?' Lo bajaron más de 10 %: la suba no cuenta.':' Lo bajaron más de 10 %; como esperan una baja, cuenta entera igual.'):''}</p>`}
+      if(S.g!=null) h+=`<p><b>Estás simulando ${por(g)}</b> en lugar de ${por(e.g)}.</p>`;
+    }
+  }
+  $('p2').innerHTML=h;
+  // 3) una cuenta entera
+  const tope=o=>[o.hoy,o.un,o.trae].some(q=>q>=3*r.px-1e-6||q<=r.px/3+1e-6), o=['per','p_ffo','p_fcf','ev_ventas','p_b'].map(m=>r.m.find(q=>q.m.m===m)).find(q=>q&&!tope(q)), L=[];
+  if(o){
+    const ah=num(o.act,2), hb=num(o.m.mediana,2), dv=r.px*e.dy/(1+S.p), con=o.k!==1;
+    L.push([con?'App hoy: el múltiplo habitual contra el de hoy, contando su deuda y su caja':'App hoy: su precio, por el múltiplo habitual, dividido por el de hoy',con?`${plata(r.px)} × (1 + ${num(o.k,3)} × (${hb} ÷ ${ah} − 1)) = <b>${plata(o.hoy)}</b>`:`${plata(r.px)} × ${hb} ÷ ${ah} = <b>${plata(o.hoy)}</b>`]);
+    if(o.f!=null){
+      L.push(['Tu propuesta, dentro de un año: por lo que cambiaría',con?`${plata(r.px)} × (1 + ${num(o.k,3)} × (${hb} × ${num(o.f,3)} ÷ ${ah} − 1)) = ${o.sinTope&&Math.abs(o.sinTope-o.un)>.01?`${plata(o.sinTope)}. Con el tope de un escalón queda en <b>${plata(o.un)}</b>`:`<b>${plata(o.un)}</b>`}`:`${plata(o.hoy)} × ${num(o.f,3)} = <b>${plata(o.un)}</b>`]);
+      L.push([`Traída a hoy: ${dv>.005?'más el dividendo del año y ':''}dividida por 1,09, lo que se le pide por año a una acción`,`${dv>.005?`(${plata(o.sinTope||o.un)} + ${num(dv,2)})`:plata(o.sinTope||o.un)} ÷ 1,09 = <b>${plata(o.trae)}</b>`]);
+      const O=R.m[r.m.indexOf(o)];
+      if(e.bajaron&&o.trae>o.hoy) L.push(['Tu propuesta, con la regla de los recortes',`Es una suba y lo vienen bajando: no cuenta. Queda <b>${plata(O.fin)}</b>`]);
+      L.push([NP[S.x],o.trae<=o.hoy?`Es una baja y cuenta entera: <b>${plata(o.fin)}</b>`:e.bajaron?`Tampoco cuenta: <b>${plata(o.fin)}</b>`:S.x===0?`La suba no cuenta: <b>${plata(o.fin)}</b>`:`${plata(o.hoy)} + ${{.25:'un cuarto',.5:'la mitad',.75:'tres cuartos'}[S.x]} de (${plata(o.trae)} − ${plata(o.hoy)}) = <b>${plata(o.fin)}</b>`]);
+    } else L.push(['Tu propuesta','Sin pronóstico, queda igual que en la app.']);
+    $('p3').innerHTML=`<li><span>Método</span><span><b>${o.m.nom}</b>, que en ${e.corto} pesa ${num(100*o.w/r.w)} %</span></li>`+L.map(q=>`<li><span>${q[0]}</span><span>${q[1]}</span></li>`).join('');
+  }
+  // 4) todos
+  const ad=r.m.filter(q=>q.f!=null), eb=r.m.find(q=>q.m.m==='ev_ebitda'&&q.f!=null), fc=r.m.find(q=>q.m.m==='p_fcf'&&q.f!=null), quieto=r.m.filter(q=>q.f==null&&g!=null).map(q=>({peg:'el PEG',dividend_yield:'el rendimiento por dividendo',rend_total:'el rendimiento total'}[q.m.m]||q.m.nom)), May=x=>x[0].toUpperCase()+x.slice(1);
+  $('p4').innerHTML=g==null?'Cada método da su precio y se ponderan con el peso del sector.':`Cada método da su precio y se ponderan con el peso del sector.${eb||fc?` Los analistas no publican el EBITDA ni la caja, así que los saco de la ganancia: el cambio en dólares se suma ${eb?'al EBITDA (antes de impuestos)':''}${eb&&fc?' y ':''}${fc?'a la caja':''}.`:''}${quieto.length?` ${May(quieto.join(' y '))} no se adelanta${quieto.length>1?'n':''}.`:''}`+(!e.porventas&&r.m.some(q=>[q.hoy,q.un,q.trae].some(z=>z>=3*r.px-1e-6||z<=r.px/3+1e-6))?' Ningún método puede dar menos de un tercio ni más del triple del precio de la acción: si da más o menos, entra con ese tope.':'');
+  $('t4').innerHTML=`<table><thead><tr><th>Método</th><th>App hoy</th><th>${CORTO[S.x]}</th><th>En un año</th><th>Tu propuesta<small>traída a hoy</small></th></tr></thead><tbody>${r.m.map((q,i)=>`<tr><th scope="row">${q.m.nom}<small>pesa ${num(100*q.w/r.w)} %</small><small>${q.f==null?'no se adelanta':`cambia ${por(q.f-1)}`}</small></th>${celda(q.sh,plata(q.hoy))}${celda(q.sf,plata(q.fin))}${celda(q.su,plata(q.un))}${celda(R.m[i].sf,plata(R.m[i].fin))}</tr>`).join('')}<tr class="total"><th scope="row">Ponderado</th>${celda(r.sh,plata(r.hoy))}${celda(r.sf,plata(r.fin))}${celda(r.su,plata(r.un))}${celda(R.sf,plata(R.fin))}</tr><tr class="total"><th scope="row">Puntos</th>${[r.sh,r.sf,r.su,R.sf].map(q=>`<td>${num(q,1)}</td>`).join('')}</tr></tbody></table>`; rotula('t4',['App hoy',CORTO[S.x],'En 1 año','Tu propuesta']);
+}
+
+function simula(e,g,g0,Q){
+  const cab=t=>`<thead><tr><th>${t}</th><th>App hoy</th><th>${CORTO[S.x]}</th><th>Tu propuesta<small>traída a hoy</small></th></tr></thead>`, kf=claveFin(e,S.x);
+  const fila=(n,q,p,z,on)=>{const r=cuenta(e,q,p,S.x),R=cuenta(e,q,p,1);return `<tr class="${on?'hoy':''}"><th scope="row">${n(r)}</th>${celda(r.sh,plata(r.hoy),'',aciertos(e,z(r),'app'))}${celda(r.sf,plata(r.fin),'',aciertos(e,z(r),kf))}${celda(R.sf,plata(R.fin),'',`en 1 año: ${plata(r.un)}${z(r)?'<br>'+aciertos(e,z(r),claveFin(e,1)):''}`)}</tr>`};
+  if(g0==null) $('t5').innerHTML=''; else{
+    const G=[-.4,-.2,0,.1,.25,.5,1].map(q=>[q,0]).concat([[g0,1]]).sort((a,b)=>a[0]-b[0]);
+    $('t5').innerHTML=`<table><caption>Si esperaran que ${Q} cambie…</caption>${cab(`Si esperaran que ${Q} cambie`)}<tbody>${G.map(([q,on])=>fila(()=>por(q,on&&Math.abs(q)<.1?1:0)+(on?'<small>lo que esperan hoy</small>':''),q,0,r=>casilla(e,r,q),on)).join('')}</tbody></table>`;
+  }
+  $('t6').innerHTML=`<table><caption>Si la acción costara…</caption>${cab('Si la acción costara')}<tbody>${[-.3,-.15,0,.15,.3].map(p=>fila(r=>plata(r.px)+`<small>${p?por(p):'su precio de hoy'}</small>`,g0,p,r=>casilla(e,r,g0),p===0)).join('')}</tbody></table>`; for(const i of ['t5','t6']) rotula(i,['App hoy',CORTO[S.x],'Tu propuesta']);
+  $('n5').innerHTML=(g0==null?'Con 2 analistas no hay pronóstico para simular; solo cambia el precio. ':'')+(e.bajaron?'Como lo vienen bajando, ninguna suba cuenta. ':'')+'El precio justo no cambia si cambia el de la acción: lo que cambia es el color.'+(sinMedir(e)?' * Medido en otros sectores.':'');
+}
+
+const rotula=(id,l)=>$(id).querySelectorAll('tbody tr').forEach(f=>f.querySelectorAll('td').forEach((c,i)=>c.dataset.l=l[i]||''));
+// aciertos con la medición vieja (justo_9), la que me hizo recomendar un cuarto
+const ANTES=[63.6,63.3,63.5,63.6,63.7,63.8,63.5,63.1,63.2,62.9,62.0,61.8,61.5,61.0,61.1,61.0,60.7,60.6,60.5,60.3,60.0], APP=100*A.total.app/A.total.n;
+let punto_c=null;
+function curva(){
+  const c=$('curva'), W=Math.max(260,c.clientWidth), an=W>=620, H=an?270:260, L=30, R=an?148:12, T=14, B=30, X=i=>L+(W-L-R)*i/20, Y=v=>T+(H-T-B)*(69-v)/10, tr=a=>a.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(''), b=A.curva.map(q=>q[1]), i=punto_c, tx=(x,y,t,k,an)=>`<text x="${x}" y="${y}" text-anchor="${an||'start'}" class="${k||''}">${t}</text>`;
+  c.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" tabindex="0" role="img" aria-label="Los aciertos suben de 65,3 sin contar la suba a 67,5 contándola toda; la app de hoy acierta ${num(APP,1)}">
+   ${[60,62,64,66,68].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--linea)"/>${tx(L-6,Y(v)+5,v,'','end')}`).join('')}
+   ${[0,5,10,15,20].map(q=>tx(X(q),H-8,q?q===20?'toda':5*q+' %':'nada','',q===20&&!an?'end':q?'middle':'start')).join('')}
+   <line x1="${L}" x2="${W-R}" y1="${Y(APP)}" y2="${Y(APP)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+   <path d="${tr(ANTES)}" fill="none" stroke="var(--apagado)" stroke-width="2" stroke-linejoin="round"/><path d="${tr(b)}" fill="none" stroke="var(--vivo)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+   ${i==null?'':`<line x1="${X(i)}" x2="${X(i)}" y1="${T}" y2="${H-B}" stroke="var(--gris)"/>`}
+   ${[[ANTES,i==null?5:i,'var(--apagado)'],[b,i==null?20:i,'var(--vivo)']].map(([a,k,col])=>`<circle cx="${X(k)}" cy="${Y(a[k])}" r="5" fill="${col}" stroke="var(--carta)" stroke-width="2"/>`).join('')}
+   ${an?tx(W-R+12,Y(b[20])+5,num(b[20],1)+' bien medido','fte')+tx(W-R+12,Y(APP)+5,num(APP,1)+' la app hoy')+tx(W-R+12,Y(ANTES[20])+5,num(ANTES[20],1)+' medición vieja'):tx(X(20),Y(b[20])-12,'bien medido '+num(b[20],1),'fte','end')+tx(X(0)+4,Y(APP)+18,'la app hoy '+num(APP,1))+tx(X(20),Y(ANTES[20])+20,'medición vieja '+num(ANTES[20],1),'','end')}
+  </svg>`;
+  $('curva-t').innerHTML=i==null?'Pasá el dedo o el mouse por el gráfico para ver cada valor.':`<b>${i?i===20?'Toda la suba':`El ${5*i} % de la suba`:'Nada de la suba'}:</b> acierta ${num(b[i],1)} de cada 100, ${num(b[i]-APP,1)} más que la app. En la medición vieja daba ${num(ANTES[i],1)}.`;
+  const g=c.firstElementChild, ir=k=>{k=Math.min(20,Math.max(0,k));if(k!==punto_c){const f=document.activeElement===g;punto_c=k;curva();if(f)c.firstElementChild.focus({preventScroll:true})}};
+  g.onpointermove=g.onpointerdown=q=>{const o=g.getBoundingClientRect();ir(Math.round(((q.clientX-o.left)*W/o.width-L)/(W-L-R)*20))}; g.onkeydown=q=>{const d={ArrowRight:1,ArrowLeft:-1}[q.key];if(d){q.preventDefault();ir((punto_c==null?(d>0?-1:21):punto_c)+d)}};
+}
+function todos(){
+  $('t7').innerHTML=`<table><thead><tr><th>Empresa<small>precio y lo que esperan</small></th><th>App hoy</th><th>Un cuarto<small>de la suba</small></th><th>Tu propuesta<small>traída a hoy</small></th></tr></thead><tbody>${ORDEN.map(t=>{const e=por_t[t],g=esp(e),r=cuenta(e,g,0,.25),R=cuenta(e,g,0,1),z=casilla(e,r,g);return `<tr><th scope="row"><button class="link" type="button" data-t="${t}">${e.corto}</button><small>${e.grupo}</small><small>${plata(r.px)} · ${g==null?'2 analistas':`esperan ${por(g)}`}</small></th>${celda(r.sh,plata(r.hoy),'',aciertos(e,z,'app'))}${celda(r.sf,plata(r.fin),'',aciertos(e,z,claveFin(e,.25)))}${celda(R.sf,plata(R.fin),'',(g==null?'':`en 1 año: ${plata(r.un)}`)+(z?'<br>'+aciertos(e,z,claveFin(e,1)):''))}</tr>`}).join('')}</tbody></table>`;
+  rotula('t7',['App hoy','Un cuarto','Tu propuesta']);
+  const H=['Cuando la app la ve cara','Cuando la ve razonable','Cuando la ve barata'], C=['menos de −5 %','de −5 a +15 %','de +15 a +40 %','más de +40 %'];
+  $('t8').innerHTML=`<table><thead><tr><th>Esperaban</th><th>Veces</th><th>App</th><th>Un cuarto</th><th>Tuya</th><th>Un año después<small>baratas · razonables · caras</small></th></tr></thead>${[0,1,2].map(a=>`<tbody><tr class="grupo"><th colspan="6" scope="rowgroup"><i class="pt" style="background:var(--c${[1,2,3][a]})"></i>${H[a]}</th></tr>${[0,1,2,3].map(k=>{const z=A.casillas[`${a}${k}`],v=['app','x25','x100'].map(c=>cien(z[c],z.n)),m=Math.max(...v);return `<tr><th scope="row">${C[k]}</th><td>${z.n}</td>${v.map(q=>`<td class="${q>=m-2?'mejor':'peor'}">${q}</td>`).join('')}<td>${z.v.join(' · ')}</td></tr>`}).join('')}</tbody>`).join('')}<tbody><tr class="total"><th scope="row">Todas</th><td>${num(A.total.n)}</td>${['app','x25','x100'].map(c=>`<td>${cien(A.total[c],A.total.n)}</td>`).join('')}<td>${A.total.v.join(' · ')}</td></tr></tbody></table>`;
+  const N={per:'P/E',ev_ebitda:'EV/EBITDA',p_fcf:'P/FCF',p_b:'P/Book',peg:'PEG',dividend_yield:'dividendo',p_ffo:'P/FFO',p_affo:'P/AFFO'};
+  $('t9').innerHTML=`<table><thead><tr><th>Sector y ejemplo</th><th class="izq">Métodos y peso</th><th>Aciertos<small>app · un cuarto · tuya</small></th></tr></thead><tbody>${Object.entries(D.pesos).map(([s,w])=>{const e=E.find(q=>q.grupo===s&&!['INTC','GPRK','RBLX'].includes(q.t)),z=A.sector[s],hay=z&&!SIN.includes(s);return `<tr><th scope="row" class="izq">${s}<small><button class="link" type="button" data-t="${e.t}">${e.corto}</button></small></th><td class="izq">${Object.entries(w).sort((a,b)=>b[1]-a[1]).map(([m,q])=>`<span class="nw">${N[m]} ${num(100*q)}</span>`).join(' · ')}</td><td>${hay&&z.n>=40?['app','x25','x100'].map(k=>cien(z[k],z.n)).join(' · '):'—'}<small>${hay?`${z.n} compras`:'sin medir'}</small></td></tr>`}).join('')}</tbody></table>`;
+  const T=A.total, K=D.hoy.lado, q=[['Nada: solo la baja','x0','0.0'],['Un cuarto','x25','0.25'],['La mitad','x50','0.5'],['Tres cuartos','x75','0.75'],['Toda: tu propuesta','x100','1.0']];
+  $('t10').innerHTML=`<table><thead><tr><th>De la suba cuenta</th><th>Acierta<small>la app, ${cien(T.app,T.n)}</small></th><th>Caras que rescató<small>en la prueba</small></th><th>Cambian hoy<small>de ${D.hoy.n} empresas</small></th></tr></thead><tbody>${q.map(([n,k,h])=>`<tr class="${k==='x100'?'hoy':''}"><th scope="row">${n}</th><td>${num(100*T[k]/T.n,1)}</td><td>${A.rescate[k]?`${A.rescate[k][0]}<small>${A.rescate[k][1]} no lo eran</small>`:'Ninguna'}</td><td>${K[h]}</td></tr>`).join('')}</tbody></table>`;
+  const MU=[['02','Cara → barata'],['01','Cara → razonable'],['12','Razonable → barata'],['21','Barata → razonable'],['10','Razonable → cara'],['20','Barata → cara']], CU=D.hoy.cuales, X=MU.map(([k,n])=>{const m=A.mudanzas[k];return [n,m.n,m.suya,m.app,m.n-m.suya-m.app,(CU[k]||[]).length]}), suma=X.reduce((a,x)=>a.map((v,i)=>v+x[i+1]),[0,0,0,0,0]);
+  $('t11').innerHTML=`<table><thead><tr><th>Cambio</th><th>Veces</th><th>Acertó la tuya</th><th>Acertó la app</th><th>Ninguna</th><th>Hoy</th></tr></thead><tbody>${X.map(x=>`<tr><th scope="row">${x[0]}</th>${x.slice(1).map((v,i)=>`<td class="${i===1&&v>x[3]||i===2&&v>x[2]?'mejor':''}">${v}</td>`).join('')}</tr>`).join('')}<tr class="total"><th scope="row">Todos</th>${suma.map(v=>`<td>${v}</td>`).join('')}</tr></tbody></table>`;
+  $('t0').innerHTML=`<table><thead><tr><th>Parte de la suba</th><th>Aciertos</th><th>Medición vieja</th></tr></thead><tbody>${A.curva.map(([p,v],i)=>`<tr><th scope="row">${p} %</th><td>${num(v,1)}</td><td>${num(ANTES[i],1)}</td></tr>`).join('')}</tbody></table>`;
+}
+const cambia=o=>{S={...S,...o};pinta()}, otra=d=>cambia({e:ORDEN[(ORDEN.indexOf(S.e)+d+ORDEN.length)%ORDEN.length],g:null,p:0});
+$('empresa').onchange=q=>cambia({e:q.target.value,g:null,p:0}); $('antes').onclick=()=>otra(-1); $('despues').onclick=()=>otra(1);
+$('esperan').oninput=q=>cambia({g:+q.target.value/100}); $('precio').oninput=q=>cambia({p:+q.target.value/100}); $('volver').onclick=()=>cambia({g:null,p:0});
+$('parte').onclick=q=>{const b=q.target.closest('button');if(b)cambia({x:+b.dataset.x})};
+document.addEventListener('click',q=>{const b=q.target.closest('[data-t]');if(b){cambia({e:b.dataset.t,g:null,p:0});$('ejemplos').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+todos(); pinta(); curva(); addEventListener('resize',curva);
+const arranca=d=>{if(d&&por_t[d.e]){S={...S,...d};pinta()}}, hot=window.claude&&window.claude.hot;
+if(hot){hot.snapshot&&hot.snapshot(()=>S); hot.ready?hot.ready(arranca):arranca(hot.data||{})}
+}
+</script>
+</body>
+</html>

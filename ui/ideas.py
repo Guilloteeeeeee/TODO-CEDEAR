@@ -203,13 +203,16 @@ def mosaicos_html(conteos):
 
 # v1.5.47 (Guille): las tablas de Ideas con la misma estética que la tabla principal (títulos celestes centrados, explicación al pasar el mouse,
 # orden al tocar el título) y, en las listas que mezclan empresas y ETFs, una columna «Tipo».
+# TALLER (27/12/2026, propuesta de Guille, sin aprobar): config/ajustes.VALORACION_CON_ANALISTAS
+from config import ajustes as _aj                                                    # noqa: E402
+_CON_ANALISTAS = bool(getattr(_aj, "VALORACION_CON_ANALISTAS", False))
 AYUDAS = {
     "nombre": ("Empresa", "Presioná en la empresa (o en el ETF) para ver su información detallada."),
     "tipo": ("Tipo", "Si es una empresa (acción, vía CEDEAR) o un ETF (un fondo que reúne muchas acciones o bonos)."),
     "sector": ("Sector e Industria", "A qué se dedica la empresa: su sector y su industria. En los ETFs, su categoría."),
     "anios": ("Años seguidos aumentando", "Cuántos años seguidos la empresa aumentó su dividendo, según la lista de referencia."),
     "calidad": ("Calidad del negocio", "La calidad que le asigna el Análisis Fundamental de la empresa."),
-    "valoracion": ("Valoración", "Una estimación, no una recomendación: si la empresa cotiza barata, razonable o cara frente a sus propios múltiplos históricos."),
+    "valoracion": ("Valoración", "Una estimación, no una recomendación: si la empresa cotiza barata, razonable o cara frente a sus propios múltiplos históricos" + (", contando lo que los analistas esperan para los próximos 12 meses." if _CON_ANALISTAS else ".")),
     "score": ("Puntaje de calidad", "De 0 (más cara) a 100 (más barata), el puntaje de la tabla principal. Abajo, cuántas métricas se pudieron usar."),
     "dy": ("Dividend Yield", "El dividendo anual dividido por el precio de hoy: cuánto rinde por año en dividendos lo que pagás hoy por la acción o el ETF."),
     "seg": ("Seguridad del Dividendo", "Estima el riesgo de que la empresa recorte su dividendo, con un puntaje de 0 a 100. En los ETFs no se calcula."),

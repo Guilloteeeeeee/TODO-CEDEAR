@@ -43,7 +43,7 @@ chk(FI.leyenda_menos_confiable(C["NATU3"]) == "Valoración poco confiable: su ga
 from ui import criterios as CRI      # noqa: E402
 for v, t in ((1.53, "1,53"), (9.96, "9,96"), (0.7, "0,70"), (12.75, "12,8"), (94.07, "94,1"), (1529.8, "1.529,8")):
     chk(TV._money(v).endswith(t) and CRI._money(v).endswith(t), f"{v}: {TV._money(v)}")
-chk(all(C[t].get("metricas_usadas") == 1 for t, r in C.items() if "flujo de caja" in FI.leyenda_menos_confiable(r) or "ganancia" in FI.leyenda_menos_confiable(r)), "la causa va solo en las que usan uno")
+chk(all(C[t].get("metricas_usadas") == 1 for t, r in C.items() if (_l := FI.leyenda_menos_confiable(r)) != FI.LEYENDA_ANALISTAS and ("flujo de caja" in _l or "ganancia" in _l)), "la causa va solo en las que usan uno")
 # 5) Flujo libre sin la financiera (GM, Toyota, Honda)
 fp = json.load(open("data/financieras_propias.json", encoding="utf-8"))
 fp = fp.get("datos", fp)

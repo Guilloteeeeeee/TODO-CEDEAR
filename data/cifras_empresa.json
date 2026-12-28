@@ -186,6 +186,48 @@
     "https://www.basf.com/dam/jcr:af64b61a-09a1-4eb3-8422-989b7cd74679/basf/www/cn/documents/en/news-and-media/newsrelease/2026/10/P181e_Important-Figures.pdf",
     "https://stockanalysis.com/quote/etr/BAS/financials/income-statement/"
    ]
+  },
+  "BRK-B": {
+   "cargado": "2026-12-27",
+   "hasta": "2026-09-30",
+   "moneda": "USD",
+   "acciones": 2124.5,
+   "hoy": {
+    "neto": 47234
+   },
+   "anios": {
+    "2021": {
+     "precio": 299.0,
+     "acciones": 2237.9,
+     "neto": 27455
+    },
+    "2022": {
+     "precio": 308.9,
+     "acciones": 2207.6,
+     "neto": 30853
+    },
+    "2023": {
+     "precio": 356.66,
+     "acciones": 2178.2,
+     "neto": 37350
+    },
+    "2024": {
+     "precio": 453.28,
+     "acciones": 2157.6,
+     "neto": 47437
+    },
+    "2025": {
+     "precio": 502.65,
+     "acciones": 2158.2,
+     "neto": 44486
+    }
+   },
+   "cuenta": "neto = «Operating earnings» que publica Berkshire, después de impuestos. 12 meses al 30/09/2026 = 2025 (44.486) − 9 meses de 2025 (34.286) + 9 meses de 2026 (37.034) = 47.234. acciones = en unidades de la clase B (una A = 1.500 B), valor en bolsa ÷ precio de cada cierre. Por qué: la ganancia contable suma lo que suben o bajan en el año las acciones que tiene en cartera (ganó 89.937 millones en 2021, perdió 22.759 en 2022 y ganó 96.223 en 2023), y la propia Berkshire dice que esa cifra suele no tener significado. Aprobado por Guille el 27/12/2026.",
+   "fuentes": [
+    "https://www.businesswire.com/news/home/20260228505745/en/",
+    "https://www.morningstar.com/news/business-wire/20261107409212/berkshire-hathaway-inc-news-release",
+    "https://stockanalysis.com/stocks/brk.b/financials/ratios/"
+   ]
   }
  }
 }

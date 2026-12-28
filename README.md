@@ -581,6 +581,15 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.142 — cinco valoraciones corregidas y rótulo del gráfico de fundamentales (28/12/2026; Guille: «Ok, publica todo (main también)»)
+
+- **Broadcom, Micron y Dell (error corregido):** el EV/EBITDA de hoy salía de los 12 meses de Yahoo, atrasados un trimestre. La SEC ya tenía el trimestre nuevo, la app comparaba los dos períodos distintos y lo tomaba como algo extraordinario (`data/ev_ebitda.py`). Broadcom 30 → 35 puntos (Fair Value 312 → 335; Significativamente → Moderadamente Sobrevalorada), Micron 95 → 99 (1.646 → 1.791) y Dell 25 → 29 (247 → 274).
+- **ARM (Guille 27/12, opción B):** su año de EV/EBITDA de 466 veces cuenta en la mediana, con el mismo tope que el P/E (2.000 veces; antes, 200). 24 → 43 puntos, Fair Value 118 → 172, Razonablemente Valuada.
+- **Berkshire (Guille 27/12):** P/E con la ganancia operativa que publica la empresa, hoy y en los años de la mediana (`data/cifras_empresa.json`; se renueva cada trimestre). 21 → 35 puntos, Fair Value 384 → 496, Moderadamente Sobrevalorada.
+- **«Precio vs fundamentales del negocio»:** los porcentajes de más de 1.000 % salían cortados en el eje o sin punto de miles (cambian 71 fichas; `ui/precio_vs.py`).
+- **Apagado, no se ve ni cambia ningún número:** la valoración con lo que esperan los analistas (`VALORACION_CON_ANALISTAS`) y la segunda opinión (`SEGUNDA_OPINION`), las dos en False en `config/ajustes.py`.
+- Ninguna otra empresa cambia de puntaje, categoría ni Fair Value.
+
 ### v1.5.141 — errores corregidos al escribir el manual, tanda 4 y zona razonable (24 al 26/12/2026; publicada el 26/12/2026)
 
 Guille, 24/12/2026: «Todo lo que sean correcciones de datos, pantalla, etc. y que se deban a "errores" corregilos directamente pero informame cuál era el error y qué corrección hiciste». Salvo las decisiones de abajo, todo lo que sigue es corrección de errores: no cambian pesos, cortes ni categorías.

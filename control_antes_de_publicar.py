@@ -164,6 +164,8 @@ NIVELES_EXPLICADOS = {
     ("COIN", "ev_ebitda", "hoy"): "el resultado operativo de 12 meses es casi cero y cada fuente lo arma distinto: Yahoo 320 millones, la empresa 201, Stock Analysis 7",
     ("BAS", "per", "hoy"): "Stock Analysis suma lo que ganó al vender su negocio de recubrimientos (3.681 millones de euros en 12 meses); la app, la ganancia ajustada que publica "
                            "la empresa (data/cifras_empresa.json)",
+    ("BRK-B", "per", "mediana"): "la app usa la ganancia operativa que publica Berkshire (data/cifras_empresa.json; Guille 27/12/2026); Stock Analysis, la contable, que suma lo que suben "
+                                 "las acciones de su cartera (2023: 96.223 millones contra 37.350)",
     ("BAS", "per", "mediana"): "la app usa la ganancia ajustada que publica la empresa (2023: 2.481 millones de euros); Stock Analysis, la contable (225), con la pérdida de su "
                                "participación en Wintershall Dea",
     ("BBAS3", "p_fcf", "hoy"): "no entra en su puntaje ni se muestra: en un banco el flujo operativo son los depósitos y los préstamos",
