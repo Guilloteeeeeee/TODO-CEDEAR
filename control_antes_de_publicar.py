@@ -445,7 +445,8 @@ def control_ev(b, sa, P):
         elif m and e and ev and cap:
             casos.append(("hoy", m * e * fx, ult, ev * 1e6 * k, cap * 1e6 * k, fx))
         if not emp and (s.get("mon_inc") or "USD")[-3:] == (r.get("moneda_estados") or "USD"):
-            for a, v in ((antes.get("historia") if antes else (r.get("historia_anual") or {}).get("ev_ebitda")) or {}).items():
+            entera = ((r.get("negocio_vendido") or {}).get("antes") or r) if isinstance(r.get("negocio_vendido"), dict) else r      # 28/12/2026: la cuenta de la empresa entera
+            for a, v in ((antes.get("historia") if antes else (entera.get("historia_anual") or {}).get("ev_ebitda")) or {}).items():
                 x, w, y = (num((d.get(k) or {}).get(f"FY {a}")) for d, k in ((rat, "EV/Sales Ratio"), (rat, "PS Ratio"), (inc, "Revenue")))
                 if x and w and y and v and ebitda.get(a):
                     casos.append((a, v * ebitda[a], a, x * y * 1e6, w * y * 1e6, 1.0))

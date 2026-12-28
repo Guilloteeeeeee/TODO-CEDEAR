@@ -76,6 +76,16 @@ def conservar_fijos(filas, anteriores):
     return sorted(set(tocadas))
 
 
+def _sin_ajustes(fila):
+    """28/12/2026: copia de la fila anterior como estaba antes de las cifras de la empresa y de los negocios vendidos (data/limpieza.py los vuelve a poner: sin esto, el
+    ajuste entraría dos veces cuando se conserva la mediana anterior)."""
+    from data import cifras_empresa as CE, negocios_vendidos as NV
+    f = dict(fila)
+    CE.deshacer(f)
+    NV.deshacer(f)
+    return f
+
+
 def conservar_medianas(filas, anteriores, hoy=None):
     """24/12/2026 (error corregido): si Yahoo no contesta los precios viejos de una empresa, todo lo demás llega bien pero la mediana propia queda vacía, y la app
     la comparaba con la de la industria sin avisar (Alphabet pasaba de «parece bien valuada» a «tendencia a sobrevalorada»). Queda la mediana de la bajada
@@ -88,6 +98,7 @@ def conservar_medianas(filas, anteriores, hoy=None):
         a = (anteriores or {}).get(r.get("ticker"))
         if not a or a is r or not _tiene(r.get("precio_actual")) or r.get("escision_etapa") != a.get("escision_etapa"):
             continue
+        a = _sin_ajustes(a)
         for m, nombre in MEDIANAS_PROPIAS.items():
             antes = (a.get("limpieza") or {}).get(m) or {}                    # la de antes de la limpieza: la limpieza se vuelve a hacer después
             hist = antes.get("historia") if antes else (a.get("historia_anual") or {}).get(m)

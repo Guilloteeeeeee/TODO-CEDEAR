@@ -1,4 +1,4 @@
-# Negocios vendidos o separados, REIT y Constellation (28/12/2026; Guille: «Ok, encárgate de todo esto», «reits, ok»). Nada de esto está aplicado: decide él
+# Negocios vendidos o separados, REIT y Constellation (28/12/2026; Guille: «Ok, encárgate de todo esto», «reits, ok»). APLICADO en la v1.5.145 (28/12/2026, a la tarde: «cómo lo soluciono OK», «REIT OK», «OK, hacelo entonces»)
 Los programas apuntan a las carpetas del contenedor de esa charla (/home/claude/vendidos28, main_scr): hay que cambiarlas. La SEC no contesta www.sec.gov/Archives sin un mail de contacto; data.sec.gov sí.
 
 ## 1) P/E de los años en que el negocio vendido todavía estaba adentro
@@ -40,3 +40,15 @@ La ganancia «sin extraordinarios» de Stock Analysis saca lo que ganan sus fond
 
 ## 4) J&J 2023, error de Stock Analysis: corregido (`limpieza.CORREGIDO`)
 Juicio del talco cargado como ganancia de 11.500; fue una pérdida de 7.152. P/E 2023 74,5 → 18,0; puntaje 30,8 → 23,6; Fair Value 204 → 181. Pruebas en verde y control en PASA. **Sin publicar todavía** (mirar TRASPASO_27-12.md). Es el único con ese error entre las 348.
+
+## 5) Qué dice la bibliografía (28/12/2026, a pedido de Guille: «apoyémonos en la información disponible»)
+Leído en la página o documento, salvo donde dice «extracto» (solo lo que mostró el buscador).
+- **Por qué pasa:** la norma obliga a volver a presentar los años anteriores sin el negocio vendido: ASC 205-20-45-3 (guía de Deloitte, https://dart.deloitte.com/USDART/home/codification/presentation/asc205-20/roadmap-disposals-long-lived-assets-discontinued-operations/chapter-7-presentation-disclosure-requirements-for/7-3-income-statement-presentation-discontinued; extracto). El valor en bolsa de esos años no se vuelve a presentar.
+- **El múltiplo tiene que comparar lo mismo arriba y abajo:** Damodaran, «A tangled web of values» (https://aswathdamodaran.substack.com/p/a-tangled-web-of-values-enterprise-13-06-29; extracto).
+- **Un negocio discontinuado se cuenta aparte, por lo que vale:** Koller, Goedhart y Wessels, «Valuation» (McKinsey), capítulo del valor de la empresa al valor por acción (https://www.academia.edu/42955951/VALUATION_Koller; extracto).
+- **Cómo se comparan precios de antes y después de un reparto:** CRSP, «Factor to Adjust Price» = valor de lo repartido ÷ precio que quedó, el primer día (https://leiq.bus.umich.edu/docs/crsp_factor_adjustment.pdf; extracto). Precio ÷ (1 + ese factor) es lo mismo que precio × (1 − proporción): la solución elegida.
+- **Lo que no se encontró:** una regla escrita para las ventas cobradas en plata. El artículo de McKinsey sobre múltiplos (https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/the-times-for-multiples-five-situations-when-multiples-need-more-than-a-second-look) trata las compras, no las ventas. Se usa el mismo principio, con lo cobrado neto de impuestos.
+- **REIT:** Nareit creó el FFO en 1991 para corregir la depreciación contable de los edificios y para armar un múltiplo parecido al P/E (White Papers de 2002 y 2018, https://www.reit.com/sites/default/files/2002_FFO_White_Paper.pdf; extracto).
+
+## 6) Cómo quedó aplicado (los números de arriba eran de la mañana)
+Una sola regla para las ventas en plata (proporción neta de impuestos) y para los repartos. JCI 55,5 (FV 150), OXY 54,7 (56), AIG 66,6 (91), MMM 26,0 (131), AEG 36,3 (7,41), JNJ 23,4 (180); O 52,2 (61), PLD 53,1 (137), WELL 15,7 (153); CEG 53,3 (290: el P/E pesa la mitad porque tiene 3 años). Las otras 45 que van con la ganancia del negocio que sigue figuran en «mirados»: en unas lo vendido ya no estaba en la bolsa de esos años y en otras no alcanza para cambiarlas de categoría (estimado con lo que ganaba lo vendido; las más afectadas, Kimberly-Clark y Danaher, 2 a 4 puntos). Falta cargarlas con documento.

@@ -1,5 +1,5 @@
 {
-  "nota": "FFO por acción que informa cada REIT en su comunicado de resultados (v1.5.68, Guille 11/11/2026: «claro! esto sí»). Se usa en el Score de Seguridad del Dividendo en lugar del FFO de Stock Analysis (que es el FFO NAREIT y se hunde con gastos extraordinarios: Welltower 2025 = 2,68 contra 5,29 normalizado). Medida: el FFO sin extraordinarios de cada empresa (normalized FFO o core FFO), no el AFFO. ffo_12m = suma de los últimos cuatro trimestres informados; ffo_anual = último año fiscal completo. Renovar cada trimestre, después de los resultados (fin de febrero, mayo, agosto y noviembre). Si 'hasta' tiene más de 200 días, el score vuelve al dato de Stock Analysis. v1.5.72 (Guille 17/11/2026: «nada de FFO provisorio, carguemos el AFFO y usémoslo»): para el score de dividendos v1, el AFFO que informa la empresa, mismos 12 meses que el FFO (hasta). affo_payout_12m = dividendos pagados ÷ AFFO de esos 12 meses, en % (por acción o en totales, como lo informe la empresa); affo_12m = AFFO por acción (si la empresa lo informa así); affo_detalle = cómo se sumó; affo_fuentes. Si la empresa no informa AFFO: affo_no_informa con el motivo (la métrica no cuenta para esa empresa). v1.5.75 (Guille 17/11/2026): usar_ffo_como_affo = la empresa no publica AFFO y el score v1 usa su ffo_12m en ese lugar, sin aclaración en lo que se muestre (hoy: WELL). 27/12/2026 (segunda opinión, data/adelantado.py): esperado = cuánto crecería el FFO o el AFFO por acción en los próximos 12 meses contra los últimos 12 publicados (crecimiento, 0,039 = 3,9 %), con la guía de la empresa para el ejercicio en curso y el consenso de los analistas para el que viene. En un REIT la ganancia por acción no sirve para esto: sube y baja con la venta de propiedades (Prologis: se espera que gane menos y que su FFO crezca). Vence a los 130 días.",
+  "nota": "FFO por acción que informa cada REIT en su comunicado de resultados (v1.5.68, Guille 11/11/2026: «claro! esto sí»). Se usa en el Score de Seguridad del Dividendo en lugar del FFO de Stock Analysis (que es el FFO NAREIT y se hunde con gastos extraordinarios: Welltower 2025 = 2,68 contra 5,29 normalizado). Medida: el FFO sin extraordinarios de cada empresa (normalized FFO o core FFO), no el AFFO. ffo_12m = suma de los últimos cuatro trimestres informados; ffo_anual = último año fiscal completo. Renovar cada trimestre, después de los resultados (fin de febrero, mayo, agosto y noviembre). Si 'hasta' tiene más de 200 días, el score vuelve al dato de Stock Analysis. v1.5.72 (Guille 17/11/2026: «nada de FFO provisorio, carguemos el AFFO y usémoslo»): para el score de dividendos v1, el AFFO que informa la empresa, mismos 12 meses que el FFO (hasta). affo_payout_12m = dividendos pagados ÷ AFFO de esos 12 meses, en % (por acción o en totales, como lo informe la empresa); affo_12m = AFFO por acción (si la empresa lo informa así); affo_detalle = cómo se sumó; affo_fuentes. Si la empresa no informa AFFO: affo_no_informa con el motivo (la métrica no cuenta para esa empresa). v1.5.75 (Guille 17/11/2026): usar_ffo_como_affo = la empresa no publica AFFO y el score v1 usa su ffo_12m en ese lugar, sin aclaración en lo que se muestre (hoy: WELL). 27/12/2026 (segunda opinión, data/adelantado.py): esperado = cuánto crecería el FFO o el AFFO por acción en los próximos 12 meses contra los últimos 12 publicados (crecimiento, 0,039 = 3,9 %), con la guía de la empresa para el ejercicio en curso y el consenso de los analistas para el que viene. En un REIT la ganancia por acción no sirve para esto: sube y baja con la venta de propiedades (Prologis: se espera que gane menos y que su FFO crezca). Vence a los 130 días. 28/12/2026 (Guille: «REIT OK»): valuacion = precio de cierre y FFO (y AFFO) por acción de cada año, para el P/FFO y el P/AFFO de la app (data/reit.py). En la renovación de febrero, sumar el año nuevo; en todas, affo_12m.",
   "datos": {
     "WELL": {
       "medida": "Normalized FFO por acción diluida",
@@ -29,6 +29,32 @@
           "https://www.marketscreener.com/news/welltower-s-senior-housing-portfolio-should-help-deliver-ffo-growth-in-2027-2028-rbc-says-ce785edade81f023"
         ],
         "cargado": "2026-12-27"
+      },
+      "valuacion": {
+        "cargado": "2026-12-28",
+        "anios": {
+          "2021": {
+            "precio": 85.77,
+            "ffo": 3.21
+          },
+          "2022": {
+            "precio": 65.55,
+            "ffo": 3.35
+          },
+          "2023": {
+            "precio": 90.17,
+            "ffo": 3.64
+          },
+          "2024": {
+            "precio": 126.03,
+            "ffo": 4.32
+          },
+          "2025": {
+            "precio": 185.61,
+            "ffo": 5.29
+          }
+        },
+        "cuenta": "precio = cierre del año, sin descontar dividendos (Yahoo). ffo = «Normalized FFO» por acción que publica la empresa. No publica AFFO."
       }
     },
     "O": {
@@ -62,6 +88,38 @@
           "https://finance.yahoo.com/real-estate/articles/higher-rates-bigger-opportunity-realty-144000000.html"
         ],
         "cargado": "2026-12-27"
+      },
+      "valuacion": {
+        "cargado": "2026-12-28",
+        "affo_12m": 4.43,
+        "anios": {
+          "2021": {
+            "precio": 71.59,
+            "ffo": 3.39,
+            "affo": 3.59
+          },
+          "2022": {
+            "precio": 63.43,
+            "ffo": 4.06,
+            "affo": 3.92
+          },
+          "2023": {
+            "precio": 57.42,
+            "ffo": 4.09,
+            "affo": 4.0
+          },
+          "2024": {
+            "precio": 53.41,
+            "ffo": 4.12,
+            "affo": 4.19
+          },
+          "2025": {
+            "precio": 56.37,
+            "ffo": 4.27,
+            "affo": 4.28
+          }
+        },
+        "cuenta": "precio = cierre del año, sin descontar dividendos (Yahoo). ffo = «Normalized FFO» y affo = «AFFO» por acción diluida que publica la empresa."
       }
     },
     "PLD": {
@@ -95,6 +153,36 @@
           "https://finance.yahoo.com/markets/stocks/articles/pld-vs-frt-reit-better-151500335.html"
         ],
         "cargado": "2026-12-27"
+      },
+      "valuacion": {
+        "cargado": "2026-12-28",
+        "affo_12m": 5.37,
+        "anios": {
+          "2021": {
+            "precio": 168.36,
+            "ffo": 4.15
+          },
+          "2022": {
+            "precio": 112.73,
+            "ffo": 5.16,
+            "affo": 5.0
+          },
+          "2023": {
+            "precio": 133.3,
+            "ffo": 5.61
+          },
+          "2024": {
+            "precio": 105.7,
+            "ffo": 5.56,
+            "affo": 4.64
+          },
+          "2025": {
+            "precio": 127.66,
+            "ffo": 5.81,
+            "affo": 4.53
+          }
+        },
+        "cuenta": "precio = cierre del año, sin descontar dividendos (Yahoo). ffo = «Core FFO» por acción que publica la empresa. affo = AFFO por acción de Stock Analysis (la empresa lo publica en millones; 12 meses: 5.153,2 ÷ unas 960 millones de acciones = 5,37). Faltan 2021 y 2023: Stock Analysis no los trae."
       }
     }
   }

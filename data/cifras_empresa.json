@@ -228,6 +228,38 @@
     "https://www.morningstar.com/news/business-wire/20261107409212/berkshire-hathaway-inc-news-release",
     "https://stockanalysis.com/stocks/brk.b/financials/ratios/"
    ]
+  },
+  "CEG": {
+   "cargado": "2026-12-28",
+   "hasta": "2026-09-30",
+   "moneda": "USD",
+   "acciones": 1,
+   "hoy": {
+    "neto": 12.64
+   },
+   "anios": {
+    "2023": {
+     "precio": 116.89,
+     "acciones": 1,
+     "neto": 6.28
+    },
+    "2024": {
+     "precio": 223.71,
+     "acciones": 1,
+     "neto": 8.67
+    },
+    "2025": {
+     "precio": 353.27,
+     "acciones": 1,
+     "neto": 9.39
+    }
+   },
+   "cuenta": "Por acción: neto = «Adjusted (non-GAAP) Operating Earnings» por acción que publica Constellation (por eso acciones = 1). 12 meses al 30/09/2026 = 4.º trimestre de 2025 (2,30) + nueve meses de 2026 (10,34) = 12,64. Los años empiezan en 2023: en 2022 la empresa todavía no publicaba esa cifra. Por qué: la ganancia contable suma lo que suben o bajan los fondos para desmantelar sus centrales nucleares y los contratos de energía; la «sin extraordinarios» de Stock Analysis saca lo que ganan esos fondos y deja el gasto que lo compensa (P/E de 103 en 2023 y de 102 en 2025). El EV/EBITDA queda como siempre. Aprobado por Guille el 28/12/2026.",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/1868275/000186827525000020/ceg-20250218.htm",
+    "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000029/ceg-20260224991.htm",
+    "https://www.sec.gov/Archives/edgar/data/0001868275/000186827526000116/ceg-20261109991.htm"
+   ]
   }
  }
 }

@@ -1521,7 +1521,10 @@ def anuales_coherentes(row, anuales_sa):
             out[m] = {int(a): v for a, v in ys.items()}      # 22/12/2026: el JSON del cache guarda el año como texto y multiplos_anuales como número
         elif str(fuentes.get(m, "")) == "Yahoo" and not ys:
             out.pop(m, None)
-    for m in (_get("limpieza") or {}):                     # 22/12/2026: sin lo extraordinario → los años que armaron esa mediana
+    # 22/12/2026: sin lo extraordinario → los años que armaron esa mediana. 28/12/2026 (error corregido): también cuando la mediana la calculó la app por otro camino (negocio que
+    # sigue, cifras de la empresa, FFO): Johnson Controls mostraba P/E de 20 a 32 al lado de una mediana de 36,6 y Berkshire, de 6 a 16 al lado de 22,1.
+    propias = set(_get("limpieza") or {}) | {m for m, f in fuentes.items() if str(f).startswith("la app")} | ({"per", "ev_ebitda"} if _get("cifras_empresa") else set())
+    for m in propias:
         if propios.get(m):
             out[m] = {int(a): v for a, v in propios[m].items()}
     for m, f in fuentes.items():                           # mediana de Yahoo sin años propios guardados: no se muestran años de otra fuente

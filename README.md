@@ -581,6 +581,15 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.145 — negocios vendidos, REIT y Constellation (28/12/2026; Guille: «cómo lo soluciono OK», «REIT OK», «OK, hacelo entonces»)
+
+- **Negocios vendidos o repartidos** (`data/negocios_vendidos.py` y `.json`, con documento por empresa): en los años en que la empresa todavía tenía el negocio que después vendió, el P/E (y el EV/EBITDA) va con el valor en bolsa y la ganancia de la misma empresa: se resta la proporción que valía lo vendido. Es la cuenta de CRSP para comparar precios de antes y después de un reparto. Con respuesta conocida (48 ejercicios de 22 empresas) erra 13 %; como estaba, 33 %. P/E habitual y puntaje: Johnson Controls 36,6 → 34,3 y 60 → 55 (Moderadamente Infravalorada → Razonable); Occidental 18,0 → 14,9 y 59 → 55 (Moderadamente Infravalorada → Razonable); AIG 18,1 → 15,4 y 75 → 67 (Significativamente → Moderadamente Infravalorada); 3M 26,2 → 24,9 y 30 → 26 (Moderadamente → Significativamente Sobrevalorada); Aegon 12,4 → 10,4 y 47 → 36 (Razonable → Moderadamente Sobrevalorada); Johnson & Johnson casi no cambia. Si aparece un caso nuevo, avisa por mail.
+- **REIT** (`data/reit.py`, `data/ffo_reit.json` «valuacion»): P/FFO y P/AFFO con el precio de cada fecha y el FFO que publica la empresa. Stock Analysis usa para «hoy» el precio del cierre del trimestre y para los años viejos, precios descontados por dividendos. Realty Income 51 → 52, Prologis 47 → 53, Welltower 9 → 16 (Fair Value 114 → 153). Ninguna cambia de categoría.
+- **Constellation** (`data/cifras_empresa.json`): P/E con la ganancia operativa que publica. 73 → 53 puntos, Fair Value 451 → 290, Significativamente Infravalorada → Razonable. Con 3 años de historia, ese P/E pesa la mitad.
+- **Error de pantalla corregido:** en diez empresas (Johnson Controls, Berkshire, Santander, Aegon, StoneCo, Kimberly-Clark, Danaher, Sony, Unilever y Siemens) la ficha mostraba al lado de la mediana los P/E de cada año de otra fuente. Berkshire: años de 6 a 16 al lado de una mediana de 22,1. Ahora van los años que arman la mediana (`ficha.anuales_coherentes`).
+- **Error evitado:** si Yahoo no manda los precios viejos y queda la mediana de la bajada anterior, el ajuste no entra dos veces (`cache_seguro._sin_ajustes`).
+- Prueba nueva: `tests/test_negocios_vendidos.py`. Control antes de publicar: PASA.
+
 ### v1.5.144 — tres textos de la valuación (28/12/2026; Guille: «Listo, publica todo como versión 144»)
 
 - **Las 21 con valor estimado** (pierden dinero o no tienen historia): debajo del Fair Value dicen «Fair Value estimado» (antes, «Precio estimado»; `ficha.FV_ESPECIAL`).

@@ -1,0 +1,187 @@
+{
+ "nota": "28/12/2026 (Guille: «cómo lo soluciono OK»). Años en que la empresa todavía tenía un negocio que después vendió o repartió: su ganancia se volvió a presentar SIN él y el valor en bolsa de ese año lo tiene adentro. proporcion = qué parte del valor en bolsa de cada año era ese negocio. Montos en millones de la moneda de cada empresa. La cuenta y el porqué, en data/negocios_vendidos.py. Uso interno.",
+ "empresas": {
+  "JCI": {
+   "que": "aire acondicionado residencial y comercial chico, a Bosch",
+   "tipo": "venta en plata",
+   "anuncio": "2024-07-23",
+   "salida": "2025-08-01",
+   "proporcion": {
+    "2023": 0.107,
+    "2024": 0.107
+   },
+   "cuenta": "Lo que le quedó a la empresa, neto de impuestos y gastos (5.000 millones), ÷ valor en bolsa el día anterior al anuncio: 70,20 dólares (22/07/2024) × 668,0 millones de acciones (10-Q al 30/06/2024) = 46.900.",
+   "empresa": {
+    "proporcion": 0.173,
+    "deuda_neta": 0,
+    "depreciacion": 0,
+    "anios": {
+     "2023": {
+      "bolsa": 36200,
+      "total": 45280
+     },
+     "2024": {
+      "bolsa": 51845,
+      "total": 61505
+     }
+    },
+    "cuenta": "El precio entero (8.100 millones, con el 40 % de Hitachi y antes de impuestos) ÷ 46.900. total = valor de la empresa entera en cada cierre (la bolsa más la deuda menos la caja, el que usó la app)."
+   },
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/833444/000083344424000052/jci-20240630.htm",
+    "https://www.sec.gov/Archives/edgar/data/833444/000083344424000044/jci-20240723.htm",
+    "https://www.sec.gov/Archives/edgar/data/833444/000083344425000058/a8-k2025x08x01ex991.htm"
+   ]
+  },
+  "OXY": {
+   "que": "química (OxyChem), a Berkshire Hathaway",
+   "tipo": "venta en plata",
+   "anuncio": "2025-10-02",
+   "salida": "2026-01-02",
+   "proporcion": {
+    "2023": 0.17,
+    "2024": 0.17,
+    "2025": 0.17
+   },
+   "cuenta": "Lo que le quedó a la empresa, neto de impuestos (unos 8.000 millones de los 9.700), ÷ valor en bolsa el día anterior al anuncio: 47,72 dólares (01/10/2025) × 984,4 millones de acciones (10-Q al 31/07/2025) = 46.980. 2022 no se toca: su ganancia sigue siendo la de la empresa entera.",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/797468/000114036125037058/ef20056509_8k.htm",
+    "https://www.sec.gov/Archives/edgar/data/797468/000162828026000153/oxy-20260102.htm"
+   ]
+  },
+  "AIG": {
+   "que": "seguros de vida y retiro (Corebridge)",
+   "tipo": "separada en la bolsa",
+   "anuncio": "2022-09-14",
+   "salida": "2024-06-09",
+   "proporcion": {
+    "2022": 0.215,
+    "2023": 0.148
+   },
+   "cuenta": "Las acciones de Corebridge que tenía AIG × su precio de cada cierre ÷ valor en bolsa de AIG ese día. 2022: 77,7 % de 647,6 millones × 20,06 ÷ 46.986. 2023: 52,2 % de 622,5 millones × 21,66 ÷ 47.563. Es el valor que la bolsa le daba de verdad.",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/5272/000000527223000007/aig-20221231.htm",
+    "https://www.sec.gov/Archives/edgar/data/5272/000000527224000023/aig-20231231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1889539/000188953923000003/crbg-20221231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1889539/000188953924000006/crbg-20231231.htm"
+   ]
+  },
+  "MMM": {
+   "que": "salud (Solventum)",
+   "tipo": "repartida a los accionistas",
+   "anuncio": "2024-04-01",
+   "salida": "2024-04-01",
+   "proporcion": {
+    "2022": 0.187
+   },
+   "cuenta": "Primer día separadas (01/04/2024): Solventum 172.7 millones de acciones × 69.10 = 11.934; 3M 553.4 millones × 94.02 = 52.027. Proporción = Solventum ÷ las dos.",
+   "empresa": {
+    "proporcion": 0.187,
+    "deuda_neta": 7307,
+    "depreciacion": 578,
+    "anios": {
+     "2022": {
+      "bolsa": 69104,
+      "total": 81436
+     }
+    },
+    "cuenta": "Deuda neta con que salió Solventum: 8.303 − 996 de caja. depreciacion = la de Solventum en 2022, que estaba sumada en el flujo de 3M."
+   },
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/66740/000006674024000044/mmm-20240401.htm",
+    "https://www.sec.gov/Archives/edgar/data/66740/000006674025000006/mmm-20241231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1964738/000162828024014887/solventum-closing8xk4324.htm"
+   ]
+  },
+  "JNJ": {
+   "que": "consumo (Kenvue)",
+   "tipo": "repartida a los accionistas",
+   "anuncio": "2023-08-23",
+   "salida": "2023-08-23",
+   "proporcion": {
+    "2022": 0.102
+   },
+   "cuenta": "Kenvue entera (1.914,9 millones de acciones, 45.170 millones al 23/08/2023; J&J informó que su 9,5 % valía 4.300) ÷ Kenvue + J&J (2.407,3 millones de acciones × 164,53).",
+   "empresa": {
+    "proporcion": 0.102,
+    "deuda_neta": 7205,
+    "depreciacion": 641,
+    "anios": {
+     "2022": {
+      "bolsa": 461849,
+      "total": 479069
+     }
+    },
+    "cuenta": "Deuda neta con que salió Kenvue: 8.436 − 1.231 de caja. depreciacion = la de Kenvue en 2022."
+   },
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/200406/000020040623000091/jnj-20230830.htm",
+    "https://www.sec.gov/Archives/edgar/data/200406/000020040624000013/jnj-20231231.htm"
+   ]
+  },
+  "AEG": {
+   "que": "seguros, banco e hipotecas de los Países Bajos, a a.s.r.",
+   "tipo": "venta en plata y acciones",
+   "anuncio": "2022-10-27",
+   "salida": "2023-07-04",
+   "proporcion": {
+    "2022": 0.562
+   },
+   "cuenta": "4.900 millones de euros (2.500 en plata y 2.400 en acciones de a.s.r.) ÷ valor en bolsa el día anterior al anuncio: 4,373 euros (26/10/2022) × 1.995 millones de acciones (las que surgen del valor en bolsa del cierre de 2022).",
+   "fuentes": [
+    "https://www.sec.gov/Archives/edgar/data/769218/000119312522270253/d386839d6k.htm"
+   ]
+  }
+ },
+ "mirados": {
+  "fecha": "2026-12-28",
+  "motivo": "También van con la ganancia del negocio que sigue. Estimado: lo vendido ya no estaba en el valor en bolsa de esos años, o no alcanza para cambiarlas de categoría. No llevan ajuste.",
+  "empresas": [
+   "AAP",
+   "ADS",
+   "AMX",
+   "BAS",
+   "BB",
+   "BIOX",
+   "CX",
+   "DHR",
+   "DTEA",
+   "E",
+   "EOAN",
+   "EQTL3",
+   "ETSY",
+   "FMX",
+   "GE",
+   "GLNG",
+   "GSK",
+   "HL",
+   "IBM",
+   "IFF",
+   "JMIA",
+   "JOYY",
+   "KGC",
+   "KMB",
+   "LAR",
+   "LVS",
+   "NATU3",
+   "NBIS",
+   "NEM",
+   "NGG",
+   "NOK",
+   "NVS",
+   "PBI",
+   "PHG",
+   "SAN",
+   "SAP",
+   "SIEGY",
+   "SONY",
+   "STNE",
+   "TV",
+   "UGP",
+   "UL",
+   "VALE",
+   "VOD",
+   "WDC"
+  ]
+ }
+}

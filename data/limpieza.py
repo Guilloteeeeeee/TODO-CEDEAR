@@ -373,10 +373,12 @@ def aplicar(filas, paquetes, sector_config, datos=None, registro=None, hoy=None)
     from data import control_e2 as E2
     datos = datos if datos is not None else (leer().get("datos") or {})
     registro = registro if registro is not None else E2.leer()
-    from data import capitalizacion as CAP, cifras_empresa as CE, escisiones as ESC, valor_ventas as VV
-    hecho, propias = {}, CE.leer()
+    from data import capitalizacion as CAP, cifras_empresa as CE, escisiones as ESC, negocios_vendidos as NV, reit as RT, valor_ventas as VV
+    hecho, propias, vendidos, ffo = {}, CE.leer(), NV.leer(), RT.leer()
     for r in filas:
         CE.deshacer(r)
+        RT.deshacer(r)
+        NV.deshacer(r)
         CAP.deshacer(r)
         ESC.deshacer(r)
         t, x = r.get("ticker"), datos.get(r.get("ticker"))
@@ -426,6 +428,8 @@ def aplicar(filas, paquetes, sector_config, datos=None, registro=None, hoy=None)
             hecho.setdefault(t, {})[m] = z[4]
         ESC.ajustar(r)
         CAP.ajustar_hoy(r, x)
+        NV.aplicar(r, vendidos)              # 28/12/2026: años viejos sin el negocio que después vendió (valor en bolsa y ganancia de la misma empresa)
+        RT.aplicar(r, ffo)                   # 28/12/2026: P/FFO y P/AFFO con el precio de cada fecha y el FFO que publica la empresa
         CE.aplicar(r, empresas=propias)      # 25/12/2026 (E.ON): las cifras ajustadas que publica la empresa mandan sobre las contables
         r["ganancia_vs_normal"] = None if r.get("cifras_empresa") else ganancia_contra_normal(x, t not in NO_LIMPIAR)
     return hecho

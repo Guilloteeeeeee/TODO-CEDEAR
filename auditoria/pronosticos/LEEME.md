@@ -222,3 +222,28 @@ Falta: comprobarlo contra una respuesta conocida; decidir 3M y las escisiones ch
 - **A favor:** dice barata y era cara, o al revés, 5,0 % contra 8,2 % de la app.
 - **Falta:** un año de recesión, empresas desaparecidas, bancos, seguros y REIT. **Posición: no encenderla todavía.**
 
+## Dónde acierta más, qué cambiaría hoy y qué dice la bibliografía (28/12/2026, a la tarde; `justo_15_donde_sirve.py`)
+- **La ventaja sale de una de cada cuatro compras.** Si esperan que la ganancia baje más de 5 % (194), la app acierta 46 de cada 100 y la propuesta 63; si esperan que suba 25 % o más (87), 46 y 66. En las otras 740 da lo mismo: 68 y 69.
+- **Hoy hay muchas más subas grandes que en la prueba:** esperan 40 % o más en 12,5 % de las empresas (en la prueba, 4,9 %) y en 13 de los 19 semiconductores (en la prueba hubo 6 compras así). Ocho empresas saltarían de cara a barata (AMD, AVGO, MRVL, LRCX, KLAC, AMAT, WDC y HHPD). En la prueba hubo 9 saltos así: 5 bien, 2 a medias y 2 al revés (Southwest, Halliburton).
+- **A favor, en los libros:** los múltiplos con la ganancia esperada explican mejor los precios que los de la ganancia pasada (Liu, Nissim y Thomas, Journal of Accounting Research, 2002). Pero miden cercanía al precio de mercado, no qué acción está mal valuada: lo aclaran ellos mismos (Financial Analysts Journal, 2007).
+- **En contra:** los analistas exageran en las que vienen creciendo rápido, y esas después rinden menos (Bordalo, Gennaioli, La Porta y Shleifer, Journal of Finance, 2019, que confirma a La Porta, 1996). En las cíclicas, los pronósticos «no predicen el ciclo»: suben siempre, estén arriba o abajo (McKinsey, 36 empresas de EE.UU., 1985 a 1997).
+- **Los libros y la prueba propia no coinciden en las cíclicas:** en semiconductores, materiales y energía (195 compras) la propuesta mejora más que en el resto: 54,9 → 69,7; en las demás, 63,6 → 66,9. Son cuatro años sin una caída larga del ciclo. Por la regla del aparato calibrado, se frena: ni encenderla ni sacarle las cíclicas (con las cíclicas como hoy, la ventaja baja a 2,7 ± 5,2).
+- **Posición:** el puntaje sigue con la historia; lo que esperan los analistas, como información aparte (la segunda opinión, ya armada y apagada), primero en fotos. PRELIMINAR lo de los tamaños y las cíclicas: sin placebo ni revisor propios.
+
+## La propuesta con un freno (28/12/2026, noche; `justo_16_freno.py`)
+Pregunta de Guille: «¿pero por qué fuera? Si las pruebas daban mejor que la app hoy». Tiene razón en parte: se le pidió a su propuesta una seguridad que el método de hoy tampoco tiene.
+**Freno:** ninguna empresa pasa de cara a barata, ni al revés, solo por lo que esperan los analistas; se queda en razonable.
+
+| 1.021 compras | acierta el lado | dice barata y era cara, o al revés | contra la app, por año (2022 a 2025) |
+|---|---|---|---|
+| app de hoy | 61,9 | 8,2 % | |
+| propuesta entera | 67,5 | 5,0 % | +3,7 / +10,2 / +8,9 / −0,7 (media 5,5 ± 8,0) |
+| **con el freno** | **66,7** | **4,3 %** | +3,2 / +9,1 / +7,4 / −0,7 (media 4,7 ± 7,0) |
+| como mucho una categoría | 66,5 | 5,9 % | +2,8 / +9,1 / +7,4 / −1,1 |
+| solo la baja | 65,3 | 6,3 % | +2,3 / +6,1 / +6,7 / −1,5 |
+
+- Sorteando empresas, el freno le saca a la app entre 2,1 y 7,4 puntos; por año, el margen sigue incluyendo el cero.
+- Placebo (60 sorteos): 57,7 (55,2 a 59,7): la mejora desaparece. Respuesta conocida (749): 71,0 con la verdad, 65,3 con el pronóstico, 58,5 la app.
+- Saltos en la prueba: de cara a barata, 9 (5 eran baratas, 2 razonables, 2 caras); de barata a cara, 14 (7 eran caras, 2 razonables, 5 baratas).
+- **Hoy** (caché del 24/12, copia aparte con la llave en True): cambian de categoría 79 y de lado 51; el freno alcanza a 8, todas de cara a barata y todas de chips: AMD, MRVL, LRCX, KLAC, WDC, HHPD, AMAT y AVGO.
+- **Posición nueva:** encenderla con el freno, después de verla en fotos. Falta: revisor de esta variante, un año de recesión, y que el Fair Value de las frenadas quede de acuerdo con su puntaje. Nada de esto dice que comprar «baratas» rinda más. PRELIMINAR hasta tener el revisor.

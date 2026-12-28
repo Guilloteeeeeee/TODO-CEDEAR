@@ -38,6 +38,15 @@ Antes de recomendarle algo que sale de una medición propia: (1) **misma vara**:
 - **Su propuesta con los analistas:** revisada; posición, no encenderla todavía (`auditoria/pronosticos/LEEME.md`, última sección).
 - Los manuales no se tocaron: revisar si algo de la 1.5.142 cambia lo que describen.
 
+## 28/12/2026 a la tarde (charla de GuruFocus)
+- **v1.5.145 PUBLICADA (28/12, 18:20)** en `main` y en TODO-CEDEAR, con su sí de las 18:08 («podrías si no cambia nada según lo que estás encontrando en la bibliografía», «negocios vendidos listo, se publica entonces»). Pruebas en verde y control en PASA. Negocios vendidos, REIT (B) y Constellation, aprobados por él («cómo lo soluciono OK», «REIT OK», «OK, hacelo entonces»), más un error de pantalla en diez fichas. Está en `taller-segunda-opinion`.
+- **Regla de la biblioteca** en CLAUDE.md, a su pedido.
+- **Manual interno al día con la 1.5.144.** Al publicar la 1.5.145 hay que tocar: versión, negocios vendidos (2.3), REIT, Constellation en «cifras de la propia empresa», calendario del valor estimado (Berkshire y Constellation), cuadernos de decisiones y número de pruebas (104).
+- **Analistas:** recomendado no encenderlos en el puntaje y mostrar la segunda opinión en fotos (`auditoria/pronosticos/LEEME.md`, última sección). Decide él.
+- **Analistas, 17:56:** Guille preguntó por qué dejarla fuera si probaba mejor. Se probó un freno (nadie pasa de cara a barata ni al revés; queda en razonable): 66,7 contra 61,9 y menos errores graves (`auditoria/pronosticos/LEEME.md`, última sección). Recomendación nueva: encenderla con el freno, primero en fotos y con revisor. Sigue apagada; espera su sí.
+- **Biblioteca «con todo»** (17:52): primera revisión de las reglas de la app en `auditoria/bibliografia/LEEME.md`. Lo que no coincide con los libros: las cíclicas (la app no normaliza la ganancia al medio del ciclo). Decide él si se estudia antes del Score de Calidad.
+- **Encontrado, sin tocar:** la mediana del P/FCF de Block cuenta un año de 7.387 veces; con el tope de 2.000 del P/E bajaría de 69 a 34 (no cambia de categoría).
+
 ## Los números que importan (comprobados el 27/12)
 - Prueba con 1.021 compras de 310 empresas de EE.UU. (2022 a 2025): la app acierta 61,9 de cada 100 y su propuesta 67,5 (la mejora, 5,6; entre 3,1 y 8,2). Un cuarto de la suba, 66,0; la mitad, 66,2. En contra: no hubo una recesión en esos años, y acertar la etiqueta no fue ganar más plata.
 - Hoy: 297 con pronóstico, 21 con valor estimado y 30 contra su historia. Cambian de categoría 79 y de lado 49: baratas 129 → 149, razonables 72 → 71, caras 147 → 128. Las 8 que pasan de cara a barata son todas de chips (en la prueba, en chips acertó 32 de 43 contra 23 de la app).
