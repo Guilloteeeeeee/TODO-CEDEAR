@@ -10,6 +10,7 @@ Este modulo solo sabe de la lista (nombres, ayudas, orden y que columnas o crite
 """
 import unicodedata
 
+from config import ajustes as _aj
 from ui import criterios as _criterios
 from ui.tabla_visual import COLUMNAS_BASE, OPCIONALES
 
@@ -21,7 +22,9 @@ AYUDA_BASE = {
     "sector_txt": "A qué se dedica la empresa: el sector y, abajo, su industria. Es solo información: no cambia la valoración.",
     "precio_actual": "Lo que cuesta una acción en su mercado de origen, en dólares (US$).",
     "market_cap": "Lo que vale la empresa entera en la bolsa (precio × cantidad de acciones), en dólares (US$).",
-    "fv_upside": "Una estimación (no una recomendación) de si la empresa cotiza barata, razonable o cara frente a sus propios múltiplos históricos.",
+    "fv_upside": ("Una estimación: si la empresa cotiza barata, razonable o cara frente a sus propios múltiplos históricos y frente a lo proyectado por analistas para los próximos 12 meses."
+                  if getattr(_aj, "VALORACION_CON_ANALISTAS", False) else
+                  "Una estimación (no una recomendación) de si la empresa cotiza barata, razonable o cara frente a sus propios múltiplos históricos."),
     "score_total": "De 0 (más cara) a 100 (más barata). Hoy mide el precio contra su historia; más adelante sumará la calidad del negocio.",
     "seg_div": "Estima el riesgo de que la empresa recorte su dividendo, con un puntaje de 0 a 100.",      # v1.5.119 (frase de la maqueta del 10/11/2026)
 }

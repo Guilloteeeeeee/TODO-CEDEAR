@@ -116,6 +116,9 @@ def main(tickers):
     # empresas comparado con la mediana de sector actualizada.
     try:
         filas = _limpiar(score_dataframe(pd.DataFrame(filas)).replace({float("nan"): None}).to_dict(orient="records"))
+        import calcular_adelantados
+        if calcular_adelantados.renovar(filas):              # v1.5.143: lo que esperan los analistas, contado desde el último balance de cada una
+            filas = _limpiar(score_dataframe(pd.DataFrame(filas)).replace({float("nan"): None}).to_dict(orient="records"))
     except Exception as e:  # nunca perder lo descargado por un error de re-puntuacion
         print(f"  ! No se pudo re-puntuar todo el cache ({e}). Se guardan igual las filas nuevas.")
 

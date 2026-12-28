@@ -29,6 +29,12 @@ UMBRAL = 0.25
 TASA_RESPALDO, TASA_MAX = 0.21, 0.85
 MIN_ANIOS, ULTIMOS = 3, 5
 NO_LIMPIAR = {"TCOM": "Stock Analysis reparte la ganancia de sus inversiones en dos renglones y la limpia da pérdida (Guille, 22/12/2026)"}
+# Errores de Stock Analysis confirmados contra el informe oficial: {empresa: {período: {fila: (lo que trae mal, lo que va)}}}. Si la página cambia y ya no trae
+# el número malo, vale el de ella.
+# J&J 2023 (28/12/2026): puso el juicio del talco como ganancia de 11.500 millones; fue una pérdida de 7.152 (comunicado del 23/01/2024, «Litigation related»). Su propia
+# cuenta con la cifra oficial: 15.062 antes de impuestos + 798 reestructuraciones − 117 ventas de activos + 1.295 pérdidas de valor + 7.152 juicios = 24.190 (decía 5.851,
+# con un resultado operativo de 23.664). El P/E de 2023 salía 74,5.
+CORREGIDO = {"JNJ": {"2023": {"EBT Excluding Unusual Items": (5851.0, 24190.0)}}}
 FILAS_INC = ("Revenue", "Operating Income", "EBT Excluding Unusual Items", "Pretax Income", "Income Tax Expense", "Minority Interest in Earnings",
              "Preferred Dividends & Other Adjustments", "Net Income to Common", "Net Income", "Gross Margin", "Revenue Growth")
 FILAS_RAT = ("PE Ratio", "PS Ratio", "EV/Sales Ratio")
@@ -132,6 +138,16 @@ def bajar(ticker, session=None):
     return c
 
 
+def corregir(ticker, x):
+    """Aplica CORREGIDO a lo bajado de una empresa (dos veces da lo mismo)."""
+    for per, filas in CORREGIDO.get(ticker, {}).items():
+        for f, (mal, va) in filas.items():
+            d = ((x or {}).get("inc") or {}).get(f) or {}
+            if d.get(per) == mal:
+                d[per] = va
+    return x
+
+
 def leer(ruta=None):
     try:
         with open(ruta or RUTA, encoding="utf-8") as f:
@@ -156,7 +172,7 @@ def renovar(tickers, fecha, ruta=None, session=None, bajar_uno=bajar, dias=0):
             x = None
         if x:
             x["fecha"] = fecha
-            datos[t] = x
+            datos[t] = corregir(t, x)
             bien.append(t)
         else:
             mal.append(t)

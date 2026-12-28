@@ -32,7 +32,11 @@ def main():
     limpieza.aplicar(cache["data"], paq, SECTOR_CONFIG)      # 22/12/2026: sin lo extraordinario (aplicarla dos veces da igual)
     from data import control_e2                              # 24/12/2026: las decisiones de Guille que todavía no estén puestas en la fila
     control_e2.aplicar([r for r in cache["data"] if not (isinstance(r.get("revision_e2"), dict) and r["revision_e2"])], paq)
-    nuevas = _limpiar(score_dataframe(pd.DataFrame(cache["data"])).replace({float("nan"): None}).to_dict(orient="records"))
+    puntuar = lambda filas: _limpiar(score_dataframe(pd.DataFrame(filas)).replace({float("nan"): None}).to_dict(orient="records"))      # noqa: E731
+    nuevas = puntuar(cache["data"])
+    import calcular_adelantados
+    if calcular_adelantados.renovar(nuevas):                 # v1.5.143: lo que esperan los analistas, contado desde el último balance de cada una
+        nuevas = puntuar(nuevas)
     fecha = {r["ticker"]: r.get("fecha_dato") for r in cache["data"]}
     for r in nuevas:
         if not r.get("fecha_dato"):

@@ -52,7 +52,7 @@ for t, r in C.items():
 chk(F.leyenda_menos_confiable(C["HAPV3"]) == F.LEYENDA_NO_COINCIDEN and F.leyenda_menos_confiable(C["KO"]) == "", "Hapvida sí, Coca-Cola no")
 # 5) En pantalla: debajo del Fair Value y en el gráfico; sin zona, nada
 h, g = F._tile_valoracion(C["KO"]), F.linea_precios_html(C["KO"])
-chk("Zona razonable" in h and 'class="zr"' in h and "margen de error" in h and "pl-zn" in g and "Zona razonable:" in g, "Coca-Cola la muestra en los dos lugares")
+chk("Rango de Fair Value razonable según nuestras estimaciones" in h and 'class="zr"' in h and "margen de error" in h and "pl-zn" in g and "Rango de Fair Value razonable:" in g, "Coca-Cola la muestra en los dos lugares")
 for t in ("HAPV3", "BA", "MSTR", "NATU3"):
     x = F._tile_valoracion(C[t]) + F.linea_precios_html(C[t])
     chk('class="zr"' not in x and 'class="pl-zn"' not in x and "Valoración poco confiable" in x, f"{t}: sin zona y con su leyenda")

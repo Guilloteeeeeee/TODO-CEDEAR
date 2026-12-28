@@ -1,0 +1,1460 @@
+[
+{
+"empresa": "JNJ",
+"negocio_separado": "KVUE",
+"fecha_separacion": "2023-08-23",
+"ejercicio": "2023-01-01",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 460.05,
+"ganancia_total_del_ejercicio": 17.941,
+"ganancia_solo_del_negocio_que_quedo": 16.37,
+"valor_del_negocio_separado_primer_dia": 44.06,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 426.98,
+"valor_en_bolsa_de_la_empresa_dias_antes": 448.3,
+"sp500_al_cierre": 382.43,
+"sp500_en_la_separacion": 443.03,
+"ejercicios_posteriores": [
+{
+"cierre": "2023-12-31",
+"valor_en_bolsa": 377.55,
+"ganancia_del_negocio_que_quedo": 13.326
+},
+{
+"cierre": "2024-12-29",
+"valor_en_bolsa": 349.22,
+"ganancia_del_negocio_que_quedo": 14.066
+}
+]
+},
+{
+"empresa": "JNJ",
+"negocio_separado": "KVUE",
+"fecha_separacion": "2023-08-23",
+"ejercicio": "2022-01-02",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 449.79,
+"ganancia_total_del_ejercicio": 20.878,
+"ganancia_solo_del_negocio_que_quedo": 17.801,
+"valor_del_negocio_separado_primer_dia": 44.06,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 426.98,
+"valor_en_bolsa_de_la_empresa_dias_antes": 448.3,
+"sp500_al_cierre": 474.96,
+"sp500_en_la_separacion": 443.03,
+"ejercicios_posteriores": [
+{
+"cierre": "2023-12-31",
+"valor_en_bolsa": 377.55,
+"ganancia_del_negocio_que_quedo": 13.326
+},
+{
+"cierre": "2024-12-29",
+"valor_en_bolsa": 349.22,
+"ganancia_del_negocio_que_quedo": 14.066
+}
+]
+},
+{
+"empresa": "GE",
+"negocio_separado": "GEHC",
+"fecha_separacion": "2023-01-04",
+"ejercicio": "2022-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 91.27,
+"ganancia_total_del_ejercicio": 0.336,
+"ganancia_solo_del_negocio_que_quedo": 0.98,
+"valor_del_negocio_separado_primer_dia": 26.76,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 79.16,
+"valor_en_bolsa_de_la_empresa_dias_antes": 91.27,
+"sp500_al_cierre": 382.43,
+"sp500_en_la_separacion": 383.76,
+"ejercicios_posteriores": [
+{
+"cierre": "2023-12-31",
+"valor_en_bolsa": 138.9,
+"ganancia_del_negocio_que_quedo": 9.067
+},
+{
+"cierre": "2024-12-31",
+"valor_en_bolsa": 179.01,
+"ganancia_del_negocio_que_quedo": 6.647
+}
+]
+},
+{
+"empresa": "GE",
+"negocio_separado": "GEHC",
+"fecha_separacion": "2023-01-04",
+"ejercicio": "2021-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 103.85,
+"ganancia_total_del_ejercicio": -6.337,
+"ganancia_solo_del_negocio_que_quedo": -3.142,
+"valor_del_negocio_separado_primer_dia": 26.76,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 79.16,
+"valor_en_bolsa_de_la_empresa_dias_antes": 91.27,
+"sp500_al_cierre": 474.96,
+"sp500_en_la_separacion": 383.76,
+"ejercicios_posteriores": [
+{
+"cierre": "2023-12-31",
+"valor_en_bolsa": 138.9,
+"ganancia_del_negocio_que_quedo": 9.067
+},
+{
+"cierre": "2024-12-31",
+"valor_en_bolsa": 179.01,
+"ganancia_del_negocio_que_quedo": 6.647
+}
+]
+},
+{
+"empresa": "GE",
+"negocio_separado": "GEV",
+"fecha_separacion": "2024-04-02",
+"ejercicio": "2023-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 138.9,
+"ganancia_total_del_ejercicio": 9.482,
+"ganancia_solo_del_negocio_que_quedo": 9.485,
+"valor_del_negocio_separado_primer_dia": 33.63,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 171.09,
+"valor_en_bolsa_de_la_empresa_dias_antes": 192.14,
+"sp500_al_cierre": 475.31,
+"sp500_en_la_separacion": 518.84,
+"ejercicios_posteriores": [
+{
+"cierre": "2024-12-31",
+"valor_en_bolsa": 179.01,
+"ganancia_del_negocio_que_quedo": 6.647
+},
+{
+"cierre": "2025-12-31",
+"valor_en_bolsa": 323.07,
+"ganancia_del_negocio_que_quedo": 8.601
+}
+]
+},
+{
+"empresa": "GE",
+"negocio_separado": "GEV",
+"fecha_separacion": "2024-04-02",
+"ejercicio": "2022-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 91.27,
+"ganancia_total_del_ejercicio": 0.336,
+"ganancia_solo_del_negocio_que_quedo": 1.285,
+"valor_del_negocio_separado_primer_dia": 33.63,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 171.09,
+"valor_en_bolsa_de_la_empresa_dias_antes": 192.14,
+"sp500_al_cierre": 382.43,
+"sp500_en_la_separacion": 518.84,
+"ejercicios_posteriores": [
+{
+"cierre": "2024-12-31",
+"valor_en_bolsa": 179.01,
+"ganancia_del_negocio_que_quedo": 6.647
+},
+{
+"cierre": "2025-12-31",
+"valor_en_bolsa": 323.07,
+"ganancia_del_negocio_que_quedo": 8.601
+}
+]
+},
+{
+"empresa": "MMM",
+"negocio_separado": "SOLV",
+"fecha_separacion": "2024-04-01",
+"ejercicio": "2023-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 60.42,
+"ganancia_total_del_ejercicio": -6.995,
+"ganancia_solo_del_negocio_que_quedo": -8.402,
+"valor_del_negocio_separado_primer_dia": 11.57,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 50.37,
+"valor_en_bolsa_de_la_empresa_dias_antes": 58.7,
+"sp500_al_cierre": 475.31,
+"sp500_en_la_separacion": 522.16,
+"ejercicios_posteriores": [
+{
+"cierre": "2024-12-31",
+"valor_en_bolsa": 70.08,
+"ganancia_del_negocio_que_quedo": 4.009
+},
+{
+"cierre": "2025-12-31",
+"valor_en_bolsa": 84.32,
+"ganancia_del_negocio_que_quedo": 3.25
+}
+]
+},
+{
+"empresa": "MMM",
+"negocio_separado": "SOLV",
+"fecha_separacion": "2024-04-01",
+"ejercicio": "2022-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 66.02,
+"ganancia_total_del_ejercicio": 5.777,
+"ganancia_solo_del_negocio_que_quedo": 4.013,
+"valor_del_negocio_separado_primer_dia": 11.57,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 50.37,
+"valor_en_bolsa_de_la_empresa_dias_antes": 58.7,
+"sp500_al_cierre": 382.43,
+"sp500_en_la_separacion": 522.16,
+"ejercicios_posteriores": [
+{
+"cierre": "2024-12-31",
+"valor_en_bolsa": 70.08,
+"ganancia_del_negocio_que_quedo": 4.009
+},
+{
+"cierre": "2025-12-31",
+"valor_en_bolsa": 84.32,
+"ganancia_del_negocio_que_quedo": 3.25
+}
+]
+},
+{
+"empresa": "DHR",
+"negocio_separado": "VLTO",
+"fecha_separacion": "2023-10-02",
+"ejercicio": "2022-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 193.38,
+"ganancia_total_del_ejercicio": 7.209,
+"ganancia_solo_del_negocio_que_quedo": 6.328,
+"valor_del_negocio_separado_primer_dia": 18.34,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 160.52,
+"valor_en_bolsa_de_la_empresa_dias_antes": 182.66,
+"sp500_al_cierre": 382.43,
+"sp500_en_la_separacion": 427.31,
+"ejercicios_posteriores": [
+{
+"cierre": "2023-12-31",
+"valor_en_bolsa": 171.12,
+"ganancia_del_negocio_que_quedo": 4.221
+},
+{
+"cierre": "2024-12-31",
+"valor_en_bolsa": 164.06,
+"ganancia_del_negocio_que_quedo": 3.899
+}
+]
+},
+{
+"empresa": "DHR",
+"negocio_separado": "VLTO",
+"fecha_separacion": "2023-10-02",
+"ejercicio": "2021-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 235.36,
+"ganancia_total_del_ejercicio": 6.433,
+"ganancia_solo_del_negocio_que_quedo": 5.447,
+"valor_del_negocio_separado_primer_dia": 18.34,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 160.52,
+"valor_en_bolsa_de_la_empresa_dias_antes": 182.66,
+"sp500_al_cierre": 474.96,
+"sp500_en_la_separacion": 427.31,
+"ejercicios_posteriores": [
+{
+"cierre": "2023-12-31",
+"valor_en_bolsa": 171.12,
+"ganancia_del_negocio_que_quedo": 4.221
+},
+{
+"cierre": "2024-12-31",
+"valor_en_bolsa": 164.06,
+"ganancia_del_negocio_que_quedo": 3.899
+}
+]
+},
+{
+"empresa": "IBM",
+"negocio_separado": "KD",
+"fecha_separacion": "2021-11-04",
+"ejercicio": "2020-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 112.49,
+"ganancia_total_del_ejercicio": 5.59,
+"ganancia_solo_del_negocio_que_quedo": 3.932,
+"valor_del_negocio_separado_primer_dia": 5.44,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 108.38,
+"valor_en_bolsa_de_la_empresa_dias_antes": 112.19,
+"sp500_al_cierre": 373.88,
+"sp500_en_la_separacion": 466.91,
+"ejercicios_posteriores": [
+{
+"cierre": "2021-12-31",
+"valor_en_bolsa": 120.2,
+"ganancia_del_negocio_que_quedo": 4.713
+},
+{
+"cierre": "2022-12-31",
+"valor_en_bolsa": 127.8,
+"ganancia_del_negocio_que_quedo": 1.782
+}
+]
+},
+{
+"empresa": "IBM",
+"negocio_separado": "KD",
+"fecha_separacion": "2021-11-04",
+"ejercicio": "2019-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 119.08,
+"ganancia_total_del_ejercicio": 9.431,
+"ganancia_solo_del_negocio_que_quedo": 7.146,
+"valor_del_negocio_separado_primer_dia": 5.44,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 108.38,
+"valor_en_bolsa_de_la_empresa_dias_antes": 112.19,
+"sp500_al_cierre": 321.86,
+"sp500_en_la_separacion": 466.91,
+"ejercicios_posteriores": [
+{
+"cierre": "2021-12-31",
+"valor_en_bolsa": 120.2,
+"ganancia_del_negocio_que_quedo": 4.713
+},
+{
+"cierre": "2022-12-31",
+"valor_en_bolsa": 127.8,
+"ganancia_del_negocio_que_quedo": 1.782
+}
+]
+},
+{
+"empresa": "LH",
+"negocio_separado": "FTRE",
+"fecha_separacion": "2023-07-03",
+"ejercicio": "2022-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 20.84,
+"ganancia_total_del_ejercicio": 1.279,
+"ganancia_solo_del_negocio_que_quedo": 1.002,
+"valor_del_negocio_separado_primer_dia": 3.02,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 18.45,
+"valor_en_bolsa_de_la_empresa_dias_antes": 21.31,
+"sp500_al_cierre": 382.43,
+"sp500_en_la_separacion": 443.79,
+"ejercicios_posteriores": [
+{
+"cierre": "2023-12-31",
+"valor_en_bolsa": 19.12,
+"ganancia_del_negocio_que_quedo": 0.379
+},
+{
+"cierre": "2024-12-31",
+"valor_en_bolsa": 19.19,
+"ganancia_del_negocio_que_quedo": 0.746
+}
+]
+},
+{
+"empresa": "LH",
+"negocio_separado": "FTRE",
+"fecha_separacion": "2023-07-03",
+"ejercicio": "2021-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 29.35,
+"ganancia_total_del_ejercicio": 2.377,
+"ganancia_solo_del_negocio_que_quedo": 2.195,
+"valor_del_negocio_separado_primer_dia": 3.02,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 18.45,
+"valor_en_bolsa_de_la_empresa_dias_antes": 21.31,
+"sp500_al_cierre": 474.96,
+"sp500_en_la_separacion": 443.79,
+"ejercicios_posteriores": [
+{
+"cierre": "2023-12-31",
+"valor_en_bolsa": 19.12,
+"ganancia_del_negocio_que_quedo": 0.379
+},
+{
+"cierre": "2024-12-31",
+"valor_en_bolsa": 19.19,
+"ganancia_del_negocio_que_quedo": 0.746
+}
+]
+},
+{
+"empresa": "XPO",
+"negocio_separado": "GXO",
+"fecha_separacion": "2021-08-02",
+"ejercicio": "2020-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 12.18,
+"ganancia_total_del_ejercicio": 0.11,
+"ganancia_solo_del_negocio_que_quedo": -0.02,
+"valor_del_negocio_separado_primer_dia": 7.52,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 9.81,
+"valor_en_bolsa_de_la_empresa_dias_antes": 16.17,
+"sp500_al_cierre": 373.88,
+"sp500_en_la_separacion": 437.59,
+"ejercicios_posteriores": [
+{
+"cierre": "2021-12-31",
+"valor_en_bolsa": 8.89,
+"ganancia_del_negocio_que_quedo": 0.318
+},
+{
+"cierre": "2022-12-31",
+"valor_en_bolsa": 3.85,
+"ganancia_del_negocio_que_quedo": 0.184
+}
+]
+},
+{
+"empresa": "XPO",
+"negocio_separado": "GXO",
+"fecha_separacion": "2021-08-02",
+"ejercicio": "2019-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 7.36,
+"ganancia_total_del_ejercicio": 0.419,
+"ganancia_solo_del_negocio_que_quedo": 0.22,
+"valor_del_negocio_separado_primer_dia": 7.52,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 9.81,
+"valor_en_bolsa_de_la_empresa_dias_antes": 16.17,
+"sp500_al_cierre": 321.86,
+"sp500_en_la_separacion": 437.59,
+"ejercicios_posteriores": [
+{
+"cierre": "2021-12-31",
+"valor_en_bolsa": 8.89,
+"ganancia_del_negocio_que_quedo": 0.318
+},
+{
+"cierre": "2022-12-31",
+"valor_en_bolsa": 3.85,
+"ganancia_del_negocio_que_quedo": 0.184
+}
+]
+},
+{
+"empresa": "XPO",
+"negocio_separado": "RXO",
+"fecha_separacion": "2022-11-01",
+"ejercicio": "2021-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 8.89,
+"ganancia_total_del_ejercicio": 0.336,
+"ganancia_solo_del_negocio_que_quedo": 0.091,
+"valor_del_negocio_separado_primer_dia": 1.86,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 3.87,
+"valor_en_bolsa_de_la_empresa_dias_antes": 5.84,
+"sp500_al_cierre": 474.96,
+"sp500_en_la_separacion": 384.52,
+"ejercicios_posteriores": [
+{
+"cierre": "2022-12-31",
+"valor_en_bolsa": 3.85,
+"ganancia_del_negocio_que_quedo": 0.184
+},
+{
+"cierre": "2023-12-31",
+"valor_en_bolsa": 10.17,
+"ganancia_del_negocio_que_quedo": 0.192
+}
+]
+},
+{
+"empresa": "XPO",
+"negocio_separado": "RXO",
+"fecha_separacion": "2022-11-01",
+"ejercicio": "2020-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 12.18,
+"ganancia_total_del_ejercicio": 0.11,
+"ganancia_solo_del_negocio_que_quedo": -0.117,
+"valor_del_negocio_separado_primer_dia": 1.86,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 3.87,
+"valor_en_bolsa_de_la_empresa_dias_antes": 5.84,
+"sp500_al_cierre": 373.88,
+"sp500_en_la_separacion": 384.52,
+"ejercicios_posteriores": [
+{
+"cierre": "2022-12-31",
+"valor_en_bolsa": 3.85,
+"ganancia_del_negocio_que_quedo": 0.184
+},
+{
+"cierre": "2023-12-31",
+"valor_en_bolsa": 10.17,
+"ganancia_del_negocio_que_quedo": 0.192
+}
+]
+},
+{
+"empresa": "BWA",
+"negocio_separado": "PHIN",
+"fecha_separacion": "2023-07-05",
+"ejercicio": "2022-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 9.42,
+"ganancia_total_del_ejercicio": 0.944,
+"ganancia_solo_del_negocio_que_quedo": 0.636,
+"valor_del_negocio_separado_primer_dia": 1.56,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 10.53,
+"valor_en_bolsa_de_la_empresa_dias_antes": 11.5,
+"sp500_al_cierre": 382.43,
+"sp500_en_la_separacion": 443.13,
+"ejercicios_posteriores": [
+{
+"cierre": "2023-12-31",
+"valor_en_bolsa": 8.24,
+"ganancia_del_negocio_que_quedo": 0.632
+},
+{
+"cierre": "2024-12-31",
+"valor_en_bolsa": 6.95,
+"ganancia_del_negocio_que_quedo": 0.367
+}
+]
+},
+{
+"empresa": "BWA",
+"negocio_separado": "PHIN",
+"fecha_separacion": "2023-07-05",
+"ejercicio": "2021-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 10.82,
+"ganancia_total_del_ejercicio": 0.537,
+"ganancia_solo_del_negocio_que_quedo": 0.343,
+"valor_del_negocio_separado_primer_dia": 1.56,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 10.53,
+"valor_en_bolsa_de_la_empresa_dias_antes": 11.5,
+"sp500_al_cierre": 474.96,
+"sp500_en_la_separacion": 443.13,
+"ejercicios_posteriores": [
+{
+"cierre": "2023-12-31",
+"valor_en_bolsa": 8.24,
+"ganancia_del_negocio_que_quedo": 0.632
+},
+{
+"cierre": "2024-12-31",
+"valor_en_bolsa": 6.95,
+"ganancia_del_negocio_que_quedo": 0.367
+}
+]
+},
+{
+"empresa": "PNR",
+"negocio_separado": "NVT",
+"fecha_separacion": "2018-05-01",
+"ejercicio": "2017-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 12.84,
+"ganancia_total_del_ejercicio": 0.666,
+"ganancia_solo_del_negocio_que_quedo": 0.295,
+"valor_del_negocio_separado_primer_dia": 4.44,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 7.9,
+"valor_en_bolsa_de_la_empresa_dias_antes": 12.0,
+"sp500_al_cierre": 266.86,
+"sp500_en_la_separacion": 264.98,
+"ejercicios_posteriores": [
+{
+"cierre": "2018-12-31",
+"valor_en_bolsa": 6.47,
+"ganancia_del_negocio_que_quedo": 0.322
+},
+{
+"cierre": "2019-12-31",
+"valor_en_bolsa": 7.72,
+"ganancia_del_negocio_que_quedo": 0.362
+}
+]
+},
+{
+"empresa": "PNR",
+"negocio_separado": "NVT",
+"fecha_separacion": "2018-05-01",
+"ejercicio": "2016-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 10.19,
+"ganancia_total_del_ejercicio": 0.522,
+"ganancia_solo_del_negocio_que_quedo": 0.179,
+"valor_del_negocio_separado_primer_dia": 4.44,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 7.9,
+"valor_en_bolsa_de_la_empresa_dias_antes": 12.0,
+"sp500_al_cierre": 223.53,
+"sp500_en_la_separacion": 264.98,
+"ejercicios_posteriores": [
+{
+"cierre": "2018-12-31",
+"valor_en_bolsa": 6.47,
+"ganancia_del_negocio_que_quedo": 0.322
+},
+{
+"cierre": "2019-12-31",
+"valor_en_bolsa": 7.72,
+"ganancia_del_negocio_que_quedo": 0.362
+}
+]
+},
+{
+"empresa": "BAX",
+"negocio_separado": "BXLT",
+"fecha_separacion": "2015-07-01",
+"ejercicio": "2014-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 39.77,
+"ganancia_total_del_ejercicio": 2.497,
+"ganancia_solo_del_negocio_que_quedo": 0.457,
+"valor_del_negocio_separado_primer_dia": 21.29,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 20.75,
+"valor_en_bolsa_de_la_empresa_dias_antes": 39.24,
+"sp500_al_cierre": 205.54,
+"sp500_en_la_separacion": 207.5,
+"ejercicios_posteriores": [
+{
+"cierre": "2015-12-31",
+"valor_en_bolsa": 20.9,
+"ganancia_del_negocio_que_quedo": 0.393
+},
+{
+"cierre": "2016-12-31",
+"valor_en_bolsa": 23.95,
+"ganancia_del_negocio_que_quedo": 4.966
+}
+]
+},
+{
+"empresa": "BAX",
+"negocio_separado": "BXLT",
+"fecha_separacion": "2015-07-01",
+"ejercicio": "2013-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 37.78,
+"ganancia_total_del_ejercicio": 2.012,
+"ganancia_solo_del_negocio_que_quedo": 0.315,
+"valor_del_negocio_separado_primer_dia": 21.29,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 20.75,
+"valor_en_bolsa_de_la_empresa_dias_antes": 39.24,
+"sp500_al_cierre": 184.69,
+"sp500_en_la_separacion": 207.5,
+"ejercicios_posteriores": [
+{
+"cierre": "2015-12-31",
+"valor_en_bolsa": 20.9,
+"ganancia_del_negocio_que_quedo": 0.393
+},
+{
+"cierre": "2016-12-31",
+"valor_en_bolsa": 23.95,
+"ganancia_del_negocio_que_quedo": 4.966
+}
+]
+},
+{
+"empresa": "EBAY",
+"negocio_separado": "PYPL",
+"fecha_separacion": "2015-07-20",
+"ejercicio": "2014-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 67.91,
+"ganancia_total_del_ejercicio": 0.046,
+"ganancia_solo_del_negocio_que_quedo": -0.865,
+"valor_del_negocio_separado_primer_dia": 45.11,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 34.39,
+"valor_en_bolsa_de_la_empresa_dias_antes": 79.9,
+"sp500_al_cierre": 205.54,
+"sp500_en_la_separacion": 212.59,
+"ejercicios_posteriores": [
+{
+"cierre": "2015-12-31",
+"valor_en_bolsa": 32.39,
+"ganancia_del_negocio_que_quedo": 1.947
+},
+{
+"cierre": "2016-12-31",
+"valor_en_bolsa": 32.27,
+"ganancia_del_negocio_que_quedo": 7.285
+}
+]
+},
+{
+"empresa": "EBAY",
+"negocio_separado": "PYPL",
+"fecha_separacion": "2015-07-20",
+"ejercicio": "2013-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 71.04,
+"ganancia_total_del_ejercicio": 2.856,
+"ganancia_solo_del_negocio_que_quedo": 2.067,
+"valor_del_negocio_separado_primer_dia": 45.11,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 34.39,
+"valor_en_bolsa_de_la_empresa_dias_antes": 79.9,
+"sp500_al_cierre": 184.69,
+"sp500_en_la_separacion": 212.59,
+"ejercicios_posteriores": [
+{
+"cierre": "2015-12-31",
+"valor_en_bolsa": 32.39,
+"ganancia_del_negocio_que_quedo": 1.947
+},
+{
+"cierre": "2016-12-31",
+"valor_en_bolsa": 32.27,
+"ganancia_del_negocio_que_quedo": 7.285
+}
+]
+},
+{
+"empresa": "HPQ",
+"negocio_separado": "HPE",
+"fecha_separacion": "2015-11-02",
+"ejercicio": "2014-10-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 65.81,
+"ganancia_total_del_ejercicio": 5.013,
+"ganancia_solo_del_negocio_que_quedo": 2.924,
+"valor_del_negocio_separado_primer_dia": 23.14,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 25.1,
+"valor_en_bolsa_de_la_empresa_dias_antes": 49.04,
+"sp500_al_cierre": 201.66,
+"sp500_en_la_separacion": 210.39,
+"ejercicios_posteriores": [
+{
+"cierre": "2016-10-31",
+"valor_en_bolsa": 24.71,
+"ganancia_del_negocio_que_quedo": 2.666
+},
+{
+"cierre": "2017-10-31",
+"valor_en_bolsa": 3.56,
+"ganancia_del_negocio_que_quedo": 2.526
+}
+]
+},
+{
+"empresa": "HPQ",
+"negocio_separado": "HPE",
+"fecha_separacion": "2015-11-02",
+"ejercicio": "2013-10-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 46.52,
+"ganancia_total_del_ejercicio": 5.113,
+"ganancia_solo_del_negocio_que_quedo": 2.46,
+"valor_del_negocio_separado_primer_dia": 23.14,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 25.1,
+"valor_en_bolsa_de_la_empresa_dias_antes": 49.04,
+"sp500_al_cierre": 175.79,
+"sp500_en_la_separacion": 210.39,
+"ejercicios_posteriores": [
+{
+"cierre": "2016-10-31",
+"valor_en_bolsa": 24.71,
+"ganancia_del_negocio_que_quedo": 2.666
+},
+{
+"cierre": "2017-10-31",
+"valor_en_bolsa": 3.56,
+"ganancia_del_negocio_que_quedo": 2.526
+}
+]
+},
+{
+"empresa": "DHR",
+"negocio_separado": "FTV",
+"fecha_separacion": "2016-07-05",
+"ejercicio": "2015-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 63.82,
+"ganancia_total_del_ejercicio": 3.357,
+"ganancia_solo_del_negocio_que_quedo": 1.747,
+"valor_del_negocio_separado_primer_dia": 17.35,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 55.84,
+"valor_en_bolsa_de_la_empresa_dias_antes": 70.66,
+"sp500_al_cierre": 203.87,
+"sp500_en_la_separacion": 208.41,
+"ejercicios_posteriores": [
+{
+"cierre": "2016-12-31",
+"valor_en_bolsa": 53.96,
+"ganancia_del_negocio_que_quedo": 2.153
+},
+{
+"cierre": "2017-12-31",
+"valor_en_bolsa": 64.75,
+"ganancia_del_negocio_que_quedo": 2.47
+}
+]
+},
+{
+"empresa": "DHR",
+"negocio_separado": "FTV",
+"fecha_separacion": "2016-07-05",
+"ejercicio": "2014-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 60.49,
+"ganancia_total_del_ejercicio": 2.598,
+"ganancia_solo_del_negocio_que_quedo": 1.639,
+"valor_del_negocio_separado_primer_dia": 17.35,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 55.84,
+"valor_en_bolsa_de_la_empresa_dias_antes": 70.66,
+"sp500_al_cierre": 205.54,
+"sp500_en_la_separacion": 208.41,
+"ejercicios_posteriores": [
+{
+"cierre": "2016-12-31",
+"valor_en_bolsa": 53.96,
+"ganancia_del_negocio_que_quedo": 2.153
+},
+{
+"cierre": "2017-12-31",
+"valor_en_bolsa": 64.75,
+"ganancia_del_negocio_que_quedo": 2.47
+}
+]
+},
+{
+"empresa": "CAG",
+"negocio_separado": "LW",
+"fecha_separacion": "2016-11-10",
+"ejercicio": "2016-05-29",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 19.87,
+"ganancia_total_del_ejercicio": -0.677,
+"ganancia_solo_del_negocio_que_quedo": 0.127,
+"valor_del_negocio_separado_primer_dia": 4.37,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 15.59,
+"valor_en_bolsa_de_la_empresa_dias_antes": 20.26,
+"sp500_al_cierre": 210.24,
+"sp500_en_la_separacion": 216.92,
+"ejercicios_posteriores": [
+{
+"cierre": "2017-05-28",
+"valor_en_bolsa": 16.26,
+"ganancia_del_negocio_que_quedo": 0.544
+},
+{
+"cierre": "2018-05-27",
+"valor_en_bolsa": 14.62,
+"ganancia_del_negocio_que_quedo": 0.794
+}
+]
+},
+{
+"empresa": "CAG",
+"negocio_separado": "LW",
+"fecha_separacion": "2016-11-10",
+"ejercicio": "2015-05-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 16.56,
+"ganancia_total_del_ejercicio": -0.253,
+"ganancia_solo_del_negocio_que_quedo": 0.449,
+"valor_del_negocio_separado_primer_dia": 4.37,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 15.59,
+"valor_en_bolsa_de_la_empresa_dias_antes": 20.26,
+"sp500_al_cierre": 211.14,
+"sp500_en_la_separacion": 216.92,
+"ejercicios_posteriores": [
+{
+"cierre": "2017-05-28",
+"valor_en_bolsa": 16.26,
+"ganancia_del_negocio_que_quedo": 0.544
+},
+{
+"cierre": "2018-05-27",
+"valor_en_bolsa": 14.62,
+"ganancia_del_negocio_que_quedo": 0.794
+}
+]
+},
+{
+"empresa": "MDU",
+"negocio_separado": "ECG",
+"fecha_separacion": "2024-11-01",
+"ejercicio": "2023-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 4.03,
+"ganancia_total_del_ejercicio": 0.415,
+"ganancia_solo_del_negocio_que_quedo": 0.33,
+"valor_del_negocio_separado_primer_dia": 2.74,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 3.46,
+"valor_en_bolsa_de_la_empresa_dias_antes": 6.04,
+"sp500_al_cierre": 475.31,
+"sp500_en_la_separacion": 571.04,
+"ejercicios_posteriores": [
+{
+"cierre": "2024-12-31",
+"valor_en_bolsa": 3.68,
+"ganancia_del_negocio_que_quedo": 0.181
+},
+{
+"cierre": "2025-12-31",
+"valor_en_bolsa": 3.99,
+"ganancia_del_negocio_que_quedo": 0.191
+}
+]
+},
+{
+"empresa": "MDU",
+"negocio_separado": "ECG",
+"fecha_separacion": "2024-11-01",
+"ejercicio": "2022-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 6.18,
+"ganancia_total_del_ejercicio": 0.367,
+"ganancia_solo_del_negocio_que_quedo": 0.117,
+"valor_del_negocio_separado_primer_dia": 2.74,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 3.46,
+"valor_en_bolsa_de_la_empresa_dias_antes": 6.04,
+"sp500_al_cierre": 382.43,
+"sp500_en_la_separacion": 571.04,
+"ejercicios_posteriores": [
+{
+"cierre": "2024-12-31",
+"valor_en_bolsa": 3.68,
+"ganancia_del_negocio_que_quedo": 0.181
+},
+{
+"cierre": "2025-12-31",
+"valor_en_bolsa": 3.99,
+"ganancia_del_negocio_que_quedo": 0.191
+}
+]
+},
+{
+"empresa": "WDC",
+"negocio_separado": "SNDK",
+"fecha_separacion": "2025-02-24",
+"ejercicio": "2024-06-28",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 26.02,
+"ganancia_total_del_ejercicio": -0.798,
+"ganancia_solo_del_negocio_que_quedo": -0.765,
+"valor_del_negocio_separado_primer_dia": 5.19,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 17.02,
+"valor_en_bolsa_de_la_empresa_dias_antes": 24.8,
+"sp500_al_cierre": 544.22,
+"sp500_en_la_separacion": 597.21,
+"ejercicios_posteriores": [
+{
+"cierre": "2025-06-27",
+"valor_en_bolsa": 21.96,
+"ganancia_del_negocio_que_quedo": 1.643
+},
+{
+"cierre": "2026-07-03",
+"valor_en_bolsa": 194.33,
+"ganancia_del_negocio_que_quedo": 9.424
+}
+]
+},
+{
+"empresa": "WDC",
+"negocio_separado": "SNDK",
+"fecha_separacion": "2025-02-24",
+"ejercicio": "2023-06-30",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 12.21,
+"ganancia_total_del_ejercicio": -1.684,
+"ganancia_solo_del_negocio_que_quedo": -0.902,
+"valor_del_negocio_separado_primer_dia": 5.19,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 17.02,
+"valor_en_bolsa_de_la_empresa_dias_antes": 24.8,
+"sp500_al_cierre": 443.28,
+"sp500_en_la_separacion": 597.21,
+"ejercicios_posteriores": [
+{
+"cierre": "2025-06-27",
+"valor_en_bolsa": 21.96,
+"ganancia_del_negocio_que_quedo": 1.643
+},
+{
+"cierre": "2026-07-03",
+"valor_en_bolsa": 194.33,
+"ganancia_del_negocio_que_quedo": 9.424
+}
+]
+},
+{
+"empresa": "DTE",
+"negocio_separado": "DTM",
+"fecha_separacion": "2021-07-01",
+"ejercicio": "2020-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 23.53,
+"ganancia_total_del_ejercicio": 1.368,
+"ganancia_solo_del_negocio_que_quedo": 1.054,
+"valor_del_negocio_separado_primer_dia": 4.23,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 21.76,
+"valor_en_bolsa_de_la_empresa_dias_antes": 25.43,
+"sp500_al_cierre": 373.88,
+"sp500_en_la_separacion": 430.43,
+"ejercicios_posteriores": [
+{
+"cierre": "2021-12-31",
+"valor_en_bolsa": 23.16,
+"ganancia_del_negocio_que_quedo": 0.796
+},
+{
+"cierre": "2022-12-31",
+"valor_en_bolsa": 24.17,
+"ganancia_del_negocio_que_quedo": 1.083
+}
+]
+},
+{
+"empresa": "DTE",
+"negocio_separado": "DTM",
+"fecha_separacion": "2021-07-01",
+"ejercicio": "2019-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 24.97,
+"ganancia_total_del_ejercicio": 1.169,
+"ganancia_solo_del_negocio_que_quedo": 0.955,
+"valor_del_negocio_separado_primer_dia": 4.23,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 21.76,
+"valor_en_bolsa_de_la_empresa_dias_antes": 25.43,
+"sp500_al_cierre": 321.86,
+"sp500_en_la_separacion": 430.43,
+"ejercicios_posteriores": [
+{
+"cierre": "2021-12-31",
+"valor_en_bolsa": 23.16,
+"ganancia_del_negocio_que_quedo": 0.796
+},
+{
+"cierre": "2022-12-31",
+"valor_en_bolsa": 24.17,
+"ganancia_del_negocio_que_quedo": 1.083
+}
+]
+},
+{
+"empresa": "J",
+"negocio_separado": "AMTM",
+"fecha_separacion": "2024-09-30",
+"ejercicio": "2023-09-29",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 17.2,
+"ganancia_total_del_ejercicio": 0.666,
+"ganancia_solo_del_negocio_que_quedo": 0.379,
+"valor_del_negocio_separado_primer_dia": 6.18,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 17.36,
+"valor_en_bolsa_de_la_empresa_dias_antes": 19.17,
+"sp500_al_cierre": 427.48,
+"sp500_en_la_separacion": 573.76,
+"ejercicios_posteriores": [
+{
+"cierre": "2025-09-26",
+"valor_en_bolsa": 17.56,
+"ganancia_del_negocio_que_quedo": 0.313
+},
+{
+"cierre": "2026-10-02",
+"valor_en_bolsa": 16.04,
+"ganancia_del_negocio_que_quedo": 0.385
+}
+]
+},
+{
+"empresa": "J",
+"negocio_separado": "AMTM",
+"fecha_separacion": "2024-09-30",
+"ejercicio": "2022-09-30",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 13.71,
+"ganancia_total_del_ejercicio": 0.644,
+"ganancia_solo_del_negocio_que_quedo": 0.354,
+"valor_del_negocio_separado_primer_dia": 6.18,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 17.36,
+"valor_en_bolsa_de_la_empresa_dias_antes": 19.17,
+"sp500_al_cierre": 357.18,
+"sp500_en_la_separacion": 573.76,
+"ejercicios_posteriores": [
+{
+"cierre": "2025-09-26",
+"valor_en_bolsa": 17.56,
+"ganancia_del_negocio_que_quedo": 0.313
+},
+{
+"cierre": "2026-10-02",
+"valor_en_bolsa": 16.04,
+"ganancia_del_negocio_que_quedo": 0.385
+}
+]
+},
+{
+"empresa": "MET",
+"negocio_separado": "BHF",
+"fecha_separacion": "2017-08-07",
+"ejercicio": "2016-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 58.59,
+"ganancia_total_del_ejercicio": 0.85,
+"ganancia_solo_del_negocio_que_quedo": 3.52,
+"valor_del_negocio_separado_primer_dia": 7.01,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 49.75,
+"valor_en_bolsa_de_la_empresa_dias_antes": 56.86,
+"sp500_al_cierre": 223.53,
+"sp500_en_la_separacion": 247.87,
+"ejercicios_posteriores": [
+{
+"cierre": "2017-12-31",
+"valor_en_bolsa": 52.41,
+"ganancia_del_negocio_que_quedo": 4.996
+},
+{
+"cierre": "2018-12-31",
+"valor_en_bolsa": 39.31,
+"ganancia_del_negocio_que_quedo": 5.123
+}
+]
+},
+{
+"empresa": "MET",
+"negocio_separado": "BHF",
+"fecha_separacion": "2017-08-07",
+"ejercicio": "2015-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 52.87,
+"ganancia_total_del_ejercicio": 5.373,
+"ganancia_solo_del_negocio_que_quedo": 4.059,
+"valor_del_negocio_separado_primer_dia": 7.01,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 49.75,
+"valor_en_bolsa_de_la_empresa_dias_antes": 56.86,
+"sp500_al_cierre": 203.87,
+"sp500_en_la_separacion": 247.87,
+"ejercicios_posteriores": [
+{
+"cierre": "2017-12-31",
+"valor_en_bolsa": 52.41,
+"ganancia_del_negocio_que_quedo": 4.996
+},
+{
+"cierre": "2018-12-31",
+"valor_en_bolsa": 39.31,
+"ganancia_del_negocio_que_quedo": 5.123
+}
+]
+},
+{
+"empresa": "BDX",
+"negocio_separado": "EMBC",
+"fecha_separacion": "2022-04-01",
+"ejercicio": "2021-09-30",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 69.82,
+"ganancia_total_del_ejercicio": 2.092,
+"ganancia_solo_del_negocio_que_quedo": 1.604,
+"valor_del_negocio_separado_primer_dia": 1.81,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 77.15,
+"valor_en_bolsa_de_la_empresa_dias_antes": 76.44,
+"sp500_al_cierre": 429.14,
+"sp500_en_la_separacion": 452.92,
+"ejercicios_posteriores": [
+{
+"cierre": "2022-09-30",
+"valor_en_bolsa": 63.14,
+"ganancia_del_negocio_que_quedo": 1.635
+},
+{
+"cierre": "2023-09-30",
+"valor_en_bolsa": 75.08,
+"ganancia_del_negocio_que_quedo": 1.53
+}
+]
+},
+{
+"empresa": "BDX",
+"negocio_separado": "EMBC",
+"fecha_separacion": "2022-04-01",
+"ejercicio": "2020-09-30",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 67.48,
+"ganancia_total_del_ejercicio": 0.874,
+"ganancia_solo_del_negocio_que_quedo": 0.352,
+"valor_del_negocio_separado_primer_dia": 1.81,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 77.15,
+"valor_en_bolsa_de_la_empresa_dias_antes": 76.44,
+"sp500_al_cierre": 334.89,
+"sp500_en_la_separacion": 452.92,
+"ejercicios_posteriores": [
+{
+"cierre": "2022-09-30",
+"valor_en_bolsa": 63.14,
+"ganancia_del_negocio_que_quedo": 1.635
+},
+{
+"cierre": "2023-09-30",
+"valor_en_bolsa": 75.08,
+"ganancia_del_negocio_que_quedo": 1.53
+}
+]
+},
+{
+"empresa": "ZBH",
+"negocio_separado": "ZIMV",
+"fecha_separacion": "2022-03-01",
+"ejercicio": "2021-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 26.57,
+"ganancia_total_del_ejercicio": 0.402,
+"ganancia_solo_del_negocio_que_quedo": 0.445,
+"valor_del_negocio_separado_primer_dia": 0.62,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 25.19,
+"valor_en_bolsa_de_la_empresa_dias_antes": 26.5,
+"sp500_al_cierre": 474.96,
+"sp500_en_la_separacion": 429.98,
+"ejercicios_posteriores": [
+{
+"cierre": "2022-12-31",
+"valor_en_bolsa": 26.64,
+"ganancia_del_negocio_que_quedo": 0.29
+},
+{
+"cierre": "2023-12-31",
+"valor_en_bolsa": 24.96,
+"ganancia_del_negocio_que_quedo": 1.024
+}
+]
+},
+{
+"empresa": "ZBH",
+"negocio_separado": "ZIMV",
+"fecha_separacion": "2022-03-01",
+"ejercicio": "2020-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 32.03,
+"ganancia_total_del_ejercicio": -0.139,
+"ganancia_solo_del_negocio_que_quedo": -0.011,
+"valor_del_negocio_separado_primer_dia": 0.62,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 25.19,
+"valor_en_bolsa_de_la_empresa_dias_antes": 26.5,
+"sp500_al_cierre": 373.88,
+"sp500_en_la_separacion": 429.98,
+"ejercicios_posteriores": [
+{
+"cierre": "2022-12-31",
+"valor_en_bolsa": 26.64,
+"ganancia_del_negocio_que_quedo": 0.29
+},
+{
+"cierre": "2023-12-31",
+"valor_en_bolsa": 24.96,
+"ganancia_del_negocio_que_quedo": 1.024
+}
+]
+},
+{
+"empresa": "LLY",
+"negocio_separado": "ELAN",
+"fecha_separacion": "2019-03-11",
+"ejercicio": "2018-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 119.82,
+"ganancia_total_del_ejercicio": 3.232,
+"ganancia_solo_del_negocio_que_quedo": 3.151,
+"valor_del_negocio_separado_primer_dia": 11.08,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 128.33,
+"valor_en_bolsa_de_la_empresa_dias_antes": 130.81,
+"sp500_al_cierre": 249.92,
+"sp500_en_la_separacion": 278.44,
+"ejercicios_posteriores": [
+{
+"cierre": "2019-12-31",
+"valor_en_bolsa": 125.7,
+"ganancia_del_negocio_que_quedo": 4.638
+},
+{
+"cierre": "2020-12-31",
+"valor_en_bolsa": 161.82,
+"ganancia_del_negocio_que_quedo": 6.194
+}
+]
+},
+{
+"empresa": "LLY",
+"negocio_separado": "ELAN",
+"fecha_separacion": "2019-03-11",
+"ejercicio": "2017-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 92.53,
+"ganancia_total_del_ejercicio": -0.204,
+"ganancia_solo_del_negocio_que_quedo": -0.086,
+"valor_del_negocio_separado_primer_dia": 11.08,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 128.33,
+"valor_en_bolsa_de_la_empresa_dias_antes": 130.81,
+"sp500_al_cierre": 266.86,
+"sp500_en_la_separacion": 278.44,
+"ejercicios_posteriores": [
+{
+"cierre": "2019-12-31",
+"valor_en_bolsa": 125.7,
+"ganancia_del_negocio_que_quedo": 4.638
+},
+{
+"cierre": "2020-12-31",
+"valor_en_bolsa": 161.82,
+"ganancia_del_negocio_que_quedo": 6.194
+}
+]
+},
+{
+"empresa": "TNL",
+"negocio_separado": "WH",
+"fecha_separacion": "2018-06-01",
+"ejercicio": "2017-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 11.55,
+"ganancia_total_del_ejercicio": 0.854,
+"ganancia_solo_del_negocio_que_quedo": 0.645,
+"valor_del_negocio_separado_primer_dia": 6.28,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 4.87,
+"valor_en_bolsa_de_la_empresa_dias_antes": 10.77,
+"sp500_al_cierre": 266.86,
+"sp500_en_la_separacion": 273.6,
+"ejercicios_posteriores": [
+{
+"cierre": "2018-12-31",
+"valor_en_bolsa": 3.39,
+"ganancia_del_negocio_que_quedo": 0.722
+},
+{
+"cierre": "2019-12-31",
+"valor_en_bolsa": 4.51,
+"ganancia_del_negocio_que_quedo": 0.507
+}
+]
+},
+{
+"empresa": "TNL",
+"negocio_separado": "WH",
+"fecha_separacion": "2018-06-01",
+"ejercicio": "2016-12-31",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 8.02,
+"ganancia_total_del_ejercicio": 0.611,
+"ganancia_solo_del_negocio_que_quedo": 0.351,
+"valor_del_negocio_separado_primer_dia": 6.28,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 4.87,
+"valor_en_bolsa_de_la_empresa_dias_antes": 10.77,
+"sp500_al_cierre": 223.53,
+"sp500_en_la_separacion": 273.6,
+"ejercicios_posteriores": [
+{
+"cierre": "2018-12-31",
+"valor_en_bolsa": 3.39,
+"ganancia_del_negocio_que_quedo": 0.722
+},
+{
+"cierre": "2019-12-31",
+"valor_en_bolsa": 4.51,
+"ganancia_del_negocio_que_quedo": 0.507
+}
+]
+},
+{
+"empresa": "ABT",
+"negocio_separado": "ABBV",
+"fecha_separacion": "2013-01-02",
+"ejercicio": "2011-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 88.41,
+"ganancia_total_del_ejercicio": 4.728,
+"ganancia_solo_del_negocio_que_quedo": 1.126,
+"valor_del_negocio_separado_primer_dia": 54.46,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 52.37,
+"valor_en_bolsa_de_la_empresa_dias_antes": 101.18,
+"sp500_al_cierre": 125.5,
+"sp500_en_la_separacion": 146.06,
+"ejercicios_posteriores": [
+{
+"cierre": "2013-12-31",
+"valor_en_bolsa": 59.15,
+"ganancia_del_negocio_que_quedo": 2.383
+},
+{
+"cierre": "2014-12-31",
+"valor_en_bolsa": 67.93,
+"ganancia_del_negocio_que_quedo": 1.721
+}
+]
+},
+{
+"empresa": "COP",
+"negocio_separado": "PSX",
+"fecha_separacion": "2012-05-01",
+"ejercicio": "2011-12-31",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 93.25,
+"ganancia_total_del_ejercicio": 12.436,
+"ganancia_solo_del_negocio_que_quedo": 7.394,
+"valor_del_negocio_separado_primer_dia": 18.86,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 67.24,
+"valor_en_bolsa_de_la_empresa_dias_antes": 91.02,
+"sp500_al_cierre": 125.5,
+"sp500_en_la_separacion": 140.74,
+"ejercicios_posteriores": [
+{
+"cierre": "2012-12-31",
+"valor_en_bolsa": 70.81,
+"ganancia_del_negocio_que_quedo": 7.413
+},
+{
+"cierre": "2013-12-31",
+"valor_en_bolsa": 86.62,
+"ganancia_del_negocio_que_quedo": 7.978
+}
+]
+},
+{
+"empresa": "ADP",
+"negocio_separado": "CDK",
+"fecha_separacion": "2014-10-01",
+"ejercicio": "2014-06-30",
+"ejercicios_antes": 1,
+"valor_en_bolsa_al_cierre": 38.13,
+"ganancia_total_del_ejercicio": 1.516,
+"ganancia_solo_del_negocio_que_quedo": 1.243,
+"valor_del_negocio_separado_primer_dia": 4.83,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 35.92,
+"valor_en_bolsa_de_la_empresa_dias_antes": 39.81,
+"sp500_al_cierre": 195.72,
+"sp500_en_la_separacion": 194.35,
+"ejercicios_posteriores": [
+{
+"cierre": "2015-06-30",
+"valor_en_bolsa": 37.37,
+"ganancia_del_negocio_que_quedo": 1.377
+},
+{
+"cierre": "2016-06-30",
+"valor_en_bolsa": 41.91,
+"ganancia_del_negocio_que_quedo": 1.493
+}
+]
+},
+{
+"empresa": "ADP",
+"negocio_separado": "CDK",
+"fecha_separacion": "2014-10-01",
+"ejercicio": "2013-06-30",
+"ejercicios_antes": 2,
+"valor_en_bolsa_al_cierre": 33.25,
+"ganancia_total_del_ejercicio": 1.406,
+"ganancia_solo_del_negocio_que_quedo": 1.122,
+"valor_del_negocio_separado_primer_dia": 4.83,
+"valor_en_bolsa_de_la_empresa_despues_de_separarse": 35.92,
+"valor_en_bolsa_de_la_empresa_dias_antes": 39.81,
+"sp500_al_cierre": 160.42,
+"sp500_en_la_separacion": 194.35,
+"ejercicios_posteriores": [
+{
+"cierre": "2015-06-30",
+"valor_en_bolsa": 37.37,
+"ganancia_del_negocio_que_quedo": 1.377
+},
+{
+"cierre": "2016-06-30",
+"valor_en_bolsa": 41.91,
+"ganancia_del_negocio_que_quedo": 1.493
+}
+]
+}
+]

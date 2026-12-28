@@ -575,7 +575,7 @@ def _por_ventas(datos, resultado, k=1.0):
     if not isinstance(d0, dict) or not d0.get("mediana"):
         return resultado
     e = d0.get("ev_cap") if _num_ok(d0.get("ev_cap")) else datos.get("ev_sobre_cap")
-    ref = dict(d0, mediana=d0.get("adelantada") or d0["mediana"])      # TALLER 27/12/2026: con lo que los analistas esperan que venda (data/precio_justo.py)
+    ref = dict(d0, mediana=d0.get("adelantada") or d0["mediana"])      # v1.5.143: con lo que los analistas esperan que venda (data/precio_justo.py)
     d = dict(ref, hoy=d0["hoy"] * factor_metrica("ev_ventas", k, e), mediana=_VV.referencia(ref))
     s, _x = _VV.puntaje({"ventas_ev": d}, _score_metrica)
     if s is None:
@@ -591,7 +591,7 @@ def _por_ventas(datos, resultado, k=1.0):
 
 
 def _con_lo_que_esperan(fila, resultado, a, precio, k=1.0):
-    """TALLER (27/12/2026, propuesta de Guille): cambia en `resultado` (calcular_score con ese precio) el puntaje y la categoría por los que salen con lo que los analistas
+    """v1.5.143 (propuesta de Guille, 27/12/2026): cambia en `resultado` (calcular_score con ese precio) el puntaje y la categoría por los que salen con lo que los analistas
     esperan para los próximos 12 meses. `a` = fila["adelanto"]; k = precio ÷ precio del caché. Devuelve los precios por método, para el Fair Value."""
     from data import precio_justo as _PJ
     e = _PJ._k(fila)
@@ -650,7 +650,7 @@ def score_dataframe(df: pd.DataFrame, ticker_to_sector: dict = None,
     df_calc, sin_div = _sin_dividendo_inseguro(df)
     ref_calc = _sin_dividendo_inseguro(referencia)[0] if referencia is not None else None
 
-    try:                                 # TALLER (27/12/2026): lo que esperan los analistas, apagado hasta que lo apruebe Guille
+    try:                                 # v1.5.143 (Guille, 28/12/2026): lo que esperan los analistas, adentro del puntaje y del Fair Value
         from config.ajustes import VALORACION_CON_ANALISTAS as _analistas
     except ImportError:
         _analistas = False

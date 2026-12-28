@@ -56,19 +56,16 @@ TEXTO_VALORACION = ("Es un modelo basado en múltiplos: compara cuánto cotiza h
                     "Ojo: estar barata contra su propia historia no significa que sea un buen negocio. Es una estimación para filtrar y estudiar, no una "
                     "recomendación: investigá la empresa antes de decidir.")
 
-# TALLER (27/12/2026, propuesta de Guille, sin aprobar): la valoración cuenta lo que esperan los analistas (config/ajustes.VALORACION_CON_ANALISTAS). Textos nuevos: los decide Guille.
+# v1.5.143 (Guille, 28/12/2026): la valoración cuenta lo que esperan los analistas (config/ajustes.VALORACION_CON_ANALISTAS). Textos decididos por él ese día.
 CON_ANALISTAS = bool(getattr(_aj, "VALORACION_CON_ANALISTAS", False))
 SEGUNDA_OPINION = bool(getattr(_aj, "SEGUNDA_OPINION", False))
 TEXTO_VALORACION_ANALISTAS = (
     "Es un modelo basado en múltiplos: toma lo que los analistas esperan que la empresa gane en los próximos 12 meses, mira a cuántas veces eso cotiza hoy y lo compara con lo que "
     "solía valer históricamente. Lo resume en una escala que va de «Significativamente infravalorada» a «Significativamente sobrevalorada». Ejemplo: si suele cotizar a 20 veces "
     "su ganancia y hoy cotiza a 15 veces la que esperan, está más barata que lo habitual. El Fair Value es el precio que resultaría si volviera a cotizar como suele hacerlo. "
-    "Ojo: los analistas también se equivocan, y estar barata contra su propia historia no significa que sea un buen negocio. Es una estimación para filtrar y estudiar, no una "
-    "recomendación: investigá la empresa antes de decidir.")
-SIN_ANALISTAS = {      # por qué una empresa queda contra su historia (data/precio_justo.porque_no); las que pierden dinero ya lo dicen en su leyenda
-    "pocos": "Tiene menos de tres analistas: la comparamos con lo que ya ganó.",
-    "baja": "Hoy gana muy poco como para medir cuánto cambiaría según los analistas: la comparamos con lo que ya ganó.",
-    "partida": "Por la separación de un negocio, los pronósticos todavía mezclan la empresa de antes con la de ahora: la comparamos con lo que ya ganó."}
+    "Es una estimación de analistas financieros basada en preceptos futuros que pueden no cumplirse.")
+FV_PROYECTADO, FV_HISTORICO = "Fair Value estimado según múltiplos proyectados", "Fair Value estimado según múltiplos históricos"
+RANGO_FV = "Rango de Fair Value razonable"
 
 # Mensaje "Aguarde mientras se cargan los datos..." (pagina de la empresa y, desde la v1.2.59, tambien el inicio)
 CSS_CARGA = (".fch-carga{display:flex;align-items:center;gap:12px;margin:10px 0;padding:14px 18px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-size:17px;font-weight:600}"
@@ -242,12 +239,14 @@ CSS = """
 .stats>div{text-align:center;padding:6px 14px;border-left:1px solid #e5e7eb}.stats>div:first-child{border-left:0}
 .stats .l{font-size:14px;color:#374151}.stats .v{font-size:30px;font-weight:700;color:#0f172a;line-height:1.25;margin-top:2px}
 .stats .v.c{font-size:24px}.stats .n{font-size:13px;color:#9ca3af;margin-top:2px}
-.stats .zr{display:inline-flex;flex-direction:column;align-items:center;margin-top:8px;padding:4px 14px 5px;border-radius:12px;background:#fdf0bd;color:#713f12;font-size:13px;line-height:1.35}.stats .zr b{font-size:14.5px;white-space:nowrap}
+.stats .zr{display:inline-flex;flex-direction:column;align-items:center;margin-top:8px;padding:4px 12px 5px;border-radius:12px;background:#fdf0bd;color:#713f12;font-size:13px;line-height:1.35}.stats .zr>span{max-width:235px;text-wrap:balance}.stats .zr b{font-size:14.5px;white-space:nowrap}
 .stats .sg{display:inline-flex;flex-direction:column;align-items:center;margin-top:12px;padding:6px 10px 8px;border-radius:12px;background:#f1f5f9;color:#334155;font-size:13px;font-weight:400;line-height:1.35}.stats .sg>span{white-space:nowrap}.stats .sg .fch-q{margin-left:4px}.stats .sg .tv-vn{font-size:14px}
 .vr.sg4{grid-template-columns:minmax(72px,1.1fr) 1fr 1fr 1fr 130px}
 @media (max-width:900px){.vr.sg4{grid-template-columns:1.3fr 1fr 1fr 1fr;grid-template-areas:none}.vr.sg4>span{grid-area:auto}.vr.hd.sg4{display:grid}.vr.sg4>.d,.vr.sg4>.dh{display:none}}
-/* TALLER 27/12/2026 (VALORACION_CON_ANALISTAS): en el celular cada número lleva su nombre y la fila usa todo el ancho */
+/* v1.5.143 (VALORACION_CON_ANALISTAS): el globito del título no se corta con la tabla; en el celular cada número lleva su nombre y la fila usa todo el ancho */
+.vscroll.vva{overflow:visible}.vr.hd .he{white-space:normal;line-height:1.25}.vr.hd .he .fch-q{vertical-align:middle;margin-left:3px}.vr.hd .he .fch-qt{left:50%;transform:translateX(-50%);line-height:1.45}.va-cel{display:none}
 @media (max-width:900px){.vwrap:has(.va){min-width:0}.vr.va{grid-template-columns:1fr 1fr 1fr!important}.vr.ve{grid-template-columns:1.25fr 1fr 1fr 1fr!important;grid-template-areas:"m h es md" "d fv fv fv"}.vr.ve .es{grid-area:es}
+.va-cel{display:block;font-size:13px;color:#4b5563;margin:0 0 6px;position:relative}.va-cel .fch-q{position:static}.va-cel .fch-qt{left:0;top:24px;max-width:100%}
 .vr.va .h::before,.vr.va .es::before,.vr.va .md::before{display:block;font-size:10.5px;color:#6b7280}.vr.va .h::before{content:"Hoy"}.vr.va .es::before{content:"Esperado"}.vr.va .md::before{content:"Mediana"}.vr.va .d{justify-self:start;align-self:center}}
 .vbar{position:relative;margin:30px 0 4px;padding-top:34px}
 .vbar .br{position:absolute;top:0;height:26px;border:1px solid #9ca3af;border-bottom:0;text-align:center}
@@ -356,23 +355,24 @@ def _pct(precio, valor):
 
 
 def usa_analistas(row):
-    """¿Algún múltiplo de su valoración va con lo que esperan los analistas? (TALLER 27/12/2026; con la llave apagada, nunca)"""
+    """¿Algún múltiplo de su valoración va con lo que esperan los analistas? (con la llave apagada, nunca)"""
     return isinstance(row.get("adelanto"), dict) and any(_n(d.get("esperado")) for d in _dict(row.get("detalle")).values() if isinstance(d, dict))
 
 
 def frase_analistas(row):
-    """TALLER (27/12/2026): qué esperan los analistas para los próximos 12 meses, dicho en una frase; "" si no corresponde (llave apagada, sin puntaje o valor estimado)."""
+    """La leyenda del «?» de la columna «Esperado por analistas»: qué esperan para los próximos 12 meses, en una frase; "" si la empresa va solo contra su historia (no se
+    dice nada: Guille, 28/12/2026), con la llave apagada, sin puntaje o con valor estimado."""
     if not CON_ANALISTAS or row.get("valor_especial") is True or _n(row.get("score_total")) is None:
         return ""
-    a, usa = row.get("adelanto"), usa_analistas(row)
+    a = row.get("adelanto")
     g = _n(a.get("g")) if isinstance(a, dict) else None
-    if g is None or (g < 0 and not usa):                # sin pronóstico; o esperan una baja que sus múltiplos no siguen (MP Materials, que hoy pierde)
-        return SIN_ANALISTAS.get(row.get("sin_adelanto"), "")
+    if g is None or (g < 0 and not usa_analistas(row)):      # sin pronóstico; o esperan una baja que sus múltiplos no siguen (MP Materials, que hoy pierde)
+        return ""
     det = _dict(row.get("detalle"))
     queda = not a.get("parte") and any(_n((det.get(m) or {}).get("score")) is not None and not _n(det[m].get("esperado")) for m in a.get("crece") or {})
     que, varias = {"ffo": ("su FFO (lo que gana un fondo inmobiliario)", False), "ventas": ("sus ventas", True)}.get(a.get("que"), ("su ganancia", False))
     n = f"{abs(g) * 100:.0f}"
-    verbo = ("queden" if varias else "quede") + " igual" if n == "0" else ("suba" if g > 0 else "baje") + ("n " if varias else " ") + f"<b>{n}%</b>"
+    verbo = ("queden" if varias else "quede") + " igual" if n == "0" else ("suba" if g > 0 else "baje") + ("n " if varias else " ") + f"{n}%"
     fin = ". En los últimos tres meses bajaron su pronóstico más de 10%: por eso esa suba no se cuenta" if queda and g > 0 and n != "0" else ""
     return f"Los analistas esperan que {que} {verbo} en los próximos 12 meses{fin}."
 
@@ -453,7 +453,7 @@ def linea_precios_html(row):
     partes = [f'<div class="pl-ln" style="top:{linea_y}px"></div>']
     if zona:
         za, zb = xs(zona[0]), xs(zona[1])
-        partes.append(f'<div class="pl-zn" style="left:{za:.1f}%;width:{zb - za:.1f}%;top:{linea_y - 7}px" title="Zona razonable"></div>')
+        partes.append(f'<div class="pl-zn" style="left:{za:.1f}%;width:{zb - za:.1f}%;top:{linea_y - 7}px" title="{RANGO_FV}"></div>')
     for it, n in colocados:
         c = {"m": CELESTE, "avg": AZUL, "peg": GRIS_PEG}[it["tipo"]]
         top_lb = (T - 1 - n) * ALTO_NIVEL
@@ -470,7 +470,7 @@ def linea_precios_html(row):
     ley = (f'<div class="pl-leyenda"><span style="--c:{CELESTE}"><i></i>Fair Value según cada método</span>'
            f'<span style="--c:{AZUL}"><i></i>Fair Value promedio</span>'
            + (f'<span style="--c:{GRIS_PEG}"><i></i>PEG: solo informativo, no entra al puntaje</span>' if peg_info else '')
-           + (f'<span><em class="pl-zl"></em>Zona razonable: {_money(zona[0])} a {_money(zona[1])}</span>' if zona else '')
+           + (f'<span><em class="pl-zl"></em>{RANGO_FV}: {_money(zona[0])} a {_money(zona[1])}</span>' if zona else '')
            + '</div>')
     nota = f'<div class="fch-nota">{html.escape(peg_nota)}</div>' if peg_nota else ""
     cat = _txt(row.get("categoria"), "")
@@ -884,7 +884,7 @@ def _tile_estadisticas(row, ficha, anuales=None):
     fvd = _dict(row.get("fair_value_detalle"))
     _gv = row.get("grupo_valuacion") if isinstance(row.get("grupo_valuacion"), str) and row.get("grupo_valuacion") else row.get("sector")   # v1.5.124
     esperados = (metricas_de(row, _gv) or {}) if _gv else {}
-    con_esp = usa_analistas(row)                         # TALLER 27/12/2026: columna «Esperado»
+    con_esp, frase = usa_analistas(row), frase_analistas(row)      # v1.5.143: columna «Esperado por analistas»; también está (con rayas) cuando esperan una suba que no se cuenta
     filas_v, hay_sin_fv = [], False
     for clave, etiqueta, col_a, col_m in (("per", "P/E", "per_actual", "per_mediana"), ("p_b", "P/Book", "p_b_actual", "p_b_mediana"),
                                            ("ps", "P/S", "ps_actual", "ps_mediana"), ("ev_ventas", "EV/Ventas", "ev_ventas_actual", "ev_ventas_mediana"),
@@ -922,7 +922,7 @@ def _tile_estadisticas(row, ficha, anuales=None):
         esp = _n(d.get("esperado"))
         dib = _dibujo_metrica(_n(d.get("cuenta")) or a if esp else a, m, _n(d.get("score")), invertir=not es_dy)
         tip = f"Marca del centro: su mediana histórica. Punto: {'lo esperado' if esp else 'hoy'}. A la derecha, más barata que lo habitual; a la izquierda, más cara."
-        esp_html = f'<span class="n es">{ar(f"{esp:,.1f}x") if esp else "—"}</span>' if con_esp else ""
+        esp_html = f'<span class="n es">{ar(f"{esp:,.1f}x") if esp else "—"}</span>' if frase else ""
         dib_html = f'<span class="d" title="{html.escape(tip)}">{dib}</span>' if dib else '<span class="d"></span>'
         pm = _n(row.get("fair_value")) if solo_ventas else _n((fvd.get(clave) or {}).get("precio")) if isinstance(fvd.get(clave), dict) else None
         if pm and pm > 0:
@@ -945,23 +945,24 @@ def _tile_estadisticas(row, ficha, anuales=None):
     val = ""
     if filas_v:
         tip_d = f"Marca del centro: su mediana histórica. Punto: {'lo esperado' if con_esp else 'hoy'}. A la derecha, más barata que lo habitual; a la izquierda, más cara."
-        tip_e = "El precio de hoy contra lo que los analistas esperan para los próximos 12 meses. Un “—” significa que ese múltiplo queda con el dato de hoy."
         tip_f = (f"Precio que resultaría de aplicar la mediana histórica del múltiplo{' a lo que los analistas esperan para dentro de un año, llevado a plata de hoy' if con_esp else ''}. "
                  "Un “—” significa que ese dato se muestra pero no entra al cálculo de esta empresa.")
         anios = sorted({a for _, ys, _, _ in filas_v for a in ys})[-5:]
-        cols = "minmax(72px,1.1fr) " + "".join("minmax(46px,.6fr) " for _ in anios) + "minmax(56px,.8fr) " + ("minmax(64px,.8fr) " if con_esp else "") + "minmax(70px,1fr) 108px minmax(90px,1.1fr)"
+        cols = "minmax(72px,1.1fr) " + "".join("minmax(46px,.6fr) " for _ in anios) + "minmax(56px,.8fr) " + ("minmax(84px,.95fr) " if frase else "") + "minmax(70px,1fr) 108px minmax(90px,1.1fr)"
         est = f' style="grid-template-columns:{cols}"'
         cab_y = "".join(f'<span class="n y">{a}</span>' for a in anios)
-        cab_e = f'<span class="n" title="{html.escape(tip_e)}">Esperado</span>' if con_esp else ""
+        ayuda_e = f'Esperado por analistas {_ayuda(frase)}' if frase else ""
+        cab_e = f'<span class="n he">{ayuda_e}</span>' if frase else ""
         cab = (f'<div class="vr hd"{est}><span>Métrica</span>{cab_y}<span class="n">Hoy</span>{cab_e}<span class="n">Mediana histórica</span>'
                f'<span title="{html.escape(tip_d)}">{"Esperado" if con_esp else "Hoy"} vs. mediana</span><span class="n" title="{html.escape(tip_f)}">Fair Value</span></div>')
         cl = "vr va" if CON_ANALISTAS else "vr"
         filas_h = []
         for etiqueta, ys, hoy, resto in filas_v:
             cel_y = "".join(f'<span class="n y">{ys.get(a, "—")}</span>' for a in anios)
-            filas_h.append(f'<div class="{cl}{" ve" if con_esp else ""}"{est}><span class="m">{etiqueta}</span>{cel_y}<span class="n h">{hoy}</span>{resto}</div>')
+            filas_h.append(f'<div class="{cl}{" ve" if frase else ""}"{est}><span class="m">{etiqueta}</span>{cel_y}<span class="n h">{hoy}</span>{resto}</div>')
         # 24/12/2026: sin la nota «Moneda: …» (era el registro interno de la conversión, «fx spot 0.05643», y salía en 119 fichas); queda en el cache
-        val = f'<div class="vscroll"><div class="vwrap">{cab}{"".join(filas_h)}</div></div>'
+        cel = f'<div class="va-cel">{ayuda_e}</div>' if frase else ""       # en el celular no hay títulos de columna: el «?» va arriba de la tabla
+        val = f'{cel}<div class="vscroll{" vva" if CON_ANALISTAS else ""}"><div class="vwrap">{cab}{"".join(filas_h)}</div></div>'
     cuerpo = f'<div class="fch-st2" style="grid-template-columns:1fr">{val}</div>' if val else '<div class="fch-sub">Sin múltiplos disponibles para esta empresa.</div>'
     return _plegable("estadisticas", "Múltiplos de la Empresa", cuerpo, ac="#3b82f6")
 
@@ -990,7 +991,6 @@ LEYENDA_GANANCIA_IRREGULAR = "Valoración poco confiable: su ganancia es muy irr
 LEYENDA_GANANCIA_BAJA = "Valoración poco confiable: su ganancia de hoy es muy baja."
 LEYENDA_NO_COINCIDEN = "Valoración poco confiable: no hay concordancia entre sus múltiplos."      # texto de Guille, 26/12/2026: uno da un precio de más del triple que otro
 NO_COINCIDEN = 3.0
-LEYENDA_GANANCIA_BAJA_Y_FLUJO = "Valoración poco confiable: su ganancia de hoy es muy baja y su flujo de caja es negativo."      # Natura: Guille 26/12/2026, «poné la razón»
 
 
 # Segunda opinión (Guille, 27/12/2026: «esto me gusta, habría que ver de aplicarlo y cómo»): los mismos múltiplos con lo que esperan los analistas (data/adelantado.py).
@@ -1014,10 +1014,7 @@ def _causa_un_multiplo(row, det):
     f, p = det.get("p_fcf"), det.get("per")
     if isinstance(f, dict) and f.get("score") is None:
         fcf = _n(row.get("fcf_12m"))
-        if fcf is not None and fcf < 0:           # si además el único múltiplo que queda es un P/E de más del doble del habitual, la ganancia tampoco sirve
-            a, m = (_n(p.get("actual")), _n(p.get("mediana"))) if isinstance(p, dict) and p.get("score") is not None else (None, None)
-            return LEYENDA_GANANCIA_BAJA_Y_FLUJO if a and m and a > 2 * m else LEYENDA_FLUJO_NEGATIVO
-        return LEYENDA_FLUJO_IRREGULAR
+        return LEYENDA_FLUJO_NEGATIVO if fcf is not None and fcf < 0 else LEYENDA_FLUJO_IRREGULAR
     if isinstance(p, dict) and p.get("score") is None:
         a, m = _n(p.get("actual")), _n(p.get("mediana"))
         return LEYENDA_GANANCIA_BAJA if (p.get("estado") != "descartada" or "E2" not in str(p.get("motivo"))) and a and m and a > m else LEYENDA_GANANCIA_IRREGULAR
@@ -1035,6 +1032,8 @@ def leyenda_menos_confiable(row):
     if row.get("escision_proforma") is True:              # HON, FDX, DD: contra su historia sin el negocio separado (Guille 23/12/2026)
         return LEYENDA_ESCISION
     usados = [d for d in det.values() if isinstance(d, dict) and d.get("score") is not None] if isinstance(det, dict) else []
+    if len(usados) == 1 and _causa_un_multiplo(row, det) == LEYENDA_FLUJO_NEGATIVO:      # 28/12/2026 (Guille): con dos causas se nombra solo la peor; quema plata pesa más que poca historia
+        return LEYENDA_FLUJO_NEGATIVO
     if usados and all(d.get("referencia") == "sector" for d in usados):
         return LEYENDA_ESCISION if _n(row.get("escision_etapa")) else LEYENDA_POCA_HISTORIA
     if len(usados) == 1:
@@ -1073,19 +1072,19 @@ def _tile_valoracion(row):
     if op := _segunda_opinion(row):
         otra = _texto_categoria(op["categoria"], op["color"], True)
         bloque_cat = bloque_cat[:-6] + f'<div class="sg"><span>Con lo que esperan los analistas {_ayuda(AYUDA_SEGUNDA)}</span>{otra}</div></div>'
-    ley = "".join(f'<div class="fch-sub" style="margin:10px 0 0;text-align:justify">{x}</div>' for x in (frase_analistas(row), leyenda_menos_confiable(row)) if x)
+    ley = "".join(f'<div class="fch-sub" style="margin:10px 0 0;text-align:justify">{x}</div>' for x in (leyenda_menos_confiable(row),) if x)
     pierde = pierde_sin_valor(row) or row.get("por_ventas") is True
     if not (precio and fv and precio > 0 and fv > 0):
         cuerpo = f'<div class="stats">{bloque_cat}</div>{ley}<div class="fch-sub" style="margin:10px 0 0">Sin Fair Value: {"la empresa pierde dinero" if pierde else "faltan datos para calcularlo"}.</div>'
         return f'<div class="fch-t s12" style="--ac:{color}"><div class="fch-b">{cuerpo}</div></div>'
     dif = (fv - precio) / precio
     zona = zona_de(row)
-    zona_txt = f'<div class="zr"><span>Zona razonable {_ayuda(AYUDA_ZONA)}</span><b>{_money(zona[0])} a {_money(zona[1])}</b></div>' if zona else ""
+    zona_txt = f'<div class="zr"><span>{RANGO_FV} según nuestras estimaciones {_ayuda(AYUDA_ZONA)}</span><b>{_money(zona[0])} a {_money(zona[1])}</b></div>' if zona else ""
     dif_cls = "pos" if dif > 0.0005 else "neg" if dif < -0.0005 else ""
     dif_txt = f"{dif * 100:+.0f}%" if round(dif * 100) != 0 else "0%"
     stats = ('<div class="stats">'
              f'<div><div class="l">Precio de hoy</div><div class="v">{_money(precio)}</div><div class="n">Cotización actual</div></div>'
-             f'<div><div class="l">Fair Value</div><div class="v">{_money(fv)}</div><div class="n">Precio estimado{"" if especial else " con lo que esperan los analistas" if usa_analistas(row) else " según múltiplos históricos"}</div>{zona_txt}</div>'
+             f'<div><div class="l">Fair Value</div><div class="v">{_money(fv)}</div><div class="n">{"Precio estimado" if especial else FV_PROYECTADO if usa_analistas(row) else FV_HISTORICO}</div>{zona_txt}</div>'
              f'<div><div class="l">Fair Value vs. precio</div><div class="v {dif_cls}">{dif_txt}</div></div>'
              + bloque_cat + '</div>')
     M = max(precio, fv) * 1.12
@@ -1141,8 +1140,8 @@ INTROS = {
     "resumen": "Qué hace la empresa, dónde cotiza y sus números básicos de un vistazo: tamaño, dividendo, rango de precio del último año y cuándo presenta resultados.",
     "analisis": "Un análisis de la empresa: qué hace, qué la distingue, cómo vienen sus números, cuánto se paga hoy por ella y qué le puede salir mal. Escrito con asistencia de inteligencia artificial a partir de los informes oficiales; los números del día los actualiza la app. Informativo: no es una recomendación.",
     "grafico": "Cómo se movió el precio de la acción, cuánto rindió en distintos plazos y qué dicen los indicadores técnicos (rango de 52 semanas, promedios móviles, RSI, MACD y riesgo). Es información sobre el pasado del precio, no una señal de compra o venta.",
-    "valuacion": ("Una estimación sobre si la empresa cotiza cara o barata frente a sí misma: compara sus múltiplos, con lo que los analistas esperan para los próximos 12 meses, con los de años "
-                  "anteriores y con su mediana." if CON_ANALISTAS else
+    "valuacion": ("Una estimación sobre si la empresa cotiza cara o barata: compara sus múltiplos históricos con lo que los analistas esperan para los próximos 12 meses y con su mediana."
+                  if CON_ANALISTAS else
                   "Una estimación sobre si la empresa cotiza cara o barata frente a sí misma: compara sus múltiplos de hoy con los de años anteriores y con su mediana."),
     "estados": "Las cuentas que la empresa publica: qué vende y cuánto gana (resultados), qué tiene y qué debe (balance), cómo entra y sale el dinero (flujo de efectivo) y los ratios que salen de esas cuentas.",
     "dividendos": "Cuánto paga la empresa a sus accionistas en concepto de dividendo y si el mismo es sostenible.",

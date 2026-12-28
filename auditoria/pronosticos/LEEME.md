@@ -214,3 +214,11 @@ La app divide la bolsa de esos años (con el negocio adentro) por la ganancia si
 Restando de la bolsa lo que valía lo vendido (lo que ya se hace en Honeywell y DuPont): JCI 60,5 → 55,4; OXY 58,7 → 52,6; AIG 74,7 → 66,5; AEG 46,9 → 36,3; MMM 30,5 → 26,2; JNJ 30,8 → 28,1. La cuenta rápida anterior (con la ganancia total) estaba mal: metía a PBI y SAP, que vendieron negocios que perdían plata, y no veía a MMM ni a AEG.
 Falta: comprobarlo contra una respuesta conocida; decidir 3M y las escisiones chicas, donde el 23/12 se hizo lo contrario (`data/capitalizacion.py`); confirmar valores (Kenvue, Solventum y Corebridge son estimados).
 
+## Revisor de la propuesta y prueba sin los datos malos (28/12/2026; `justo_14_robusto.py`)
+- **Revisor (ceguera parcial: vio los mensajes de Guille, no los números ni qué manera ganó), con código propio:** con la medida del equipo, app 62,0 y toda la suba 68,4 (50 %, 64,5; 75 %, 67,2). Usaría la suba entera si se decide proyectar. Seguridad: media contra 0 y 25 %, media a baja contra 50 %, baja contra 75 %, **baja a media contra la app**.
+- **Lo que la medida contesta y lo que no:** dice quién anticipa mejor la etiqueta que saldrá con la ganancia futura. No dice que comprar «baratas» rinda más: con las seis maneras las baratas rindieron MENOS a un año (−7 a −12 puntos), y entre maneras no hay diferencia demostrable.
+- **El margen que se le había dado (+3,1 a +8,2) era demasiado angosto:** sorteaba empresas y no años. Por año, toda menos app: 2022 +3,7; 2023 +10,2; 2024 +8,9; 2025 −0,7. Media 5,5 ± 8,0: **incluye el cero**.
+- **Datos malos de la prueba** (no de la app): valor en bolsa de BTU 2018 y 2019 y de LIN 2017, ejercicios duplicados de ATI, compras posteriores a una separación o fusión (T, SPGI, AMD 2022) y 161 compras con el último ejercicio de más de 200 días. Sin todo eso (836 compras): app 60,5, toda 67,3. No cambia nada.
+- **A favor:** dice barata y era cara, o al revés, 5,0 % contra 8,2 % de la app.
+- **Falta:** un año de recesión, empresas desaparecidas, bancos, seguros y REIT. **Posición: no encenderla todavía.**
+

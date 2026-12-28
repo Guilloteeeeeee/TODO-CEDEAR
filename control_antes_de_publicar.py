@@ -158,6 +158,8 @@ def control_recortes(res, sa, b):
 NIVELES = (("ev_ebitda", "EV/EBITDA Ratio"), ("per", "PE Ratio"), ("p_fcf", "P/FCF Ratio"), ("p_b", "PB Ratio"))
 NIVEL_MAX = 2.0
 NIVELES_EXPLICADOS = {
+    ("STNE", "per", "hoy"): "decidido por Guille el 22/12/2026 (data/revision_e2.json): los 12 meses suman un crédito de impuestos (el impuesto da −963 millones de reales sobre 2.408 de "
+                            "ganancia antes de impuestos) y la app divide por la mediana de los 3 últimos años. Saltó el 28/12 al pasar de 2,00 veces",
     ("AIG", "per", "mediana"): "vendió Corebridge: la app usa la ganancia del negocio que sigue (2022: 1.844 millones); Stock Analysis suma lo vendido (10.227)",
     ("BIDU", "ev_ebitda", "hoy"): "Stock Analysis suma a la depreciación el costo de las series de iQIYI (18.631 millones de yuanes); la app usa la de la SEC (7.746)",
     ("CAR", "ev_ebitda", "hoy"): "la app suma la depreciación de los autos (3.944 millones), igual hoy que en la mediana; Stock Analysis la deja afuera (152)",

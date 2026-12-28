@@ -1,4 +1,4 @@
-"""TALLER (27/12/2026, propuesta de Guille, sin aprobar): la valoración con lo que esperan los analistas (config/ajustes.VALORACION_CON_ANALISTAS), encendida solo en esta prueba.
+"""La valoración con lo que esperan los analistas (27/12/2026, propuesta de Guille; config/ajustes.VALORACION_CON_ANALISTAS, apagada), encendida solo en esta prueba.
 Que el puntaje, la categoría, el Fair Value, la zona, la tabla de múltiplos y la frase de cada una de las 348 digan lo mismo, y que con la llave apagada no cambie nada."""
 import json
 import os
@@ -41,7 +41,7 @@ def puntuar(filas):
 
 
 cache = json.load(open("data/cache_datos.json", encoding="utf-8"))["data"]
-ver(APAGADA, "la llave tiene que estar apagada hasta que Guille lo apruebe")
+ver(APAGADA, "la llave está apagada hasta que Guille la encienda")
 antes = puntuar(cache)
 ver(all("adelanto" not in r and "sin_adelanto" not in r for r in antes.values()), "con la llave apagada no se guarda nada nuevo")
 ver(all((antes[r["ticker"]]["score_total"], antes[r["ticker"]]["fair_value"]) == (r["score_total"], r["fair_value"]) for r in cache), "con la llave apagada, los puntajes de siempre")
@@ -91,17 +91,17 @@ for t, r in con.items():
     # lo que se lee en la solapa
     h = F.tab_valuacion(r, None)
     texto = re.sub(r"<[^>]+>", " ", re.sub(r"<style.*?</style>", " ", h))
-    ver(("con lo que esperan los analistas" in h) == usa and (">Esperado</span>" in h) == usa and ("según múltiplos históricos" in h) == (not usa and r.get("valor_especial") is not True),
-        f"{t}: el rótulo del Fair Value o la columna no coinciden con la cuenta")
+    fr = F.frase_analistas(r)
+    ver((F.FV_PROYECTADO in h) == usa and (F.FV_HISTORICO in h) == (not usa and r.get("valor_especial") is not True), f"{t}: el rótulo del Fair Value no coincide con la cuenta")
+    ver((h.count("Esperado por analistas <span class=\"fch-q\"") == 2) == bool(fr) and h.count(fr) == (2 if fr else h.count("")), f"{t}: la columna «Esperado por analistas» lleva su «?» con la frase, y nada más")
     ver("Con lo que esperan los analistas" not in h, f"{t}: quedó la segunda opinión")
     ver(not re.search(r"\bNone\b|\bnan\b|\{|\}", texto), f"{t}: texto roto")
-    fr = F.frase_analistas(r)
     if a and usa:
         g = a["g"]
         ver(f"{abs(g) * 100:.0f}%" in fr if round(abs(g) * 100) else "igual" in fr, f"{t}: la frase dice {fr}")
         ver(("suba" in fr) == (round(g * 100) > 0) and ("baje" in fr) == (round(g * 100) < 0), f"{t}: la frase dice {fr} y es {g}")
-    if not a and r.get("valor_especial") is not True:
-        ver(bool(fr) or F.leyenda_menos_confiable(r) == F.LEYENDA_PIERDE, f"{t}: sin pronóstico y sin decir por qué")
+    if not a:
+        ver(fr == "", f"{t}: solo con historia no se dice nada (Guille, 28/12/2026)")
     if "no se cuenta" in fr:
         ver(not a["parte"] and a["g"] > 0, f"{t}: dice que no se cuenta y no corresponde")
     z = F.zona_de(r)

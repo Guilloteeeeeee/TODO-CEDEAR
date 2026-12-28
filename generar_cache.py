@@ -153,6 +153,12 @@ except Exception as _ex:  # noqa: BLE001
 
 print("Calculando scores...")
 scored = score_dataframe(df)
+try:                                                         # v1.5.143: lo que esperan los analistas, contado desde el último balance de cada una
+    import calcular_adelantados
+    if calcular_adelantados.renovar(_limpiar(scored.replace({float("nan"): None}).to_dict(orient="records"))):
+        scored = score_dataframe(scored)
+except Exception as _ex:  # noqa: BLE001
+    _alertas_cache.append({"ticker": "-", "tipo": "error", "detalle": f"no se pudo renovar lo que esperan los analistas: {_ex}"})
 
 # v1.5.127 (Guille 16/12/2026): lo que no cerró en el EV/EBITDA propio también va al mail («si no está el dato me tenés que avisar»).
 # v1.5.127 (Guille 19/12/2026): solo de las empresas cuyo grupo de valuación usa el EV/EBITDA.

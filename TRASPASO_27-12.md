@@ -31,6 +31,13 @@ Antes de recomendarle algo que sale de una medición propia: (1) **misma vara**:
 - **Publicadas las cinco en la v1.5.142 (28/12/2026: «Ok, publica todo (main también)»)**, con el rótulo de «Precio vs fundamentales» y el código de su propuesta, apagado.
 - **Pendiente:** las seis que vendieron un negocio (preliminar) y el FFO de Welltower.
 
+## 28/12/2026 a la mañana
+- **Publicada la v1.5.142** (`main` y TODO-CEDEAR). La segunda opinión tiene su propia llave, apagada (`SEGUNDA_OPINION`).
+- **J&J 2023, error de dato corregido y SIN publicar:** la publicación la frenó el control de permisos de la sesión, no una prueba. Está en esta rama: README.md, data/cache_datos.json, data/limpieza.py, data/limpieza_sa.json y tests/test_limpieza.py. Con el sí de Guille, copiar esos cinco archivos a `main` y a TODO-CEDEAR.
+- **Esperan su decisión** (números y fuentes en `auditoria/negocios_vendidos/LEEME.md`): negocios vendidos (cambian JCI, OXY, AIG, MMM y AEG), FFO de los REIT (A o B) y Constellation con la ganancia que publica (73 → 56).
+- **Su propuesta con los analistas:** revisada; posición, no encenderla todavía (`auditoria/pronosticos/LEEME.md`, última sección).
+- Los manuales no se tocaron: revisar si algo de la 1.5.142 cambia lo que describen.
+
 ## Los números que importan (comprobados el 27/12)
 - Prueba con 1.021 compras de 310 empresas de EE.UU. (2022 a 2025): la app acierta 61,9 de cada 100 y su propuesta 67,5 (la mejora, 5,6; entre 3,1 y 8,2). Un cuarto de la suba, 66,0; la mitad, 66,2. En contra: no hubo una recesión en esos años, y acertar la etiqueta no fue ganar más plata.
 - Hoy: 297 con pronóstico, 21 con valor estimado y 30 contra su historia. Cambian de categoría 79 y de lado 49: baratas 129 → 149, razonables 72 → 71, caras 147 → 128. Las 8 que pasan de cara a barata son todas de chips (en la prueba, en chips acertó 32 de 43 contra 23 de la app).
@@ -50,3 +57,11 @@ Enero: paquetes de las que cerraron en octubre (ADI, AVGO, DELL, MDT, MRVL, PATH
 
 ## Enlaces
 Planilla de las 348: https://claude.ai/artifact/KtNAFCgrgWR1oJPJZgokoc · Engranajes de la valuación: https://claude.ai/artifact/XUnbea4hZa2Fa1nL2eJqZr · Manual: https://claude.ai/artifact/BNtV3gcDSdLTWChaA4mYRV · Copia para usuarios: https://claude.ai/artifact/7jAWNghsiJg6QkFM721N8r · Errores corregidos en la 1.5.141: https://claude.ai/artifact/JWGP7xzJtn51HpRJzPngRK
+
+## 28/12/2026 al mediodía (la charla del 22/12, que cierra acá)
+- **Publicada la v1.5.143** (`main` y TODO-CEDEAR): los textos de la valuación que decidió Guille y la corrección de Johnson & Johnson que había quedado sin publicar. Seguir desde `main`; `taller-segunda-opinion` quedó igual que `main`.
+- **La propuesta con los analistas sigue APAGADA** por orden suya: «lo de encenderlo no todavía, eso lo veo en la otra charla». Sus textos ya están decididos y puestos; al encenderla aparecen solos. Para encenderla, con su sí: `VALORACION_CON_ANALISTAS = True`, `python rescorar_cache.py`, pruebas, control y versión nueva. Con los datos de hoy cambiarían de categoría 79 y de lado 50.
+- **Textos que ya no van:** las frases de «por qué va solo con historia» (Guille: «en estos casos no pongas nada»).
+- **El sector o la industria:** no entran como tercer tercio del puntaje (van al Score de Calidad; tanteo en la rama `tanteo-sector`), pero **siguen como referencia** cuando un múltiplo tiene menos de 3 años de historia propia. Eso no se toca.
+- **Quedó preguntando:** (a) qué dicen las 21 de valor estimado, que hoy llevan «Precio estimado» (se le pasó la lista); (b) Palo Alto: por qué «poco confiable» (P/E 886 contra 138: gana casi nada y se valora solo por P/FCF); decide si queda así.
+- El texto del «?» usa «preceptos futuros», como lo escribió él; se le sugirió «supuestos futuros».

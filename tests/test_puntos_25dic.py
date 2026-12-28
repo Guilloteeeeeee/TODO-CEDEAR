@@ -38,7 +38,9 @@ for t, l in (("BG", FI.LEYENDA_FLUJO_NEGATIVO), ("BAK", FI.LEYENDA_FLUJO_NEGATIV
     chk(FI.leyenda_menos_confiable(C[t]) == l and C[t].get("score_total") is not None, f"{t}: {FI.leyenda_menos_confiable(C[t])!r}")
 chk(not any("un solo múltiplo" in v for n, v in vars(FI).items() if n.startswith("LEYENDA_")), "la leyenda no dice «un solo múltiplo»")
 # Natura (Guille 26/12/2026: «ok, pero poné la razón»): las dos causas; Bunge y Braskem, con un P/E o un EV/EBITDA que no saltó, siguen con la del flujo
-chk(FI.leyenda_menos_confiable(C["NATU3"]) == "Valoración poco confiable: su ganancia de hoy es muy baja y su flujo de caja es negativo.", FI.leyenda_menos_confiable(C["NATU3"]))
+# Guille, 28/12/2026: «siempre nombrar el peor, no 2», en todas las empresas
+chk(all(FI.leyenda_menos_confiable(C[t]) == FI.LEYENDA_FLUJO_NEGATIVO for t in ("NATU3", "UPST")), [FI.leyenda_menos_confiable(C[t]) for t in ("NATU3", "UPST")])
+chk(not [t for t in C if " y su " in FI.leyenda_menos_confiable(C[t])], "ninguna leyenda nombra dos causas")
 # Precios de menos de 10 dólares con dos decimales (Guille 26/12/2026); de 10 para arriba, uno
 from ui import criterios as CRI      # noqa: E402
 for v, t in ((1.53, "1,53"), (9.96, "9,96"), (0.7, "0,70"), (12.75, "12,8"), (94.07, "94,1"), (1529.8, "1.529,8")):

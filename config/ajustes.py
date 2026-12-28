@@ -202,9 +202,10 @@ PRECIOS_MINUTOS_CACHE = 5
 # Ver scoring/engine.py, rescorar_con_precios. False = la categoría sale del cache (como hasta la v1.5.69).
 VALORACION_CON_PRECIO_DE_HOY = True
 
-# APAGADA (27/12/2026, propuesta de Guille; está en el código desde la v1.5.142 y no cambia nada mientras diga False). True = el puntaje, la categoría y el Fair Value cuentan lo que los analistas esperan que la empresa gane en los
-# próximos 12 meses (data/adelantos.json, lo escribe calcular_adelantados.py; la cuenta, en data/precio_justo.py): la baja y la suba enteras, salvo que en 90 días hayan
-# bajado su pronóstico más de 10 % (ahí la suba no cuenta). Después de cambiarla: python rescorar_cache.py. False = contra su historia, como hasta la v1.5.141.
+# APAGADA (Guille, 28/12/2026: «lo de encenderlo no todavía, eso lo veo en la otra charla»). Lo que esperan los analistas adentro de la valoración, su propuesta del 27/12/2026.
+# True = el puntaje, la categoría y el Fair Value cuentan lo que los analistas esperan que la empresa gane en los próximos 12 meses (data/adelantos.json; la cuenta, en
+# data/precio_justo.py): la baja y la suba enteras, salvo que en 90 días hayan bajado su pronóstico más de 10 % (ahí la suba no cuenta). Los textos ya están decididos por él
+# (28/12/2026) y aparecen solos al encenderla. Para encenderla, con su sí expreso: poner True y correr python rescorar_cache.py. False = solo contra su historia.
 VALORACION_CON_ANALISTAS = False
 
 # APAGADA (28/12/2026). True = la ficha muestra al lado de la valoración la «segunda opinión»: los mismos múltiplos con lo que esperan los analistas (data/adelantado.py,

@@ -1,8 +1,11 @@
 """
-Segunda opinión (Guille, 27/12/2026): los múltiplos de cada empresa con lo que los analistas esperan para los próximos 12 meses -> data/adelantados.json, lo único
-que lee la app. La cuenta está en data/adelantado.py; las pruebas, en auditoria/pronosticos/LEEME.md. No toca el puntaje, la categoría ni el Fair Value.
+Lo que los analistas esperan para los próximos 12 meses, de cada empresa (la cuenta, en data/adelantado.py; las pruebas, en auditoria/pronosticos/LEEME.md):
+- data/adelantos.json: cuánto cambiaría cada renglón. Desde la v1.5.143 lo usan el puntaje y el Fair Value (data/precio_justo.py, config/ajustes.VALORACION_CON_ANALISTAS).
+  Se rehace solo cada vez que se puntúa el caché (`renovar`: generar_cache.py, actualizar_ticker.py, rescorar_cache.py), porque los 12 meses se cuentan desde el último
+  balance: con un balance nuevo y el pronóstico de antes se contaría dos veces lo mismo.
+- data/adelantados.json: la «segunda opinión» (config/ajustes.SEGUNDA_OPINION, apagada). Solo se escribe al correr este programa.
 
-Se corre después de bajar_estimaciones.py (una vez por trimestre) y de generar_cache.py. Uso: python calcular_adelantados.py [TICKER…]
+Uso: python calcular_adelantados.py [TICKER…], después de bajar_estimaciones.py; y después python rescorar_cache.py
 """
 import collections
 import datetime as dt
@@ -42,12 +45,12 @@ def usd_de(moneda, monedas):
     return s[max(s)] / div if s else None
 
 
-sin_adelanto = {}   # TALLER: {ticker: la causa}, las que quedan contra su historia (la ficha dice por qué)
-adelantos = {}      # TALLER (27/12/2026): {ticker: cuánto cambiaría cada renglón en 12 meses} → data/adelantos.json, lo que usa el puntaje (data/precio_justo.py)
+sin_adelanto = {}   # {ticker: la causa}, las que quedan contra su historia
+adelantos = {}      # {ticker: cuánto cambiaría cada renglón en 12 meses} → data/adelantos.json, lo que usa el puntaje (data/precio_justo.py)
 
 
-def todas(tickers=None):
-    cache, est = _leer("cache_datos.json")["data"], _leer("estimaciones_analistas.json")["datos"]
+def todas(tickers=None, filas=None):
+    cache, est = filas if filas is not None else _leer("cache_datos.json")["data"], _leer("estimaciones_analistas.json")["datos"]
     paq, sa, cifras = PY.cargar()[0], _leer("limpieza_sa.json")["datos"], _leer("cifras_empresa.json")["empresas"]
     industria = lo_que_crece_su_industria()
     try:
@@ -89,15 +92,29 @@ def todas(tickers=None):
     return out, sin, {r["ticker"]: r for r in cache}
 
 
+def guardar():
+    """data/adelantos.json con lo último que calculó `todas`. La fecha es la de los pronósticos, no la de hoy: a los 130 días vencen (precio_justo.VIGENCIA)."""
+    from data import precio_justo as PJ
+    with open(PJ.RUTA, "w", encoding="utf-8") as f:
+        json.dump({"_leeme": "Cuánto cambiaría cada renglón en los próximos 12 meses según los analistas (1,10 = 10 % más). parte 0 = vienen bajando su pronóstico: la suba no cuenta. "
+                             "Lo escribe calcular_adelantados.py; lo usa scoring/engine.py si VALORACION_CON_ANALISTAS.", "fecha": _leer("estimaciones_analistas.json")["fecha"],
+                   "datos": adelantos, "sin": sin_adelanto}, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def renovar(filas):
+    """Con las filas del caché ya puntuadas: rehace data/adelantos.json. Devuelve True si hay que volver a puntuar (False con la llave apagada)."""
+    from config import ajustes
+    if not getattr(ajustes, "VALORACION_CON_ANALISTAS", False):
+        return False
+    todas(filas=filas)
+    guardar()
+    return True
+
+
 def main(tickers=None):
     d, sin, cache = todas(tickers)
     if not tickers:
-        from data import precio_justo as PJ
-        with open(PJ.RUTA, "w", encoding="utf-8") as f:
-            json.dump({"_leeme": "Cuánto cambiaría cada renglón en los próximos 12 meses según los analistas (1,10 = 10 % más). parte 0 = vienen bajando su pronóstico: la suba no cuenta. "
-                                 "Lo escribe calcular_adelantados.py; lo usa scoring/engine.py si VALORACION_CON_ANALISTAS.", "fecha": dt.date.today().isoformat(), "datos": adelantos,
-                       "sin": sin_adelanto},
-                      f, ensure_ascii=False, separators=(",", ":"))
+        guardar()
         with open(AD.RUTA, "w", encoding="utf-8") as f:
             json.dump({"_leeme": "Segunda opinión: los múltiplos con lo que esperan los analistas. Lo escribe calcular_adelantados.py.", "fecha": dt.date.today().isoformat(),
                        "datos": d}, f, ensure_ascii=False, separators=(",", ":"))

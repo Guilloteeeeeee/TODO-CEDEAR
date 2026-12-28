@@ -581,6 +581,17 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.143 — textos de la valuación decididos por Guille y Johnson & Johnson corregida (28/12/2026; Guille: «publicá todo», «lo de encenderlo no todavía»)
+
+- **Debajo del Fair Value:** «Fair Value estimado según múltiplos históricos» (antes, «Precio estimado según múltiplos históricos»). Las 21 con valor estimado siguen diciendo «Precio estimado».
+- **La zona razonable** se llama «Rango de Fair Value razonable según nuestras estimaciones», en el recuadro amarillo y en el gráfico de los métodos. Los números son los mismos.
+- **«Valoración poco confiable»:** se nombra una sola causa, la peor. Natura y Upstart pasan a «su flujo de caja es negativo».
+- **Johnson & Johnson (error de dato, corregido el 28/12/2026):** Stock Analysis cargó el juicio del talco de 2023 como una ganancia de 11.500 millones; fue una pérdida de 7.152 (comunicado de la empresa del 23/01/2024). El P/E de ese año salía 74,5; con la cifra oficial es 18,0. Mediana 23,4 → 18,3; puntaje 31 → 24, Fair Value 204 → 181, Moderadamente → Significativamente Sobrevalorada (`limpieza.CORREGIDO`).
+- **Listo y apagado (`VALORACION_CON_ANALISTAS` = False):** la columna «Esperado por analistas» con su «?», que muestra la frase de cada empresa; «Fair Value estimado según múltiplos proyectados»; y las explicaciones nuevas del «?» de Valoración por Múltiplos, de la solapa Valuación y de la columna Valoración. Hablan de lo que proyectan los analistas: aparecen solos al encender la llave. Las empresas que van solo contra su historia no llevan ninguna aclaración.
+- Los programas que rehacen el puntaje (`generar_cache.py`, `actualizar_ticker.py`, `rescorar_cache.py`) recalculan lo que esperan los analistas desde el último balance, si la llave está encendida.
+- Salvo Johnson & Johnson, ninguna empresa cambia de puntaje, categoría ni Fair Value.
+- **Control antes de publicar (28/12, 12:39): primero frenó** por StoneCo: P/E 6,0 en la app contra 3,0 en Stock Analysis, 2,00 veces justas. Es la decisión de Guille del 22/12 (los 12 meses suman un crédito de impuestos); quedó anotada en `NIVELES_EXPLICADOS` y, repetido, **pasa**. No cambió ningún dato.
+
 ### v1.5.142 — cinco valoraciones corregidas y rótulo del gráfico de fundamentales (28/12/2026; Guille: «Ok, publica todo (main también)»)
 
 - **Broadcom, Micron y Dell (error corregido):** el EV/EBITDA de hoy salía de los 12 meses de Yahoo, atrasados un trimestre. La SEC ya tenía el trimestre nuevo, la app comparaba los dos períodos distintos y lo tomaba como algo extraordinario (`data/ev_ebitda.py`). Broadcom 30 → 35 puntos (Fair Value 312 → 335; Significativamente → Moderadamente Sobrevalorada), Micron 95 → 99 (1.646 → 1.791) y Dell 25 → 29 (247 → 274).

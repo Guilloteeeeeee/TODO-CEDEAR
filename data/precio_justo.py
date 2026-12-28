@@ -1,5 +1,5 @@
 """
-TALLER, sin aprobar (Guille, 27/12/2026: «tiene que poder estimarse el precio justo con los datos adelantados; si lo hago yo en mi Excel, ¿cómo no podrías vos?»).
+La valoración con lo que esperan los analistas: está en el código, APAGADA (config/ajustes.VALORACION_CON_ANALISTAS; la enciende Guille). Nació así (Guille, 27/12/2026: «tiene que poder estimarse el precio justo con los datos adelantados; si lo hago yo en mi Excel, ¿cómo no podrías vos?»).
 
 El mismo Fair Value de la app (mismos métodos, mismos pesos, mismo múltiplo habitual), con lo que la empresa ganaría en los próximos 12 meses en lugar de lo que ya ganó:
   precio en un año = múltiplo habitual × lo que esperan (en los métodos que cuentan la deuda, después de la deuda)

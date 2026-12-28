@@ -124,5 +124,12 @@ chk(20 <= len(una) <= 40 and all(a["clave"].startswith("UNA|") and "Quedaron afu
 from scoring import dividendo as SD  # noqa: E402
 chk(SD._per_informado(B["MRK"]) == B["MRK"]["limpieza"]["per"]["hoy"] and SD._per_informado(B["KO"]) == B["KO"]["per_actual"],
     "score de dividendos: reconoce la unidad del ADR con el P/E informado, no con el limpio")
+# 28/12/2026: errores de Stock Analysis confirmados contra el informe oficial (J&J 2023: el juicio del talco cargado como ganancia)
+_m = {"inc": {"EBT Excluding Unusual Items": {"2023": 5851.0, "2024": 24346.0}}}
+chk(L.corregir("JNJ", copy.deepcopy(_m))["inc"]["EBT Excluding Unusual Items"] == {"2023": 24190.0, "2024": 24346.0}, "J&J 2023: va la cifra oficial")
+chk(L.corregir("JNJ", {"inc": {"EBT Excluding Unusual Items": {"2023": 23900.0}}})["inc"]["EBT Excluding Unusual Items"]["2023"] == 23900.0, "si la fuente lo arregla, vale la de ella")
+chk(L.corregir("KO", copy.deepcopy(_m)) == _m, "a las demás no las toca")
+_j = {r["ticker"]: r for r in json.load(open("data/cache_datos.json", encoding="utf-8"))["data"]}["JNJ"]
+chk(15 < _j["historia_anual"]["per"]["2023"] < 21, f"J&J: P/E de 2023 {_j['historia_anual']['per']['2023']} (era 74,5)")
 print(f"\nOK {ok} MAL {mal}")
 sys.exit(1 if mal else 0)
