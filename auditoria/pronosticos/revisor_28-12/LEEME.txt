@@ -1,0 +1,28 @@
+PREGUNTA
+Se clasifica a cada empresa en «barata», «razonable» o «cara» comparando múltiplos con la mediana de los mismos múltiplos en sus últimos ejercicios (3 a 5). Hay tres maneras de hacerlo (las letras se
+sortearon; no se te dice cuál se usa hoy ni quién propuso cada una):
+  P  El múltiplo de hoy se hace con los resultados de los próximos 12 meses: a los de los últimos 12 meses publicados se les aplica entero el cambio que esperan los analistas (la baja y la suba).
+  Q  El múltiplo de hoy se hace con los resultados de los últimos 12 meses publicados.
+  R  Igual que P, pero ninguna empresa puede pasar de «cara» (según Q) a «barata», ni de «barata» (según Q) a «cara»: en esos casos queda en «razonable».
+¿Conviene cambiar de una a otra? ¿Cuál es mejor para un inversor particular, o los datos no alcanzan para decirlo?
+
+DATOS (empresas de EE.UU., compras del 30 de junio de 2022, 2023, 2024 y 2025)
+  compras.json                    una fila por compra: valor en bolsa ese día, el último ejercicio cerrado, los anteriores con su valor en bolsa al cierre, la ganancia por acción en la cuenta de los analistas
+                                  (últimos 12 meses), el cambio que esperaban, lo que ganó de verdad en los 12 meses siguientes en esa cuenta, el cambio de la ganancia limpia del ejercicio siguiente y el
+                                  rendimiento posterior de la acción y del mercado.
+  pesos_por_sector.json           peso de cada múltiplo por sector (pe, pf = P/flujo libre, ev = EV/EBITDA, pb = P/valor de libros, dy = dividendo).
+  yahoo_trimestres.json, stockanalysis_trimestres.json   de dónde salen la ganancia por trimestre y el cambio esperado.
+PUNTAJE  Cada múltiplo: razón = mediana ÷ hoy (en el dividendo, hoy ÷ mediana); puntos = 100 ÷ (1 + e^(−4·(razón − 1))). Se promedian con el peso del sector (si falta un múltiplo, su peso se reparte).
+         Desde 58 puntos, barata; de 42 a 58, razonable; menos de 42, cara.
+         En P y R el precio que sale de cada múltiplo es el de dentro de un año: se le suma el dividendo y se trae a hoy con 9 % anual.
+UNA MEDIDA POSIBLE  «Acierta» = la etiqueta es la misma que sale de hacer la cuenta con lo que la empresa ganó de verdad en el ejercicio siguiente. Podés usarla, discutirla o cambiarla.
+
+QUÉ SE PIDE
+  1) Antes de mirar los números: cómo definirías «conviene» y qué medirías.
+  2) Con código propio: acierto de P, Q y R, errores graves (dice barata y era cara, o al revés), por año y con margen de error (ni las compras de una empresa ni las de un año son independientes).
+  3) Rendimiento posterior de las que cada manera llama baratas, contra las caras y contra el mercado, por año.
+  4) Por separado: empresas cíclicas (materiales, energía, semiconductores) y el resto; y las compras en que esperaban subas o bajas grandes.
+  5) Control con el cambio esperado sorteado entre empresas del mismo año, y otro con lo que ganó de verdad.
+  6) Tres compras revisadas a mano contra los archivos trimestrales. Errores que encuentres en los datos.
+  7) Qué no se puede saber con estos datos. Estos cuatro años no tienen una recesión: decí en qué podría cambiar el resultado si la hubiera, con lo que muestren las compras en que la ganancia cayó de verdad.
+  8) Recomendación: cuál usarías, con qué seguridad (alta, media, baja) y qué haría falta para estar seguro. Si algo de lo que sabías de antes pudo influirte, decilo.

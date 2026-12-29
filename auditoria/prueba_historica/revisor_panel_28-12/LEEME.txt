@@ -1,0 +1,23 @@
+PREGUNTA
+A cada empresa se le pone «barata», «razonable» o «cara» comparando sus múltiplos de hoy (P/E, P/flujo libre, EV/EBITDA) con la mediana de los mismos múltiplos en sus últimos 3 a 5 ejercicios. Hay varias maneras de elegir
+qué ganancia (y flujo y EBITDA) va abajo. Las letras se sortearon; no se te dice cuál se usa hoy ni quién propuso cada una:
+  K  lo de los últimos 12 meses publicados.
+  M  lo de los últimos 12 meses más el cambio que esperan los analistas (cambio_esperado_analistas, sobre la ganancia; el flujo cambia en la misma plata y el EBITDA en esa plata ÷ 0,79).
+  S  el pronóstico estadístico de los próximos 12 meses (columnas pronostico_estadistico_*; cómo se hace, en pronostico_estadistico.py). No usa analistas.
+  T  el promedio de los dos pronósticos de la ganancia (M y S), con el flujo y el EBITDA movidos como en M.
+  Z  igual que T, pero para decir «barata» pide un 15 % de descuento y para decir «cara» un 15 % de sobreprecio (en K, M, S y T los cortes son 58 y 42 puntos, más o menos 7 % y 9 %).
+¿Cuál conviene para describir si una empresa está barata, razonable o cara? ¿Alguna sirve para elegir qué comprar? ¿O los datos no alcanzan?
+
+PUNTAJE  Cada múltiplo: razón = mediana ÷ hoy, acotada entre 0,05 y 10; puntos = 100 ÷ (1 + e^(−4·(razón − 1))). Se promedian con el peso del sector. Solo entran los múltiplos que se pueden calcular con los últimos 12 meses
+         (positivos, con mediana, razón entre 0,1 y 10) y los mismos en todas las maneras; hacen falta dos o más. EV = valor en bolsa + deuda neta. Desde 58, barata; de 42 a 58, razonable; menos de 42, cara.
+UNA MEDIDA POSIBLE  «Acierta» = la misma etiqueta que sale de hacer la cuenta con lo que vino de verdad en los 12 meses siguientes (columnas *_12m_siguiente) o con el promedio de los tres años siguientes. Podés discutirla o cambiarla.
+
+DATOS (empresas de EE.UU., fin de cada trimestre)
+  con_pronostico_de_analistas.csv   2021-2025, 262 empresas   ·   largo_2013_2025.csv   2013-2025, 442 empresas, sin analistas (para K y S)
+  pesos_por_sector.json · balances_sec_8_empresas.json (balances como se presentaron: [inicio, fin, valor, día en que se presentó, formulario]) · arma_panel.py y pronostico_estadistico.py (cómo se armaron los datos; no hace falta correrlos)
+
+QUÉ SE PIDE, con código propio
+  1) Antes de mirar los números, qué medirías. 2) Acierto y errores graves (dice barata y era cara, o al revés) de K, M, S, T y Z, por año y con margen de error (ni los trimestres de una empresa ni los de un año son independientes).
+  3) De las que cada una llama baratas, cuántas lo eran y cuántas eran caras. 4) Cíclicas (columna ciclica) y resto. 5) Las que ganaron menos de lo que se esperaba.
+  6) Rendimiento posterior de baratas contra caras. 7) Controles: pronóstico sorteado, y la cuenta con lo que pasó de verdad. 8) Buscá trampas: ¿el pronóstico estadístico o los datos usan algo que ese día no se sabía? ¿La medida favorece
+  a alguna manera por cómo está definida (por ejemplo a Z, que dice «razonable» más seguido)? 9) Tres casos revisados a mano contra balances_sec_8_empresas.json. 10) Qué no se puede saber. 11) Recomendación y con qué seguridad.

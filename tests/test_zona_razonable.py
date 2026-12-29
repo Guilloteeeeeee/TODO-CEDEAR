@@ -20,14 +20,16 @@ def chk(c, t):
 import pandas as pd      # noqa: E402
 from scoring import engine as E      # noqa: E402
 from ui import ficha as F      # noqa: E402
+from scoring.engine import zona_razonable      # noqa: E402
 
 C = {x["ticker"]: x for x in json.load(open("data/cache_datos.json", encoding="utf-8"))["data"]}
 AMARILLO = "PARECE BIEN VALUADA"
 Z = {t: F.zona_de(r) for t, r in C.items()}
 con = {t: z for t, z in Z.items() if z}
 # 1) Está en todas las que no llevan la leyenda, y en ninguna de las que la llevan
-sin = [t for t, r in C.items() if not F.leyenda_menos_confiable(r) and not Z[t]]
-chk(not sin, f"sin zona y sin leyenda: {sin}")
+EN_EL_TOPE = {t for t, r in C.items() if F.CON_ANALISTAS and not F.leyenda_menos_confiable(r) and r.get("fair_value") and (z := zona_razonable(r)) and not z[0] <= r["fair_value"] <= z[1]}      # con los analistas, el Fair Value llegó a su tope: el rango no se muestra
+sin = [t for t, r in C.items() if not F.leyenda_menos_confiable(r) and not Z[t] and t not in EN_EL_TOPE]
+chk(not sin and len(EN_EL_TOPE) <= 12, f"sin zona y sin leyenda: {sin}; en el tope: {sorted(EN_EL_TOPE)}")
 chk(not [t for t in con if F.leyenda_menos_confiable(C[t])], "ninguna con leyenda lleva zona")
 # 2) El precio está adentro si y solo si la categoría es «Razonablemente Valuada»
 malas = [(t, z, C[t]["precio_actual"], C[t]["categoria"]) for t, z in con.items() if (z[0] <= C[t]["precio_actual"] <= z[1]) != (C[t]["categoria"] == AMARILLO)]

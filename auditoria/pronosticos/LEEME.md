@@ -247,3 +247,14 @@ Pregunta de Guille: «¿pero por qué fuera? Si las pruebas daban mejor que la a
 - Saltos en la prueba: de cara a barata, 9 (5 eran baratas, 2 razonables, 2 caras); de barata a cara, 14 (7 eran caras, 2 razonables, 5 baratas).
 - **Hoy** (caché del 24/12, copia aparte con la llave en True): cambian de categoría 79 y de lado 51; el freno alcanza a 8, todas de cara a barata y todas de chips: AMD, MRVL, LRCX, KLAC, WDC, HHPD, AMAT y AVGO.
 - **Posición nueva:** encenderla con el freno, después de verla en fotos. Falta: revisor de esta variante, un año de recesión, y que el Fair Value de las frenadas quede de acuerdo con su puntaje. Nada de esto dice que comprar «baratas» rinda más. PRELIMINAR hasta tener el revisor.
+
+## Revisor de las tres maneras (28/12/2026, 18:32; código, datos y salida en `revisor_28-12/`; ceguera parcial: vio CLAUDE.md)
+P = la suba y la baja enteras (la de Guille), Q = la app de hoy, R = con el freno. 1.021 compras, 310 empresas, código propio.
+- **Acierto:** P 68,8, Q 62,2, R 67,4. P contra Q +6,6 (3,8 a 9,3 sorteando empresas; −2,3 a +15,5 tomando los años). Gana los cuatro años. Errores graves 6,4 / 10,7 / 5,9.
+- **Rendimiento a un año, baratas menos caras:** P −5,8, Q −11,3, R −7,3: con ninguna las baratas rindieron más. **La prueba usaba el último ejercicio cerrado y no los últimos 12 meses:** al poner las dos al 30 de junio, el acierto queda (73,2 contra 66,2) y la ventaja en rendimiento desaparece (+0,6; −4,6 a 5,3).
+- **Cíclicas (195):** 69 / 52 / 65. El resto: 69 / 65 / 68.
+- **Cuando la ganancia cayó más de 10 % de verdad (244):** 52 / 35 / 48. Si los analistas no la esperaban (117): 38 contra 33, casi igual.
+- **El freno (R) no convence:** en las 29 compras que frena, P acertó 19, R 5 y Q 5. Corrige la recomendación de esa tarde («encenderla con el freno»).
+- **Datos para corregir en la prueba:** cuentas mezcladas en Yelp, Etsy 2024-2025, T-Mobile y Church & Dwight 2023 (no cambian el resultado).
+- **Recomendación del revisor:** P al día para describir (seguridad media, media-alta en cíclicas); para prometer mejor rendimiento, ninguna. Falta 2007-2009 y 2020 con pronósticos de esa fecha: camino sin probar, web.archive.org (hay que habilitarlo).
+- **Decide Guille** («para encenderla, evaluémoslo una vez que abarquemos estos pasos»). Sigue apagada.

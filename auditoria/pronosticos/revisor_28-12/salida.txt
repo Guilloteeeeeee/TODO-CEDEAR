@@ -1,0 +1,257 @@
+compras 1075 comparables 1021 empresas 310
+
+ETIQUETAS %
+        LP    LQ    LR    LV   LVp
+-1.0  36.2  33.4  34.3  38.3  38.1
+ 0.0  25.2  25.3  28.0  23.4  26.1
+ 1.0  38.6  41.3  37.7  38.3  35.8
+P distinto de Q 0.22722820763956905 cara<->barata 29
+
+ACIERTO contra verdad propuesta (cambio real de la ganancia limpia, a todos los múltiplos)
+         n  acierto  graves  2022  2023  2024  2025  g2022  g2023  g2024  g2025
+LP  1021.0     68.8     6.4  71.9  64.8  67.8  71.1    9.7    4.9    5.9    5.6
+LQ  1021.0     62.2    10.7  65.9  50.4  63.0  70.0   14.3   11.7   10.0    7.4
+LR  1021.0     67.4     5.9  70.5  64.4  65.2  70.0    9.7    4.2    5.9    4.4
+  LP-LQ: acierto +6.6 [3.8;9.3] por año [ 6.  14.4  4.8  1.1]  graves -4.3 [-6.0;-2.7]
+  LR-LQ: acierto +5.2 [2.5;7.8] por año [ 4.6 14.   2.2  0. ]  graves -4.8 [-6.4;-3.2]
+  LR-LP: acierto -1.4 [-2.4;-0.5] por año [-1.4 -0.4 -2.6 -1.1]  graves -0.5 [-1.0;-0.1]
+
+ACIERTO contra cambio real, cuenta de analistas
+        n  acierto  graves  2022  2023  2024  2025  g2022  g2023  g2024  g2025
+LP  749.0     76.4     3.3  79.2  72.9  77.6  66.7    3.7    2.7    3.7    0.0
+LQ  749.0     64.1     8.7  70.4  55.3  67.5  66.7    7.4   10.3    8.2    0.0
+LR  749.0     74.4     3.1  77.8  71.0  75.0  66.7    3.7    1.9    3.7    0.0
+  LP-LQ: acierto +12.3 [9.3;15.3] por año [ 8.8 17.6 10.1  0. ]  graves -5.3 [-7.4;-3.4]
+  LR-LQ: acierto +10.3 [7.4;13.1] por año [ 7.4 15.6  7.5  0. ]  graves -5.6 [-7.5;-3.7]
+  LR-LP: acierto -2.0 [-3.1;-1.1] por año [-1.4 -1.9 -2.6  0. ]  graves -0.3 [-0.7;0.0]
+
+ACIERTO contra cifras propias del ejercicio siguiente: ganancia, flujo, EBITDA
+        n  acierto  graves  2022  2023  2024  g2022  g2023  g2024
+LP  690.0     60.3     8.0  63.9  51.4  66.3    7.2    9.7    6.8
+LQ  690.0     54.1    11.9  59.8  46.2  57.4   10.8   14.2   10.4
+LR  690.0     59.1     7.2  62.9  51.4  63.9    7.2    8.1    6.4
+  LP-LQ: acierto +6.2 [2.7;9.6] por año [4.1 5.3 8.8]  graves -3.9 [-6.0;-1.9]
+  LR-LQ: acierto +5.1 [1.6;8.3] por año [3.1 5.3 6.4]  graves -4.6 [-6.7;-2.6]
+  LR-LP: acierto -1.2 [-2.1;-0.3] por año [-1.   0.  -2.4]  graves -0.7 [-1.3;-0.1]
+
+ACIERTO contra verdad sin múltiplos en pérdida
+         n  acierto  graves  2022  2023  2024  2025  g2022  g2023  g2024  g2025
+LP  1009.0     69.1     5.9  72.6  64.6  68.3  71.4    9.3    4.6    5.6    4.9
+LQ  1009.0     62.7    10.0  66.5  50.8  63.4  70.7   13.5   10.8    9.7    6.8
+LR  1009.0     67.9     5.5  71.2  65.0  65.7  70.3    9.3    3.8    5.6    3.8
+  LP-LQ: acierto +6.3 [3.7;9.5] por año [ 6.  13.8  4.9  0.8]  graves -4.1 [-5.6;-2.4]
+  LR-LQ: acierto +5.2 [2.5;8.1] por año [ 4.7 14.2  2.2 -0.4]  graves -4.6 [-6.1;-3.0]
+  LR-LP: acierto -1.2 [-2.1;-0.4] por año [-1.4  0.4 -2.6 -1.1]  graves -0.5 [-1.0;-0.1]
+
+ACIERTO contra 4 trimestres publicados después de la compra
+        n  acierto  graves  2022  2023  2024  g2022  g2023  g2024
+LP  745.0     70.6     5.2  75.0  65.3  72.3    6.5    4.2    5.2
+LQ  745.0     58.7    11.3  64.8  49.6  62.5   11.6   12.2   10.1
+LR  745.0     68.9     5.0  73.6  64.1  69.7    6.5    3.4    5.2
+  LP-LQ: acierto +11.9 [9.0;14.9] por año [10.2 15.6  9.7]  graves -6.0 [-8.0;-4.0]
+  LR-LQ: acierto +10.2 [7.2;13.1] por año [ 8.8 14.5  7.1]  graves -6.3 [-8.4;-4.4]
+  LR-LP: acierto -1.7 [-2.8;-0.8] por año [-1.4 -1.1 -2.6]  graves -0.3 [-0.7;0.0]
+
+RENDIMIENTO posterior por etiqueta (promedio simple, %; ref = S&P 500 / promedio igual)
+r1 LP B−C -5.8 IC empresas [-12.8   0.8] 
+    2022: B 23 R 23 C 16 (med B 23 C 17; n 148/28; sp 19 pi 14 todas 22)
+    2023: B 12 R 12 C 18 (med B 10 C 11; n 63/121; sp 24 pi 12 todas 15)
+    2024: B 8 R 9 C 9 (med B 7 C 10; n 84/114; sp 15 pi 12 todas 8)
+    2025: B 20 R 13 C 43 (med B 10 C 31; n 99/107; sp 22 pi 19 todas 28)
+r1 LQ B−C -11.3 IC empresas [-18.3  -4.9] 
+    2022: B 24 R 17 C 22 (med B 23 C 18; n 141/36; sp 19 pi 14 todas 22)
+    2023: B 13 R 9 C 19 (med B 11 C 12; n 80/110; sp 24 pi 12 todas 15)
+    2024: B 6 R 7 C 12 (med B 6 C 12; n 93/99; sp 15 pi 12 todas 8)
+    2025: B 13 R 21 C 49 (med B 9 C 28; n 108/96; sp 22 pi 19 todas 28)
+r1 LR B−C -7.3 IC empresas [-13.7  -1.1] 
+    2022: B 23 R 24 C 17 (med B 23 C 18; n 146/27; sp 19 pi 14 todas 22)
+    2023: B 13 R 13 C 17 (med B 11 C 10; n 61/112; sp 24 pi 12 todas 15)
+    2024: B 7 R 8 C 10 (med B 7 C 10; n 81/110; sp 15 pi 12 todas 8)
+    2025: B 14 R 25 C 43 (med B 9 C 30; n 97/101; sp 22 pi 19 todas 28)
+r1 LK B−C -11.4 IC empresas [-18.2  -4.9] 
+    2022: B 24 R 15 C 24 (med B 23 C 19; n 142/37; sp 19 pi 14 todas 22)
+    2023: B 13 R 10 C 18 (med B 10 C 12; n 72/126; sp 24 pi 12 todas 15)
+    2024: B 7 R 6 C 12 (med B 6 C 12; n 90/103; sp 15 pi 12 todas 8)
+    2025: B 13 R 21 C 48 (med B 9 C 28; n 106/98; sp 22 pi 19 todas 28)
+r1 LV B−C 5.5 IC empresas [-1.  11.8] 
+    2022: B 26 R 15 C 15 (med B 25 C 10; n 135/47; sp 19 pi 14 todas 22)
+    2023: B 21 R 14 C 12 (med B 18 C 7; n 65/129; sp 24 pi 12 todas 15)
+    2024: B 14 R 11 C 2 (med B 14 C -1; n 93/106; sp 15 pi 12 todas 8)
+    2025: B 25 R 20 C 35 (med B 10 C 22; n 98/109; sp 22 pi 19 todas 28)
+  dif (B−C) LP-LQ r1: +5.5 [0.6;12.0] por año [ 4.9 -0.3  4.9 12.6]
+  dif (B−C) LR-LQ r1: +4.0 [0.5;8.2] por año [3.8 1.6 3.5 7.2]
+  dif (B−C) LR-LP r1: -1.5 [-4.6;0.7] por año [-1.2  1.9 -1.4 -5.4]
+  recortando 2% de extremos, B−C: {'LP': [np.float64(6.7), np.float64(-4.8), np.float64(-0.8), np.float64(-23.7), np.float64(-5.6)], 'LQ': [np.float64(1.1), np.float64(-4.1), np.float64(-5.1), np.float64(-28.6), np.float64(-9.2)], 'LR': [np.float64(5.5), np.float64(-2.8), np.float64(-2.2), np.float64(-25.6), np.float64(-6.3)], 'LV': [np.float64(14.4), np.float64(7.4), np.float64(12.2), np.float64(-12.6), np.float64(5.3)]}
+  correlación de orden puntaje–rendimiento por año: {'pP': [np.float64(0.12), np.float64(-0.07), np.float64(0.02), np.float64(-0.23)], 'pQ': [np.float64(0.07), np.float64(-0.06), np.float64(-0.06), np.float64(-0.21)], 'pV': [np.float64(0.23), np.float64(0.12), np.float64(0.22), np.float64(-0.14)]}
+r3 LP B−C -31.7 IC empresas [-68.6  -1. ] 
+    2022: B 56 R 64 C 47 (med B 31 C 43; n 148/28; sp 71 pi 42 todas 57)
+    2023: B 33 R 61 C 107 (med B 22 C 40; n 63/121; sp 75 pi 49 todas 75)
+r3 LQ B−C -14.6 IC empresas [-56.4  27.9] 
+    2022: B 57 R 48 C 65 (med B 35 C 45; n 141/36; sp 71 pi 42 todas 57)
+    2023: B 72 R 51 C 94 (med B 21 C 42; n 80/110; sp 75 pi 49 todas 75)
+r3 LR B−C -21.8 IC empresas [-50.    5.6] 
+    2022: B 55 R 67 C 50 (med B 30 C 46; n 146/27; sp 71 pi 42 todas 57)
+    2023: B 31 R 100 C 80 (med B 20 C 35; n 61/112; sp 75 pi 49 todas 75)
+r3 LK B−C -10.1 IC empresas [-53.8  34.1] 
+    2022: B 57 R 45 C 67 (med B 37 C 46; n 142/37; sp 71 pi 42 todas 57)
+    2023: B 77 R 50 C 88 (med B 21 C 41; n 72/126; sp 75 pi 49 todas 75)
+r3 LV B−C -13.9 IC empresas [-49.7  18.6] 
+    2022: B 62 R 51 C 45 (med B 46 C 11; n 135/47; sp 71 pi 42 todas 57)
+    2023: B 56 R 48 C 100 (med B 33 C 35; n 65/129; sp 75 pi 49 todas 75)
+  dif (B−C) LP-LQ r3: -17.2 [-77.4;28.3] por año [ 17.5 -51.9]
+  dif (B−C) LR-LQ r3: -7.2 [-43.9;24.7] por año [ 12.8 -27.3]
+  dif (B−C) LR-LP r3: +10.0 [-6.5;33.7] por año [-4.6 24.6]
+  recortando 2% de extremos, B−C: {'LP': [np.float64(3.2), np.float64(-40.6), np.float64(-18.7)], 'LQ': [np.float64(-9.7), np.float64(-40.8), np.float64(-25.2)], 'LR': [np.float64(-1.6), np.float64(-36.2), np.float64(-18.9)], 'LV': [np.float64(26.3), np.float64(-13.5), np.float64(6.4)]}
+  correlación de orden puntaje–rendimiento por año: {'pP': [np.float64(-0.04), np.float64(-0.11)], 'pQ': [np.float64(-0.07), np.float64(-0.17)], 'pV': [np.float64(0.11), np.float64(-0.01)]}
+
+DAÑO entre las baratas (1 año): % que rinde 20 puntos menos que el promedio | pierde >20% | ganancia limpia cayó >10%
+LP 394 30.7 13.7 27.4 exceso medio -2.2 baten S&P 42.4
+LQ 422 32.2 14.5 35.3 exceso medio -4.0 baten S&P 39.8
+LR 385 30.6 13.8 27.8 exceso medio -3.8 baten S&P 41.8
+todas 28.8 12.8 23.9 baten S&P 39.0
+
+LAS QUE CAMBIAN de etiqueta entre Q y P: cuántas, acierto de cada una, exceso a 1 año
+            n   acP   acQ   ex1  exmed     r3    n3
+de a                                               
+-1  0.0  42.0  45.2  21.4   9.1    1.6   32.5  27.0
+    1.0   9.0  77.8  11.1  66.6   19.4   89.5   4.0
+ 0 -1.0  60.0  63.3  28.3  -2.4   -9.8  -35.2  24.0
+    1.0  42.0  73.8  16.7  -1.5   -1.3   -2.7  27.0
+ 1 -1.0  20.0  60.0  20.0   9.1    3.3  343.7  10.0
+    0.0  59.0  27.1  30.5  -7.8  -12.8  -10.5  31.0
+
+GRUPOS
+cíclicas                       n  195 P: 69/8 Q: 52/16 R: 65/8 | dif P−Q 16.4 [ 9.2 23.6] | % llamadas baratas P 35 Q 42 R 34 V 34 | exceso medio 1a 6.7 | B−C 1a P -8 Q -19 R -8 | por año dif [12, 23, 21, 8]
+resto                          n  826 P: 69/6 Q: 65/9 R: 68/5 | dif P−Q 4.2 [1.  7.1] | % llamadas baratas P 39 Q 41 R 39 V 39 | exceso medio 1a -1.6 | B−C 1a P -4 Q -9 R -5 | por año dif [5, 12, 1, 0]
+esperan ≥+20%                  n  116 P: 72/5 Q: 50/20 R: 67/4 | dif P−Q 22.4 [10.8 32.5] | % llamadas baratas P 55 Q 30 R 47 V 62 | exceso medio 1a 13.3 | B−C 1a P 9 Q -24 R -8 | por año dif [26, 38, 18, -6]
+esperan ≤−10%                  n  143 P: 62/8 Q: 46/24 R: 57/6 | dif P−Q 16.1 [ 5.8 26.2] | % llamadas baratas P 29 Q 62 R 29 V 25 | exceso medio 1a 1.5 | B−C 1a P -5 Q -18 R -7 | por año dif [0, 25, 26, 0]
+esperan ≤−20%                  n   60 P: 63/13 Q: 37/33 R: 52/8 | dif P−Q 26.7 [ 9.7 42.1] | % llamadas baratas P 22 Q 63 R 22 V 20 | exceso medio 1a 6.7 | B−C 1a P -21 Q -40 R -19 | por año dif [30, 27, 43, 0]
+en el medio                    n  762 P: 69/6 Q: 67/7 R: 69/6 | dif P−Q 2.4 [0.  4.6] | % llamadas baratas P 38 Q 39 R 38 V 37 | exceso medio 1a -2.3 | B−C 1a P -9 Q -9 R -9 | por año dif [1, 7, 0, 2]
+cayó de verdad >10%            n  244 P: 52/17 Q: 35/30 R: 48/16 | dif P−Q 16.8 [12.1 22.2] | % llamadas baratas P 44 Q 61 R 44 V 16 | exceso medio 1a -6.7 | B−C 1a P -3 Q -2 R -3 | por año dif [3, 18, 29, 17]
+cayó de verdad >25%            n  136 P: 44/27 Q: 24/46 R: 36/26 | dif P−Q 19.9 [13.  27.2] | % llamadas baratas P 43 Q 64 R 42 V 6 | exceso medio 1a -7.0 | B−C 1a P -8 Q -5 R -9 | por año dif [9, 24, 23, 21]
+subió o quedó                  n  777 P: 74/3 Q: 71/5 R: 73/3 | dif P−Q 3.3 [0.4 6.3] | % llamadas baratas P 37 Q 35 R 36 V 45 | exceso medio 1a 2.1 | B−C 1a P -7 Q -12 R -8 | por año dif [7, 13, -1, -3]
+cayó >10% y no lo esperaban    n  117 P: 38/27 Q: 33/28 R: 38/26 | dif P−Q 5.1 [ 0. 10.] | % llamadas baratas P 56 Q 58 R 56 V 13 | exceso medio 1a -12.2 | B−C 1a P -2 Q 0 R -2 | por año dif [-3, 9, 18, 3]
+cayó >10% y lo esperaban       n  127 P: 65/7 Q: 37/32 R: 57/7 | dif P−Q 27.6 [19.1 34.7] | % llamadas baratas P 33 Q 64 R 33 V 19 | exceso medio 1a -1.6 | B−C 1a P 4 Q -6 R 2 | por año dif [15, 24, 34, 35]
+esperado mediano cuando cayó >10% -0.057041  cayó >25% -0.1354025 proporción que cayó >10% por año {'2022': 0.267, '2023': 0.311, '2024': 0.193, '2025': 0.193}
+
+CONTROLES
+sorteado: acierto 57.4 [55.3;59.6] graves 13.2; B−C 1a -9.5 [-11.9;-6.7] | Q 62.2 P 68.8
+mismo cambio para todas (mediana del año): 61.9 graves 10.7
+con lo que ganó de verdad (cuenta analistas): 80.6 graves 3.5  P ahí 67.8 Q 59.3 n 749
+
+OTRAS VUELTAS DE P (acierto/graves contra LV y contra cifras propias)
+LP           68.8/6.4   sin 9%: 64.3/7.4   propias 60.3/8.0  propias sin 9% 55.5/9.6  B−C 1a -5.8
+LP_sin9      66.2/6.9   sin 9%: 68.0/6.7   propias 57.4/9.1  propias sin 9% 57.7/8.6  B−C 1a -7.1
+LP_eq        69.0/6.4   sin 9%: 64.6/7.5   propias 60.6/8.0  propias sin 9% 55.9/9.4  B−C 1a -5.1
+LP_evmitad   67.9/6.4   sin 9%: 63.2/7.5   propias 59.1/7.8  propias sin 9% 54.6/9.7  B−C 1a -6.6
+LP_solope    64.2/7.8   sin 9%: 58.2/9.9   propias 57.5/10.1  propias sin 9% 52.0/12.8  B−C 1a -8.6
+LP_baja      59.8/9.0   sin 9%: 53.2/12.5   propias 57.7/10.7  propias sin 9% 49.7/14.6  B−C 1a -10.3
+LQ           62.2/10.7   sin 9%: 58.6/11.9   propias 54.1/11.9  propias sin 9% 51.7/13.6  B−C 1a -11.3
+LK           61.9/10.7   sin 9%: 57.5/12.3   propias 54.3/12.3  propias sin 9% 51.7/14.9  B−C 1a -11.4
+
+CON LO PUBLICADO AL 30 DE JUNIO. n 1019 | 12 meses al día ÷ ejercicio: mediana 1.015 | se aparta >10%: 0.243 >25%: 0.053  ya en pérdida 1
+  P = pronóstico de ~marzo; Ph = del último cierre trimestral antes de comprar; Q = ejercicio cerrado; Ql = 12 meses publicados; Rh = Ph frenado por Ql
+LV 1019 {'LP': (68.8, 6.4), 'LQ': (62.1, 10.7), 'LR': (67.4, 5.9), 'LPh': (73.2, 5.3), 'LQl': (66.2, 6.9), 'LRh': (72.1, 4.7)}
+   LP-LQl acierto +2.6 [-0.1  5.1] [np.float64(1.8), np.float64(8.3), np.float64(2.6), np.float64(-2.6)]  graves -0.5 [-1.9  0.9]
+   LPh-LQl acierto +7.0 [4.  9.9] [np.float64(5.1), np.float64(14.4), np.float64(6.7), np.float64(1.5)]  graves -1.6 [-2.9 -0.4]
+   LQl-LQ acierto +4.1 [2.1 6.4] [np.float64(4.1), np.float64(6.1), np.float64(2.2), np.float64(4.1)]  graves -3.8 [-5.4 -2.3]
+    cíclicas 195 {'LP': (68.7, 7.7), 'LQ': (52.3, 15.9), 'LPh': (75.9, 7.2), 'LQl': (57.9, 9.7), 'LRh': (73.8, 7.2)}
+    resto 824 {'LP': (68.8, 6.1), 'LQ': (64.4, 9.5), 'LPh': (72.6, 4.9), 'LQl': (68.2, 6.2), 'LRh': (71.7, 4.1)}
+LVp 689 {'LP': (60.2, 8.0), 'LQ': (54.0, 11.9), 'LR': (59.1, 7.3), 'LPh': (62.0, 7.4), 'LQl': (57.8, 9.9), 'LRh': (60.5, 7.1)}
+   LP-LQl acierto +2.5 [-0.3  5.2] [np.float64(-0.5), np.float64(2.0), np.float64(5.2)]  graves -1.9 [-3.9  0.3]
+   LPh-LQl acierto +4.2 [1.  7.5] [np.float64(3.1), np.float64(6.9), np.float64(2.4)]  graves -2.5 [-4.5 -0.3]
+   LQl-LQ acierto +3.8 [0.7 6.9] [np.float64(4.6), np.float64(3.2), np.float64(3.6)]  graves -2.0 [-3.6 -0.4]
+    cíclicas 127 {'LP': (61.4, 7.1), 'LQ': (50.4, 12.6), 'LPh': (60.6, 8.7), 'LQl': (55.9, 8.7), 'LRh': (58.3, 7.9)}
+    resto 562 {'LP': (60.0, 8.2), 'LQ': (54.8, 11.7), 'LPh': (62.3, 7.1), 'LQl': (58.2, 10.1), 'LRh': (61.0, 6.9)}
+LVl 745 {'LP': (70.6, 5.2), 'LQ': (58.7, 11.3), 'LR': (68.9, 5.0), 'LPh': (75.8, 3.4), 'LQl': (65.5, 7.7), 'LRh': (73.8, 3.1)}
+   LP-LQl acierto +5.1 [2.1 7.9] [np.float64(2.8), np.float64(9.5), np.float64(2.6)]  graves -2.4 [-4.3 -0.5]
+   LPh-LQl acierto +10.3 [ 7.  13.3] [np.float64(8.3), np.float64(19.8), np.float64(2.6)]  graves -4.3 [-6.2 -2.4]
+   LQl-LQ acierto +6.8 [4.3 9.5] [np.float64(7.4), np.float64(6.1), np.float64(7.1)]  graves -3.6 [-5.4 -2. ]
+    cíclicas 143 {'LP': (69.9, 6.3), 'LQ': (49.7, 18.2), 'LPh': (79.0, 7.0), 'LQl': (57.3, 11.9), 'LRh': (75.5, 6.3)}
+    resto 602 {'LP': (70.8, 5.0), 'LQ': (60.8, 9.6), 'LPh': (75.1, 2.5), 'LQl': (67.4, 6.6), 'LRh': (73.4, 2.3)}
+B−C r1 {'LP': (-5.8, [7, -6, -1, -23]), 'LQ': (-11.3, [2, -6, -6, -36]), 'LR': (-7.3, [6, -4, -2, -29]), 'LPh': (-6.2, [4, -4, 1, -26]), 'LQl': (-6.9, [9, -8, -4, -24]), 'LRh': (-5.0, [8, -3, 0, -25])}
+   dif LP LQl 1.1 [-2.7  4.7]
+   dif LPh LQl 0.6 [-4.6  5.3]
+B−C r3 {'LP': (-31.7, [10, -73]), 'LQ': (-14.6, [-8, -21]), 'LR': (-21.8, [5, -49]), 'LPh': (-24.1, [16, -64]), 'LQl': (-41.6, [-8, -75]), 'LRh': (-27.3, [10, -65])}
+   dif LP LQl 9.8 [-11.4  33.6]
+   dif LPh LQl 17.5 [-8.5 44.2]
+
+SIN COMPRAS DUDOSAS
+sin cuentas mezcladas (YELP, ETSY, TMUS y CHD 2023) 1012 {'LP': (68.6, 6.4), 'LQ': (62.1, 10.8), 'LR': (67.2, 5.9)} B−C 1a {'LP': (-5.6, [7, -6, 0, -23]), 'LQ': (-11.2, [2, -6, -5, -36]), 'LR': (-7.2, [6, -4, -2, -29])} 3a {'LP': -30.7, 'LQ': -14.6, 'LR': -20.8}
+ganancia limpia y de analistas a menos de 10% 567 {'LP': (72.1, 4.2), 'LQ': (62.3, 8.8), 'LR': (70.9, 3.9)} B−C 1a {'LP': (-0.7, [19, 3, -3, -22]), 'LQ': (-5.8, [6, -2, -8, -19]), 'LR': (-0.2, [18, 5, -3, -21])} 3a {'LP': 17.4, 'LQ': -18.8, 'LR': 13.6}
+sin MU, WDC, STX 1017 {'LP': (68.6, 6.4), 'LQ': (62.3, 10.4), 'LR': (67.6, 5.9)} B−C 1a {'LP': (-6.7, [7, -4, -1, -29]), 'LQ': (-10.2, [2, -7, -6, -30]), 'LR': (-7.1, [6, -3, -2, -29])} 3a {'LP': -10.0, 'LQ': -29.8, 'LR': -14.2}
+sin semiconductores 978 {'LP': (68.7, 6.2), 'LQ': (62.8, 9.8), 'LR': (67.7, 5.7)} B−C 1a {'LP': (-4.0, [4, -3, -2, -15]), 'LQ': (-8.8, [-1, -2, -7, -25]), 'LR': (-5.3, [4, -1, -3, -21])} 3a {'LP': -24.7, 'LQ': -1.0, 'LR': -11.4}
+cambio real propio de pe n 690 corr con esperado 0.5 con cambio real de ganancia 0.65 mediana de c/gr si |gr|>20% 0.97
+cambio real propio de pf n 658 corr con esperado 0.28 con cambio real de ganancia 0.4 mediana de c/gr si |gr|>20% 0.64
+cambio real propio de ev n 532 corr con esperado 0.54 con cambio real de ganancia 0.74 mediana de c/gr si |gr|>20% 0.63
+
+CAÍDAS, con lo publicado al 30 de junio (acierto/graves; % que cada una llama barata; exceso 1a de las que llama baratas)
+cayó >10%                      n 244 {'P': (52, 17, 44, -6), 'Q': (35, 30, 61, -6), 'R': (48, 16, 44, -6), 'Ph': (61, 12, 35, -5), 'Ql': (44, 20, 49, -5), 'Rh': (57, 12, 35, -5)}
+cayó >25%                      n 136 {'P': (44, 27, 43, -11), 'Q': (24, 46, 64, -7), 'R': (36, 26, 42, -11), 'Ph': (59, 21, 29, -13), 'Ql': (35, 34, 50, -8), 'Rh': (51, 20, 29, -13)}
+cayó >10%, no esperado         n  98 {'P': (48, 20, 48, -15), 'Q': (39, 23, 53, -15), 'R': (48, 19, 47, -14), 'Ph': (43, 19, 48, -15), 'Ql': (43, 18, 46, -15), 'Rh': (43, 18, 47, -15)}
+cayó >10%, esperado            n 146 {'P': (55, 14, 42, 0), 'Q': (33, 35, 66, -1), 'R': (48, 14, 42, 0), 'Ph': (74, 8, 27, 7), 'Ql': (45, 22, 51, 1), 'Rh': (66, 8, 27, 7)}
+esperaban >+10% y cayó >10%    n  22 {'P': (41, 41, 68, -1), 'Q': (50, 32, 59, 4), 'R': (41, 36, 64, 1), 'Ph': (32, 45, 73, -4), 'Ql': (50, 36, 64, 0), 'Rh': (32, 41, 68, -2)}
+cíclicas que cayeron >10%      n  82 {'P': (59, 12, 38, 3), 'Q': (33, 26, 56, 7), 'R': (52, 12, 38, 3), 'Ph': (73, 11, 30, 3), 'Ql': (41, 17, 48, 8), 'Rh': (70, 11, 30, 3)}
+subió >10%                     n 466 {'P': (70, 5, 37, 2), 'Q': (64, 8, 31, -3), 'R': (69, 4, 35, -1), 'Ph': (75, 5, 42, 1), 'Ql': (70, 4, 38, 1), 'Rh': (75, 4, 40, 1)}
+margen usando solo los 4 años como datos (t con 3 grados):
+   acierto LP LQ [ 6.  14.4  4.8  1.1] +6.6 [-2.3;15.5]
+   acierto LR LQ [ 4.6 14.   2.2  0. ] +5.2 [-4.6;15.0]
+   acierto LPh LQl [ 5.1 14.4  6.7  1.5] +6.9 [-1.7;15.6]
+   B−C 1a LP LQ [ 4.9 -0.3  4.9 12.6] +5.5 [-2.9;14.0]
+   B−C 1a LPh LQl [-4.1  4.2  4.7 -2.3] +0.6 [-6.5;7.8]
+   B−C 1a LR LQ [3.8 1.6 3.5 7.2] +4.0 [0.3;7.7]
+B contra S&P y contra promedio igual (1a, puntos): {'LP': {'2022': (4, 9), '2023': (-13, 0), '2024': (-7, -5), '2025': (-2, 1)}, 'LQ': {'2022': (4, 10), '2023': (-11, 2), '2024': (-9, -6), '2025': (-9, -6)}, 'LR': {'2022': (3, 9), '2023': (-12, 1), '2024': (-8, -5), '2025': (-8, -5)}}
+muestra contra promedio igual del índice (1a): {'2022': np.float64(8.7), '2023': np.float64(2.9), '2024': np.float64(-3.9), '2025': np.float64(8.7)}
+esperado − real (mediana): -0.017 cíclicas 0.035
+LAS 29 QUE R FRENA
+       emp  anio     g     gr  LQ   LP  LV    r1     r3
+21     NUE  2023 -0.50  -0.37   1 -1.0   0 -0.02   0.42
+22     NUE  2024 -0.25  -0.52   1 -1.0  -1 -0.17    NaN
+62    BKNG  2022  0.94   0.99  -1  1.0   1  0.54   2.35
+86      GM  2023 -0.19  -0.02   1 -1.0   0  0.22   1.06
+156     GE  2024  0.66   0.48  -1  1.0   1  0.63    NaN
+201    UAL  2023  2.43   2.84  -1  1.0   1 -0.11   1.48
+214   NVDA  2024  0.93   1.49  -1  1.0   1  0.28    NaN
+222   INTC  2022 -0.37  -0.77   1 -1.0  -1 -0.07  -0.36
+246   FSLR  2024  0.75   0.51  -1  1.0   1 -0.27    NaN
+298    WDC  2023 -0.70  -1.30   1 -1.0  -1  1.00  21.38
+356   MDLZ  2025 -0.16  -0.45   1 -1.0  -1 -0.11    NaN
+374    LLY  2025  0.79   0.74  -1  1.0   0  0.55    NaN
+380   ABBV  2023 -0.20  -0.09   1 -1.0   0  0.32   1.08
+435    EMR  2023 -0.22   0.32   1 -1.0   1  0.24   0.67
+521    BTU  2024 -0.21  -0.63   1 -1.0  -1 -0.38    NaN
+532    KSS  2025 -0.72   0.15   1 -1.0   1  1.15    NaN
+539    VLO  2024 -0.33  -0.67   1 -1.0  -1 -0.12    NaN
+590      M  2025 -0.23  -0.00   1 -1.0   1  1.10    NaN
+667    MAR  2022  0.72   1.33  -1  1.0   1  0.36   1.07
+671    LUV  2023  1.48  -0.31  -1  1.0  -1 -0.19   0.52
+729    STX  2023 -0.41  -1.30   1 -1.0  -1  0.73  15.72
+730    STX  2025  4.23  56.53  -1  1.0   1  5.74    NaN
+776      J  2025 -0.17   0.29   1 -1.0   1 -0.03    NaN
+840     CE  2023 -0.24  -0.52   1 -1.0  -1  0.19  -0.59
+876    ARW  2024 -0.31  -0.43   1 -1.0  -1  0.06    NaN
+993    MGM  2025 -0.13  -0.69   1 -1.0  -1  0.39    NaN
+999    RHI  2023 -0.19  -0.40   1 -1.0  -1 -0.13  -0.53
+1039    ON  2025 -0.37  -0.40   1 -1.0  -1  0.80    NaN
+1052   DHI  2023 -0.41  -0.14   1 -1.0   0  0.17   0.38
+
+A MANO
+LIN 2022 {'pe': 45.97, 'pf': 34.2, 'ev': 16.17, 'pb': 2.61} hoy {'pe': 37.45, 'pf': 21.58} {'e0': 10.69, 'fy': 10.69, 'ltm': 11.13, 'k_ltm': 1.041, 'g': 0.11, 'g_hoy': 0.136, 'gr': 0.275, 'pQ': 68.271, 'pQl': 71.783, 'pP': 71.055, 'pPh': 73.071, 'pV': 82.013, 'r1': 0.345} 2022-06-30
+NUE 2023 {'pe': 6.7, 'pf': 11.21, 'ev': nan, 'pb': 1.64} hoy {'pe': 5.42, 'pf': 5.07} {'e0': 28.73, 'fy': 28.73, 'ltm': 25.51, 'k_ltm': 0.888, 'g': -0.504, 'g_hoy': -0.454, 'gr': -0.37, 'pQ': 83.411, 'pQl': 75.662, 'pP': 30.643, 'pPh': 36.551, 'pV': 46.411, 'r1': -0.024} 2023-07-01
+MU 2023 {'pe': 7.94, 'pf': 17.49, 'ev': 3.71, 'pb': 1.4} hoy {'pe': 7.96, 'pf': 22.2} {'e0': 8.34, 'fy': 8.34, 'ltm': -1.93, 'k_ltm': -0.231, 'g': -0.967, 'g_hoy': -0.961, 'gr': -1.374, 'pQ': 40.6, 'pQl': 1.799, 'pP': 2.042, 'pPh': 2.082, 'pV': 1.799, 'r1': 1.096} 2023-06-01
+YELP 2022 {'pe': 56.53, 'pf': 16.92, 'ev': 27.48, 'pb': 3.19} hoy {'pe': 49.6, 'pf': 10.67} {'e0': 0.5, 'fy': 0.5, 'ltm': 0.57, 'k_ltm': 1.14, 'g': 3.797, 'g_hoy': 3.889, 'gr': 0.885, 'pQ': 76.71, 'pQl': 85.93, 'pP': 100.0, 'pPh': 100.0, 'pV': 98.875, 'r1': 0.311} 2022-06-30
+STX 2025 {'pe': 13.41, 'pf': 17.74, 'ev': 12.54, 'pb': 31.71} hoy {'pe': 91.43, 'pf': 46.13} {'e0': 1.28, 'fy': 1.28, 'ltm': 6.56, 'k_ltm': 5.125, 'g': 4.231, 'g_hoy': 6.533, 'gr': 56.532, 'pQ': 5.288, 'pQl': 69.21, 'pP': 66.505, 'pPh': 84.479, 'pV': 100.0, 'r1': 5.741} 2025-06-27
+
+EXTRAS
+ejercicio cerrado hace >270 días: 133  >=300: 83 de 1021
+la etiqueta de Q cambia al ponerlo al día: 16.2 %; de cara a barata o al revés: 12 | frenadas por R al día: 29
+B−C 1a P−Q sin STX 2025: 2.7 [-0.7  6.4]
+29 frenadas: aciertan P, Q, R [np.int64(19), np.int64(5), np.int64(5)]
+valor en bolsa compra/cierre contra precio: mediana -0.001  >15%: 6 de 1021
+   e    a     d
+   T 2022 -0.24
+  GE 2024 -0.20
+ ANF 2024 -0.20
+ KSS 2025  0.17
+ AMD 2022  0.35
+SPGI 2022  0.41

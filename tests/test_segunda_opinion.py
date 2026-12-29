@@ -22,6 +22,7 @@ def chk(c, t):
 import calcular_adelantados as K      # noqa: E402
 from data import adelantado as AD, adr, paquetes_yahoo as PY      # noqa: E402
 from config import ajustes as _AJ      # noqa: E402
+_AJ.VALORACION_CON_ANALISTAS = False      # la segunda opinión es para cuando los analistas no están adentro de la valoración
 from ui import ficha as F      # noqa: E402
 APAGADA = _AJ.SEGUNDA_OPINION is False and F.SEGUNDA_OPINION is False      # en la app está apagada (28/12/2026); acá se enciende para probarla
 

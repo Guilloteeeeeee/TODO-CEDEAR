@@ -1062,6 +1062,19 @@ def leyenda_menos_confiable(row):
     return LEYENDA_ANALISTAS if AD.lado(row.get("score_total")) == "barata" and AD.contradice(row, op) else ""
 
 
+# Guille, 28/12/2026 («hacelo y pasame»): aviso, no leyenda de «poco confiable»: la empresa conserva su rango de Fair Value. Una sola frase: si ya lleva la otra, no va.
+AVISO_VAIVEN = "Valoración menos confiable: beneficios irregulares que no permiten un cálculo fiable."      # los dos textos son de Guille, 28/12/2026, 21:46
+AYUDA_VAIVEN = "Cuanto más oscila la ganancia de una empresa año a año, más cuesta valorarla correctamente."
+
+
+def aviso_vaiven(row):
+    """El aviso, o "": su ganancia cambió de un año a otro, en promedio, 3 % o más de lo que vale en bolsa (data/limpieza.vaiven). No va en las sobrevaloradas (puntaje de
+    menos de 42): ahí, con lo que esperan los analistas, la valoración se equivoca igual con o sin vaivén (12 y 12 de cada 100; lo encontró el revisor, panel_9.py)."""
+    from data.limpieza import VAIVEN
+    v, s = _n(row.get("vaiven_ganancia")), _n(row.get("score_total"))
+    return AVISO_VAIVEN if v is not None and v >= VAIVEN and s is not None and s >= 42 and not leyenda_menos_confiable(row) else ""
+
+
 AYUDA_ZONA = "Entre estos precios la consideramos Razonablemente Valuada. No es un pronóstico ni un margen de error."
 
 
@@ -1086,7 +1099,7 @@ def _tile_valoracion(row):
     if op := _segunda_opinion(row):
         otra = _texto_categoria(op["categoria"], op["color"], True)
         bloque_cat = bloque_cat[:-6] + f'<div class="sg"><span>Con lo que esperan los analistas {_ayuda(AYUDA_SEGUNDA)}</span>{otra}</div></div>'
-    ley = "".join(f'<div class="fch-sub" style="margin:10px 0 0;text-align:justify">{x}</div>' for x in (leyenda_menos_confiable(row),) if x)
+    ley = "".join(f'<div class="fch-sub" style="margin:10px 0 0;text-align:justify">{x}</div>' for x in (leyenda_menos_confiable(row), aviso_vaiven(row) and f"{AVISO_VAIVEN} {_ayuda(AYUDA_VAIVEN)}") if x)
     pierde = pierde_sin_valor(row) or row.get("por_ventas") is True
     if not (precio and fv and precio > 0 and fv > 0):
         cuerpo = f'<div class="stats">{bloque_cat}</div>{ley}<div class="fch-sub" style="margin:10px 0 0">Sin Fair Value: {"la empresa pierde dinero" if pierde else "faltan datos para calcularlo"}.</div>'

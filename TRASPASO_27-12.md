@@ -44,6 +44,7 @@ Antes de recomendarle algo que sale de una medición propia: (1) **misma vara**:
 - **Manual interno al día con la 1.5.144.** Al publicar la 1.5.145 hay que tocar: versión, negocios vendidos (2.3), REIT, Constellation en «cifras de la propia empresa», calendario del valor estimado (Berkshire y Constellation), cuadernos de decisiones y número de pruebas (104).
 - **Analistas:** recomendado no encenderlos en el puntaje y mostrar la segunda opinión en fotos (`auditoria/pronosticos/LEEME.md`, última sección). Decide él.
 - **Analistas, 17:56:** Guille preguntó por qué dejarla fuera si probaba mejor. Se probó un freno (nadie pasa de cara a barata ni al revés; queda en razonable): 66,7 contra 61,9 y menos errores graves (`auditoria/pronosticos/LEEME.md`, última sección). Recomendación nueva: encenderla con el freno, primero en fotos y con revisor. Sigue apagada; espera su sí.
+- **28/12, 18:08 a 18:45:** (1) cíclicas, probado con 14 años: el problema existe (la etiqueta no se distingue del azar) y normalizar no lo arregla (`auditoria/prueba_historica/LEEME.md`); (2) revisor de los analistas: la propuesta entera acierta más, el freno no convence y ninguna rinde más (`auditoria/pronosticos/LEEME.md`); (3) segunda pasada de la bibliografía. Falta: pronósticos de 2007 y 2019 (web.archive.org, si Guille lo habilita), el 25 % de lo extraordinario y los cortes de las categorías. Nada de esto está en la app.
 - **Biblioteca «con todo»** (17:52): primera revisión de las reglas de la app en `auditoria/bibliografia/LEEME.md`. Lo que no coincide con los libros: las cíclicas (la app no normaliza la ganancia al medio del ciclo). Decide él si se estudia antes del Score de Calidad.
 - **Encontrado, sin tocar:** la mediana del P/FCF de Block cuenta un año de 7.387 veces; con el tope de 2.000 del P/E bajaría de 69 a 34 (no cambia de categoría).
 
@@ -73,3 +74,25 @@ Planilla de las 348: https://claude.ai/artifact/KtNAFCgrgWR1oJPJZgokoc · Engran
 - **Textos que ya no van:** las frases de «por qué va solo con historia» (Guille: «en estos casos no pongas nada»).
 - **El sector o la industria:** no entran como tercer tercio del puntaje (van al Score de Calidad; tanteo en la rama `tanteo-sector`), pero **siguen como referencia** cuando un múltiplo tiene menos de 3 años de historia propia. Eso no se toca.
 - **Publicada también la v1.5.144 (28/12, a la tarde; Guille: «listo, publica todo como versión 144»).** Seguir desde esa. (a) Las 21 de valor estimado dicen «Fair Value estimado». (b) «Ganancia muy baja que amplifica artificialmente el múltiplo», en todas las que tienen ese problema: Palo Alto, Dow, TripAdvisor, Tesla y Ternium (regla en README.md; ningún puntaje cambia). (c) El «?» de los analistas, apagado, dice «supuestos futuros».
+
+## 28/12/2026, cerca de las 19:20: «seguí investigando todo lo que puedas»
+- Hecho: prueba nueva con 14 años de balances trimestrales, incluidos 2015 y 2020 (`auditoria/prueba_historica/LEEME.md`, última sección; `panel_1.py` a `panel_7.py`), tercera pasada de bibliografía y revisor independiente. **Nada cambió en la app; llaves apagadas; nada publicado.**
+- En una línea: usar un pronóstico acierta más (50 → 57 de cada 100) y los errores graves bajan de 16 a 10; pidiendo además 15 % de margen, a 6. Antes de una crisis empata con la app y llama baratas a más empresas. Para elegir qué comprar, ninguna sirve.
+- **Corrige lo dicho a la tarde:** «en las cíclicas no se distingue del azar» salía de usar el último ejercicio cerrado.
+- Guille dijo que por ahora no opina. Cuando quiera decidir: (1) analistas solos o con el modelo propio; (2) pedir más margen, a todas o según lo previsible que sea la empresa; (3) qué avisar en las cíclicas. El margen según lo previsible de cada empresa ya se probó (`panel_8.py`): casi igual que el mismo margen a todas; lo que sí separa es avisar qué empresas son poco previsibles. Falta probar la cuenta con la ganancia ya limpia.
+- Datos fuera del repositorio: `/home/claude/datos_pruebas/ciclo` (panel.pkl, pron.pkl, notas.pkl, con_analistas.pkl) y `ciclo3/q.json`.
+
+## 28/12/2026, cerca de las 20:25: la propuesta de los analistas, lista para publicar (v1.5.146, rama `encendida-146`)
+- Guille: «ok, entonces, para que mi propuesta se ponga en marcha, ¿qué hacemos? Creo que ya es hora». Se preparó encendida en una rama aparte; pruebas en verde y control en PASA. **Falta su sí expreso para publicar.** `main`, TODO-CEDEAR y `taller-segunda-opinion` siguen con la llave apagada.
+- Planilla con las 79 que cambian: https://claude.ai/artifact/Tq2PabfGG7uDGC5snZYUEv
+- Al publicar: juntar `encendida-146` en `main`, copiar a TODO-CEDEAR con `git archive`, zip, y poner al día los dos manuales (qué compara la valoración, la columna «Esperado por analistas», el Fair Value proyectado).
+- Le quedan para decidir, sin frenar la publicación: (1) la columna «Calidad de la Empresa» muestra el puntaje de precio, y con los analistas Broadcom pasa de 35 a 80 de «calidad»; (2) renovar los pronósticos una vez por mes y no cada tres; (3) el aviso de ganancia poco previsible (de acuerdo en hacerlo después); (4) 27 informes cuyo Fair Value escrito queda del otro lado: llevan su fecha.
+
+## 28/12/2026, cerca de las 22: cerrado todo lo chico de la 1.5.146 (rama `encendida-146`)
+- Guille: los 27 informes quedan como están; pronósticos una vez por mes («sí, ok»); el aviso, «hacelo y pasame»; la columna «Calidad» queda como está por ahora; las ocho de chips, ok. Quiere que su próximo mensaje sea solo encender o no.
+- **Hecho:** aviso de ganancia que cambia mucho (27 empresas), tarea del día 14, recordatorio del día 1 sin `bajar_estimaciones.bat`, textos que hablaban solo de la historia, notas para los informes nuevos.
+- **Idea nueva suya:** proyectar la ganancia 5 años y traerla a hoy. Medida y contada: con el CAGR empeora; se podría hacer aparte, con rango y solo en las estables. Preliminar; no frena la 1.5.146. Ofreció (se le pidió) su Excel viejo.
+- **Al publicar, con su sí:** juntar en `main`, `git archive` a TODO-CEDEAR, zip y los dos manuales (qué compara la valoración, columna «Esperado por analistas», «Fair Value estimado según múltiplos proyectados», el aviso nuevo y la renovación mensual).
+
+## 28/12/2026, 22:20: publicada la v1.5.146 con el sí de Guille
+«Encender la propuesta, publicalo en la 146 con aviso nuevo incluido y avisame así cerramos esta charla.» Los dos textos del aviso son de él. La tarea del día 14 dice siempre cuántos pronósticos se consiguieron y cuáles no. El Sticker Price de Phil Town se probó y no se adopta. Seguir desde `main`. Lo que sigue: Score de Calidad; la idea de los 5 años (aparte, con rango, preliminar) y TODO-CEDEAR a privado, al final.

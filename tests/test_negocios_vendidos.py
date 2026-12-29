@@ -72,10 +72,16 @@ CS.conservar_medianas([nueva], {"JCI": R["JCI"]}, "2026-12-29")
 ver("mediana conservada, sin el ajuste adentro", nueva["per_mediana"] == R["JCI"]["negocio_vendido"]["antes"]["per_mediana"], nueva["per_mediana"])
 ver("la fila anterior no se toca", R["JCI"]["negocio_vendido"] is not None)
 
-# 5) lo decidido, en el caché
+# 5) lo decidido: contra su historia, sin lo que esperan los analistas (esa parte la mira test_con_analistas.py)
+import pandas as pd
+from config import ajustes as AJ
+from scoring import engine as E
+llave, AJ.VALORACION_CON_ANALISTAS = AJ.VALORACION_CON_ANALISTAS, False
+HISTORIA = {r["ticker"]: r for r in E.score_dataframe(pd.DataFrame([{k: v for k, v in r.items() if k not in ("adelanto", "sin_adelanto")} for r in R.values()])).to_dict(orient="records")}
+AJ.VALORACION_CON_ANALISTAS = llave
 for t, cat, desde, hasta in (("JCI", "PARECE BIEN VALUADA", 53, 58), ("OXY", "PARECE BIEN VALUADA", 52, 58), ("AIG", "TENDENCIA A INFRAVALORADA", 64, 69), ("MMM", "PODRÍA ESTAR SOBREVALORADA", 24, 29),
                              ("AEG", "TENDENCIA A SOBREVALORADA", 34, 39), ("CEG", "PARECE BIEN VALUADA", 50, 57.9)):
-    ver(f"{t}: {cat}", R[t]["categoria"] == cat and desde <= R[t]["score_total"] <= hasta, (R[t]["categoria"], R[t]["score_total"]))
+    ver(f"{t}: {cat}", HISTORIA[t]["categoria"] == cat and desde <= HISTORIA[t]["score_total"] <= hasta, (HISTORIA[t]["categoria"], HISTORIA[t]["score_total"]))
 
 # 6) REIT: el precio de hoy, el de cada cierre y el FFO de la empresa
 D = RT.leer()

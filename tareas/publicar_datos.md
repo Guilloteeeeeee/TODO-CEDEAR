@@ -1,6 +1,6 @@
 # Publicar solo datos (tareas programadas)
 
-Guille, 25/12/2026, punto 14: «¿Por qué esperaría mi OK? ¿Acaso no es información que debería estar en la app?» y «14 ok». Las renovaciones trimestrales de **datos** se publican solas si pasan los controles, y el mail le cuenta qué cambió. Todo lo demás (código, textos, diseño, metodología, versiones) sigue necesitando su sí expreso.
+Guille, 25/12/2026, punto 14: «¿Por qué esperaría mi OK? ¿Acaso no es información que debería estar en la app?» y «14 ok». Las renovaciones de **datos** (las trimestrales y, desde el 28/12/2026, la mensual de los pronósticos) se publican solas si pasan los controles, y el mail le cuenta qué cambió. Todo lo demás (código, textos, diseño, metodología, versiones) sigue necesitando su sí expreso.
 
 Guille, 27/12/2026: «Todo lo que es error de datos: corregido, publicado y después me avisás, no esperes mi ok». Las correcciones de **errores de datos** (una cifra mal leída, una unidad, una moneda, un período) se publican igual, con los puntos 2 a 4, aunque para corregirlas haya que tocar el código que lee el dato y su prueba. No entra acá lo que cambie una definición, un puntaje a propósito, un texto o el diseño. Después se le cuenta qué era, qué quedó y si cambió algún puntaje.
 

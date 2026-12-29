@@ -28,6 +28,7 @@ RUTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "limpieza_sa.jso
 UMBRAL = 0.25
 TASA_RESPALDO, TASA_MAX = 0.21, 0.85
 MIN_ANIOS, ULTIMOS = 3, 5
+VAIVEN, MIN_VAIVEN = 0.03, 4      # aviso de ganancia que cambia mucho de un año a otro: 3 % del valor en bolsa por año, con 4 ejercicios o más
 NO_LIMPIAR = {"TCOM": "Stock Analysis reparte la ganancia de sus inversiones en dos renglones y la limpia da pérdida (Guille, 22/12/2026)"}
 # Errores de Stock Analysis confirmados contra el informe oficial: {empresa: {período: {fila: (lo que trae mal, lo que va)}}}. Si la página cambia y ya no trae
 # el número malo, vale el de ella.
@@ -216,18 +217,49 @@ def pierde(x, con_limpia=True):
     return bool((op is not None and op < 0) or (g is not None and g < 0))
 
 
+def _las_del_pe(x, con_limpia=True):
+    """{período: ganancia} con la que se hace el P/E: la informada, o la limpia cuando se aleja más de 25 %."""
+    x = x or {}
+    if (x.get("inc") or {}).get("EBT Excluding Unusual Items"):
+        return {k: (b if con_limpia and b is not None and se_aleja(a, b) else a) for k, (a, b) in ganancias(x).items()}
+    s = x.get("sin") or {}
+    return dict(s.get("Net Income to Common") or s.get("Net Income") or {})
+
+
 def ganancia_contra_normal(x, con_limpia=True):
     """Ganancia de 12 meses ÷ la de un año normal suyo (mediana de los años con ganancia entre los 5 últimos: los que forman su P/E histórico), sin lo extraordinario
     cuando lo informado se aleja, como el P/E. None si hoy pierde o si no llega a 3 años con ganancia. Guille, 28/12/2026: la leyenda «ganancia muy baja que amplifica
     artificialmente el múltiplo» va en todas las que tengan ese problema (`ficha._ganancia_baja`)."""
-    x = x or {}
-    if (x.get("inc") or {}).get("EBT Excluding Unusual Items"):
-        g = {k: (b if con_limpia and b is not None and se_aleja(a, b) else a) for k, (a, b) in ganancias(x).items()}
-    else:
-        s = x.get("sin") or {}
-        g = dict(s.get("Net Income to Common") or s.get("Net Income") or {})
+    g = _las_del_pe(x, con_limpia)
     ys = [g[k] for k in sorted((k for k in g if k != "hoy"), reverse=True)[:ULTIMOS] if g[k] is not None and g[k] > 0]
     return round(g["hoy"] / _st.median(ys), 3) if (g.get("hoy") or 0) > 0 and len(ys) >= MIN_ANIOS else None
+
+
+def vaiven(fila, x, filas=None, paquete=None, propias=None):
+    """Cuánto cambia la ganancia de un año a otro: promedio de los cambios (sin signo) entre sus últimos 5 ejercicios ÷ su valor en bolsa. Desde `VAIVEN` (3 %) la ficha
+    avisa que la valoración es menos confiable (`ficha.aviso_vaiven`). La ganancia es la misma con la que se hace el P/E. None: menos de 4 ejercicios, sin valor en bolsa, o
+    un REIT (no se valora por su ganancia). Guille, 28/12/2026 («hacelo y pasame»); medición y bibliografía: auditoria/prueba_historica/LEEME.md y panel_9.py."""
+    from data import cifras_empresa as CE, control_e2 as E2
+    if "REITs" in (fila.get("grupo_valuacion"), fila.get("sector")):
+        return None
+    t, mc = fila.get("ticker"), _num(fila.get("market_cap"))
+    propia = (propias if propias is not None else CE.leer()).get(t)
+    if propia and fila.get("cifras_empresa") and len(propia["anios"]) >= MIN_VAIVEN:      # E.ON, Bayer, Berkshire…: la ganancia que publica la empresa, contra su propio valor en bolsa (misma moneda)
+        g, hoy, pe = {k: a.get("neto") for k, a in propia["anios"].items()}, (propia.get("hoy") or {}).get("neto"), _num(fila.get("per_actual"))
+        base = hoy * pe if hoy and pe and hoy > 0 else None
+    else:
+        g, usd = _las_del_pe(x, t not in NO_LIMPIAR), E2.usd_de_sa(fila, x, filas)
+        base = mc / 1e6 / usd if mc and usd else None
+        if not [k for k in g if k != "hoy"]:               # Stock Analysis no la trajo (Apple, Netflix…): la de los estados guardados
+            r = ((paquete or {}).get("estados") or {}).get("resultados") or {}
+            n = next((f[1] for f in r.get("filas") or [] if f[0] == "Resultado neto"), None) or []
+            g = {str(a): v / 1e6 for a, v in zip(r.get("anios") or [], n) if not isinstance(a, str) and v is not None}
+            usd = E2._usd_por_moneda(fila)
+            base = mc / 1e6 / usd if mc and usd else None
+    ys = [g[k] for k in sorted(k for k in g if k != "hoy")[-ULTIMOS:] if g[k] is not None]
+    if len(ys) < MIN_VAIVEN or not base or base <= 0:
+        return None
+    return round(sum(abs(b - a) for a, b in zip(ys, ys[1:])) / (len(ys) - 1) / base, 4)
 
 
 def se_aleja(informado, limpio, umbral=UMBRAL):
@@ -432,6 +464,7 @@ def aplicar(filas, paquetes, sector_config, datos=None, registro=None, hoy=None)
         RT.aplicar(r, ffo)                   # 28/12/2026: P/FFO y P/AFFO con el precio de cada fecha y el FFO que publica la empresa
         CE.aplicar(r, empresas=propias)      # 25/12/2026 (E.ON): las cifras ajustadas que publica la empresa mandan sobre las contables
         r["ganancia_vs_normal"] = None if r.get("cifras_empresa") else ganancia_contra_normal(x, t not in NO_LIMPIAR)
+        r["vaiven_ganancia"] = vaiven(r, x, filas, (paquetes or {}).get(t), propias)
     return hecho
 
 

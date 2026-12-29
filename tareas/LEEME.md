@@ -4,17 +4,18 @@ Las corre Claude solo, en la nube, en las fechas de abajo. El detalle de cada un
 
 | Tarea | Cuándo | Instructivo |
 |---|---|---|
+| Lo que esperan los analistas (mueve la valoración si `VALORACION_CON_ANALISTAS` está encendida) | día 14 de cada mes, 18:26 | `renovacion_pronosticos.md` |
 | Datos del score de dividendos | 28 de febrero, mayo, agosto y noviembre, 17:43 | `renovacion_dividendos.md` |
 | Valor estimado, escisiones y cifras ajustadas | 2 de marzo, junio, septiembre y diciembre, 17:19 | `renovacion_valor_estimado.md` |
 | Alertas de datos (mail diario, solo si hay algo nuevo) | todos los días, 8:37 | en la propia tarea |
 | Recordatorio de lo que corre Guille en su PC | día 1 de cada mes, 8:37 | en la propia tarea |
 | Tabla de cobertura de intereses de Damodaran | 15 de enero, 9:32 | en la propia tarea |
 
-Las dos primeras publican solas los **datos** si pasan todos los controles (`publicar_datos.md`; Guille, 25/12/2026, punto 14: «ok») y el mail le cuenta qué cambió.
+Las tres primeras publican solas los **datos** si pasan todos los controles (`publicar_datos.md`; Guille, 25/12/2026, punto 14: «ok»; la mensual, 28/12/2026) y el mail le cuenta qué cambió.
 
-## Texto de las dos tareas trimestrales (por si hay que volver a crearlas)
+## Texto de las tres tareas (por si hay que volver a crearlas)
 
-Las dos dicen lo mismo, cambia el instructivo (`renovacion_dividendos.md` o `renovacion_valor_estimado.md`):
+Las tres dicen lo mismo, cambia el instructivo (`renovacion_pronosticos.md`, `renovacion_dividendos.md` o `renovacion_valor_estimado.md`):
 
 > RENOVACIÓN TRIMESTRAL para Guille (app TodoCedears): [qué renueva]. Esta corrida no habla con él en vivo: el resumen final ES el mail que le llega, así que tiene que poder leerse solo.
 >

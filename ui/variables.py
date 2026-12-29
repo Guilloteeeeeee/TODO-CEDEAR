@@ -25,7 +25,8 @@ AYUDA_BASE = {
     "fv_upside": ("Una estimación: si la empresa cotiza barata, razonable o cara frente a sus propios múltiplos históricos y frente a lo proyectado por analistas para los próximos 12 meses."
                   if getattr(_aj, "VALORACION_CON_ANALISTAS", False) else
                   "Una estimación (no una recomendación) de si la empresa cotiza barata, razonable o cara frente a sus propios múltiplos históricos."),
-    "score_total": "De 0 (más cara) a 100 (más barata). Hoy mide el precio contra su historia; más adelante sumará la calidad del negocio.",
+    "score_total": ("De 0 (más cara) a 100 (más barata). Hoy mide el precio contra su historia" + (" y contra lo proyectado por analistas" if getattr(_aj, "VALORACION_CON_ANALISTAS", False) else "")
+                    + "; más adelante sumará la calidad del negocio."),
     "seg_div": "Estima el riesgo de que la empresa recorte su dividendo, con un puntaje de 0 a 100.",      # v1.5.119 (frase de la maqueta del 10/11/2026)
 }
 

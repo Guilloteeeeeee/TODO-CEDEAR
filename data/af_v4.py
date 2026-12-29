@@ -704,7 +704,20 @@ def valuacion_hoy_texto(row, af=None, dam=None):
     ctx = contexto(row, af, dam)
     if not ctx:
         return "(sin datos)"
-    return "\n".join(f"- {{{k}}} = {v}" for k, v in sorted(ctx.items()) if not k.startswith("_"))
+    return "\n".join([f"- {{{k}}} = {v}" for k, v in sorted(ctx.items()) if not k.startswith("_")] + _notas_del_fair_value(row))
+
+
+def _notas_del_fair_value(row):
+    """Lo que tiene que saber quien escribe un informe nuevo (28/12/2026; son instrucciones, no van en el texto): el Fair Value cuenta lo que esperan los analistas y puede
+    quedar de un lado cuando el múltiplo de hoy queda del otro; y si la ganancia de la empresa cambia mucho de un año a otro."""
+    from ui import ficha as FI
+    r, out = row or {}, []
+    if FI.usa_analistas(r) and (f := FI.frase_analistas(r)):
+        out.append(f"- PARA VOS, no es un marcador: el Fair Value de la app aplica sus múltiplos históricos a lo que los analistas esperan para los próximos 12 meses. {f} "
+                   "Si el múltiplo de hoy queda de un lado de su mediana y el Fair Value del otro, explicalo con eso en una oración.")
+    if FI.aviso_vaiven(r):
+        out.append("- PARA VOS, no es un marcador: su ganancia cambia mucho de un año a otro; la ficha avisa que la valoración es menos confiable. No presentes el Fair Value como un número firme.")
+    return out
 
 
 def armar_prompt(ticker, bloque, row=None, anterior=None, ruta=None):

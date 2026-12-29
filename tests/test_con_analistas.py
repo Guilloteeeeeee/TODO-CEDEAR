@@ -1,4 +1,4 @@
-"""La valoración con lo que esperan los analistas (27/12/2026, propuesta de Guille; config/ajustes.VALORACION_CON_ANALISTAS, apagada), encendida solo en esta prueba.
+"""La valoración con lo que esperan los analistas (27/12/2026, propuesta de Guille; config/ajustes.VALORACION_CON_ANALISTAS), encendida y apagada.
 Que el puntaje, la categoría, el Fair Value, la zona, la tabla de múltiplos y la frase de cada una de las 348 digan lo mismo, y que con la llave apagada no cambie nada."""
 import json
 import os
@@ -10,7 +10,8 @@ os.chdir(RAIZ)
 sys.path.insert(0, RAIZ)
 from config import ajustes  # noqa: E402
 
-APAGADA = ajustes.VALORACION_CON_ANALISTAS is False
+ENCENDIDA = ajustes.VALORACION_CON_ANALISTAS is True      # la prueba mira las dos posiciones de la llave, esté como esté en la app
+ajustes.VALORACION_CON_ANALISTAS = False
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scoring import engine as E  # noqa: E402
@@ -41,10 +42,8 @@ def puntuar(filas):
 
 
 cache = json.load(open("data/cache_datos.json", encoding="utf-8"))["data"]
-ver(APAGADA, "la llave está apagada hasta que Guille la encienda")
-antes = puntuar(cache)
+antes = puntuar([{k: v for k, v in r.items() if k not in ("adelanto", "sin_adelanto")} for r in cache])
 ver(all("adelanto" not in r and "sin_adelanto" not in r for r in antes.values()), "con la llave apagada no se guarda nada nuevo")
-ver(all((antes[r["ticker"]]["score_total"], antes[r["ticker"]]["fair_value"]) == (r["score_total"], r["fair_value"]) for r in cache), "con la llave apagada, los puntajes de siempre")
 
 ajustes.VALORACION_CON_ANALISTAS = True
 from ui import ficha as F  # noqa: E402
@@ -52,6 +51,8 @@ from ui.numeros import ar  # noqa: E402
 
 ver(F.CON_ANALISTAS, "la ficha lee la llave")
 con = puntuar(cache)
+ver(all(((con if ENCENDIDA else antes)[r["ticker"]]["score_total"], (con if ENCENDIDA else antes)[r["ticker"]]["fair_value"]) == (r["score_total"], r["fair_value"]) for r in cache),
+    "el caché guardado está puntuado con la llave como está en la app")
 dos = puntuar(list(con.values()))
 ver(all((con[t]["score_total"], con[t]["fair_value"], con[t]["categoria"]) == (dos[t]["score_total"], dos[t]["fair_value"], dos[t]["categoria"]) for t in con),
     "volver a puntuar da lo mismo")
@@ -117,6 +118,6 @@ for t in ("KLAC", "TRV", "PFE", "INTC", "RBLX", "O"):
     px = float(r["precio_actual"])
     s = [E.rescorar_fila(dict(r, precio_cache=px, precio_actual=px * z))["score_total"] for z in (0.8, 1.0, 1.25)]
     ver(s[0] >= s[1] >= s[2] and abs(s[1] - r["score_total"]) <= 0.05, f"{t}: con otro precio {s}")
-ajustes.VALORACION_CON_ANALISTAS = False
+ajustes.VALORACION_CON_ANALISTAS = ENCENDIDA
 print(f"OK {ok} MAL {mal}")
 sys.exit(1 if mal else 0)
