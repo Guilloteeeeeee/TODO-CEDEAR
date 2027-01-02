@@ -1137,6 +1137,7 @@ BETA_TXT_PERFIL = {      # v1.5.93: textos de Guille (beta mayor a 1), aprobados
     "agres": "Si bien la naturaleza de tu perfil de riesgo permite más volatilidad, no deberías perder de vista la estabilidad. Por eso tener en cuenta empresas o ETFs con Beta menor a 1 puede ayudar.",
 }
 ARG_RF_MAX = 20.0     # 07/12/2026 (Guille): % de la Renta Fija en Argentina a partir del cual sale el ajuste de bonos con grado de inversión
+GEO_OTROS_DES_MIN = 5                       # v1.5.147 (Guille, 29/12/2026): menos de 5% en otros desarrollados = «bien encaminada», no «muy bien equilibrada»
 ARG_RV_MAX = 20.0     # 07/12/2026 (Guille): % de la Renta Variable en acciones argentinas a partir del cual sale el ajuste de Argentina
 UMBRAL = 5.0          # puntos de diferencia a partir de los cuales se avisa (la devolución es una orientación, no un cálculo fino)
 TARJETA = "[[tarjeta:"            # v1.5.95: prefijo de un párrafo que se muestra como tarjeta («[[tarjeta:oro]]**Oro 3% (GLD).** …»)
@@ -1933,7 +1934,17 @@ def devolucion(res, edad, perfil, nombre=""):
                 aj_geo.append("Ir llevando parte de lo invertido en Argentina hacia otros países desarrollados (Estados Unidos, Europa, Japón, Canadá). **Por qué:** los desarrollados aportan más estabilidad a la cartera.")
             if emer > GE + 10:
                 aj_geo.append("Ir dándole más lugar a países desarrollados frente a los emergentes. **Por qué:** los desarrollados aportan más estabilidad a la cartera.")
-            if not obs_g:
+            # v1.5.147 (Guille, 29/12/2026: «texto ok»): con menos de 5% en otros desarrollados no se dice «muy bien equilibrada», porque Argentina sola ocupa su lugar.
+            # Lo que está en fondos mundiales o «fuera de EE.UU. sin detalle» puede tener desarrollados adentro: se cuenta a favor.
+            otros_des = (g["desarrollados"] + g["fuera_sd"] + g.get("global", 0)) / (base_g + g.get("global", 0)) * 100
+            if not obs_g and otros_des < GEO_OTROS_DES_MIN:
+                _fuera = [f"en {n} ({G(k)})" for k, n in (("argentina", "Argentina"), ("emergentes", "emergentes")) if dg.get(k, 0) > 0]
+                _des = f"tenés apenas {G('desarrollados')}" if dg.get("desarrollados", 0) > 0 else "tenés 0%"
+                f.append(f"**Tu distribución geográfica está bien encaminada**: Estados Unidos tiene el lugar principal ({G('usa')}). "
+                         f"Fuera de Estados Unidos, casi todo está {' y '.join(_fuera)}, y en otros países desarrollados {_des}.")
+                aj_geo.append("Considerar sumar otros países desarrollados (Europa, Japón, Canadá). **Por qué:** tienen monedas y economías más estables, y así la parte "
+                              "de tu cartera que está fuera de Estados Unidos no depende solo de Argentina y de los emergentes.")
+            elif not obs_g:
                 _arg_txt = f", Argentina {G('argentina')}" if dg.get("argentina", 0) > 0 else ""
                 f.append(f"**Tu distribución geográfica está muy bien equilibrada** (Estados Unidos {G('usa')}, Desarrollados No USA {G('desarrollados')}{_arg_txt}, emergentes {G('emergentes')}).")
                 bien.append("**Tu distribución geográfica** está muy bien equilibrada.")

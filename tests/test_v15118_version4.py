@@ -236,12 +236,12 @@ try:
     # 20/12/2026: Yahoo da la capitalización de BSBR al doble (acciones × precio del ADR, que son 2 acciones) → acciones por ADR de la tabla
     # 22/12/2026: la capitalización de BSBR ya viene corregida (opción A de Guille); el respaldo de la tabla se prueba con la de Yahoo al doble
     ep = v(res["BSBR"]["v4"], "eps_payout")
-    chk(ep and 60 < ep["valor"] < 80, f"Santander Brasil: payout con la capitalización corregida (60 a 80 %, no 139 %) ({ep})")
+    chk(ep and 55 < ep["valor"] < 65, f"Santander Brasil: payout por ejercicio, 7.620 ÷ 12.766 millones = 60 % (no 139 %) ({ep})")
     doble = dict(cache, BSBR=dict(cache["BSBR"], market_cap=35080511488.0))
     r2 = C.calcular_todo(["BSBR"], doble, PY.cargar()[0], H.leer("estados.json", {}), H.leer("splits.json", {}), H.leer("dividendos.json", {}),
                          H.leer("precios_mensuales.json", {}), estim)["BSBR"]["v4"]
     ep2 = v(r2, "eps_payout")
-    chk(ep2 and 60 < ep2["valor"] < 80 and any("tabla" in n for n in r2["notas"]) and r2["score"] == s4["BSBR"],
+    chk(ep2 and 55 < ep2["valor"] < 65 and any("tabla" in n for n in r2["notas"]) and r2["score"] == s4["BSBR"],
         f"Santander Brasil: con la capitalización de Yahoo al doble, 2 acciones por ADR de la tabla y el mismo puntaje ({ep2})")
     c1 = json.load(open("data/cet1_bancos.json", encoding="utf-8"))["datos"]
     chk(all(c1[t].get("requisito") for t in ("HSBC", "BCS", "LYG", "SAN", "BBVA", "MUFG", "MFG", "NMR", "KB", "HDB", "ITUB", "BBD", "BSBR")),

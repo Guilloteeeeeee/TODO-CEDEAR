@@ -310,6 +310,51 @@
    ],
    "cargado": "2026-12-25",
    "tipo": "error de Yahoo"
+  },
+  {
+   "ticker": "VIV",
+   "serie": "local",
+   "fecha": "2024-04-11",
+   "valor_original": 0.453835,
+   "valor_corregido": null,
+   "tipo": "extraordinario",
+   "motivo": "devolución de capital, R$ 1.500 millones (asamblea del 24/01/2024): no es un dividendo",
+   "decision": "Guille 29/12/2026",
+   "cargado": "2026-12-29",
+   "fuentes": [
+    "Telefônica Brasil, 20-F de 2024 y de 2025 (SEC, CIK 1066119): capítulo de dividendos y reducción de capital",
+    "Hecho relevante de la asamblea que se nombra en el motivo"
+   ]
+  },
+  {
+   "ticker": "VIV",
+   "serie": "local",
+   "fecha": "2025-02-28",
+   "valor_original": 0.616685,
+   "valor_corregido": null,
+   "tipo": "extraordinario",
+   "motivo": "devolución de capital, R$ 2.000 millones (asamblea del 18/12/2024): no es un dividendo",
+   "decision": "Guille 29/12/2026",
+   "cargado": "2026-12-29",
+   "fuentes": [
+    "Telefônica Brasil, 20-F de 2024 y de 2025 (SEC, CIK 1066119): capítulo de dividendos y reducción de capital",
+    "Hecho relevante de la asamblea que se nombra en el motivo"
+   ]
+  },
+  {
+   "ticker": "VIV",
+   "serie": "local",
+   "fecha": "2026-05-25",
+   "valor_original": 1.251719,
+   "valor_corregido": null,
+   "tipo": "extraordinario",
+   "motivo": "devolución de capital, R$ 4.000 millones (asamblea del 12/03/2026): no es un dividendo",
+   "decision": "Guille 29/12/2026",
+   "cargado": "2026-12-29",
+   "fuentes": [
+    "Telefônica Brasil, 20-F de 2024 y de 2025 (SEC, CIK 1066119): capítulo de dividendos y reducción de capital",
+    "Hecho relevante de la asamblea que se nombra en el motivo"
+   ]
   }
  ],
  "anios": {
@@ -399,9 +444,11 @@
    "motivo": "Ordinario por unidad BD = B + 4 × D. Desde 2024 FEMSA paga además extraordinarios grandes (2024-2026), que no van al dividendo regular. 2021: recorte de 25,9 % (3,101 → 2,299).",
    "fuentes": [
     "Resumen financiero de los informes anuales de FEMSA 2016, 2020 y 2025 («Dividends paid» por acción serie B y serie D)",
-    "Resoluciones de asamblea 2026 (6-K): ordinario Ps. 4,7520 por unidad BD + extraordinario Ps. 8,0597"
+    "Resoluciones de asamblea 2026 (6-K): ordinario Ps. 4,7520 por unidad BD + extraordinario Ps. 8,0597",
+    "FEMSA, 6-K del 27/03/2026: ordinario 47,52 y extraordinario 80,597 pesos por ADR en 2026"
    ],
-   "cargado": "2026-12-07"
+   "cargado": "2026-12-07",
+   "solo_ordinario": true
   },
   "AMX": {
    "moneda": "MXN",
@@ -499,38 +546,44 @@
     "2022": 0.8986,
     "2023": 1.1091,
     "2024": 2.13,
-    "2025": 4.4493
+    "2025": 2.6891,
+    "2026": 2.6891
    },
-   "motivo": "Opción C (Guille 07/12/2026): todo lo pagado en el año. Los números del mensual por año salen de la mediana × cantidad de pagos; las cifras finales se cargan cuando decidas la opción.",
+   "motivo": "Todo lo pagado en el año (opción C, Guille 07/12/2026). 2025 y 2026 van con el promedio de los dos (opción B, Guille 29/12/2026): en diciembre de 2025 adelantó R$ 2,2379 por acción por el impuesto a los dividendos que empezó en 2026. Pagado: 4,4493 en 2025 y 0,9290 en 2026.",
    "fuentes": [
     "Yahoo ITUB4.SA (dividendos_locales.json)",
-    "Itaú RI: JCP mensual R$ 0,01765 bruto (R$ 0,015 neto) y calendario 2026"
+    "Itaú RI, calendario de dividendos y JCP 2026: 12 pagos de 0,018182 + 0,34888 (marzo) + 0,36188 (junio)",
+    "Itaú, 6-K del 05/05/2026: «distribuição antecipada de dividendos ocorrida no final de 2025»",
+    "Hecho relevante del 27/11/2025: R$ 1,8682 + R$ 0,3697 por acción"
    ],
-   "decision": "Guille 07/12/2026",
-   "cargado": "2026-12-07"
+   "decision": "Guille 29/12/2026 (opción B)",
+   "cargado": "2026-12-29"
   },
   "BBD": {
    "moneda": "BRL",
-   "unidad": "por acción (Yahoo, ajustado por bonificaciones)",
+   "unidad": "por acción (Yahoo, ajustado por bonificaciones); año = ejercicio",
    "valores": {
-    "2015": 0.6518,
+    "2015": 0.5902,
     "2016": 0.6825,
     "2017": 0.7048,
     "2018": 0.5955,
     "2019": 1.504,
     "2020": 0.5728,
     "2021": 0.9234,
-    "2022": 0.4167,
-    "2023": 1.694,
-    "2024": 0.8189,
-    "2025": 1.7271
+    "2022": 0.9991,
+    "2023": 1.1116,
+    "2024": 1.1123,
+    "2025": 1.4337,
+    "2026": 1.5928
    },
-   "motivo": "Opción C (Guille 07/12/2026): todo lo pagado en el año. Mensual congelado desde 2022 (R$ 0,018942): con la opción A serían 4 años quietos = congelamiento (techo 79).",
+   "motivo": "Todo lo repartido por cada ejercicio (opción C, Guille 07/12/2026). Por ejercicio y no por fecha de pago: los intereses complementarios de 2022 y 2024 se pagaron en los primeros días de enero siguiente, y 2025 juntaba 5 trimestres (parecía repartir 70 %; el banco informa 62 %).",
    "fuentes": [
-    "Yahoo BBDC4.SA (dividendos_locales.json)"
+    "Yahoo BBDC4.SA (dividendos_locales.json)",
+    "Bradesco, Relatório de Análise 4T25: JCP R$ 14,5 mil millones, payout 62 % (bruto)",
+    "Hecho relevante del 16/12/2026: R$ 0,365953982 por acción preferida; JCP de 2026, R$ 1,5941"
    ],
-   "decision": "Guille 07/12/2026",
-   "cargado": "2026-12-07"
+   "decision": "Guille 29/12/2026",
+   "cargado": "2026-12-29"
   },
   "HMC": {
    "moneda": "JPY",
@@ -824,6 +877,54 @@
     "Pagos: Yahoo (BPAC11.SA), iguales a los de https://stockanalysis.com/quote/bvmf/BPAC11/dividend/ antes del impuesto"
    ],
    "cargado": "2026-12-25"
+  },
+  "BSBR": {
+   "moneda": "BRL",
+   "unidad": "por unit (= 1 ADR); año = ejercicio",
+   "valores": {
+    "2015": 1.6085,
+    "2016": 1.399,
+    "2017": 1.6834,
+    "2018": 1.7675,
+    "2019": 2.8956,
+    "2020": 1.0295,
+    "2021": 2.5868,
+    "2022": 2.1749,
+    "2023": 1.6676,
+    "2024": 1.6102,
+    "2025": 2.0423
+   },
+   "motivo": "Todo lo declarado por cada ejercicio. Multiplicar el último pago por 4 no sirve: el banco reparte montos distintos cada trimestre (en 2026, tres de R$ 2.000 millones y uno de 1.500). El ejercicio 2026 sigue abierto y no se carga.",
+   "fuentes": [
+    "Yahoo SANB11.SA (dividendos_locales.json)",
+    "20-F 2021, 2022 y 2024: total por ejercicio en millones de reales: 2019 10.800, 2020 3.837, 2021 9.649, 2022 8.100, 2023 6.200, 2024 6.000 (R$ 1,61 por unit)",
+    "20-F 2025: 7.620 millones en 2025"
+   ],
+   "decision": "Guille 29/12/2026",
+   "cargado": "2026-12-29"
+  },
+  "EMBJ": {
+   "moneda": "BRL",
+   "unidad": "por acción (= 1 ADR desde el 16/11/2026); año = ejercicio",
+   "valores": {
+    "2012": 0.189,
+    "2013": 0.2453,
+    "2014": 0.3368,
+    "2015": 0.1819,
+    "2016": 0.1,
+    "2017": 0.3119,
+    "2018": 0.132,
+    "2024": 0.07,
+    "2025": 0.6157
+   },
+   "motivo": "Sin dividendo entre 2019 y 2023. Ejercicio 2025: intereses sobre el capital de los cuatro trimestres (0,604955) y dividendo de mayo de 2026 (0,010741). Queda afuera el dividendo de R$ 0,1107 de diciembre de 2025, adelantado por el impuesto que empezó en 2026. El ejercicio 2026 sigue abierto (0,6462 hasta diciembre) y no se carga.",
+   "fuentes": [
+    "Yahoo EMBJ3.SA (dividendos_locales.json)",
+    "Embraer, comunicados del 06/11/2025 y 08/12/2025",
+    "Dados de Mercado: JCP con fecha 15/12/2025: 0,110239 + 0,092558 + 0,197530 + 0,204628"
+   ],
+   "decision": "Guille 29/12/2026",
+   "cargado": "2026-12-29"
   }
  },
  "recorte_en_curso": {

@@ -581,6 +581,14 @@ cedear-screener/
 └── descargar_logos.py/.bat # Baja los logos a static/logos/
 ```
 
+### v1.5.147 — dividendos de nueve empresas y texto de países (02/01/2027; Guille, 29/12/2026: «Texto ok, dividendos ok»)
+
+- **Error 1, cuántas acciones hay en un ADR:** el score de dividendos lo deducía de la capitalización y en algunas erraba (Itaú daba 0,2 y es 1). Ahora sale de la tabla con documento (`moneda_dividendo.titulos_por_adr`): 1 si los pagos ya son del ADR; si no, la tabla `data/adr_relaciones.json` ÷ acciones del título local.
+- **Error 2, pagos que faltan:** a Yahoo le faltan pagos de agosto a diciembre de 2025 de varios ADR, y la app descartaba la serie de la bolsa de origen por un pago chico (`moneda_dividendo.pagos_de_origen` lo compara con la mediana de los 6 anteriores). Por eso Vivo figuraba con un recorte en 2025 que no existió.
+- **Resultado:** Itaú 79 → 54 (Límite; 2025 y 2026 con el promedio de los dos años, opción B de Guille: adelantó dividendos en diciembre de 2025 por el impuesto nuevo), Vivo 52 → 70 (Seguro; la devolución de capital no es dividendo), Femsa 17 → 44 (Límite; el extraordinario de 2026 se contaba como regular en el flujo libre), Bradesco 59 → 47 (Límite, por ejercicio). Santander Brasil y Embraer, por ejercicio, Sabesp, Harmony y Suzano: corregidas por dentro, mismo puntaje. Las otras 239 que pagan no cambian. En la valoración de precio cambia de categoría solo Itaú: 27,3 → 32,1 (Tendencia a sobrevalorada; Fair Value 5,04 → 5,62), porque su dividendo deja de contar.
+- **Evaluá tu Portfolio:** con menos de 5 % en otros países desarrollados (`GEO_OTROS_DES_MIN`; los fondos mundiales o sin detalle cuentan a favor) ya no dice «muy bien equilibrada», sino «bien encaminada», y las Conclusiones sugieren sumar Europa, Japón o Canadá. Texto aprobado por Guille.
+- Pruebas nuevas: `test_dividendo_siete.py`, `test_v15147_paises.py`. Todas en verde; control antes de publicar: PASA.
+
 ### v1.5.146 — la valoración con lo que esperan los analistas (28/12/2026; Guille, 22:20: «Encender la propuesta, publicalo en la 146 con aviso nuevo incluido»)
 
 - **La propuesta de Guille, encendida** (`VALORACION_CON_ANALISTAS = True`): a la ganancia, el flujo y el EBITDA de los últimos 12 meses se les aplica el cambio que esperan los analistas para los 12 que vienen (la baja y la suba enteras; tres analistas como mínimo; la suba no cuenta si en 90 días bajaron el pronóstico más de 10 %) y se trae a hoy con 9 % anual. Los textos y la columna «Esperado por analistas» son los que decidió él el 28/12/2026.

@@ -18,7 +18,7 @@ en 2020, Diageo en 2026, GSK en 2022). Ahora el recorte se busca en la moneda de
 Los años que no se pueden medir en su moneda (antes de que empiece la serie) se cuentan como antes, con el beneficio de la duda.
 """
 import datetime as _dt
-from statistics import mean
+from statistics import mean, median
 
 TOLERANCIA_CONVERTIDO = 0.05   # con pagos reconstruidos desde los dólares: recorte = baja de más de 5%
 VENTANA_PAGO = 42             # días después de la fecha de corte en que se promedia el tipo de cambio (fecha de pago aproximada)
@@ -31,6 +31,7 @@ EXCEPCIONES = {
     "GFI": ("ZAR", "informa en dólares; dividendo en centavos sudafricanos (interino 1S2026: 1.625 centavos)"),
     "INFY": ("INR", "informa a la SEC en dólares; dividendo en rupias (final del año fiscal 2026: ₹25)"),
     "VALE": ("BRL", "informa a la SEC en dólares; remuneración en reales (julio 2026: R$ 2,03 por acción)"),
+    "EMBJ": ("BRL", "informa a la SEC en dólares; dividendo e intereses sobre el capital en reales (diciembre de 2026: R$ 0,1489 por acción)"),
     "XP": ("USD", "informa en reales; dividendo en dólares (mayo 2026: US$0,20 por acción)"),
     "PAGS": ("USD", "informa en reales; dividendo en dólares (marzo 2026: US$0,26 por acción)"),
     "BABA": ("USD", "informa en yuanes; dividendo en dólares por ADS (año fiscal 2026: US$1,05)"),
@@ -72,6 +73,22 @@ LOCAL = {
 
 # Fondos de monedas del archivo de precios mensuales (respaldo mientras no esté data/historico/monedas.json): dólares por unidad × 100
 PROXY = {"GBP": "FXB", "EUR": "FXE", "CHF": "FXF", "JPY": "FXY", "AUD": "FXA", "CAD": "FXC"}
+
+
+# 29/12/2026: acciones que junta el papel de la bolsa de origen cuando no es una acción sola (la tabla de ADR cuenta acciones). Santander Brasil:
+# SANB11 = 1 unit = 1 acción común + 1 preferida = 1 ADR (la tabla dice 2 acciones por ADR).
+ACCIONES_POR_TITULO_LOCAL = {"BSBR": 2}
+
+
+def titulos_por_adr(ticker, fuente, con_serie=False):
+    """29/12/2026 (error corregido e informado): cuántos títulos de los que cobra el dividendo hay en un ADR, por documento y no por aproximación. Los pagos del ADR
+    (en dólares o convertidos a su moneda) ya son por ADR: 1. Los de la bolsa de origen y los cargados a mano (`con_serie`), la tabla de ADR. None = no está en la tabla.
+    Antes se buscaba el número que más acercaba el dividendo al de Yahoo; con pagos extraordinarios o que faltaban daba cualquiera (Itaú 0,2; Sabesp 2)."""
+    if not con_serie and fuente in ("dolares", "convertido", None):
+        return 1
+    from data import adr as ADR
+    n = ADR.relacion(ticker)
+    return n / ACCIONES_POR_TITULO_LOCAL.get(ticker, 1) if n else None
 
 
 def moneda(ticker, moneda_estados=None, pais=None):
@@ -174,8 +191,9 @@ def historial(ticker, moneda_estados, pagos, pais=None, hoy=None, sigue_pagando=
     if mon == "USD":
         return base, "dolares"
     loc = (locales or {}).get(ticker) or {}
-    if loc.get("ok") and loc.get("pagos"):
-        h = SD.analizar_dividendos(RD.corregir_pagos(ticker, sin_consolidacion(ticker, loc["pagos"]), "local"), hoy=hoy,
+    de_origen = pagos_de_origen(loc, pagos, mon, monedas, precios)
+    if de_origen:
+        h = SD.analizar_dividendos(RD.corregir_pagos(ticker, sin_consolidacion(ticker, de_origen), "local"), hoy=hoy,
                                    sigue_pagando=sigue_pagando)
         if h:
             return _completar(h, base), "local"
@@ -199,6 +217,38 @@ def coincidencia(pagos_adr, pagos_local, dias=25, desde=None):
         return 0.0
     ok = sum(1 for d in adr if any(abs((d - x).days) <= dias for x in loc))
     return round(ok / len(adr), 3)
+
+
+def pagos_de_origen(loc, pagos_adr, mon, monedas=None, precios=None):
+    """Pagos de la bolsa de origen que se pueden usar. 29/12/2026 (error corregido e informado): un pago 40 veces más chico que el anterior no siempre es un cambio de
+    unidad (peniques por libras): Vivo, Suzano y Embraer pagan a veces unos centavos. Por ese control se dejaba la bolsa de origen y se usaban los pagos del ADR, donde a
+    Yahoo le faltan los de agosto a diciembre de 2025 (Vivo «Recortó el dividendo en 2025», y lo había subido). Ahora el salto se compara con el pago del ADR de la misma fecha:
+    si los dos cambian parecido, no es la unidad. El que no se puede comparar corta la serie ahí: se usa desde el último, si quedan 5 años."""
+    ps = loc.get("pagos") or []
+    if not ps or (not loc.get("ok") and (loc.get("coinciden") or 0) < COINCIDENCIA_MIN):
+        return None
+    saltos = saltos_de_unidad(ps)
+    if loc.get("ok") or not saltos:
+        return ps
+    adr = convertir(pagos_adr, mon, monedas, precios)[0] or []
+
+    def razon(f):
+        m = sum(x for g, x in ps if str(g)[:10] == f)
+        cerca = [x for g, x in adr if abs((_fecha(g) - _fecha(f)).days) <= 25]
+        return min((x / m for x in cerca), key=lambda r: abs(r - 1)) if cerca and m else None
+
+    fechas = sorted({str(f)[:10] for f, _ in ps})
+    rs = {f: r for f in fechas for r in [razon(f)] if r}
+    corte = None
+    for f in saltos:
+        ant = [rs[g] for g in fechas if g < f and g in rs][-6:]           # los 6 anteriores que se pueden comparar (el de justo antes puede faltar)
+        if not (ant and rs.get(f) and 1 / 4 < rs[f] / median(ant) < 4):
+            corte = f
+    if corte:
+        ps = [p for p in ps if str(p[0])[:10] >= corte]
+        if len({str(p[0])[:4] for p in ps}) < 5:
+            return None
+    return ps
 
 
 def saltos_de_unidad(pagos, factor=40):

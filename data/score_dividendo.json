@@ -1,5 +1,5 @@
 {
- "fecha": "27/12/2026",
+ "fecha": "29/12/2026",
  "metodo": "4.0",
  "datos": {
   "AAP": {
@@ -566,19 +566,19 @@
    }
   },
   "BBD": {
-   "score": 59,
+   "score": 47,
    "categoria": "Límite",
    "clasificable": true,
-   "protege": "Tiene capital de sobra: 12,1 % contra el 8 % que le exige el regulador. Con la ganancia que esperan los analistas, el dividendo usaría el 49 %.",
-   "riesgo": "Paga un dividendo variable: cambia según lo que gana. Reparte el 53 % de lo que gana.",
+   "protege": "Tiene capital de sobra: 12,1 % contra el 8 % que le exige el regulador.",
+   "riesgo": "Paga un dividendo variable: cambia según lo que gana. Reparte el 64 % de lo que gana.",
    "cifras": {
-    "eps": 52.6,
+    "eps": 64.5,
     "aumentos": 1,
     "crec": {
-     "1": 110.9,
-     "3": 60.6,
-     "5": 24.7,
-     "10": 10.2
+     "1": 28.9,
+     "3": 12.8,
+     "5": 20.1,
+     "10": 9.3
     }
    }
   },
@@ -778,15 +778,15 @@
    "categoria": "Límite",
    "clasificable": true,
    "protege": "Tiene capital de sobra: 10,9 % contra el 8 % que le exige el regulador. Sus ventas crecen 4,1 % por año (últimos 3 años).",
-   "riesgo": "Recortó el dividendo en 2023. Reparte el 66 % de lo que gana.",
+   "riesgo": "Recortó el dividendo en 2024. Su dividendo sube y baja de un año a otro.",
    "cifras": {
-    "eps": 66.1,
+    "eps": 59.7,
     "aumentos": 1,
     "crec": {
-     "1": 16.6,
-     "3": 0.9,
-     "5": 13.1,
-     "10": 9.9
+     "1": 26.8,
+     "3": -2.1,
+     "5": 14.7,
+     "10": 2.4
     }
    }
   },
@@ -1326,12 +1326,16 @@
    "score": 59,
    "categoria": "Límite",
    "clasificable": true,
-   "protege": "El dividendo usa solo el 9,1 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 9,3 %.",
+   "protege": "El dividendo usa solo el 12 % del efectivo libre que genera. Con la ganancia que esperan los analistas, el dividendo usaría el 10 %.",
    "riesgo": "Recortó el dividendo en 2018. Su ganancia operativa cubre solo 4,8 veces los intereses de su deuda.",
    "cifras": {
-    "eps": 17.5,
-    "fcf": 9.1,
-    "aumentos": 0
+    "eps": 19.5,
+    "fcf": 11.5,
+    "aumentos": 1,
+    "crec": {
+     "1": 779.6,
+     "10": 13.0
+    }
    }
   },
   "EOAN": {
@@ -1463,14 +1467,14 @@
    }
   },
   "FMX": {
-   "score": 17,
-   "categoria": "Muy inseguro",
+   "score": 44,
+   "categoria": "Límite",
    "clasificable": true,
-   "protege": null,
-   "riesgo": "El dividendo es más grande que el efectivo libre que genera (172 %). Recortó el dividendo en 2021.",
+   "protege": "Con la ganancia que esperan los analistas, el dividendo usaría el 48 %. Su deuda es baja: equivale a 0,2 años de lo que genera el negocio (EBITDA).",
+   "riesgo": "Recortó el dividendo en 2021. Su ganancia operativa cubre solo 3,9 veces los intereses de su deuda.",
    "cifras": {
-    "eps": 134.7,
-    "fcf": 172.0,
+    "eps": 48.2,
+    "fcf": 71.5,
     "deuda": 0.18,
     "aumentos": 4,
     "crec": {
@@ -1815,13 +1819,13 @@
    "protege": "Su ganancia operativa cubre 21,2 veces los intereses de su deuda. El dividendo usa solo el 28 % del efectivo libre que genera.",
    "riesgo": "Recortó el dividendo en 2022. Su dividendo sube y baja de un año a otro.",
    "cifras": {
-    "eps": 33.4,
+    "eps": 27.6,
     "fcf": 28.3,
     "deuda": 0.02,
-    "aumentos": 2,
+    "aumentos": 3,
     "crec": {
-     "1": 95.7,
-     "3": 51.4
+     "1": 58.5,
+     "3": 83.3
     }
    }
   },
@@ -2058,19 +2062,19 @@
    }
   },
   "ITUB": {
-   "score": 79,
-   "categoria": "Seguro",
+   "score": 54,
+   "categoria": "Límite",
    "clasificable": true,
-   "protege": "Tiene capital de sobra: 12,7 % contra el 8,1 % que le exige el regulador. Reparte el 21 % de lo que gana.",
-   "riesgo": "Paga un dividendo variable: cambia según lo que gana. Lleva solo 4 años seguidos subiendo el dividendo.",
+   "protege": "Tiene capital de sobra: 12,7 % contra el 8,1 % que le exige el regulador. Sus ventas crecen 5,6 % por año (últimos 3 años).",
+   "riesgo": "Paga un dividendo variable: cambia según lo que gana. Reparte el 63 % de lo que gana.",
    "cifras": {
-    "eps": 20.7,
+    "eps": 62.7,
     "aumentos": 4,
     "crec": {
-     "1": 108.9,
-     "3": 70.4,
-     "5": 31.1,
-     "10": 18.7
+     "1": 26.2,
+     "3": 44.1,
+     "5": 18.5,
+     "10": 12.9
     }
    }
   },
@@ -3497,10 +3501,10 @@
    "score": 52,
    "categoria": "Límite",
    "clasificable": true,
-   "protege": "Reparte el 69 % de lo que gana. Con la ganancia que esperan los analistas, el dividendo usaría el 57 %.",
+   "protege": "Reparte el 34 % de lo que gana. Con la ganancia que esperan los analistas, el dividendo usaría el 29 %.",
    "riesgo": "Recortó el dividendo en 2025. Su ganancia operativa cubre solo 2,4 veces los intereses de su deuda.",
    "cifras": {
-    "eps": 68.8,
+    "eps": 34.4,
     "deuda": 2.28,
     "aumentos": 0,
     "crec": {
@@ -3740,13 +3744,14 @@
    "protege": null,
    "riesgo": "Su ganancia operativa cubre solo 1,5 veces los intereses de su deuda. Está recortando el dividendo.",
    "cifras": {
-    "eps": 13.4,
+    "eps": 13.3,
     "fcf": 24.1,
     "deuda": 3.41,
-    "aumentos": 1,
-    "aumentos_hasta": 2024,
+    "aumentos": 0,
     "crec": {
-     "1": 72.6
+     "1": -44.7,
+     "3": -27.8,
+     "10": 25.4
     }
    }
   },
@@ -4132,20 +4137,20 @@
    }
   },
   "VIV": {
-   "score": 52,
-   "categoria": "Límite",
+   "score": 70,
+   "categoria": "Seguro",
    "clasificable": true,
-   "protege": "Su ganancia operativa cubre 12,3 veces los intereses de su deuda. El dividendo usa solo el 10 % del efectivo libre que genera.",
-   "riesgo": "Recortó el dividendo en 2025. Con la ganancia que esperan los analistas, el dividendo usaría el 99 %.",
+   "protege": "Su ganancia operativa cubre 12,3 veces los intereses de su deuda. El dividendo usa solo el 26 % del efectivo libre que genera.",
+   "riesgo": "Recortó el dividendo en 2022.",
    "cifras": {
-    "eps": 119.5,
-    "fcf": 10.1,
-    "aumentos": 0,
+    "eps": 58.8,
+    "fcf": 26.4,
+    "aumentos": 3,
     "crec": {
-     "1": -40.8,
-     "3": -4.3,
-     "5": -21.0,
-     "10": -0.4
+     "1": 159.4,
+     "3": 55.2,
+     "5": 7.4,
+     "10": 16.8
     }
    }
   },

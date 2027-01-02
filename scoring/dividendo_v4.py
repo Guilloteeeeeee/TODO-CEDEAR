@@ -24,6 +24,7 @@ from data import adr as ADR
 from data import aumentos as AU
 from data import bolsas as _bolsas
 from data import ev_ebitda as EV
+from data import moneda_dividendo as _MD
 from data import registro_dividendos as RD
 from scoring import dividendo as V0
 from scoring import dividendo_v1 as V1
@@ -474,6 +475,9 @@ def calcular(e):
     elif div_usd and _bolsas.relacion_conocida(t):     # 25/12/2026: solo cotiza en la bolsa de su país (Samsung: 1 unidad = 25 acciones): no hace falta deducirla
         n_div = _bolsas.relacion_conocida(t)
         num_usd = div_usd * n_div
+    elif div_usd and _MD.titulos_por_adr(t, e.get("fuente_historial"), bool(s_reg)):     # 29/12/2026: por documento (tabla de ADR), no por aproximación
+        n_div = _MD.titulos_por_adr(t, e.get("fuente_historial"), bool(s_reg))
+        num_usd = div_usd * n_div
     elif div_usd and dpa_y:
         r = (V0._n(e.get("dividendo_anual_app")) or dpa_y) / div_usd      # 24/12/2026: el de la app (HSBC: Yahoo da 2,00 dólares y paga 3,75)
         n_div = min(ADR_RELACIONES, key=lambda n: abs(math.log(r / n)))
@@ -499,7 +503,7 @@ def calcular(e):
     div_f = num_usd if num_usd is not None else (V0._n(e.get("dividendo_anual_app")) or dpa_y)
     if div_usd and abs(pag - 1) > 1e-9:                  # paga desparejo: lo pagado en 12 meses, como el dividendo anual que está en la pantalla
         q = (V0._n(e.get("dividendo_anual_app")) or dpa_y or 0) / (div_usd * pag)
-        nf = 1 if e.get("fuente_historial") in ("dolares", None) else _bolsas.relacion_conocida(t) or (
+        nf = 1 if e.get("fuente_historial") in ("dolares", None) else _bolsas.relacion_conocida(t) or _MD.titulos_por_adr(t, e.get("fuente_historial"), bool(s_reg)) or (
             min(ADR_RELACIONES, key=lambda x: abs(math.log(q / x))) if q > 0 else None)
         div_f = div_usd * pag * nf if nf else div_f
     if div_f and g_usd_f and g_usd_f > 0:
@@ -614,6 +618,9 @@ def calcular(e):
                 if tot is None:
                     tot, ext = V0._n((h.get("pagado") or {}).get(str(p))), V0._n((h.get("extra") or {}).get(str(p)))
             prop = (1 - ext / tot) if (tot and ext is not None and tot > 0) else 1.0
+            if s_reg and s_reg.get("solo_ordinario") and tot:      # 29/12/2026 (error corregido): la serie a mano es solo el ordinario y el extraordinario se paga junto (Femsa)
+                ord_ = s_reg["valores"].get(str(p)) if p != "TTM" else s_reg["valores"][max(s_reg["valores"])]
+                prop = min(1.0, ord_ / tot) if ord_ else prop
             if prop < 1:
                 notas.append(f"sin extraordinarios: {prop * 100:.0f} % de los dividendos pagados ({p})")
             d_reg = abs(d12) * prop
